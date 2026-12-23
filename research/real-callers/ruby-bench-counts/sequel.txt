@@ -1,0 +1,4 @@
+# one traced iteration after one warm-up
+TOTAL String#gsub! 2000
+2000	String#gsub! stdlib/time.rb:387
+# Array#<=> receiver element kinds

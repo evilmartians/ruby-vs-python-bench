@@ -1,0 +1,4 @@
+# one traced iteration after one warm-up
+TOTAL Array#count 10000
+10000	Array#count gems/actionview-8.0.3/lib/action_view/template/resolver.rb:185
+# Array#<=> receiver element kinds

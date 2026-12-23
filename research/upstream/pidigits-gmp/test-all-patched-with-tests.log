@@ -1,0 +1,63 @@
+compiling ../../ruby-pidigits-gmp-patch/bignum.c
+linking miniruby
+builtin_binary.rbbin updated
+dbb8c692038a797173f60cce208eb1027b898d2e9513446a5fa04c0aa0abf7fa  builtin_binary.rbbin
+compiling ../../ruby-pidigits-gmp-patch/builtin.c
+linking static-library libruby.4.1-static.a
+ln -sf ../../rbconfig.rb .ext/arm64-darwin25/rbconfig.rb
+linking ruby
+generating arm64-darwin25-fake.rb
+arm64-darwin25-fake.rb updated
+	BASERUBY = /opt/homebrew/opt/ruby/bin/ruby --disable=gems
+	CC = clang -std=gnu23
+	LD = ld
+	LDSHARED = clang -std=gnu23 -dynamiclib
+	CFLAGS = -fstack-protector-strong -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=2 -fdeclspec  -O3 -fno-fast-math -ggdb3 -Wall -Wextra -Wextra-tokens -Wdeprecated-declarations -Wdivision-by-zero -Wdiv-by-zero -Wimplicit-function-declaration -Wimplicit-int -Wpointer-arith -Wwrite-strings -Wold-style-definition -Wmissing-noreturn -Wno-cast-function-type -Wno-long-long -Wno-missing-field-initializers -Wno-overlength-strings -Wno-tautological-compare -Wno-unused-parameter -Wno-unused-value -Wunused-variable -Wno-constant-logical-operand -Wno-parentheses-equality -Wno-self-assign -Wmisleading-indentation -Wshorten-64-to-32 -Wundef  -pipe -arch arm64
+	XCFLAGS = -fno-strict-overflow -fvisibility=hidden -fexcess-precision=standard -DRUBY_EXPORT -fPIE -DPRISM_XALLOCATOR -I. -I.ext/include/arm64-darwin25 -I.ext/include -I../../ruby-pidigits-gmp-patch/include -I../../ruby-pidigits-gmp-patch -I../../ruby-pidigits-gmp-patch/prism -I../../ruby-pidigits-gmp-patch/enc/unicode/18.0.0 -I/opt/homebrew/Cellar/openssl@3/3.6.5/include -I/opt/homebrew/Cellar/libyaml/0.2.5/include -I/opt/homebrew/Cellar/libffi/3.8.3/include -I/opt/homebrew/Cellar/readline/8.3.6/include -I/opt/homebrew/Cellar/gmp/6.3.0/include  -Dmodular_gc_dir=
+	CPPFLAGS = -D_XOPEN_SOURCE -D_DARWIN_C_SOURCE -D_DARWIN_UNLIMITED_SELECT -D_REENTRANT   
+	DLDFLAGS = -L/opt/homebrew/Cellar/openssl@3/3.6.5/lib -L/opt/homebrew/Cellar/libyaml/0.2.5/lib -L/opt/homebrew/Cellar/libffi/3.8.3/lib -L/opt/homebrew/Cellar/readline/8.3.6/lib -L/opt/homebrew/Cellar/gmp/6.3.0/lib -Wl,-undefined,dynamic_lookup -fstack-protector-strong -Wl,-pie -framework CoreFoundation  -arch arm64
+	SOLIBS = -lgmp -ldl -lobjc -lpthread 
+	LANG = C.UTF-8
+	LC_ALL = 
+	LC_CTYPE = 
+	MFLAGS = 
+	RUSTC = rustc
+	YJIT_RUSTC_ARGS = --crate-name=yjit --crate-type=rlib -g -C lto=thin -C opt-level=3 -C overflow-checks=on --edition=2021 '--out-dir=/Users/irinanazarova/Projects/ruby-vs-python-bench/src/ruby-pidigits-gmp-builds/patch/target/release/' '../../ruby-pidigits-gmp-patch/yjit/src/lib.rs'
+	ZJIT_RUSTC_ARGS = --crate-name=zjit --crate-type=rlib -g -C lto=thin -C opt-level=3 -C overflow-checks=on --edition=2024 '--out-dir=/Users/irinanazarova/Projects/ruby-vs-python-bench/src/ruby-pidigits-gmp-builds/patch/target/release/' '../../ruby-pidigits-gmp-patch/zjit/src/lib.rs'
+Apple clang version 21.0.0 (clang-2100.1.1.101)
+Target: arm64-apple-darwin25.6.0
+Thread model: posix
+InstalledDir: /Library/Developer/CommandLineTools/usr/bin
+generating enc.mk
+making enc
+make[1]: Nothing to be done for `enc'.
+making srcs under enc
+make[1]: Nothing to be done for `srcs'.
+generating transdb.h
+transdb.h unchanged
+making trans
+make[1]: Nothing to be done for `trans'.
+making encs
+make[1]: Nothing to be done for `encs'.
+rm -rf .bundle/gems/win32ole-1.9.3/
+Update prism to 7ff20e7095fc78a5aaec89b007885295c77c1f7e
+echo 7ff20e7095fc78a5aaec89b007885295c77c1f7e | /bin/sh ../../ruby-pidigits-gmp-patch/tool/ifchange ../../ruby-pidigits-gmp-patch/.bundle/.timestamp/prism.revision -
+../../ruby-pidigits-gmp-patch/.bundle/.timestamp/prism.revision unchanged
+generating makefiles ext/configure-ext.mk
+ext/configure-ext.mk updated
+generating makefile exts.mk
+exts.mk unchanged
+make[2]: `ruby' is up to date.
+make[1]: Nothing to be done for `note'.
+Run options: 
+  --seed=11429
+  "--ruby=./miniruby -I../../ruby-pidigits-gmp-patch/lib -I. -I.ext/common  ../../ruby-pidigits-gmp-patch/tool/runruby.rb --extout=.ext  -- --disable-gems"
+  --excludes-dir=../../ruby-pidigits-gmp-patch/test/.excludes
+  --name=!/memory_leak/
+
+# Running tests:
+
+Finished tests in 2.758250s, 61.6333 tests/s, 550719.1154 assertions/s.
+170 tests, 1519021 assertions, 0 failures, 0 errors, 1 skips
+
+ruby -v: ruby 4.1.0dev (2026-12-21T19:49:49Z master 8b26712bad) +PRISM [arm64-darwin25]

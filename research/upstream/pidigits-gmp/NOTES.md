@@ -227,3 +227,67 @@ load: master 0.74 to 0.80 s, patched 0.12 to 0.19 s, Homebrew 4.0.5 0.18 to 0.28
   configure line of `upstream/fresh_master.sh` into `opt/ruby-master-gmpconv`
   (build dir `src/ruby-pidigits-gmp-builds/patch`).
 - `repro.rb` is the short script for the bug report.
+
+## Tests for the limb copy (2026-12-22, evening)
+
+A reviewer asked for tests. `patches/ruby/5-bignum-gmp-limb-copy.patch` is now one
+`git format-patch` commit with `bignum.c` (unchanged) and nine new tests in
+`test/ruby/test_bignum.rb`. The copy in this folder, `bignum-gmp-limb-copy.patch`, is still
+`bignum.c` only.
+
+Every test crosses the GMP thresholds (20 BDIGITs, `GMP_DIGITS` in the test) and checks GMP's
+answer against one computed without GMP: products built from factors under 20 BDIGITs
+(`mul_by_parts`, which bignum.c multiplies with `bary_short_mul`), shifts, and digit strings
+read six digits at a time. Operands are built with shifts only (`bdigits_int`), with a zero in
+every fifth BDIGIT. `BITSPERDIG` comes from `Bug::Bignum` (`-test-/bignum`), as in
+`test/-ext-/bignum`; my first version derived it from `Integer#size`, which counts bytes in use,
+not BDIGITs, so the tests ran below the thresholds and passed under a broken patch. The mutation
+runs below caught that.
+
+- `test_mul_gmp_bdigit_counts`: every pair of lengths 19 to 26 BDIGITs, top BDIGIT 1 or max,
+  so products have odd and even counts; also squares and a negative factor.
+- `test_mul_gmp_shift`: `x * 2**s == x << s` for 20 to 23 BDIGITs, top BDIGIT 1, 2**31 or max,
+  `s` at bit 0, 1 or 31 of a BDIGIT; products end on either half of a limb.
+- `test_sq_gmp_power_of_two`: `(2**s)**2`, `(2**s - 1)**2`, `(2**s + 1)**2` in half-BDIGIT steps
+  across the threshold. Results whose top limb has its low half zero and high half set.
+- `test_mul_gmp_large`: two operands over 10,000 BDIGITs (the `rb_nogvl` branch), both odd.
+- `test_divmod_gmp_threshold`: dividends of 18 to 23 BDIGITs (both sides of `GMP_DIV_DIGITS`),
+  divisors of 2, 3, half, n-1 and n BDIGITs, all sign combinations; checks `divmod`, `/`, `%`,
+  `remainder` and `q*y + r == x` with `0 <= r < y`.
+- `test_divmod_gmp_bdigit_counts`: 41 to 44 by 21 to 26 BDIGITs, plus 3001/1001, 3000/999,
+  3001/1000.
+- `test_divmod_gmp_exact`: zero remainders, a remainder of 1 and of `y - 1`, from dividends built
+  as `q * y`, signed.
+- `test_to_s_gmp_bdigit_counts`: decimal strings of 182 to 268 digits (pi digits, `10**k`,
+  `10**k - 1`) through `to_s`, `to_i` and `Integer()`, signed; bases 7 and 36 over the same bit
+  range.
+- `test_pow_gmp_modulus`: `pow(e, m)` with `m = 2**(32k) + 1`, where every answer is known:
+  `2**e`, `m - 1`, `1`, and `0` for a base that reduces to zero (a one-BDIGIT zero going in, a
+  zero coming out); negative modulus.
+
+Results, `make test-all TESTS="ruby/test_bignum.rb ruby/test_integer.rb ruby/test_integer_comb.rb"`:
+
+| Build | Tests | Assertions | Failures | Errors | Skips |
+|---|---:|---:|---:|---:|---:|
+| patched (`src/ruby-pidigits-gmp-builds/patch`) | 170 | 1,519,021 | 0 | 0 | 1 |
+| stock master 8b26712bad with GMP (`src/ruby-fresh`, same test files) | 170 | 1,519,021 | 0 | 0 | 1 |
+
+Logs: `test-all-patched-with-tests.log`, `test-all-stock-with-tests.log`. The new tests add 9
+tests and 5,269 assertions to the earlier 161 and 1,513,752.
+
+Mutation check: I broke the patch five ways, rebuilt, and ran the new tests and the old suite
+(the original `test_bignum.rb` plus `test_integer.rb` and `test_integer_comb.rb`). The patch was
+restored and rebuilt after each; the runs above are on the restored build.
+
+| Mutation | New tests | Old suite |
+|---|---|---|
+| M1 `bdigits_to_mpz` odd tail reads `digits[len-2]` | 9 of 9 fail | crashes (SIGFPE) |
+| M2 `bdigits_from_mpz` tests the low half of the top limb | 6 of 9 fail, 1 crashes, 2 pass | crashes (`[BUG]` marking T_NONE) |
+| M3 `bdigits_from_mpz` never drops a zero top half | 5 of 9 fail or error, 1 crashes, 3 pass | 2 failures (`test_digits` in TestBignum and TestInteger) |
+| M4 `bdigits_from_mpz` skips the odd last BDIGIT | 9 of 9 fail | hangs in `TestInteger#test_square_root` (killed) |
+| M7 `bdigits_from_mpz` odd tail takes the high half | 9 of 9 fail | not run |
+
+The old suite notices each one only as a crash, a hang, or a mismatch in `Integer#digits`. The new
+tests fail with an assertion naming the operand lengths, for example
+`20 BDIGITs, top BDIGIT 1, shift 640` (M2) and `20 x 21 BDIGITs, top BDIGITs 4294967295, 1` (M3).
+No wall-clock timing was done for this round.

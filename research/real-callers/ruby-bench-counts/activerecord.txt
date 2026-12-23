@@ -1,0 +1,2 @@
+# one traced iteration after one warm-up
+# Array#<=> receiver element kinds

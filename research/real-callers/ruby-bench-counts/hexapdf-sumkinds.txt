@@ -1,0 +1,2 @@
+1206383	init=none value=Float
+1450	init=none value=Integer

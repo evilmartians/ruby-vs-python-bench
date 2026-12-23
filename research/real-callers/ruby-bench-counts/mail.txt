@@ -1,0 +1,22 @@
+# one traced iteration after one warm-up
+TOTAL Array#<=> 50
+TOTAL String#gsub 4250
+TOTAL String#gsub! 4750
+TOTAL String#sub 300
+2000	String#gsub gems/mail-2.7.1/lib/mail/version_specific/ruby_1_9.rb:204
+2000	String#gsub! gems/mail-2.7.1/lib/mail/fields/unstructured_field.rb:210
+2000	String#gsub! gems/mail-2.7.1/lib/mail/fields/unstructured_field.rb:211
+1550	String#gsub gems/mail-2.7.1/lib/mail/field.rb:296
+350	String#gsub gems/mail-2.7.1/lib/mail/utilities.rb:269
+350	String#gsub! gems/mail-2.7.1/lib/mail/elements/received_element.rb:13
+350	String#gsub! gems/mail-2.7.1/lib/mail/fields/received_field.rb:48
+250	String#sub gems/mail-2.7.1/lib/mail/fields/common/common_field.rb:46
+200	String#gsub gems/mail-2.7.1/lib/mail/fields/unstructured_field.rb:216
+50	Array#<=> gems/mail-2.7.1/lib/mail/parts_list.rb:54
+50	String#gsub gems/mail-2.7.1/lib/mail/encodings/quoted_printable.rb:19
+50	String#gsub gems/mail-2.7.1/lib/mail/fields/date_field.rb:40
+50	String#gsub gems/mail-2.7.1/lib/mail/utilities.rb:72
+50	String#gsub! gems/mail-2.7.1/lib/mail/fields/date_field.rb:41
+50	String#sub gems/mail-2.7.1/lib/mail/message.rb:2034
+# Array#<=> receiver element kinds
+50	Array#<=> gems/mail-2.7.1/lib/mail/parts_list.rb:54 [Fixnum,Fixnum,Fixnum]

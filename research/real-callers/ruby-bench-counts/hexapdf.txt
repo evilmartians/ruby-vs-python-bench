@@ -1,0 +1,8 @@
+# one traced iteration after one warm-up
+TOTAL Array#sum 268250
+TOTAL String#gsub! 70971
+194205	Array#sum gems/hexapdf-0.16.0/lib/hexapdf/layout/text_fragment.rb:244
+72418	Array#sum gems/hexapdf-0.16.0/lib/hexapdf/layout/line.rb:273
+70971	String#gsub! gems/hexapdf-0.16.0/lib/hexapdf/serializer.rb:278
+1627	Array#sum gems/hexapdf-0.16.0/lib/hexapdf/layout/text_layouter.rb:611
+# Array#<=> receiver element kinds

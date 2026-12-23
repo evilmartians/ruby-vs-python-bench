@@ -1,0 +1,8 @@
+# one traced iteration after one warm-up
+TOTAL String#gsub 860
+TOTAL String#gsub! 1220
+860	String#gsub gems/liquid-4d4a565e98c1/lib/liquid/standardfilters.rb:305
+860	String#gsub! gems/liquid-4d4a565e98c1/lib/liquid/standardfilters.rb:306
+240	String#gsub! stdlib/time.rb:387
+120	String#gsub! gems/liquid-4d4a565e98c1/performance/shopify/shop_filter.rb:101
+# Array#<=> receiver element kinds

@@ -1,3 +1,39 @@
+From c6b592d2c825680b28063e603d2563fc7c95ea16 Mon Sep 17 00:00:00 2001
+From: Irina Nazarova <inazarova@evilmartians.com>
+Date: Tue, 22 Dec 2026 21:15:48 -0800
+Subject: [PATCH] Pack two BDIGITs per GMP limb instead of calling
+ mpz_import/mpz_export
+
+bdigits_to_mpz and bdigits_from_mpz pass sizeof(BDIGIT) to mpz_import
+and mpz_export as the word size. GMP copies words with MPN_COPY only
+when the word size is the limb size; with 32-bit BDIGITs and 64-bit
+limbs it falls back to a loop that shifts in one byte at a time. On
+pidigits most of the time goes there: 58% of the samples are in
+__gmpz_import and __gmpz_export, against about 2% in GMP's arithmetic,
+and a build with GMP retires twice the instructions of a build without
+it [Feature #12497].
+
+When a BDIGIT is half a limb, write the limbs directly with
+mpz_limbs_write and read them with mpz_limbs_read, two BDIGITs per
+limb. The packing uses shifts, so it does not depend on byte order.
+bdigits_from_mpz drops the upper half of the last limb when it is zero,
+so it returns the count mpz_export returned. Other layouts (BDIGIT as
+wide as a limb, nails, GMP before 6.0) keep mpz_import/mpz_export.
+
+pidigits 5000 drops from 27.8 G to 8.4 G instructions; a 5,000-digit by
+4,999-digit division from 90 k to 14 k. GMP thresholds are unchanged.
+
+Add tests that run multiplication, squaring, division, to_s, to_i and
+pow(e, m) across the GMP thresholds with operands and results of odd
+and even BDIGIT counts, top limbs with either half zero, and zero
+results, against values computed without GMP: products built from
+factors shorter than GMP_MUL_DIGITS, shifts, and digit strings read a
+few digits at a time.
+---
+ bignum.c                 |  39 +++++++
+ test/ruby/test_bignum.rb | 222 +++++++++++++++++++++++++++++++++++++++
+ 2 files changed, 261 insertions(+)
+
 diff --git a/bignum.c b/bignum.c
 index 6ffcc61..688441e 100644
 --- a/bignum.c
@@ -60,3 +96,253 @@ index 6ffcc61..688441e 100644
  }
  
  static void
+diff --git a/test/ruby/test_bignum.rb b/test/ruby/test_bignum.rb
+index 465592b..29804ff 100644
+--- a/test/ruby/test_bignum.rb
++++ b/test/ruby/test_bignum.rb
+@@ -2,6 +2,7 @@
+ require 'test/unit'
+ begin
+   require '-test-/integer'
++  require '-test-/bignum'
+ rescue LoadError
+ else
+ 
+@@ -33,6 +34,15 @@ class TestBignum < Test::Unit::TestCase
+   T1024  = Bug::Integer.to_bignum(2**1024)
+   T1024P = Bug::Integer.to_bignum(T1024 - 1)
+ 
++  SIZEOF_BDIGIT = Bug::Bignum::SIZEOF_BDIGIT
++  BITSPERDIG = Bug::Bignum::BITSPERDIG
++  BDIGMAX = (1 << BITSPERDIG) - 1
++
++  # Operands longer than this many BDIGITs go to GMP in a build with GMP
++  # (GMP_MUL_DIGITS, GMP_DIV_DIGITS, GMP_BIG2STR_DIGITS and
++  # GMP_STR2BIG_DIGITS in bignum.c).
++  GMP_DIGITS = 20
++
+   def setup
+     @verbose = $VERBOSE
+     @fmax = Float::MAX.to_i
+@@ -921,6 +931,218 @@ def test_infinite_p
+     assert_nil((-T1024P).infinite?)
+   end
+ 
++  # An integer of +n+ BDIGITs whose most significant BDIGIT is +top+, built
++  # with shifts only.  Every fifth BDIGIT is zero, so a zero lands in both
++  # halves of a 64-bit GMP limb.
++  def bdigits_int(n, top)
++    x = top
++    (n - 2).downto(0) do |i|
++      d = i % 5 == 3 ? 0 : (0x9e3779b9 * (i + 1)) & BDIGMAX
++      x = (x << BITSPERDIG) | d
++    end
++    x
++  end
++
++  # x * y from products with a factor shorter than GMP_DIGITS BDIGITs, which
++  # bignum.c computes without GMP.
++  def mul_by_parts(x, y)
++    negative = (x < 0) != (y < 0)
++    x = x.abs
++    y = y.abs
++    bits = BITSPERDIG * (GMP_DIGITS / 2)
++    mask = (1 << bits) - 1
++    z = 0
++    shift = 0
++    while y > 0
++      z += (x * (y & mask)) << shift
++      y >>= bits
++      shift += bits
++    end
++    negative ? -z : z
++  end
++
++  # The integer +str+ spells in +base+, read six digits at a time so that
++  # neither the parsing nor the multiplications go to GMP.
++  def str_to_int_by_parts(str, base)
++    x = 0
++    str.scan(/.{1,6}/) {|s| x = x * base**s.size + s.to_i(base) }
++    x
++  end
++
++  def assert_divmod_by_parts(x, y, msg = nil)
++    q, r = x.divmod(y)
++    assert_equal(x, mul_by_parts(q, y) + r, msg)
++    if y > 0
++      assert_operator(r, :>=, 0, msg)
++      assert_operator(r, :<, y, msg)
++    else
++      assert_operator(r, :<=, 0, msg)
++      assert_operator(r, :>, y, msg)
++    end
++    assert_equal(q, x / y, msg)
++    assert_equal(r, x % y, msg)
++    rem = (r == 0 || (x < 0) == (y < 0)) ? r : r - y
++    assert_equal(rem, x.remainder(y), msg)
++  end
++
++  def test_mul_gmp_bdigit_counts
++    lengths = (GMP_DIGITS - 1)..(GMP_DIGITS + 6)
++    lengths.each do |xn|
++      [1, BDIGMAX].each do |xtop|
++        x = bdigits_int(xn, xtop)
++        lengths.each do |yn|
++          [1, BDIGMAX].each do |ytop|
++            y = bdigits_int(yn, ytop)
++            msg = "#{xn} x #{yn} BDIGITs, top BDIGITs #{xtop}, #{ytop}"
++            z = mul_by_parts(x, y)
++            assert_equal(z, x * y, msg)
++            assert_equal(-z, -x * y, msg)
++          end
++        end
++        assert_equal(mul_by_parts(x, x), x * x, "#{xn} BDIGITs squared, top BDIGIT #{xtop}")
++      end
++    end
++  end
++
++  def test_mul_gmp_shift
++    # x * 2**s == x << s, for products that end on either half of a GMP limb.
++    lengths = GMP_DIGITS..(GMP_DIGITS + 3)
++    lengths.each do |xn|
++      [1, 1 << (BITSPERDIG - 1), BDIGMAX].each do |top|
++        x = bdigits_int(xn, top)
++        lengths.each do |pn|
++          [0, 1, BITSPERDIG - 1].each do |bit|
++            s = BITSPERDIG * (pn - 1) + bit
++            p = 1 << s
++            msg = "#{xn} BDIGITs, top BDIGIT #{top}, shift #{s}"
++            assert_equal(x << s, x * p, msg)
++            assert_equal(-(x << s), p * -x, msg)
++          end
++        end
++      end
++    end
++  end
++
++  def test_sq_gmp_power_of_two
++    ((GMP_DIGITS - 1) * BITSPERDIG..(GMP_DIGITS + 4) * BITSPERDIG).step(BITSPERDIG / 2) do |s|
++      p = 1 << s
++      assert_equal(1 << (2 * s), p * p, "2**#{s} squared")
++      m = p - 1
++      assert_equal((1 << (2 * s)) - (1 << (s + 1)) + 1, m * m, "(2**#{s} - 1) squared")
++      m = p + 1
++      assert_equal((1 << (2 * s)) + (1 << (s + 1)) + 1, m * m, "(2**#{s} + 1) squared")
++    end
++  end
++
++  def test_mul_gmp_large
++    # Both operands over 10,000 BDIGITs, where bary_mul runs GMP without the GVL.
++    n = 10_001
++    x = bdigits_int(n, 1)
++    s = BITSPERDIG * (n + 1)
++    c = bdigits_int(GMP_DIGITS - 1, BDIGMAX)
++    y = (1 << s) + c
++    assert_equal((x << s) + x * c, x * y)
++    assert_equal((1 << (2 * s)) + ((c << s) << 1) + c * c, y * y)
++  end
++
++  def test_divmod_gmp_threshold
++    # Dividends on both sides of GMP_DIGITS BDIGITs; only the longer ones go
++    # to GMP.  (Divisors of one BDIGIT never do.)
++    ((GMP_DIGITS - 2)..(GMP_DIGITS + 3)).each do |xn|
++      [2, 3, xn / 2, xn - 1, xn].uniq.each do |yn|
++        [1, BDIGMAX].each do |xtop|
++          [1, BDIGMAX].each do |ytop|
++            x = bdigits_int(xn, xtop)
++            y = bdigits_int(yn, ytop)
++            msg = "#{xn} / #{yn} BDIGITs, top BDIGITs #{xtop}, #{ytop}"
++            assert_divmod_by_parts(x, y, msg)
++            assert_divmod_by_parts(-x, y, msg)
++            assert_divmod_by_parts(x, -y, msg)
++          end
++        end
++      end
++    end
++  end
++
++  def test_divmod_gmp_bdigit_counts
++    ((2 * GMP_DIGITS + 1)..(2 * GMP_DIGITS + 4)).each do |xn|
++      ((GMP_DIGITS + 1)..(GMP_DIGITS + 6)).each do |yn|
++        [1, BDIGMAX].each do |xtop|
++          [1, BDIGMAX].each do |ytop|
++            x = bdigits_int(xn, xtop)
++            y = bdigits_int(yn, ytop)
++            assert_divmod_by_parts(x, y, "#{xn} / #{yn} BDIGITs, top BDIGITs #{xtop}, #{ytop}")
++          end
++        end
++      end
++    end
++    [[3001, 1001], [3000, 999], [3001, 1000]].each do |xn, yn|
++      assert_divmod_by_parts(bdigits_int(xn, 1), bdigits_int(yn, BDIGMAX), "#{xn} / #{yn} BDIGITs")
++    end
++  end
++
++  def test_divmod_gmp_exact
++    # Remainders of zero and of one BDIGIT, from dividends built from their factors.
++    ((GMP_DIGITS + 1)..(GMP_DIGITS + 4)).each do |yn|
++      y = bdigits_int(yn, BDIGMAX)
++      [1, 2, 3, GMP_DIGITS, GMP_DIGITS + 1].each do |qn|
++        q = bdigits_int(qn, 1)
++        x = mul_by_parts(q, y)
++        msg = "#{qn} x #{yn} BDIGITs"
++        assert_equal([q, 0], x.divmod(y), msg)
++        assert_equal(0, x % y, msg)
++        assert_equal(0, x.remainder(y), msg)
++        assert_equal([q, 1], (x + 1).divmod(y), msg)
++        assert_equal([q - 1, y - 1], (x - 1).divmod(y), msg)
++        assert_equal([-q, 0], (-x).divmod(y), msg)
++        assert_equal([-q - 1, y - 1], (-x - 1).divmod(y), msg)
++      end
++    end
++  end
++
++  def test_to_s_gmp_bdigit_counts
++    # Lengths from below to above GMP_DIGITS BDIGITs, so to_s and to_i run on
++    # both sides of the threshold and end on either half of a GMP limb.
++    pi = "31415926535897932384626433832795028841971693993751" * 6
++    from = GMP_DIGITS * BITSPERDIG * 3 / 10 - 10
++    to = (GMP_DIGITS + 8) * BITSPERDIG * 3 / 10
++    (from..to).each do |len|
++      [pi[0, len], "1" + "0" * (len - 1), "9" * len].each do |str|
++        x = str_to_int_by_parts(str, 10)
++        assert_equal(str, x.to_s)
++        assert_equal(x, str.to_i)
++        assert_equal("-" + str, (-x).to_s)
++        assert_equal(-x, Integer("-" + str))
++      end
++    end
++    [7, 36].each do |base|
++      bits = Math.log2(base)
++      ((from * 3.32 / bits).floor..(to * 3.32 / bits).ceil).each do |len|
++        str = Array.new(len) {|i| ((i * 7 + 1) % base).to_s(base) }.join
++        x = str_to_int_by_parts(str, base)
++        assert_equal(str, x.to_s(base), "#{len} digits in base #{base}")
++        assert_equal(x, str.to_i(base), "#{len} digits in base #{base}")
++      end
++    end
++  end
++
++  def test_pow_gmp_modulus
++    # Integer#pow(e, m) goes to GMP for any Bignum modulus.
++    [2, 3, 4, GMP_DIGITS, GMP_DIGITS + 1].each do |k|
++      s = BITSPERDIG * k
++      m = (1 << s) + 1
++      (0...s).step(BITSPERDIG / 2) {|e| assert_equal(1 << e, 2.pow(e, m), "2**#{e} mod 2**#{s}+1") }
++      assert_equal(1 << (s - 1), 2.pow(s - 1, m))
++      assert_equal(m - 1, 2.pow(s, m))
++      assert_equal(1, 2.pow(2 * s, m))
++      assert_equal(1, (m - 1).pow(2, m))
++      assert_equal(m - 1, (m - 1).pow(3, m))
++      assert_equal(0, m.pow(3, m))
++      assert_equal(0, (m * 3).pow(5, m))
++      assert_equal(32 - m, 2.pow(5, -m))
++    end
++  end
++
+   def test_gmp_version
+     if RbConfig::CONFIG.fetch('configure_args').include?("'--with-gmp'")
+       assert_kind_of(String, Integer::GMP_VERSION)
+-- 
+2.50.1 (Apple Git-155)
+

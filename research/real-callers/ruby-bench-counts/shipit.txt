@@ -1,0 +1,36 @@
+# one traced iteration after one warm-up
+TOTAL Array#count 582
+TOTAL String#gsub 3094
+TOTAL String#gsub! 976
+TOTAL String#sub 452
+TOTAL String#sub! 9445
+9283	String#sub! gems/activesupport-8.1.4.1/lib/active_support/inflector/methods.rb:366
+2442	String#gsub gems/actionpack-8.1.4.1/lib/action_dispatch/journey/router/utils.rb:73
+482	Array#count gems/actionview-8.1.4.1/lib/action_view/template/resolver.rb:185
+246	String#gsub gems/i18n-1.14.8/lib/i18n/interpolate/ruby.rb:33
+240	String#gsub gems/activesupport-8.1.4.1/lib/active_support/inflector/methods.rb:101
+240	String#gsub! gems/activesupport-8.1.4.1/lib/active_support/inflector/methods.rb:102
+240	String#gsub! gems/activesupport-8.1.4.1/lib/active_support/inflector/methods.rb:103
+171	String#gsub! gems/activesupport-8.1.4.1/lib/active_support/inflector/methods.rb:80
+171	String#sub gems/activesupport-8.1.4.1/lib/active_support/inflector/methods.rb:78
+114	String#gsub! gems/activesupport-8.1.4.1/lib/active_support/json/encoding.rb:207
+114	String#gsub! gems/uri-1.1.1/lib/uri/common.rb:456
+100	Array#count gems/actionpack-8.1.4.1/lib/action_dispatch/journey/route.rb:135
+96	String#sub gems/actionview-8.1.4.1/lib/action_view/helpers/asset_url_helper.rb:194
+96	String#sub gems/actionview-8.1.4.1/lib/action_view/structured_event_subscriber.rb:61
+96	String#sub! gems/actionview-8.1.4.1/lib/action_view/structured_event_subscriber.rb:62
+57	String#gsub gems/uri-1.1.1/lib/uri/rfc2396_parser.rb:320
+57	String#sub gems/actionpack-8.1.4.1/lib/action_dispatch/http/url.rb:325
+54	String#gsub gems/loofah-2.25.3/lib/loofah/html5/scrub.rb:314
+52	String#sub! gems/actionview-8.1.4.1/lib/action_view/helpers/tags/base.rb:15
+32	String#sub stdlib/bundled_gems.rb:98
+27	String#gsub gems/loofah-2.25.3/lib/loofah/html5/scrub.rb:266
+27	String#gsub! gems/loofah-2.25.3/lib/loofah/html5/scrub.rb:249
+27	String#gsub! gems/loofah-2.25.3/lib/loofah/html5/scrub.rb:250
+27	String#gsub! gems/loofah-2.25.3/lib/loofah/html5/scrub.rb:251
+26	String#gsub gems/actionview-8.1.4.1/lib/action_view/helpers/form_tag_helper.rb:106
+14	String#gsub! gems/activesupport-8.1.4.1/lib/active_support/inflector/methods.rb:146
+14	String#sub! gems/activesupport-8.1.4.1/lib/active_support/inflector/methods.rb:152
+2	String#gsub gems/actionview-8.1.4.1/lib/action_view/helpers/tags/translator.rb:8
+2	String#gsub! gems/actionpack-8.1.4.1/lib/action_controller/metal/request_forgery_protection.rb:660
+# Array#<=> receiver element kinds

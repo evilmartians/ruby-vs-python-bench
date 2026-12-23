@@ -1,0 +1,15 @@
+# one traced iteration after one warm-up
+TOTAL Array#count 12078
+TOTAL String#gsub 11670
+TOTAL String#gsub! 5974
+TOTAL String#sub 7974
+TOTAL String#sub! 5974
+12078	Array#count gems/actionview-8.1.4.1/lib/action_view/template/resolver.rb:185
+9670	String#gsub gems/actionpack-8.1.4.1/lib/action_dispatch/journey/router/utils.rb:73
+5974	String#sub gems/actionview-8.1.4.1/lib/action_view/structured_event_subscriber.rb:61
+5974	String#sub! gems/actionview-8.1.4.1/lib/action_view/structured_event_subscriber.rb:62
+3987	String#gsub! gems/activesupport-8.1.4.1/lib/active_support/json/encoding.rb:207
+2000	String#gsub gems/uri-1.1.1/lib/uri/rfc2396_parser.rb:320
+2000	String#sub gems/actionpack-8.1.4.1/lib/action_dispatch/http/url.rb:325
+1987	String#gsub! gems/uri-1.1.1/lib/uri/common.rb:456
+# Array#<=> receiver element kinds

@@ -1,0 +1,4 @@
+# one traced iteration after one warm-up
+TOTAL String#gsub 1
+1	String#gsub gems/ruby-lsp-0.17.17/lib/ruby_indexer/lib/ruby_indexer/configuration.rb:32
+# Array#<=> receiver element kinds
