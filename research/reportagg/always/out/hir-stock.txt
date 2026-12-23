@@ -1,0 +1,132 @@
+fn block in <main>@/Users/irinanazarova/Projects/ruby-vs-python-bench/research/reportagg/always/hir.rb:5:
+bb1():
+  EntryPoint interpreter
+  v1:BasicObject = LoadSelf
+  Jump bb3(v1)
+bb2():
+  EntryPoint JIT(0)
+  v4:BasicObject = LoadArg :self@0
+  Jump bb3(v4)
+bb3(v6:BasicObject):
+  v10:CPtr = GetEP 1
+  v11:BasicObject = LoadField v10, :a@-0x18
+  PatchPoint NoSingletonClass(Array@0x11a83d040)
+  PatchPoint MethodRedefined(Array@0x11a83d040, sum@0x1941, cme:0x11a881e98)
+  v22:ArrayExact = GuardType v11, ArrayExact recompile
+  v23:BasicObject = CCallVariadic v22, :Array#sum@0x104812458
+  CheckInterrupts
+  Return v23
+
+fn block in <main>@/Users/irinanazarova/Projects/ruby-vs-python-bench/research/reportagg/always/hir.rb:6:
+bb1():
+  EntryPoint interpreter
+  v1:BasicObject = LoadSelf
+  Jump bb3(v1)
+bb2():
+  EntryPoint JIT(0)
+  v4:BasicObject = LoadArg :self@0
+  Jump bb3(v4)
+bb3(v6:BasicObject):
+  v10:CPtr = GetEP 1
+  v11:BasicObject = LoadField v10, :a@-0x18
+  PatchPoint NoSingletonClass(Array@0x11a83d040)
+  PatchPoint MethodRedefined(Array@0x11a83d040, sum@0x1941, cme:0x11a881e98)
+  v22:ArrayExact = GuardType v11, ArrayExact recompile
+  v23:BasicObject = CCallVariadic v22, :Array#sum@0x104812458
+  CheckInterrupts
+  Return v23
+
+fn block in <main>@/Users/irinanazarova/Projects/ruby-vs-python-bench/research/reportagg/always/hir.rb:7:
+bb1():
+  EntryPoint interpreter
+  v1:BasicObject = LoadSelf
+  Jump bb3(v1)
+bb2():
+  EntryPoint JIT(0)
+  v4:BasicObject = LoadArg :self@0
+  Jump bb3(v4)
+bb3(v6:BasicObject):
+  v10:CPtr = GetEP 1
+  v11:BasicObject = LoadField v10, :a@-0x18
+  PatchPoint NoSingletonClass(Array@0x11a83d040)
+  PatchPoint MethodRedefined(Array@0x11a83d040, count@0x1681, cme:0x11a881b00)
+  v22:ArrayExact = GuardType v11, ArrayExact recompile
+  v23:BasicObject = CCallVariadic v22, :Array#count@0x10480f660
+  CheckInterrupts
+  Return v23
+
+fn block in <main>@/Users/irinanazarova/Projects/ruby-vs-python-bench/research/reportagg/always/hir.rb:8:
+bb1():
+  EntryPoint interpreter
+  v1:BasicObject = LoadSelf
+  Jump bb3(v1)
+bb2():
+  EntryPoint JIT(0)
+  v4:BasicObject = LoadArg :self@0
+  Jump bb3(v4)
+bb3(v6:BasicObject):
+  v10:CPtr = GetEP 1
+  v11:BasicObject = LoadField v10, :a@-0x18
+  PatchPoint NoSingletonClass(Array@0x11a83d040)
+  PatchPoint MethodRedefined(Array@0x11a83d040, count@0x1681, cme:0x11a881b00)
+  v22:ArrayExact = GuardType v11, ArrayExact recompile
+  v23:BasicObject = CCallVariadic v22, :Array#count@0x10480f660
+  CheckInterrupts
+  Return v23
+
+fn block in <main>@/Users/irinanazarova/Projects/ruby-vs-python-bench/research/reportagg/always/hir.rb:9:
+bb1():
+  EntryPoint interpreter
+  v1:BasicObject = LoadSelf
+  Jump bb3(v1)
+bb2():
+  EntryPoint JIT(0)
+  v4:BasicObject = LoadArg :self@0
+  Jump bb3(v4)
+bb3(v6:BasicObject):
+  v10:CPtr = GetEP 1
+  v11:BasicObject = LoadField v10, :a@-0x18
+  v13:Fixnum[0] = Const Value(0)
+  PatchPoint NoSingletonClass(Array@0x11a83d040)
+  PatchPoint MethodRedefined(Array@0x11a83d040, sum@0x1941, cme:0x11a881e98)
+  v24:ArrayExact = GuardType v11, ArrayExact recompile
+  v25:BasicObject = CCallVariadic v24, :Array#sum@0x104812458, v13
+  CheckInterrupts
+  Return v25
+
+fn block in <main>@/Users/irinanazarova/Projects/ruby-vs-python-bench/research/reportagg/always/hir.rb:10:
+bb1():
+  EntryPoint interpreter
+  v1:BasicObject = LoadSelf
+  Jump bb3(v1)
+bb2():
+  EntryPoint JIT(0)
+  v4:BasicObject = LoadArg :self@0
+  Jump bb3(v4)
+bb3(v6:BasicObject):
+  v10:CPtr = GetEP 1
+  v11:BasicObject = LoadField v10, :a@-0x18
+  v13:Fixnum[2] = Const Value(2)
+  PatchPoint NoSingletonClass(Array@0x11a83d040)
+  PatchPoint MethodRedefined(Array@0x11a83d040, count@0x1681, cme:0x11a881b00)
+  v24:ArrayExact = GuardType v11, ArrayExact recompile
+  v25:BasicObject = CCallVariadic v24, :Array#count@0x10480f660, v13
+  CheckInterrupts
+  Return v25
+
+== HIR instructions per call site (lines starting with two spaces)
+line 5: 14
+line 6: 14
+line 7: 14
+line 8: 14
+line 9: 15
+line 10: 15
+== machine code bytes per call site (--zjit-perf map)
+line 5 488
+line 6 192
+line 6 516
+line 7 488
+line 8 328
+line 8 516
+line 9 496
+line 10 496

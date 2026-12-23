@@ -1,0 +1,38 @@
+diff --git a/vm.c b/vm.c
+index ae12151..54672ed 100644
+--- a/vm.c
++++ b/vm.c
+@@ -2414,11 +2414,32 @@ rb_sourceline(void)
+     }
+ }
+ 
++/*
++ * The innermost Ruby-level frame that is not <internal:...>, or the innermost
++ * one if all are. Backtraces show a builtin method written in Ruby at its
++ * caller's line, as for a C method [Bug #20968]; this does the same for
++ * warnings and other messages that report a source location.
++ */
++static const rb_control_frame_t *
++vm_source_location_cfp(const rb_execution_context_t *ec)
++{
++    static const char prefix[] = "<internal:";
++    const rb_control_frame_t *first = rb_vm_get_ruby_level_next_cfp(ec, ec->cfp);
++    const rb_control_frame_t *cfp = first;
++
++    while (cfp) {
++        VALUE path = rb_iseq_path(CFP_ISEQ(cfp));
++        if (strncmp(RSTRING_PTR(path), prefix, sizeof(prefix) - 1) != 0) return cfp;
++        cfp = rb_vm_get_ruby_level_next_cfp(ec, RUBY_VM_PREVIOUS_CONTROL_FRAME(cfp));
++    }
++    return first;
++}
++
+ VALUE
+ rb_source_location(int *pline)
+ {
+     const rb_execution_context_t *ec = GET_EC();
+-    const rb_control_frame_t *cfp = rb_vm_get_ruby_level_next_cfp(ec, ec->cfp);
++    const rb_control_frame_t *cfp = vm_source_location_cfp(ec);
+ 
+     if (cfp && VM_FRAME_RUBYFRAME_P(cfp)) {
+         if (pline) *pline = rb_vm_get_sourceline(cfp);

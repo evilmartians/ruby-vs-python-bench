@@ -1,0 +1,265 @@
+fn block in <main>@/Users/irinanazarova/Projects/ruby-vs-python-bench/research/reportagg/always/hir.rb:5:
+bb1():
+  EntryPoint interpreter
+  v1:BasicObject = LoadSelf
+  Jump bb3(v1)
+bb2():
+  EntryPoint JIT(0)
+  v4:BasicObject = LoadArg :self@0
+  Jump bb3(v4)
+bb3(v6:BasicObject):
+  v10:CPtr = GetEP 1
+  v11:BasicObject = LoadField v10, :a@-0x18
+  PatchPoint NoSingletonClass(Array@0x118bfd060)
+  PatchPoint MethodRedefined(Array@0x118bfd060, sum@0x1941, cme:0x118c8ce18)
+  v21:ArrayExact = GuardType v11, ArrayExact recompile
+  v221:NilClass = Const Value(nil)
+  v222:NilClass = Const Value(nil)
+  v223:NilClass = Const Value(nil)
+  PushInlineFrame :sum, v21 (0x118c05ae0), num_args=0
+  v31:Fixnum[0] = Const Value(0)
+  v71:CPtr = LoadSP
+  StoreField v71, :init@-0x38, v31
+  StoreField v71, :total@-0x30, v221
+  StoreField v71, :i@-0x28, v222
+  StoreField v71, :value@-0x20, v223
+  v77:BasicObject = InvokeBuiltin ary_sum, v21, v31
+  PatchPoint NoEPEscape(sum)
+  PopInlineFrame
+  CheckInterrupts
+  Return v77
+
+fn block in <main>@/Users/irinanazarova/Projects/ruby-vs-python-bench/research/reportagg/always/hir.rb:6:
+bb1():
+  EntryPoint interpreter
+  v1:BasicObject = LoadSelf
+  Jump bb3(v1)
+bb2():
+  EntryPoint JIT(0)
+  v4:BasicObject = LoadArg :self@0
+  Jump bb3(v4)
+bb3(v6:BasicObject):
+  v10:CPtr = GetEP 1
+  v11:BasicObject = LoadField v10, :a@-0x18
+  PatchPoint NoSingletonClass(Array@0x118bfd060)
+  PatchPoint MethodRedefined(Array@0x118bfd060, sum@0x1941, cme:0x118c8ce18)
+  v21:ArrayExact = GuardType v11, ArrayExact recompile
+  v217:NilClass = Const Value(nil)
+  v218:NilClass = Const Value(nil)
+  v219:NilClass = Const Value(nil)
+  PushInlineFrame :sum, v21 (0x118c05ae0), num_args=0, block=0x118d83da0
+  v31:Fixnum[0] = Const Value(0)
+  PatchPoint StableConstantNames(0x150d, Integer)
+  v51:ClassSubclass[Integer@0x118bf45a0] = Const Value(VALUE(0x118bf45a0))
+  PatchPoint NoEPEscape(sum)
+  PatchPoint MethodRedefined(#<Class:Integer>@0x118bf4640, ===@0x8d, cme:0x118bd3c10)
+  v93:Fixnum[0] = Const Value(0)
+  Jump bb13(v31, v93, v219)
+bb13(v110:Fixnum, v111:Fixnum, v112:NilClass|Fixnum):
+  v224:Fixnum[0] = Const Value(0)
+  v116:CInt64 = ArrayLength v21
+  v117:Fixnum = BoxFixnum v116
+  v118:BoolExact = FixnumGe v111, v117
+  PatchPoint NoEPEscape(sum)
+  CondBranchTest v118, bb17(), bb10()
+bb17():
+  Jump bb4(v110)
+bb10():
+  v142:CInt64 = UnboxFixnum v111
+  v143:BasicObject = ArrayAref v21, v142
+  PatchPoint NoEPEscape(sum)
+  v148:CPtr = GetEP 0
+  v149:CInt64 = LoadField v148, :VM_ENV_DATA_INDEX_SPECVAL@-0x8
+  v150:CInt64[-4] = Const CInt64(-4)
+  v151:CInt64 = IntAnd v149, v150
+  v152:BasicObject = InvokeBlockIseqDirect (0x118d83da0), v151, v143
+  PatchPoint NoEPEscape(sum)
+  PatchPoint StableConstantNames(0x150d, Integer)
+  v159:ClassSubclass[Integer@0x118bf45a0] = Const Value(VALUE(0x118bf45a0))
+  PatchPoint MethodRedefined(#<Class:Integer>@0x118bf4640, ===@0x8d, cme:0x118bd3c10)
+  v233:BoolExact = IsA v152, v159
+  CondBranchTest v233, bb18(), bb11()
+bb18():
+  PatchPoint MethodRedefined(Integer@0x118bf45a0, +@0x2b, cme:0x118bdc478)
+  v237:Fixnum = GuardType v152, Fixnum recompile
+  v238:Fixnum = FixnumAdd v110, v237
+  v210:Fixnum[1] = Const Value(1)
+  v211:Fixnum = FixnumAdd v111, v210
+  PatchPoint NoEPEscape(sum)
+  Jump bb13(v238, v211, v237)
+bb11():
+  v183:CPtr = LoadSP
+  StoreField v183, :init@-0x38, v224
+  StoreField v183, :total@-0x30, v110
+  StoreField v183, :i@-0x28, v111
+  StoreField v183, :value@-0x20, v152
+  v189:BasicObject = InvokeBuiltin ary_sum_resume, v21, v111, v110, v152
+  PatchPoint NoEPEscape(sum)
+  Jump bb4(v189)
+bb4(v220:BasicObject):
+  PopInlineFrame
+  CheckInterrupts
+  Return v220
+
+fn block in <main>@/Users/irinanazarova/Projects/ruby-vs-python-bench/research/reportagg/always/hir.rb:7:
+bb1():
+  EntryPoint interpreter
+  v1:BasicObject = LoadSelf
+  Jump bb3(v1)
+bb2():
+  EntryPoint JIT(0)
+  v4:BasicObject = LoadArg :self@0
+  Jump bb3(v4)
+bb3(v6:BasicObject):
+  v10:CPtr = GetEP 1
+  v11:BasicObject = LoadField v10, :a@-0x18
+  PatchPoint NoSingletonClass(Array@0x118bfd060)
+  PatchPoint MethodRedefined(Array@0x118bfd060, count@0x1681, cme:0x118c8cdf0)
+  v21:ArrayExact = GuardType v11, ArrayExact recompile
+  v221:NilClass = Const Value(nil)
+  v222:NilClass = Const Value(nil)
+  PushInlineFrame :count, v21 (0x118c05ac0), num_args=0
+  v32:TrueClass = Const Value(true)
+  v35:NilClass = Const Value(nil)
+  v103:CPtr = LoadSP
+  StoreField v103, :obj@-0x38, v35
+  StoreField v103, :obj_omitted@-0x30, v32
+  StoreField v103, :n@-0x28, v221
+  StoreField v103, :i@-0x20, v222
+  v109:BasicObject = InvokeBuiltin <inline_expr>, v21
+  PatchPoint NoEPEscape(count)
+  PopInlineFrame
+  CheckInterrupts
+  Return v109
+
+fn block in <main>@/Users/irinanazarova/Projects/ruby-vs-python-bench/research/reportagg/always/hir.rb:8:
+bb1():
+  EntryPoint interpreter
+  v1:BasicObject = LoadSelf
+  Jump bb3(v1)
+bb2():
+  EntryPoint JIT(0)
+  v4:BasicObject = LoadArg :self@0
+  Jump bb3(v4)
+bb3(v6:BasicObject):
+  v10:CPtr = GetEP 1
+  v11:BasicObject = LoadField v10, :a@-0x18
+  PatchPoint NoSingletonClass(Array@0x118bfd060)
+  PatchPoint MethodRedefined(Array@0x118bfd060, count@0x1681, cme:0x118c8cdf0)
+  v21:ArrayExact = GuardType v11, ArrayExact recompile
+  PushInlineFrame :count, v21 (0x118c05ac0), num_args=0, block=0x118d83e00
+  v121:Fixnum[0] = Const Value(0)
+  v125:Fixnum[0] = Const Value(0)
+  Jump bb15(v121, v125)
+bb15(v143:Fixnum, v144:Fixnum):
+  v222:TrueClass = Const Value(true)
+  v221:NilClass = Const Value(nil)
+  v148:CInt64 = ArrayLength v21
+  v149:Fixnum = BoxFixnum v148
+  v150:BoolExact = FixnumGe v144, v149
+  PatchPoint NoEPEscape(count)
+  CondBranchTest v150, bb20(), bb13()
+bb20():
+  PopInlineFrame
+  CheckInterrupts
+  Return v143
+bb13():
+  v174:CInt64 = UnboxFixnum v144
+  v175:BasicObject = ArrayAref v21, v174
+  PatchPoint NoEPEscape(count)
+  v180:CPtr = GetEP 0
+  v181:CInt64 = LoadField v180, :VM_ENV_DATA_INDEX_SPECVAL@-0x8
+  v182:CInt64[-4] = Const CInt64(-4)
+  v183:CInt64 = IntAnd v181, v182
+  v184:BasicObject = InvokeBlockIseqDirect (0x118d83e00), v183, v175
+  PatchPoint NoEPEscape(count)
+  CondBranchTest v184, bb21(), bb14(v143)
+bb21():
+  v193:Fixnum[1] = Const Value(1)
+  v194:Fixnum = FixnumAdd v143, v193
+  PatchPoint NoEPEscape(count)
+  Jump bb14(v194)
+bb14(v202:Fixnum):
+  v207:Fixnum[1] = Const Value(1)
+  v208:Fixnum = FixnumAdd v144, v207
+  PatchPoint NoEPEscape(count)
+  Jump bb15(v202, v208)
+
+fn block in <main>@/Users/irinanazarova/Projects/ruby-vs-python-bench/research/reportagg/always/hir.rb:9:
+bb1():
+  EntryPoint interpreter
+  v1:BasicObject = LoadSelf
+  Jump bb3(v1)
+bb2():
+  EntryPoint JIT(0)
+  v4:BasicObject = LoadArg :self@0
+  Jump bb3(v4)
+bb3(v6:BasicObject):
+  v10:CPtr = GetEP 1
+  v11:BasicObject = LoadField v10, :a@-0x18
+  v13:Fixnum[0] = Const Value(0)
+  PatchPoint NoSingletonClass(Array@0x118bfd060)
+  PatchPoint MethodRedefined(Array@0x118bfd060, sum@0x1941, cme:0x118c8ce18)
+  v23:ArrayExact = GuardType v11, ArrayExact recompile
+  v212:NilClass = Const Value(nil)
+  v213:NilClass = Const Value(nil)
+  v214:NilClass = Const Value(nil)
+  PushInlineFrame :sum, v23 (0x118c05ae0), num_args=1
+  v64:CPtr = LoadSP
+  StoreField v64, :init@-0x38, v13
+  StoreField v64, :total@-0x30, v212
+  StoreField v64, :i@-0x28, v213
+  StoreField v64, :value@-0x20, v214
+  v70:BasicObject = InvokeBuiltin ary_sum, v23, v13
+  PatchPoint NoEPEscape(sum)
+  PopInlineFrame
+  CheckInterrupts
+  Return v70
+
+fn block in <main>@/Users/irinanazarova/Projects/ruby-vs-python-bench/research/reportagg/always/hir.rb:10:
+bb1():
+  EntryPoint interpreter
+  v1:BasicObject = LoadSelf
+  Jump bb3(v1)
+bb2():
+  EntryPoint JIT(0)
+  v4:BasicObject = LoadArg :self@0
+  Jump bb3(v4)
+bb3(v6:BasicObject):
+  v10:CPtr = GetEP 1
+  v11:BasicObject = LoadField v10, :a@-0x18
+  v13:Fixnum[2] = Const Value(2)
+  PatchPoint NoSingletonClass(Array@0x118bfd060)
+  PatchPoint MethodRedefined(Array@0x118bfd060, count@0x1681, cme:0x118c8cdf0)
+  v23:ArrayExact = GuardType v11, ArrayExact recompile
+  v207:NilClass = Const Value(nil)
+  v208:NilClass = Const Value(nil)
+  v209:NilClass = Const Value(nil)
+  PushInlineFrame :count, v23 (0x118c05ac0), num_args=1
+  v47:CPtr = LoadSP
+  StoreField v47, :obj@-0x38, v13
+  StoreField v47, :obj_omitted@-0x30, v207
+  StoreField v47, :n@-0x28, v208
+  StoreField v47, :i@-0x20, v209
+  v53:BasicObject = InvokeBuiltin ary_count_obj, v23, v13
+  PatchPoint NoEPEscape(count)
+  PopInlineFrame
+  CheckInterrupts
+  Return v53
+
+== HIR instructions per call site (lines starting with two spaces)
+line 5: 26
+line 6: 61
+line 7: 26
+line 8: 43
+line 9: 26
+line 10: 26
+== machine code bytes per call site (--zjit-perf map)
+line 5 584
+line 6 1768
+line 6 192
+line 7 580
+line 8 1184
+line 8 328
+line 9 584
+line 10 584

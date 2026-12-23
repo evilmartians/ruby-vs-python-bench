@@ -388,3 +388,221 @@ doesn't touch. So expect the PGO build to help the patched Ruby less than it hel
 These patches don't touch them. Instructions per iteration under `--zjit`, stock against proposed
 (`out/insns-other.txt`, 40-iteration difference): TextProcessing 104.8M and 106.2M, SessionSign
 57.6M and 56.9M, inside run-to-run spread. Their checksums match on both builds.
+
+## Defining `count`/`sum` in Ruby outside `with_jit` (December 22, 2026, later)
+
+The design review asked what defining `Array#count` and `#sum` in Ruby unconditionally would
+cost the interpreter, as `each_index` was in ruby/ruby#19627, since that would remove every
+JIT-mode difference. A second, JIT-focused review asked to delete the C block path for `count`
+(k0kubun on #19501: `with_jit` is a last resort, judged on `--headline` benchmarks), to treat
+`count` and `sum` separately, to try plain Ruby `total + value` in `sum`, to report compile cost,
+and to settle the warning-location helper. Instruction counts only; no timings.
+
+### What was built (`research/reportagg/always/`, `-O3`, configure line of `ruby-master-fresh`)
+
+All on master 8b26712bad with patches 1 and 3 of `proposed-core`, so only patch 2 differs.
+
+| Build | Source (worktree, branch) | Patch 2 |
+|---|---|---|
+| `opt/ruby-master-fresh` | stock | none (C `count`/`sum`) |
+| `opt/ruby-master-proposed-core` | `src/ruby-proposed-core` | current patch 2, `with_jit` |
+| `opt/ruby-master-countsum-always` (A) | `src/ruby-countsum-always`, `count-sum-always` | both in Ruby, unconditional, no `:c_trace`; C `rb_ary_count` and both method definitions deleted; `sum` keeps the per-element primitive `ary_sum_fixnum_add` |
+| `opt/ruby-master-countsum-always-b` (B) | `src/ruby-countsum-always-b`, `count-sum-always-b` | as A, but `sum` is plain Ruby: `return ary_sum_resume(...) unless Integer === value; total += value` |
+| `opt/ruby-master-count-always` (C) | `src/ruby-count-always`, `count-always` | `count` only, unconditional; `sum` stays C as on master |
+
+How master defines these now: `each_index` is unconditional Ruby with
+`:inline_block, :always_inline, :without_interrupts` (no `:c_trace`) and its C function is gone;
+`each`, `map`, `select`, `find` are under `with_jit` with `:c_trace`, after
+`rb_builtin_basic_definition_p`. A and B follow `each_index` exactly. `sum(init = 0)` passes
+`init` to C even when omitted: `rb_ary_sum` gives the same result for `argc == 0` and an explicit
+Fixnum 0 (only `finish_exact_sum`'s `z` flag differs, and it is a no-op on a Fixnum 0), so the
+`init_omitted` local is gone. Reference diffs: `always/variant-a-count-sum-primitive.diff`,
+`always/variant-b-sum-plain-ruby.delta-over-a.diff`.
+
+### Instructions per call (estimates, `always/insns.sh`, `bench/array_sum_count_insns2.rb`)
+
+Per-operation difference of `/usr/bin/time -l` instructions over two N, loop overhead included
+(about 118 per iteration in the interpreter). Two runs of stock differ by up to 3%, so treat
+anything under 3% as noise. Full tables: `always/out/insns-*.tsv`, joined by `always/table.rb`.
+
+| Case | Mode | stock | `with_jit` | unconditional (A = C for `count`) | B (plain `+`) |
+|---|---|---:|---:|---:|---:|
+| `count`, any size | interp | 389 | 395 | **516 (+33%)** | 516 |
+| | YJIT | 160 | 131 (−18%) | 134 (−16%) | 134 |
+| | ZJIT | 147 | 96 (−35%) | 96 (−35%) | 96 |
+| `count(2)`, 10 elements | interp | 828 | 830 | 874 (+6%) | 874 |
+| | YJIT / ZJIT | 592 / 577 | 627 / 601 | 612 / 588 | same |
+| `count { }`, 1 element | interp | 927 | 926 | 1,173 (+27%) | 1,175 |
+| `count { }`, 10 | interp | 5,442 | 5,441 | 5,650 (+4%) | 5,651 |
+| `count { }`, 1000 | interp | 499,188 | 498,765 | 503,590 (+1%) | 503,344 |
+| `count { }`, 10 | YJIT | 4,229 | 1,685 (−60%) | 1,681 | 1,682 |
+| | ZJIT | 4,320 | 1,102 (−75%) | 1,101 | 1,099 |
+| `sum`, 0 elements | interp | 398 | 399 | **552 (+39%)** | 549 |
+| `sum`, 10 Integers | interp | 583 | 600 | 731 (+25%) | 730 |
+| `sum`, 10 Floats | interp | 945 | 955 | 1,101 (+17%) | 1,100 |
+| `sum`, 1 Integer | YJIT / ZJIT | 208 / 196 | 258 / 219 | 276 / 239 | 273 / 241 |
+| `sum`, 1000 Integers | all | 14,559 / 14,290 / 14,301 | +0% | −6 to −7% | −7% |
+| `sum { }`, 10 Integers | interp | 5,221 | 5,213 | **6,276 (+20%)** | **8,718 (+67%)** |
+| `sum { }`, 1000 Integers | interp | 470,686 | 471,390 | 557,572 (+18%) | 777,034 (+65%) |
+| `sum { }`, 10 Integers | YJIT | 4,228 | 1,990 (−53%) | 1,978 (−53%) | 2,176 (−49%) |
+| | ZJIT | 4,327 | 1,560 (−64%) | 1,536 (−65%) | **1,136 (−74%)** |
+| hexapdf shape `sum { \|x\| x * 0.5 }`, 3 | interp | 2,758 | 2,741 | 3,109 (+13%) | 3,556 (+29%) |
+| same, 10 | interp | 8,065 | 8,057 | 8,400 (+4%) | 8,845 (+10%) |
+| same, 3 | YJIT | 1,839 | 1,678 (−9%) | 1,676 (−9%) | 1,726 (−6%) |
+| | ZJIT | 1,866 | 1,653 (−11%) | 1,658 (−11%) | 1,574 (−16%) |
+
+- **Unconditional is not within noise in the interpreter at the call level.** A blockless
+  `count` costs 127 more instructions per call (+33% of the measured operation), blockless `sum`
+  150 more, a one-element block form about 240 more. Per element the Ruby loop costs about what
+  C's `rb_yield` does for `count` (+1% at 1,000) and 18% more for `sum` (the per-element
+  primitive). The fixed cost is the Ruby method frame: a user-level probe on stock master puts
+  a no-parameter Ruby method at 255 instructions against 308 for the C `count` call, then +119
+  for the optional parameter and +109 for `defined?(yield)` (`putnil; defined; branchunless`).
+  A `DEFINED_YIELD` fast path in the `defined` instruction saved only 32 of those 109 (tried,
+  reverted). `Primitive.mandatory_only?` can't take the frame away: the mandatory-only ISEQ keeps
+  only the required parameters as locals, so it can't hold the block loop.
+- **At the benchmark level the `count` cost is small.** The traced headline callers
+  (`research/real-callers/NOTES.md`) are blockless `count` 12,078 times per `railsbench`
+  iteration and 10,000 per `erubi-rails` iteration: about 1.5M extra interpreter instructions per
+  iteration, a few hundredths of a percent of an iteration (estimate). Under both JITs the same
+  calls get cheaper (−16% YJIT, −35% ZJIT per call).
+- **`sum` is the expensive one, and its largest caller gains little.** hexapdf calls
+  `sum { float }` 268,250 times per iteration. In the interpreter that is +350 instructions per
+  call at 3 elements with A (about 94M per iteration), +800 with B. Under a JIT the hand-over at
+  the first Float leaves a 9 to 11% gain at 3 elements (the first block call is inlined) and 1%
+  at 30.
+- **Blockless `sum` of 1,000 elements is 6 to 7% cheaper in A and B**, in every mode, and
+  unchanged in `with_jit`: `rb_ary_sum` is now reached through the `ary_sum` primitive, and the
+  compiler lays out the always-inlined loop differently. Not investigated.
+
+### ZJIT: plain Ruby `+` against the per-element primitive (`always/hir.sh`, `always/out/hir-*.txt`)
+
+`--zjit-dump-hir` on `a.sum { |x| x }` (variant B, the loop):
+
+```
+v152:BasicObject = InvokeBlockIseqDirect (...), v151, v143
+PatchPoint MethodRedefined(#<Class:Integer>@..., ===@..., cme:...)
+v233:BoolExact = IsA v152, v159
+CondBranchTest v233, bb18(), bb11()
+bb18():
+  PatchPoint MethodRedefined(Integer@..., +@..., cme:...)
+  v237:Fixnum = GuardType v152, Fixnum recompile
+  v238:Fixnum = FixnumAdd v110, v237
+```
+
+Variant A at the same point spills five locals (`StoreField` x5) and makes a C call per element:
+`InvokeBuiltin ary_sum_fixnum_add, v21, v118, v162`. So yes: with `Integer === value` and
+`total += value`, ZJIT emits `IsA` + `GuardType` + `FixnumAdd` itself, the `Integer === init`
+test folds away, and the loop keeps no stores. That is the −74% against −65% above. The cost
+moves to the interpreter (`Integer ===` is a method call there: +67% per element) and to YJIT
+(−49% against −53%). Semantics: B calls a redefined `Integer#+` for Integer block values
+(`[1, 1].sum { _1 }` gives 202 under a test redefinition; C and A give 2). C never calls
+`Integer#+` for Integer elements, whatever the init (`init_is_a_value` is reached only for an
+init that is not Integer, Rational or Float, or after a non-numeric element), so the review's
+premise there doesn't hold; the documentation does allow it ("may not respect method
+redefinition of "+" methods such as Integer#+"). `Integer` and `===` are also resolved as
+constants and a method call, which C never does.
+
+Compile cost, `hir.rb` (one call site per form, call threshold 2):
+
+| Call site | stock | `with_jit` | A | B | C (count only) |
+|---|---|---|---|---|---|
+| `a.sum`: HIR instructions / code bytes | 14 / 488 | 30 / 596 | 28 / 592 | 26 / 584 | 14 / 488 |
+| `a.sum { }` | 14 / 516 | 86 / 1,996 | 80 / 1,968 | 61 / 1,768 | 14 / 516 |
+| `a.count` | 14 / 488 | 26 / 580 | 26 / 580 | 26 / 580 | 26 / 580 |
+| `a.count { }` | 14 / 516 | 43 / 1,184 | 43 / 1,184 | 43 / 1,184 | 43 / 1,184 |
+| `a.count(2)` | 15 / 496 | 26 / 584 | 26 / 584 | 26 / 584 | 26 / 584 |
+| side-exit bytes, whole script (`--zjit-stats`) | 1,644 | 4,588 | 4,420 | 3,740 | |
+
+Blockless `sum` in A/B is `PushInlineFrame`, four or five `StoreField`s (the method's locals,
+spilled because `InvokeBuiltin` isn't leaf), `InvokeBuiltin ary_sum`, `PopInlineFrame`, in place of
+one `CCallVariadic`: +100 bytes per call site. Blockless `count` is the same shape with the
+`<inline_expr>` builtin. A leaf annotation for the length `cexpr`, or a ZJIT-inlined
+`rb_builtin_ary_length`, would remove the spills; not tried. Compile times from `--zjit-stats`
+aren't reported: they are wall clock on a loaded machine.
+
+### Reflection and tracing (`always/probe.rb`, same output under interpreter, YJIT, ZJIT unless noted)
+
+| | stock | `with_jit` (interp / JIT) | unconditional (A, B, C) |
+|---|---|---|---|
+| `count`/`sum` `Method#parameters` | `[[:rest]]` | `[[:rest]]` / `[[:opt, :obj]]`, `[[:opt, :init]]` | `[[:opt, :obj]]`, `[[:opt, :init]]` (C: `sum` stays `[[:rest]]`) |
+| `source_location` | `nil` | `nil` / `<internal:array>` | `<internal:array>` in every mode |
+| TracePoint | `c_call`/`c_return` | `c_call` / `call` (`:c_trace` doesn't change it here) | `call`/`return` in every mode |
+| `owner`, arity | `Array`, −1 | same | same |
+| Backtrace from the block, `caller_locations` | `Array#sum@file:line` | same | same (Bug #20968 already hides the frame) |
+| `count(1) { }` warning | `file:line` | `file:line` (helper) | `<internal:array>:286` with plain `rb_warn`; `file:line` with the `rb_source_location` change |
+
+So unconditional definitions remove the mode dependence; what remains is the same difference
+`each_index` already has from a C method (`:call` events, `<internal:array>` source location,
+named optional parameter).
+
+### The warning location: remove `rb_ec_caller_source_location`
+
+Options for the line of `count(obj) { }`'s "given block not used":
+
+1. **Make `rb_source_location` skip `<internal:` frames** (recommended; commit `e309b74` in
+   `count-always`, `always/rb_source_location-skip-internal.diff`). Ruby 4.0 already shows a
+   builtin Ruby method at its caller's line in backtraces [Bug #20968]; this applies the same
+   rule to the `file:line:` prefix of `rb_warn` and the other `rb_source_location` users
+   (constant and autoload locations, `eval`'s default file name, `Dir.chdir`'s conflict warning).
+   20 lines in `vm.c`, no new API, falls back to the innermost frame when all are internal (boot).
+   The primitive is then plain `rb_warn`. It fixes any future warning from a builtin Ruby method,
+   not only this one. Checked: the right line from a top-level call, from inside a Ruby
+   `Array#each` block under ZJIT (two internal frames to skip) and after 1,000 JIT-compiled calls
+   (`always/warnjit.rb`); `test_module`, `test_autoload`, `test_eval`, `test_exception`,
+   `test_rubyoptions`, `test_dir`, `test_const`, `test_method`, `test_settracefunc` pass in all
+   three modes with it.
+2. Accept `<internal:array>:286: warning: given block not used`. No code, but it contradicts
+   #20968 and is a visible regression from C.
+3. Keep the helper. Works, but a new exported function in `vm_backtrace.c` for one warning.
+4. `warn("given block not used", uplevel: ...)` from Ruby: dispatches the overridable private
+   `Kernel#warn` on the array (a subclass's `warn` would be called), and `rb_warn_m` calls
+   `Location#path`/`#lineno` through `rb_funcall`. Rejected.
+
+No existing API returns a frame's path and line without that dispatch: `rb_ec_backtrace_location_ary`
+returns Location objects, and `location_path`/`location_lineno` are static.
+
+### Tests and differentials
+
+`always/run_tests.sh` (the lane's runner, files widened to the `rb_source_location` users):
+`test_array`, `test_enum`, `test_enumerator`, `test_iterator`, `test_backtrace`, `test_yjit`,
+`test_zjit_cli`, `test_module`, `test_autoload`, `test_eval`, `test_exception`, `test_rubyoptions`,
+`test_dir`, `test_const`, `test_method`, `test_settracefunc`; then `btest`. Logs:
+`always/out/tests-c.log`, `tests-b.log`.
+
+| Build | interpreter | `--yjit` | `--zjit` | `btest` interp / ZJIT / YJIT |
+|---|---|---|---|---|
+| C (count only, proposed) | 1,705 tests, 46,744 assertions, 0 F, 0 E | 1,708, 0 F, 0 E | 1,705, 0 F, 0 E | PASS 2,162 / 2,162 / 2,159 |
+| B (count + plain-Ruby sum, with the `vm.c` change) | 1,711, 47,344, 0 F, 0 E | 1,714, 0 F, 0 E | 1,711, 0 F, 0 E | PASS 2,162 / 2,162 / 2,159 |
+
+- `make zjit-test` wasn't needed for C: no ZJIT HIR snapshot calls `Array#count` (the one
+  `.count` in `opt_tests.rs` is an `attr_reader` on a test class), and C leaves `sum` in C, so the
+  two snapshots patch 2 rewrote go back to master's `CCallVariadic`. A and B would need them
+  regenerated again (different locals); not done, since `sum` isn't proposed.
+- `always/diff_sum.rb`: 850 arrays (Floats heavy on ±0.0, ±inf, NaN, subnormals, `Float::MAX`;
+  mixed Integer, Bignum, Rational, Complex and Float; Fixnum sums crossing `2**62`) times 10 inits
+  (none, 0, 10, `2**64`, 0.0, −0.0, 1.5, NaN, `1/3r`, `1i`), blockless, identity block and a
+  block that returns Integers as Integers, plus three `count` forms; every Float printed as its
+  64-bit pattern. Output (9,350 lines) is byte-identical to stock master in all three modes on A,
+  B and C, so Kahan-Babuska compensation and the hand-over are bit-exact.
+- `always/probe.rb`, `always/warnjit.rb`: outputs quoted in the tables above.
+
+### Recommendation
+
+- **Propose `count` alone, unconditional, as patch 2: `patches/ruby/2-array-count-in-ruby.unconditional.patch`**
+  (two commits: the `rb_source_location` change, then `count`; applies on 8b26712bad after patch 1
+  and on upstream 8c579c076a). It follows `each_index` exactly, deletes `rb_ary_count`, keeps no
+  mode-dependent behaviour, needs no ZJIT snapshot change and no `vm_backtrace.c` helper. Its
+  interpreter cost is real per call (+127 instructions for blockless `count`, +240 at one element
+  with a block, about +4% at 10, +1% at 1,000) but small for the callers we traced, and the JITs
+  gain on every form except `count(obj)` (+3 to +10%). Wall-clock `--headline` interpreter runs
+  are still needed before sending, as #19627 and #19501 did; we didn't run them.
+- **The interpreter cost is not within noise**, so by the rule set for this task patch 2 was not
+  replaced: `2-array-count-sum-in-ruby.patch` is unchanged and the count-only patch sits beside
+  it. Rename it into place once the headline runs agree.
+- **Hold `sum`.** Unconditional costs the interpreter 18 to 39% per call (A) or 65% per element
+  (B), and the largest real caller (hexapdf, Floats) gains 9 to 11% under a JIT. If it is
+  proposed later, keep it under `with_jit` or wait for a cheaper interpreter path. For the JIT
+  loop, B's plain `Integer === value` / `total += value` gives ZJIT the better code (−74%, no
+  per-element C call); a ZJIT-annotated `Primitive.rb_builtin_fixnum_p` (lowered to a type test
+  like `rb_builtin_fixnum_inc`) would keep that without the interpreter's `===` call.

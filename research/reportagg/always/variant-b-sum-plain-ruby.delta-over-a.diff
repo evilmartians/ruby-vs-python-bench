@@ -1,0 +1,57 @@
+diff --git a/array.c b/array.c
+index 80c207a..8644f26 100644
+--- a/array.c
++++ b/array.c
+@@ -9224,19 +9224,6 @@ ary_sum(rb_execution_context_t *ec, VALUE self, VALUE init)
+     return rb_ary_sum(1, &init, self);
+ }
+ 
+-// Array#sum: add a Fixnum block value to a Fixnum running total, as
+-// rb_ary_sum does. Returns false if the value is not a Fixnum or the total
+-// would leave Fixnum range; the caller then calls ary_sum_resume.
+-static VALUE
+-ary_sum_fixnum_add(rb_execution_context_t *ec, VALUE self, VALUE total, VALUE e)
+-{
+-    if (FIXNUM_P(e)) {
+-        long n = FIX2LONG(total) + FIX2LONG(e);
+-        if (FIXABLE(n)) return LONG2FIX(n);
+-    }
+-    return Qfalse;
+-}
+-
+ // Array#sum: finish in C from index +index+, whose block value +e+ has
+ // already been computed, with +total+ the sum so far.
+ static VALUE
+diff --git a/array.rb b/array.rb
+index 81d8810..cc4c4e2 100644
+--- a/array.rb
++++ b/array.rb
+@@ -336,21 +336,17 @@ def count(obj = (obj_omitted = true; nil))
+   def sum(init = 0)
+     Primitive.attr! :inline_block, :always_inline, :without_interrupts
+ 
+-    # Only Fixnum block values added to a Fixnum init are summed here. At the
+-    # first other value (or a total past Fixnum range) the C implementation
+-    # takes over from that element, so Floats still get compensated summation
+-    # and Rationals, Bignums and other types behave exactly as in C.
+-    unless defined?(yield) && Primitive.cexpr!('RBOOL(FIXNUM_P(init))')
+-      return Primitive.ary_sum(init)
+-    end
++    # Integer block values added to an Integer init are summed here. At the
++    # first value that is not an Integer the C implementation takes over from
++    # that element, so Floats still get compensated summation and Rationals
++    # and other types behave exactly as in C.
++    return Primitive.ary_sum(init) unless defined?(yield) && Integer === init
+     total = init
+     i = 0
+     until Primitive.rb_builtin_ary_at_end(i)
+       value = yield(Primitive.rb_builtin_ary_at(i))
+-      unless (next_total = Primitive.ary_sum_fixnum_add(total, value))
+-        return Primitive.ary_sum_resume(i, total, value)
+-      end
+-      total = next_total
++      return Primitive.ary_sum_resume(i, total, value) unless Integer === value
++      total += value
+       i = Primitive.rb_builtin_fixnum_inc(i)
+     end
+     total

@@ -1,0 +1,46 @@
+sed -e'/^!include.*srcdir/s/^!//' \
+	    -f ../src-b/tool/prereq.status \
+	    ../src-b/common.mk  > uncommon.mk
+/opt/homebrew/opt/ruby/bin/ruby --disable=gems ../src-b/tool/generic_erb.rb -c -tprism/.srcs.mk.time -o ../src-b/prism/srcs.mk ../src-b/prism/srcs.mk.in
+../src-b/prism/srcs.mk unchanged
+sed -e'/^!include.*srcdir/s/^!//' \
+	    -f ../src-b/tool/prereq.status \
+	    ../src-b/common.mk  > uncommon.mk
+revision.h updated
+/opt/homebrew/opt/ruby/bin/ruby --disable=gems "../src-b/tool/mkdepend.rb" --root="../src-b" \
+	     --scope=core --output=.deps
+/opt/homebrew/opt/ruby/bin/ruby --disable=gems "../src-b/tool/mkdepend.rb" --root="../src-b" \
+	     --scope=core --output=.deps
+compiling ../src-b/main.c
+compiling ../src-b/dmydln.c
+generating id.h
+generating miniprelude.c
+id.h updated
+/opt/homebrew/opt/ruby/bin/ruby --disable=gems ../src-b/tool/gen_dummy_probes.rb ../src-b/probes.d > probes.dmyh
+translating probes ../src-b/probes.d
+miniprelude.c updated
+compiling ../src-b/bignum.c
+compiling ../src-b/box.c
+compiling ../src-b/class.c
+. ../src-b/vm_opts.h
+compiling ../src-b/compar.c
+generating optunifs.inc
+generating insns.inc
+generating insns_info.inc
+generating optinsn.inc
+compiling ../src-b/complex.c
+compiling ../src-b/concurrent_set.c
+compiling ../src-b/const_path.c
+compiling ../src-b/cont.c
+compiling ../src-b/debug.c
+compiling ../src-b/debug_counter.c
+compiling ../src-b/dln_find.c
+compiling ../src-b/encoding.c
+compiling ../src-b/enum.c
+compiling ../src-b/enumerator.c
+make: *** wait: Interrupted system call.  Stop.
+make: *** Waiting for unfinished jobs....
+make: *** [enumerator.o] Terminated: 15
+make: *** [enum.o] Terminated: 15
+make: *** [encoding.o] Terminated: 15
+make: *** [bignum.o] Terminated: 15
