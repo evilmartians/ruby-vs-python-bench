@@ -9,3 +9,4 @@ Older versions of patches and drafts, kept at their original paths under `archiv
 - `research/textproc/out/v1/`: `gsub` revision 1. If an exception interrupted a `gsub`, `$~` could read past the end of a string. Fixed in revision 2, `patches/ruby/4-string-gsub-template.patch`.
 - `research/upstream/pidigits-gmp/experiment-knobs.patch`: a measurement build that switches division rules by environment variable.
 - `research/upstream/macos-lto-configure/bug-report.md`: the first draft of the LTO bug report.
+- `archive/openssl-gem/1-hmac-oneshot.pr.long.md`: the full openssl PR text (1,378 words), with every benchmark row, instruction counts, the full caller list and the FIPS details. `patches/openssl-gem/1-hmac-oneshot.pr.md` is the ~40-line version; answers to review questions can come from here.
