@@ -1,0 +1,1712 @@
+{
+ "rounds": {
+  "clean-data-2": {
+   "meta": {
+    "iterations": 12,
+    "invocations": 3,
+    "started": "Tue Dec 22 20:44:23 2026",
+    "uptime": "20:44  up 28 days, 18:57, 24 users, load averages: 1.81 2.98 5.25",
+    "configs": {
+     "data-pgo-zjit": {
+      "lang": "ruby",
+      "cmd": [
+       "/Users/irinanazarova/Projects/ruby-vs-python-bench/opt/ruby-master-pgo/bin/ruby",
+       "--zjit",
+       "-r",
+       "/Users/irinanazarova/Projects/ruby-vs-python-bench/web/ruby/variants/report_aggregate_data.rb"
+      ],
+      "benches": [
+       "ReportAggregate"
+      ]
+     },
+     "data-pgo-yjit": {
+      "lang": "ruby",
+      "cmd": [
+       "/Users/irinanazarova/Projects/ruby-vs-python-bench/opt/ruby-master-pgo/bin/ruby",
+       "--yjit",
+       "-r",
+       "/Users/irinanazarova/Projects/ruby-vs-python-bench/web/ruby/variants/report_aggregate_data.rb"
+      ],
+      "benches": [
+       "ReportAggregate"
+      ]
+     },
+     "data-proposed-pgo-zjit": {
+      "lang": "ruby",
+      "cmd": [
+       "/Users/irinanazarova/Projects/ruby-vs-python-bench/opt/ruby-master-proposed-pgo/bin/ruby",
+       "--zjit",
+       "-r",
+       "/Users/irinanazarova/Projects/ruby-vs-python-bench/web/ruby/variants/report_aggregate_data.rb"
+      ],
+      "benches": [
+       "ReportAggregate"
+      ]
+     },
+     "data-core-pgo-zjit": {
+      "lang": "ruby",
+      "cmd": [
+       "/Users/irinanazarova/Projects/ruby-vs-python-bench/opt/ruby-master-proposed-core-pgo/bin/ruby",
+       "--zjit",
+       "-r",
+       "/Users/irinanazarova/Projects/ruby-vs-python-bench/web/ruby/variants/report_aggregate_data.rb"
+      ],
+      "benches": [
+       "ReportAggregate"
+      ]
+     },
+     "data-zjit": {
+      "lang": "ruby",
+      "cmd": [
+       "/Users/irinanazarova/Projects/ruby-vs-python-bench/opt/ruby-master/bin/ruby",
+       "--zjit",
+       "-r",
+       "/Users/irinanazarova/Projects/ruby-vs-python-bench/web/ruby/variants/report_aggregate_data.rb"
+      ],
+      "benches": [
+       "ReportAggregate"
+      ]
+     },
+     "topn-pgo-zjit": {
+      "lang": "ruby",
+      "cmd": [
+       "/Users/irinanazarova/Projects/ruby-vs-python-bench/opt/ruby-master-pgo/bin/ruby",
+       "--zjit",
+       "-r",
+       "/Users/irinanazarova/Projects/ruby-vs-python-bench/web/ruby/variants/report_aggregate_topn.rb"
+      ],
+      "benches": [
+       "ReportAggregate"
+      ]
+     },
+     "topn-proposed-pgo-zjit": {
+      "lang": "ruby",
+      "cmd": [
+       "/Users/irinanazarova/Projects/ruby-vs-python-bench/opt/ruby-master-proposed-pgo/bin/ruby",
+       "--zjit",
+       "-r",
+       "/Users/irinanazarova/Projects/ruby-vs-python-bench/web/ruby/variants/report_aggregate_topn.rb"
+      ],
+      "benches": [
+       "ReportAggregate"
+      ]
+     },
+     "topn-core-pgo-zjit": {
+      "lang": "ruby",
+      "cmd": [
+       "/Users/irinanazarova/Projects/ruby-vs-python-bench/opt/ruby-master-proposed-core-pgo/bin/ruby",
+       "--zjit",
+       "-r",
+       "/Users/irinanazarova/Projects/ruby-vs-python-bench/web/ruby/variants/report_aggregate_topn.rb"
+      ],
+      "benches": [
+       "ReportAggregate"
+      ]
+     },
+     "pgo-zjit": {
+      "lang": "ruby",
+      "cmd": [
+       "/Users/irinanazarova/Projects/ruby-vs-python-bench/opt/ruby-master-pgo/bin/ruby",
+       "--zjit"
+      ]
+     },
+     "core-pgo-zjit": {
+      "lang": "ruby",
+      "cmd": [
+       "/Users/irinanazarova/Projects/ruby-vs-python-bench/opt/ruby-master-proposed-core-pgo/bin/ruby",
+       "--zjit"
+      ]
+     },
+     "allfair-core-pgo-zjit": {
+      "lang": "ruby",
+      "cmd": [
+       "/Users/irinanazarova/Projects/ruby-vs-python-bench/opt/ruby-master-proposed-core-pgo/bin/ruby",
+       "--zjit",
+       "-r",
+       "/Users/irinanazarova/Projects/ruby-vs-python-bench/web/ruby/variants/all_fair.rb"
+      ]
+     },
+     "proposed-pgo-zjit": {
+      "lang": "ruby",
+      "cmd": [
+       "/Users/irinanazarova/Projects/ruby-vs-python-bench/opt/ruby-master-proposed-pgo/bin/ruby",
+       "--zjit"
+      ]
+     },
+     "allfair-proposed-pgo-zjit": {
+      "lang": "ruby",
+      "cmd": [
+       "/Users/irinanazarova/Projects/ruby-vs-python-bench/opt/ruby-master-proposed-pgo/bin/ruby",
+       "--zjit",
+       "-r",
+       "/Users/irinanazarova/Projects/ruby-vs-python-bench/web/ruby/variants/all_fair.rb"
+      ]
+     },
+     "py-dataclass": {
+      "lang": "python",
+      "cmd": [
+       "/Users/irinanazarova/Projects/ruby-vs-python-bench/opt/python-main/bin/python3"
+      ],
+      "env": {
+       "PYTHON_JIT": "0"
+      },
+      "script": {
+       "web": "/Users/irinanazarova/Projects/ruby-vs-python-bench/research/python_counterparts/report_aggregate_dataclass.py"
+      },
+      "benches": [
+       "ReportAggregate"
+      ]
+     },
+     "py-dataclass-jit": {
+      "lang": "python",
+      "cmd": [
+       "/Users/irinanazarova/Projects/ruby-vs-python-bench/opt/python-main/bin/python3"
+      ],
+      "env": {
+       "PYTHON_JIT": "1"
+      },
+      "script": {
+       "web": "/Users/irinanazarova/Projects/ruby-vs-python-bench/research/python_counterparts/report_aggregate_dataclass.py"
+      },
+      "benches": [
+       "ReportAggregate"
+      ]
+     },
+     "py-dataclass-mimalloc": {
+      "lang": "python",
+      "cmd": [
+       "/Users/irinanazarova/Projects/ruby-vs-python-bench/opt/python-main/bin/python3"
+      ],
+      "env": {
+       "PYTHONMALLOC": "mimalloc",
+       "PYTHON_JIT": "0"
+      },
+      "script": {
+       "web": "/Users/irinanazarova/Projects/ruby-vs-python-bench/research/python_counterparts/report_aggregate_dataclass.py"
+      },
+      "benches": [
+       "ReportAggregate"
+      ]
+     },
+     "py-dataclass-tc": {
+      "lang": "python",
+      "cmd": [
+       "/Users/irinanazarova/Projects/ruby-vs-python-bench/opt/python-main-tc/bin/python3"
+      ],
+      "env": {
+       "PYTHON_JIT": "0"
+      },
+      "script": {
+       "web": "/Users/irinanazarova/Projects/ruby-vs-python-bench/research/python_counterparts/report_aggregate_dataclass.py"
+      },
+      "benches": [
+       "ReportAggregate"
+      ]
+     },
+     "py-nsmallest": {
+      "lang": "python",
+      "cmd": [
+       "/Users/irinanazarova/Projects/ruby-vs-python-bench/opt/python-main/bin/python3"
+      ],
+      "env": {
+       "PYTHON_JIT": "0"
+      },
+      "script": {
+       "web": "/Users/irinanazarova/Projects/ruby-vs-python-bench/research/python_counterparts/report_aggregate_nsmallest.py"
+      },
+      "benches": [
+       "ReportAggregate"
+      ]
+     },
+     "py-nsmallest-jit": {
+      "lang": "python",
+      "cmd": [
+       "/Users/irinanazarova/Projects/ruby-vs-python-bench/opt/python-main/bin/python3"
+      ],
+      "env": {
+       "PYTHON_JIT": "1"
+      },
+      "script": {
+       "web": "/Users/irinanazarova/Projects/ruby-vs-python-bench/research/python_counterparts/report_aggregate_nsmallest.py"
+      },
+      "benches": [
+       "ReportAggregate"
+      ]
+     },
+     "python-3.16a": {
+      "lang": "python",
+      "cmd": [
+       "/Users/irinanazarova/Projects/ruby-vs-python-bench/opt/python-main/bin/python3"
+      ],
+      "env": {
+       "PYTHON_JIT": "0"
+      }
+     },
+     "python-3.16a-mimalloc": {
+      "lang": "python",
+      "cmd": [
+       "/Users/irinanazarova/Projects/ruby-vs-python-bench/opt/python-main/bin/python3"
+      ],
+      "env": {
+       "PYTHONMALLOC": "mimalloc",
+       "PYTHON_JIT": "0"
+      }
+     },
+     "python-tc": {
+      "lang": "python",
+      "cmd": [
+       "/Users/irinanazarova/Projects/ruby-vs-python-bench/opt/python-main-tc/bin/python3"
+      ],
+      "env": {
+       "PYTHON_JIT": "0"
+      }
+     },
+     "python-tc-jit": {
+      "lang": "python",
+      "cmd": [
+       "/Users/irinanazarova/Projects/ruby-vs-python-bench/opt/python-main-tc/bin/python3"
+      ],
+      "env": {
+       "PYTHON_JIT": "1"
+      }
+     }
+    },
+    "finished": "Tue Dec 22 20:46:33 2026"
+   },
+   "runs": {
+    "web/ReportAggregate": {
+     "data-pgo-zjit": [
+      {
+       "times_us": [
+        167444,
+        156941,
+        155605,
+        156534,
+        170414,
+        156877,
+        156078,
+        157338,
+        156126,
+        156636,
+        156858,
+        156940
+       ],
+       "rss_bytes": 45498368,
+       "checksum": "855153012"
+      },
+      {
+       "times_us": [
+        167314,
+        157377,
+        154799,
+        155841,
+        154820,
+        154308,
+        154802,
+        156079,
+        182455,
+        156171,
+        155892,
+        156224
+       ],
+       "rss_bytes": 44990464,
+       "checksum": "855153012"
+      },
+      {
+       "times_us": [
+        180963,
+        158134,
+        157106,
+        156738,
+        156588,
+        156739,
+        156474,
+        157518,
+        157749,
+        155435,
+        155546,
+        155140
+       ],
+       "rss_bytes": 45645824,
+       "checksum": "855153012"
+      }
+     ],
+     "data-pgo-yjit": [
+      {
+       "times_us": [
+        171126,
+        161076,
+        157298,
+        157350,
+        163661,
+        160161,
+        160503,
+        161901,
+        159984,
+        159421,
+        159669,
+        159783
+       ],
+       "rss_bytes": 43761664,
+       "checksum": "855153012"
+      },
+      {
+       "times_us": [
+        172029,
+        161937,
+        160211,
+        164518,
+        163127,
+        162748,
+        163552,
+        161853,
+        162102,
+        162640,
+        162607,
+        161989
+       ],
+       "rss_bytes": 43679744,
+       "checksum": "855153012"
+      },
+      {
+       "times_us": [
+        172384,
+        164571,
+        163834,
+        163780,
+        161584,
+        160994,
+        162118,
+        161835,
+        161450,
+        160424,
+        160118,
+        163713
+       ],
+       "rss_bytes": 43335680,
+       "checksum": "855153012"
+      }
+     ],
+     "data-proposed-pgo-zjit": [
+      {
+       "times_us": [
+        138379,
+        126887,
+        126873,
+        126794,
+        147284,
+        127315,
+        127309,
+        128625,
+        126099,
+        125783,
+        126531,
+        129279
+       ],
+       "rss_bytes": 45334528,
+       "checksum": "855153012"
+      },
+      {
+       "times_us": [
+        139472,
+        129360,
+        127195,
+        127585,
+        128164,
+        142450,
+        129934,
+        126220,
+        123893,
+        127126,
+        127500,
+        126418
+       ],
+       "rss_bytes": 45793280,
+       "checksum": "855153012"
+      },
+      {
+       "times_us": [
+        140324,
+        130398,
+        130332,
+        126568,
+        127265,
+        130512,
+        127970,
+        127322,
+        128562,
+        128330,
+        126939,
+        127060
+       ],
+       "rss_bytes": 44957696,
+       "checksum": "855153012"
+      }
+     ],
+     "data-core-pgo-zjit": [
+      {
+       "times_us": [
+        139354,
+        127459,
+        124810,
+        125619,
+        126211,
+        126140,
+        125133,
+        125117,
+        127062,
+        127435,
+        126396,
+        124494
+       ],
+       "rss_bytes": 45596672,
+       "checksum": "855153012"
+      },
+      {
+       "times_us": [
+        140593,
+        127299,
+        125685,
+        126546,
+        124647,
+        126531,
+        126463,
+        126278,
+        125933,
+        125875,
+        125126,
+        125483
+       ],
+       "rss_bytes": 45678592,
+       "checksum": "855153012"
+      },
+      {
+       "times_us": [
+        139445,
+        126443,
+        132442,
+        123676,
+        123942,
+        126896,
+        125086,
+        124780,
+        126544,
+        125815,
+        124555,
+        123965
+       ],
+       "rss_bytes": 45432832,
+       "checksum": "855153012"
+      }
+     ],
+     "data-zjit": [
+      {
+       "times_us": [
+        172351,
+        168218,
+        162179,
+        163677,
+        164574,
+        165981,
+        164881,
+        165453,
+        165006,
+        164191,
+        164447,
+        162710
+       ],
+       "rss_bytes": 45367296,
+       "checksum": "855153012"
+      },
+      {
+       "times_us": [
+        174491,
+        168237,
+        165064,
+        163444,
+        164524,
+        165205,
+        163694,
+        168693,
+        178398,
+        179351,
+        170841,
+        168249
+       ],
+       "rss_bytes": 45400064,
+       "checksum": "855153012"
+      },
+      {
+       "times_us": [
+        174770,
+        167463,
+        165704,
+        166166,
+        166236,
+        164627,
+        165426,
+        165376,
+        166340,
+        163974,
+        172135,
+        165042
+       ],
+       "rss_bytes": 45432832,
+       "checksum": "855153012"
+      }
+     ],
+     "topn-pgo-zjit": [
+      {
+       "times_us": [
+        173182,
+        162462,
+        158277,
+        157888,
+        158028,
+        157510,
+        158390,
+        159531,
+        160155,
+        159046,
+        160377,
+        158652
+       ],
+       "rss_bytes": 46678016,
+       "checksum": "855153012"
+      },
+      {
+       "times_us": [
+        173177,
+        164937,
+        161764,
+        160439,
+        160175,
+        159426,
+        160805,
+        163927,
+        161595,
+        162277,
+        161663,
+        160506
+       ],
+       "rss_bytes": 46268416,
+       "checksum": "855153012"
+      },
+      {
+       "times_us": [
+        175267,
+        165239,
+        166433,
+        163525,
+        164135,
+        164226,
+        162248,
+        161790,
+        162288,
+        165281,
+        163685,
+        163633
+       ],
+       "rss_bytes": 47054848,
+       "checksum": "855153012"
+      }
+     ],
+     "topn-proposed-pgo-zjit": [
+      {
+       "times_us": [
+        147960,
+        140360,
+        137573,
+        138284,
+        136199,
+        135380,
+        136599,
+        137577,
+        137628,
+        138660,
+        137049,
+        137996
+       ],
+       "rss_bytes": 45367296,
+       "checksum": "855153012"
+      },
+      {
+       "times_us": [
+        151635,
+        143787,
+        141823,
+        143962,
+        138056,
+        138675,
+        139516,
+        138463,
+        139724,
+        139762,
+        140977,
+        141220
+       ],
+       "rss_bytes": 45727744,
+       "checksum": "855153012"
+      },
+      {
+       "times_us": [
+        150894,
+        139140,
+        136252,
+        136572,
+        137499,
+        137265,
+        142240,
+        147582,
+        154534,
+        142981,
+        138340,
+        142844
+       ],
+       "rss_bytes": 45842432,
+       "checksum": "855153012"
+      }
+     ],
+     "topn-core-pgo-zjit": [
+      {
+       "times_us": [
+        149385,
+        137735,
+        136023,
+        139844,
+        136168,
+        136694,
+        137320,
+        137039,
+        135046,
+        136235,
+        137023,
+        137340
+       ],
+       "rss_bytes": 45694976,
+       "checksum": "855153012"
+      },
+      {
+       "times_us": [
+        150958,
+        139072,
+        137117,
+        138121,
+        136446,
+        137423,
+        138620,
+        138016,
+        138375,
+        137880,
+        138120,
+        138882
+       ],
+       "rss_bytes": 45678592,
+       "checksum": "855153012"
+      },
+      {
+       "times_us": [
+        150455,
+        137807,
+        136458,
+        137297,
+        138390,
+        136294,
+        136946,
+        137990,
+        137960,
+        142657,
+        141107,
+        141990
+       ],
+       "rss_bytes": 45203456,
+       "checksum": "855153012"
+      }
+     ],
+     "pgo-zjit": [
+      {
+       "times_us": [
+        234319,
+        225087,
+        221578,
+        226005,
+        224010,
+        224394,
+        225588,
+        227119,
+        223514,
+        225060,
+        225953,
+        224925
+       ],
+       "rss_bytes": 47333376,
+       "checksum": "855153012"
+      },
+      {
+       "times_us": [
+        237298,
+        231156,
+        228701,
+        225386,
+        245571,
+        228275,
+        226823,
+        239165,
+        228237,
+        232693,
+        236867,
+        228761
+       ],
+       "rss_bytes": 46891008,
+       "checksum": "855153012"
+      },
+      {
+       "times_us": [
+        237004,
+        228521,
+        227210,
+        231622,
+        231196,
+        228278,
+        227474,
+        227799,
+        226874,
+        227201,
+        226834,
+        226381
+       ],
+       "rss_bytes": 47005696,
+       "checksum": "855153012"
+      }
+     ],
+     "core-pgo-zjit": [
+      {
+       "times_us": [
+        168293,
+        158071,
+        156945,
+        156338,
+        155746,
+        154715,
+        154680,
+        156798,
+        157242,
+        156836,
+        156986,
+        158012
+       ],
+       "rss_bytes": 46481408,
+       "checksum": "855153012"
+      },
+      {
+       "times_us": [
+        170879,
+        156494,
+        154697,
+        154105,
+        154488,
+        155034,
+        155459,
+        154877,
+        154191,
+        155589,
+        153417,
+        153218
+       ],
+       "rss_bytes": 45875200,
+       "checksum": "855153012"
+      },
+      {
+       "times_us": [
+        172256,
+        158474,
+        157527,
+        156325,
+        156763,
+        153907,
+        157478,
+        158048,
+        157785,
+        156540,
+        156468,
+        167783
+       ],
+       "rss_bytes": 46497792,
+       "checksum": "855153012"
+      }
+     ],
+     "allfair-core-pgo-zjit": [
+      {
+       "times_us": [
+        155237,
+        142812,
+        143475,
+        142923,
+        143061,
+        141384,
+        149793,
+        148873,
+        144442,
+        143495,
+        143153,
+        145065
+       ],
+       "rss_bytes": 46923776,
+       "checksum": "855153012"
+      },
+      {
+       "times_us": [
+        160797,
+        146742,
+        143417,
+        144321,
+        150862,
+        143570,
+        142871,
+        172046,
+        144727,
+        145252,
+        144405,
+        143362
+       ],
+       "rss_bytes": 46809088,
+       "checksum": "855153012"
+      },
+      {
+       "times_us": [
+        160236,
+        148754,
+        145130,
+        144348,
+        145531,
+        144510,
+        145116,
+        157078,
+        148248,
+        145046,
+        144621,
+        145407
+       ],
+       "rss_bytes": 47202304,
+       "checksum": "855153012"
+      }
+     ],
+     "proposed-pgo-zjit": [
+      {
+       "times_us": [
+        158135,
+        145729,
+        143780,
+        144562,
+        144254,
+        145038,
+        144229,
+        143025,
+        143422,
+        144861,
+        143109,
+        143129
+       ],
+       "rss_bytes": 46104576,
+       "checksum": "855153012"
+      },
+      {
+       "times_us": [
+        158355,
+        145030,
+        142533,
+        144292,
+        145835,
+        143012,
+        159069,
+        142565,
+        142825,
+        142758,
+        142999,
+        142944
+       ],
+       "rss_bytes": 46514176,
+       "checksum": "855153012"
+      },
+      {
+       "times_us": [
+        157777,
+        145523,
+        143173,
+        185418,
+        151452,
+        144956,
+        145371,
+        145187,
+        144756,
+        146451,
+        145253,
+        146721
+       ],
+       "rss_bytes": 46678016,
+       "checksum": "855153012"
+      }
+     ],
+     "allfair-proposed-pgo-zjit": [
+      {
+       "times_us": [
+        153407,
+        144827,
+        158087,
+        142468,
+        143176,
+        140544,
+        142025,
+        146955,
+        142607,
+        143472,
+        147287,
+        143042
+       ],
+       "rss_bytes": 46448640,
+       "checksum": "855153012"
+      },
+      {
+       "times_us": [
+        185661,
+        147269,
+        144744,
+        145862,
+        150549,
+        145109,
+        143281,
+        145457,
+        143675,
+        143378,
+        143438,
+        143844
+       ],
+       "rss_bytes": 46759936,
+       "checksum": "855153012"
+      },
+      {
+       "times_us": [
+        156930,
+        148459,
+        144847,
+        144786,
+        143416,
+        142719,
+        143986,
+        143598,
+        143743,
+        146330,
+        144670,
+        144997
+       ],
+       "rss_bytes": 46546944,
+       "checksum": "855153012"
+      }
+     ],
+     "py-dataclass": [
+      {
+       "times_us": [
+        119962,
+        119696,
+        120229,
+        120035,
+        122259,
+        120982,
+        119787,
+        119673,
+        120086,
+        120955,
+        120513,
+        119518
+       ],
+       "rss_bytes": 24248320,
+       "checksum": "855153012"
+      },
+      {
+       "times_us": [
+        122180,
+        121095,
+        123723,
+        122605,
+        123790,
+        122856,
+        123198,
+        121093,
+        120890,
+        120337,
+        120830,
+        121191
+       ],
+       "rss_bytes": 24100864,
+       "checksum": "855153012"
+      },
+      {
+       "times_us": [
+        134620,
+        121328,
+        120199,
+        119668,
+        119390,
+        119935,
+        120271,
+        122926,
+        120230,
+        120469,
+        122979,
+        120722
+       ],
+       "rss_bytes": 24313856,
+       "checksum": "855153012"
+      }
+     ],
+     "py-dataclass-jit": [
+      {
+       "times_us": [
+        118713,
+        118018,
+        122220,
+        120989,
+        119015,
+        118782,
+        120458,
+        119500,
+        118674,
+        118019,
+        119078,
+        118452
+       ],
+       "rss_bytes": 25329664,
+       "checksum": "855153012"
+      },
+      {
+       "times_us": [
+        118850,
+        118793,
+        119033,
+        120789,
+        119269,
+        121437,
+        120722,
+        123115,
+        125898,
+        148693,
+        126407,
+        123478
+       ],
+       "rss_bytes": 25100288,
+       "checksum": "855153012"
+      },
+      {
+       "times_us": [
+        122142,
+        125363,
+        122425,
+        121330,
+        122803,
+        121624,
+        121341,
+        120753,
+        119626,
+        118950,
+        133323,
+        121474
+       ],
+       "rss_bytes": 25247744,
+       "checksum": "855153012"
+      }
+     ],
+     "py-dataclass-mimalloc": [
+      {
+       "times_us": [
+        119179,
+        118671,
+        119392,
+        119022,
+        118363,
+        118930,
+        119019,
+        137532,
+        119361,
+        119212,
+        119796,
+        119078
+       ],
+       "rss_bytes": 23166976,
+       "checksum": "855153012"
+      },
+      {
+       "times_us": [
+        120054,
+        120592,
+        122650,
+        119458,
+        120007,
+        121720,
+        120448,
+        119771,
+        121526,
+        121462,
+        121289,
+        120970
+       ],
+       "rss_bytes": 23085056,
+       "checksum": "855153012"
+      },
+      {
+       "times_us": [
+        119884,
+        121614,
+        121744,
+        120443,
+        120504,
+        121457,
+        119827,
+        120455,
+        120006,
+        120828,
+        120260,
+        120509
+       ],
+       "rss_bytes": 23101440,
+       "checksum": "855153012"
+      }
+     ],
+     "py-dataclass-tc": [
+      {
+       "times_us": [
+        119897,
+        119875,
+        123579,
+        120013,
+        119411,
+        119155,
+        121636,
+        119781,
+        118901,
+        120087,
+        120569,
+        119202
+       ],
+       "rss_bytes": 23789568,
+       "checksum": "855153012"
+      },
+      {
+       "times_us": [
+        121104,
+        119076,
+        120245,
+        120277,
+        120105,
+        119791,
+        121908,
+        127145,
+        123981,
+        123743,
+        119074,
+        118599
+       ],
+       "rss_bytes": 23871488,
+       "checksum": "855153012"
+      },
+      {
+       "times_us": [
+        119155,
+        122948,
+        120359,
+        119179,
+        118973,
+        119043,
+        118063,
+        118098,
+        118858,
+        119496,
+        119166,
+        119224
+       ],
+       "rss_bytes": 23805952,
+       "checksum": "855153012"
+      }
+     ],
+     "py-nsmallest": [
+      {
+       "times_us": [
+        166551,
+        162867,
+        162600,
+        164860,
+        162485,
+        162344,
+        162976,
+        162343,
+        162587,
+        162614,
+        163473,
+        162697
+       ],
+       "rss_bytes": 23953408,
+       "checksum": "855153012"
+      },
+      {
+       "times_us": [
+        163174,
+        162000,
+        162431,
+        163625,
+        165457,
+        162705,
+        162860,
+        171864,
+        163586,
+        162249,
+        162336,
+        162173
+       ],
+       "rss_bytes": 23592960,
+       "checksum": "855153012"
+      },
+      {
+       "times_us": [
+        165902,
+        164976,
+        164793,
+        165340,
+        168957,
+        168898,
+        169608,
+        166542,
+        166545,
+        164806,
+        167671,
+        167314
+       ],
+       "rss_bytes": 23904256,
+       "checksum": "855153012"
+      }
+     ],
+     "py-nsmallest-jit": [
+      {
+       "times_us": [
+        167818,
+        186300,
+        167778,
+        167306,
+        167811,
+        167163,
+        168200,
+        171797,
+        167256,
+        167461,
+        169317,
+        167203
+       ],
+       "rss_bytes": 25083904,
+       "checksum": "855153012"
+      },
+      {
+       "times_us": [
+        165255,
+        189786,
+        166623,
+        166254,
+        164750,
+        164213,
+        163654,
+        166630,
+        163032,
+        164133,
+        164975,
+        162906
+       ],
+       "rss_bytes": 25198592,
+       "checksum": "855153012"
+      },
+      {
+       "times_us": [
+        168357,
+        168447,
+        169118,
+        182195,
+        169128,
+        168227,
+        170636,
+        168270,
+        173991,
+        168152,
+        171366,
+        170272
+       ],
+       "rss_bytes": 24821760,
+       "checksum": "855153012"
+      }
+     ],
+     "python-3.16a": [
+      {
+       "times_us": [
+        165243,
+        167898,
+        164832,
+        164282,
+        164330,
+        165000,
+        164046,
+        164016,
+        164102,
+        189896,
+        164095,
+        164128
+       ],
+       "rss_bytes": 22609920,
+       "checksum": "855153012"
+      },
+      {
+       "times_us": [
+        163494,
+        168062,
+        165518,
+        165081,
+        164111,
+        164710,
+        164898,
+        164755,
+        164903,
+        165540,
+        177683,
+        171770
+       ],
+       "rss_bytes": 22528000,
+       "checksum": "855153012"
+      },
+      {
+       "times_us": [
+        189116,
+        165739,
+        164690,
+        164199,
+        165035,
+        163824,
+        164045,
+        168120,
+        167452,
+        164675,
+        172129,
+        164639
+       ],
+       "rss_bytes": 22626304,
+       "checksum": "855153012"
+      }
+     ],
+     "python-3.16a-mimalloc": [
+      {
+       "times_us": [
+        174221,
+        175295,
+        173701,
+        174270,
+        174547,
+        174257,
+        175346,
+        179707,
+        175081,
+        175229,
+        174938,
+        176884
+       ],
+       "rss_bytes": 21774336,
+       "checksum": "855153012"
+      },
+      {
+       "times_us": [
+        173224,
+        175442,
+        171178,
+        171594,
+        172904,
+        172768,
+        172362,
+        172826,
+        172703,
+        173503,
+        190427,
+        171074
+       ],
+       "rss_bytes": 21757952,
+       "checksum": "855153012"
+      },
+      {
+       "times_us": [
+        174979,
+        175617,
+        176232,
+        174716,
+        175211,
+        173886,
+        173969,
+        176346,
+        175871,
+        175464,
+        178756,
+        177091
+       ],
+       "rss_bytes": 21626880,
+       "checksum": "855153012"
+      }
+     ],
+     "python-tc": [
+      {
+       "times_us": [
+        160423,
+        161597,
+        161216,
+        160564,
+        161263,
+        161560,
+        160511,
+        175458,
+        161196,
+        159993,
+        159324,
+        158400
+       ],
+       "rss_bytes": 22298624,
+       "checksum": "855153012"
+      },
+      {
+       "times_us": [
+        162903,
+        162537,
+        162731,
+        162984,
+        168628,
+        163618,
+        163940,
+        162403,
+        163237,
+        162542,
+        164187,
+        165246
+       ],
+       "rss_bytes": 22331392,
+       "checksum": "855153012"
+      },
+      {
+       "times_us": [
+        163823,
+        162357,
+        162736,
+        163490,
+        163427,
+        161942,
+        163268,
+        167403,
+        180108,
+        162408,
+        162465,
+        162460
+       ],
+       "rss_bytes": 22331392,
+       "checksum": "855153012"
+      }
+     ],
+     "python-tc-jit": [
+      {
+       "times_us": [
+        163401,
+        165698,
+        165952,
+        162575,
+        161790,
+        161956,
+        163138,
+        163377,
+        162777,
+        189678,
+        162941,
+        161731
+       ],
+       "rss_bytes": 23560192,
+       "checksum": "855153012"
+      },
+      {
+       "times_us": [
+        164219,
+        165434,
+        165294,
+        167877,
+        174724,
+        167847,
+        166302,
+        164554,
+        164570,
+        165030,
+        168095,
+        164509
+       ],
+       "rss_bytes": 23494656,
+       "checksum": "855153012"
+      },
+      {
+       "times_us": [
+        159932,
+        162723,
+        162202,
+        164075,
+        162651,
+        164783,
+        161853,
+        162479,
+        161834,
+        162066,
+        162288,
+        166146
+       ],
+       "rss_bytes": 23347200,
+       "checksum": "855153012"
+      }
+     ]
+    }
+   },
+   "summary": {
+    "web/ReportAggregate": {
+     "data-pgo-zjit": {
+      "ms": 156.2,
+      "checksum_ok": true,
+      "warmup_first_ms": 167.4,
+      "rss_mb": 43.5
+     },
+     "data-pgo-yjit": {
+      "ms": 161.84,
+      "checksum_ok": true,
+      "warmup_first_ms": 172.0,
+      "rss_mb": 41.7
+     },
+     "data-proposed-pgo-zjit": {
+      "ms": 127.22,
+      "checksum_ok": true,
+      "warmup_first_ms": 139.5,
+      "rss_mb": 43.7
+     },
+     "data-core-pgo-zjit": {
+      "ms": 125.65,
+      "checksum_ok": true,
+      "warmup_first_ms": 139.4,
+      "rss_mb": 43.6
+     },
+     "data-zjit": {
+      "ms": 165.4,
+      "checksum_ok": true,
+      "warmup_first_ms": 174.5,
+      "rss_mb": 43.3
+     },
+     "topn-pgo-zjit": {
+      "ms": 161.63,
+      "checksum_ok": true,
+      "warmup_first_ms": 173.2,
+      "rss_mb": 44.9
+     },
+     "topn-proposed-pgo-zjit": {
+      "ms": 139.62,
+      "checksum_ok": true,
+      "warmup_first_ms": 150.9,
+      "rss_mb": 43.7
+     },
+     "topn-core-pgo-zjit": {
+      "ms": 137.97,
+      "checksum_ok": true,
+      "warmup_first_ms": 150.5,
+      "rss_mb": 43.6
+     },
+     "pgo-zjit": {
+      "ms": 227.0,
+      "checksum_ok": true,
+      "warmup_first_ms": 237.0,
+      "rss_mb": 45.1
+     },
+     "core-pgo-zjit": {
+      "ms": 156.67,
+      "checksum_ok": true,
+      "warmup_first_ms": 170.9,
+      "rss_mb": 44.3
+     },
+     "allfair-core-pgo-zjit": {
+      "ms": 145.06,
+      "checksum_ok": true,
+      "warmup_first_ms": 160.2,
+      "rss_mb": 45.0
+     },
+     "proposed-pgo-zjit": {
+      "ms": 143.83,
+      "checksum_ok": true,
+      "warmup_first_ms": 158.1,
+      "rss_mb": 44.5
+     },
+     "allfair-proposed-pgo-zjit": {
+      "ms": 143.71,
+      "checksum_ok": true,
+      "warmup_first_ms": 156.9,
+      "rss_mb": 44.6
+     },
+     "py-dataclass": {
+      "ms": 120.62,
+      "checksum_ok": true,
+      "warmup_first_ms": 122.2,
+      "rss_mb": 23.2
+     },
+     "py-dataclass-jit": {
+      "ms": 120.74,
+      "checksum_ok": true,
+      "warmup_first_ms": 118.8,
+      "rss_mb": 24.2
+     },
+     "py-dataclass-mimalloc": {
+      "ms": 120.35,
+      "checksum_ok": true,
+      "warmup_first_ms": 119.9,
+      "rss_mb": 22.1
+     },
+     "py-dataclass-tc": {
+      "ms": 119.36,
+      "checksum_ok": true,
+      "warmup_first_ms": 119.9,
+      "rss_mb": 22.8
+     },
+     "py-nsmallest": {
+      "ms": 163.22,
+      "checksum_ok": true,
+      "warmup_first_ms": 165.9,
+      "rss_mb": 22.8
+     },
+     "py-nsmallest-jit": {
+      "ms": 167.81,
+      "checksum_ok": true,
+      "warmup_first_ms": 167.8,
+      "rss_mb": 24.0
+     },
+     "python-3.16a": {
+      "ms": 164.83,
+      "checksum_ok": true,
+      "warmup_first_ms": 165.2,
+      "rss_mb": 21.6
+     },
+     "python-3.16a-mimalloc": {
+      "ms": 175.29,
+      "checksum_ok": true,
+      "warmup_first_ms": 174.2,
+      "rss_mb": 20.8
+     },
+     "python-tc": {
+      "ms": 162.5,
+      "checksum_ok": true,
+      "warmup_first_ms": 162.9,
+      "rss_mb": 21.3
+     },
+     "python-tc-jit": {
+      "ms": 163.26,
+      "checksum_ok": true,
+      "warmup_first_ms": 163.4,
+      "rss_mb": 22.5
+     }
+    }
+   }
+  }
+ }
+}

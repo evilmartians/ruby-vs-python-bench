@@ -1,0 +1,14 @@
+[20:38:08] quiet: 20:38  up 28 days, 18:51, 24 users, load averages: 1.49 3.71 6.56
+[20:38:08] checksum pass
+20:38  up 28 days, 18:51, 24 users, load averages: 1.49 3.71 6.56
+web/ReportAggregate data-pgo-zjit=1.4ms data-pgo-yjit=1.1ms data-proposed-pgo-zjit=1.9ms data-core-pgo-zjit=1.3ms data-zjit=1.4ms topn-pgo-zjit=1.4ms topn-proposed-pgo-zjit=2.2ms topn-core-pgo-zjit=1.4ms pgo-zjit=1.3ms core-pgo-zjit=1.3ms allfair-core-pgo-zjit=1.5ms proposed-pgo-zjit=1.4ms allfair-proposed-pgo-zjit=1.9ms py-dataclass=0.4ms py-dataclass-jit=0.4ms py-dataclass-mimalloc=0.3ms py-dataclass-tc=0.4ms py-nsmallest=0.5ms py-nsmallest-jit=0.5ms python-3.16a=0.4ms python-3.16a-mimalloc=0.5ms python-tc=0.4ms python-tc-jit=0.5ms
+[20:39:39] quiet: 20:39  up 28 days, 18:52, 24 users, load averages: 2.72 3.48 6.18
+Now drawing from 'AC Power'
+[20:39:40] data round 1
+web/ReportAggregate data-pgo-zjit=159.2ms data-pgo-yjit=163.1ms data-proposed-pgo-zjit=129.2ms data-core-pgo-zjit=128.6ms data-zjit=168.5ms topn-pgo-zjit=166.2ms topn-proposed-pgo-zjit=141.1ms topn-core-pgo-zjit=139.0ms pgo-zjit=235.5ms core-pgo-zjit=157.5ms allfair-core-pgo-zjit=146.3ms proposed-pgo-zjit=145.8ms allfair-proposed-pgo-zjit=145.9ms py-dataclass=123.9ms py-dataclass-jit=122.8ms py-dataclass-mimalloc=123.3ms py-dataclass-tc=121.4ms py-nsmallest=171.9ms py-nsmallest-jit=174.5ms python-3.16a=168.7ms python-3.16a-mimalloc=179.5ms python-tc=165.5ms python-tc-jit=171.7ms
+[20:44:23] quiet: 20:44  up 28 days, 18:57, 24 users, load averages: 1.81 2.98 5.25
+Now drawing from 'AC Power'
+[20:44:23] data round 2
+web/ReportAggregate data-pgo-zjit=156.2ms data-pgo-yjit=161.8ms data-proposed-pgo-zjit=127.2ms data-core-pgo-zjit=125.6ms data-zjit=165.4ms topn-pgo-zjit=161.6ms topn-proposed-pgo-zjit=139.6ms topn-core-pgo-zjit=138.0ms pgo-zjit=227.0ms core-pgo-zjit=156.7ms allfair-core-pgo-zjit=145.1ms proposed-pgo-zjit=143.8ms allfair-proposed-pgo-zjit=143.7ms py-dataclass=120.6ms py-dataclass-jit=120.7ms py-dataclass-mimalloc=120.4ms py-dataclass-tc=119.4ms py-nsmallest=163.2ms py-nsmallest-jit=167.8ms python-3.16a=164.8ms python-3.16a-mimalloc=175.3ms python-tc=162.5ms python-tc-jit=163.3ms
+20:46  up 28 days, 18:59, 24 users, load averages: 2.84 2.97 4.92
+[20:46:33] DONE

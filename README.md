@@ -25,7 +25,7 @@ Ruby runs with ZJIT; YJIT is within a few percent. The Python column runs the pu
 
 **Where Ruby still loses**, most important first:
 
-1. **ReportAggregate with records on both sides** (Ruby `Data` against a Python slots dataclass): Python 121 ms, Ruby with patches 129, Ruby without patches 159.
+1. **ReportAggregate with records on both sides** (Ruby `Data` against a Python slots dataclass): Python 120 ms, Ruby with patches 127 (6% behind), Ruby without patches 158 (Python 1.31x faster).
 2. **TextProcessing** ties only with the `gsub` patch. Ruby still loses on whitespace `split`, tag stripping and slug building.
 3. **SessionSign** without the openssl gem patch.
 4. **Mandelbrot**, until ZJIT compiles hot loops.
