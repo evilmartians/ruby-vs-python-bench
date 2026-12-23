@@ -5,7 +5,7 @@
 > Where to look:
 > - **Harness and workloads:** `bench/` (runners), `web/ruby/workloads.rb` and `web/python/workloads.py`. Idiomatic Ruby variants are in `web/ruby/variants/`, and their Python counterparts in `research/python_counterparts/`.
 > - **The clean runs (Dec 22, idle machine, mains power):** `results/candidates-clean-web-1.json`, `results/candidates-clean-web-2.json`, `results/candidates-clean-awfy.json`. The log is `logs/candidates/rerun-b.log`; it marks the rounds that ran under load.
-> - **Patches, each next to the problem it fixes, with notes and an adversarial review:** `research/reportagg/` (`Array#<=>`, `Array#count`/`#sum`, ZJIT receiver type; the merge-ready set is `pr/proposed-core/`), `research/textproc/` (`String#gsub`), `research/sessionsign/` (openssl gem HMAC one-shot), `research/upstream/` (Bignum and GMP, macOS LTO configure, JIT loop warm-up).
+> - **Proposed patches and the issue or PR text for each:** `patches/` (start at `patches/README.md`). The research behind each one, with notes and an adversarial review: `research/reportagg/` (`Array#<=>`, `Array#count`/`#sum`, ZJIT receiver type; the merge-ready set is `pr/proposed-core/`), `research/textproc/` (`String#gsub`), `research/sessionsign/` (openssl gem HMAC one-shot), `research/upstream/` (Bignum and GMP, macOS LTO configure, JIT loop warm-up).
 > - **Builds:** `research/build.md` has the PGO+LTO recipe. Interpreter sources and builds are not in the repo; every build is rebuilt from a commit hash, the scripts and the patches.
 
 

@@ -1,0 +1,33 @@
+# Proposed patches
+
+The current version of every patch we propose, with the issue or pull request text we would file. Nothing here is filed upstream yet. Results with a patch applied are labelled "proposed patch" everywhere in this repo.
+
+Each patch has two files: the patch, and its draft text (`.pr.md` for a pull request, `.issue.md` for a tracker issue). The research notes behind each one, with logs and the adversarial review, are linked in the last column. Older versions are in `../archive/`.
+
+Times are milliseconds per iteration from the clean runs of December 22 (`results/candidates-clean-web-1.json` and `-2.json`, averaged), on a PGO build of Ruby master 8b26712bad against the fastest of eight CPython main configs. Instruction counts are estimates, measured where no timing was run.
+
+## Ruby (ruby/ruby)
+
+| # | Patch | Problem | Effect | Tests | Verified by | Upstream context | Notes |
+|---|---|---|---|---|---|---|---|
+| 1 | [`1-array-cmp-fastpath.patch`](ruby/1-array-cmp-fastpath.patch) | `Array#<=>` enters the recursion guard and calls `<=>` per element, even for Integer and String elements. 17% of ReportAggregate (`sort_by { [-total, id] }`). | With 2 and 3: ReportAggregate 141 ms against Python's 160 (1.14x), with idiomatic Ruby; 154 ms with the published code. | `test/ruby/test_array.rb`: mixed types, recursive arrays, String subclasses, singleton and redefined `<=>` | 3,000-case differential against stock master in 5 JIT modes; `test_array`, `test_enum`, `test_backtrace` and others, 0 failures | Feature #13436 / PR #1583 (2017) tried a narrower version, closed unmerged July 2026 after a question about real-world impact | `research/reportagg/` |
+| 2 | [`2-array-count-sum-in-ruby.patch`](ruby/2-array-count-sum-in-ruby.patch) | `Array#count` and `#sum` with a block are C methods, so YJIT and ZJIT can't inline the block. | Part of the ReportAggregate result above. Blockless calls cost 21 to 66 more instructions under a JIT. | `test/ruby/test_array.rb`, plus two ZJIT snapshot updates in `zjit/src/hir/opt_tests.rs` | same differential; `make zjit-test` 2,460 passed | New. Follows master's `Array#each`/`#map` with `with_jit`. | `research/reportagg/` |
+| 3 | [`3-zjit-skewed-megamorphic-static-type.patch`](ruby/3-zjit-skewed-megamorphic-static-type.patch) ([rebased on 8c579c076a](ruby/3-zjit-skewed-megamorphic-static-type.on-8c579c076a.patch)) | ZJIT makes a dynamic send when the receiver's class is known but the call site's profile is skewed megamorphic. | Small repros: 1,000,000 dynamic sends to 0, 28 to 46% fewer instructions. No measurable change on our workloads. | New HIR snapshot test in `zjit/src/hir/opt_tests.rs` (fails without the fix) | `make zjit-test`, btest with `--zjit` | ruby/ruby#18616 (open, approved) rewrites nearby code and keeps this path | `research/upstream/zjit-receiver-type/` |
+| 4 | [`4-string-gsub-template.patch`](ruby/4-string-gsub-template.patch) + [tests](ruby/4-string-gsub-template.tests.patch) | `gsub` with a String template copies the string into each MatchData, sets `$~` per search, and searches once more at the end. | TextProcessing 158 ms to 122, against Python's 118 with mimalloc (a tie) and 133 by default. | `test/ruby/test_string.rb`: `$~` after a timeout mid-`gsub`, MatchData visibility from another thread, the shared-svar case | 18,670-case differential against stock master; test_string, test_regexp, test_m17n: 1,013 tests, 0 failures; ruby/spec 5,026 examples | Overlaps draft #16987; #15754 is another `gsub` path; #21007 and #21008 are complementary | `research/textproc/` |
+| 5 | [`5-bignum-gmp-limb-copy.patch`](ruby/5-bignum-gmp-limb-copy.patch) | GMP conversion runs byte by byte, because Ruby's 4-byte digits don't match GMP's 8-byte limbs. 58% of pidigits time. | pidigits 10000: 11.3 s to 4.75 s on master (measured under load; the ratio holds better than the seconds) | none added; existing `test_bignum`, `test_integer`, `test_integer_comb` (161 tests, 0 failures) | 42-case size matrix, no division slower than master; 3,000 random operand pairs identical to Ruby 4.0.5 | Feature #12497 (2016, open) reports the symptom without the cause; the draft is a note for that ticket | `research/upstream/pidigits-gmp/` |
+| 6 | [`6-configure-macos-lto.patch`](ruby/6-configure-macos-lto.patch) | Under `-flto` on macOS, configure detects no symbol prefix, so miniruby fails to link; with that fixed, `ruby` crashes loading extensions. | Needed to build a PGO+LTO Ruby on macOS without workarounds. | none (configure) | Fix 1: full LTO build, `make btest` 2,162 passed. More verification running: see `research/upstream/macos-lto-configure/verification.md` when present. | Hidden since #17374 (June 2026); cause from #7677 (in Ruby 3.3 and later) | `research/upstream/macos-lto-configure/` |
+| 7 | no patch: [`7-zjit-loop-warmup.issue.md`](ruby/7-zjit-loop-warmup.issue.md) | YJIT and ZJIT compile a method after 30 calls, so a hot loop in a method called once (Are We Fast Yet's Mandelbrot) never compiles. | Mandelbrot: 182 ms against Python's 98 by default; 81 ms with `--zjit-call-threshold=1` | n/a | timing at several thresholds | Takashi Kokubun's commit "Compile and recompile back-edge-hot ISEQs promptly" on Shopify/ruby#1030 (open) addresses it. The draft may be better as a comment there. | `research/upstream/jit-loop-warmup/` |
+
+Patches 1 to 3 stack, in order, on master 8b26712bad (the `proposed-core` set). Patches 4, 5 and 6 each apply alone on 8b26712bad; 6 also applies on 8c579c076a. Checked with `git apply --check` on December 22.
+
+## openssl gem (ruby/openssl)
+
+| # | Patch | Problem | Effect | Tests | Verified by | Upstream context | Notes |
+|---|---|---|---|---|---|---|---|
+| 1 | [`1-hmac-oneshot.patch`](openssl-gem/1-hmac-oneshot.patch) | `OpenSSL::HMAC.hexdigest` builds a full HMAC object per call (an `EVP_PKEY`, a sign init and a context copy): 42,500 instructions against Python's 24,300. | SessionSign 234 ms to 102, against Python's 173 with its own one-shot `hmac.digest` (1.69x) | `test/openssl/test_hmac.rb`, including a `to_str` that changes the key | Full gem suite on OpenSSL 3.6.5 (743 tests, 0 failures); HMAC and digest tests plus an 11,400-case fuzz on OpenSSL 4.1.1 and LibreSSL 4.2.1. Not tested: OpenSSL 1.1.1, 3.0, AWS-LC. | Partly reverts ruby/openssl#371 (2020); answers the objection in issue #1133 | `research/sessionsign/` |
+
+Applies on ruby/openssl master be6d828.
+
+## Already filed
+
+- [Bug #22798](https://bugs.ruby-lang.org/issues/22798): a garbage-collection regression for objects allocated in a Ractor (the report text is `upstream/ractor-heap-bug-report.md`).

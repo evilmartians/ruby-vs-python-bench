@@ -1,0 +1,75 @@
+diff --git a/zjit/src/hir.rs b/zjit/src/hir.rs
+index 2c97e422e..74d3ae3e9 100644
+--- a/zjit/src/hir.rs
++++ b/zjit/src/hir.rs
+@@ -4885,7 +4885,8 @@ impl Function {
+         match self.resolve_receiver_type_from_profile(recv, state) {
+             resolution@(ReceiverTypeResolution::NoProfile
+                 | ReceiverTypeResolution::Polymorphic
+-                | ReceiverTypeResolution::Megamorphic) => {
++                | ReceiverTypeResolution::Megamorphic
++                | ReceiverTypeResolution::SkewedMegamorphic { .. }) => {
+                 // Use known type information as a fallback because it doesn't have shape
+                 // information (and we can generally eliminate duplicate guards).
+                 if let Some(class) = recv_type.runtime_exact_ruby_class() {
+diff --git a/zjit/src/hir/opt_tests.rs b/zjit/src/hir/opt_tests.rs
+index 6710ee3e5..a1be587d4 100644
+--- a/zjit/src/hir/opt_tests.rs
++++ b/zjit/src/hir/opt_tests.rs
+@@ -22026,6 +22026,56 @@ mod hir_opt_tests {
+         ");
+     }
+ 
++    #[test]
++    fn opt_neq_object_with_skewed_megamorphic_eq_profile() {
++        set_call_threshold(100);
++        set_num_profiles(100);
++        // As above, but the shared == profile is skewed megamorphic: mostly
++        // Symbols, plus an object with a singleton class, which the profiler
++        // counts as "other". The receiver's class is still known statically.
++        eval(r#"
++            obj = Object.new
++            def obj.foo = nil
++            10.times { :a != nil }
++            obj != nil
++
++            NULL = Object.new
++            def test(value) = NULL != value
++
++            2.times { test(nil) }
++        "#);
++        assert_snapshot!(hir_string("test"), @"
++        fn test@<compiled>:8:
++        bb1():
++          EntryPoint interpreter
++          v1:BasicObject = LoadSelf
++          v2:CPtr = LoadSP
++          v3:BasicObject = LoadField v2, :value@0x1000
++          Jump bb3(v1, v3)
++        bb2():
++          EntryPoint JIT(0)
++          v6:BasicObject = LoadArg :self@0
++          v7:BasicObject = LoadArg :value@1
++          Jump bb3(v6, v7)
++        bb3(v9:BasicObject, v10:BasicObject):
++          PatchPoint SingleRactorMode
++          PatchPoint StableConstantNames(0x1008, NULL)
++          v16:ObjectExact[VALUE(0x1010)] = Const Value(VALUE(0x1010))
++          PatchPoint NoEPEscape(test)
++          PatchPoint NoSingletonClass(Object@0x1018)
++          PatchPoint MethodRedefined(Object@0x1018, !=@0x1020, cme:0x1028)
++          PushInlineFrame :!=, v16 (0x1050), num_args=1
++          PatchPoint MethodRedefined(Object@0x1018, ==@0x1070, cme:0x1078)
++          v56:CBool = IsBitEqual v16, v10
++          v57:BoolExact = BoxBool v56
++          v43:BoolExact = BoolNegate v57
++          PatchPoint NoEPEscape(!=)
++          PopInlineFrame
++          CheckInterrupts
++          Return v43
++        ");
++    }
++
+     #[test]
+     fn opt_neq_custom_method_without_inlining() {
+         set_inline_threshold(0);

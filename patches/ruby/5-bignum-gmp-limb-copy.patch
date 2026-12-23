@@ -1,0 +1,62 @@
+diff --git a/bignum.c b/bignum.c
+index 6ffcc61..688441e 100644
+--- a/bignum.c
++++ b/bignum.c
+@@ -2340,18 +2340,57 @@ rb_big_mul_toom3(VALUE x, VALUE y)
+ }
+ 
+ #if USE_GMP
++/* mpz_import and mpz_export copy one byte at a time unless the word size is
++ * the limb size.  With 32-bit BDIGITs and 64-bit limbs, that copy costs more
++ * than a GMP division with a short quotient, so pack two BDIGITs per limb.  */
++#if defined(__GNU_MP_VERSION) && __GNU_MP_VERSION >= 6 && GMP_NAIL_BITS == 0 && \
++    SIZEOF_BDIGIT * 2 * CHAR_BIT == GMP_LIMB_BITS
++# define BDIGITS_PER_LIMB 2
++#endif
++
+ static inline void
+ bdigits_to_mpz(mpz_t mp, const BDIGIT *digits, size_t len)
+ {
++#ifdef BDIGITS_PER_LIMB
++    size_t i, ln = roomof(len, 2);
++    mp_limb_t *lp;
++
++    if (len == 0) {
++        mpz_set_ui(mp, 0);
++        return;
++    }
++    lp = mpz_limbs_write(mp, (mp_size_t)ln);
++    for (i = 0; i < len / 2; i++)
++        lp[i] = (mp_limb_t)digits[2*i] | ((mp_limb_t)digits[2*i+1] << BITSPERDIG);
++    if (len % 2)
++        lp[ln-1] = digits[len-1];
++    mpz_limbs_finish(mp, (mp_size_t)ln);
++#else
+     const size_t nails = (sizeof(BDIGIT)-SIZEOF_BDIGIT)*CHAR_BIT;
+     mpz_import(mp, len, -1, sizeof(BDIGIT), 0, nails, digits);
++#endif
+ }
+ 
+ static inline void
+ bdigits_from_mpz(mpz_t mp, BDIGIT *digits, size_t *len)
+ {
++#ifdef BDIGITS_PER_LIMB
++    size_t i, ln = mpz_size(mp), n = ln * 2;
++    const mp_limb_t *lp = mpz_limbs_read(mp);
++
++    if (n && (lp[ln-1] >> BITSPERDIG) == 0)
++        n--;
++    for (i = 0; i < n / 2; i++) {
++        digits[2*i] = BIGLO(lp[i]);
++        digits[2*i+1] = (BDIGIT)(lp[i] >> BITSPERDIG);
++    }
++    if (n % 2)
++        digits[n-1] = BIGLO(lp[n/2]);
++    *len = n;
++#else
+     const size_t nails = (sizeof(BDIGIT)-SIZEOF_BDIGIT)*CHAR_BIT;
+     mpz_export(digits, len, -1, sizeof(BDIGIT), 0, nails, mp);
++#endif
+ }
+ 
+ static void

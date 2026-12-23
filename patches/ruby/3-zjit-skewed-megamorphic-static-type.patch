@@ -1,0 +1,114 @@
+From e4f2c76c62fbbb3b514e118a65f5ec046bdc2b92 Mon Sep 17 00:00:00 2001
+From: Irina Nazarova <inazarova@evilmartians.com>
+Date: Tue, 22 Dec 2026 17:55:43 -0800
+Subject: [PATCH 3/3] ZJIT: Use the static receiver type when the profile is
+ skewed megamorphic
+
+resolve_receiver_type falls back to the statically known class for
+NoProfile, Polymorphic and Megamorphic profiles, but not for
+SkewedMegamorphic ones, so a receiver that was just guarded ArrayExact
+still got a dynamic Send. This shows up in inlined callees, whose
+profiles are shared by every caller: Array#length and Array#[] inside an
+inlined Ruby iterator stayed megamorphic sends.
+
+Also bring the doc comments of resolve_receiver_type and
+resolve_receiver_type_from_profile in line with what they do.
+---
+ zjit/src/hir.rs           | 13 ++++++++----
+ zjit/src/hir/opt_tests.rs | 43 +++++++++++++++++++++++++++++++++++++++
+ 2 files changed, 52 insertions(+), 4 deletions(-)
+
+diff --git a/zjit/src/hir.rs b/zjit/src/hir.rs
+index fafba8f..4bd3f3d 100644
+--- a/zjit/src/hir.rs
++++ b/zjit/src/hir.rs
+@@ -4877,15 +4877,19 @@ impl Function {
+     /// Resolve the receiver type for method dispatch optimization.
+     ///
+     /// Takes the receiver's Type, receiver HIR instruction, and ISEQ instruction index.
+-    /// First checks if the receiver's class is statically known, otherwise consults profile data.
++    /// Consults profile data first, and falls back to the receiver's statically known class
++    /// when the profile has no single type to guard on.
+     ///
+     /// Returns:
+-    /// - `StaticallyKnown` if the receiver's exact class is known at compile-time
+-    /// - Result of [`Self::resolve_receiver_type_from_profile`] if we need to check profile data
++    /// - `Monomorphic`/`SkewedPolymorphic` if the profile has a type to guard on
++    /// - `StaticallyKnown` if the profile is missing, polymorphic, megamorphic or skewed
++    ///   megamorphic and the receiver's exact class is known at compile-time
++    /// - Otherwise, the result of [`Self::resolve_receiver_type_from_profile`]
+     fn resolve_receiver_type(&self, recv: InsnId, recv_type: Type, state: InsnId) -> ReceiverTypeResolution {
+         match self.resolve_receiver_type_from_profile(recv, state) {
+             resolution@(ReceiverTypeResolution::NoProfile
+                 | ReceiverTypeResolution::Polymorphic
++                | ReceiverTypeResolution::SkewedMegamorphic { .. }
+                 | ReceiverTypeResolution::Megamorphic) => {
+                 // Use known type information as a fallback because it doesn't have shape
+                 // information (and we can generally eliminate duplicate guards).
+@@ -4992,7 +4996,8 @@ impl Function {
+     /// - `Monomorphic`/`SkewedPolymorphic` if we have usable profile data
+     /// - `Polymorphic` if the receiver has multiple types
+     /// - `Megamorphic`/`SkewedMegamorphic` if the receiver has too many types to optimize
+-    ///   (SkewedMegamorphic may be optimized in the future, but for now we don't)
++    ///   (nothing guards on a SkewedMegamorphic profile's dominant type yet;
++    ///   [`Self::resolve_receiver_type`] treats it like `Megamorphic`)
+     /// - `NoProfile` if we have no type information
+     fn resolve_receiver_type_from_profile(&self, recv: InsnId, state: InsnId) -> ReceiverTypeResolution {
+         let Some(profiles) = self.profiles.as_ref() else {
+diff --git a/zjit/src/hir/opt_tests.rs b/zjit/src/hir/opt_tests.rs
+index f52311b..8fa7e0d 100644
+--- a/zjit/src/hir/opt_tests.rs
++++ b/zjit/src/hir/opt_tests.rs
+@@ -25721,6 +25721,49 @@ mod hir_opt_tests {
+         ");
+     }
+ 
++    #[test]
++    fn test_inlined_skewed_megamorphic_receiver_uses_static_type() {
++        // `len`'s `x.length` sees nine receiver classes, mostly Array: a skewed megamorphic
++        // profile. Inlined into `test`, the receiver is an array literal, so the static
++        // type ArrayExact should still specialize the send.
++        assert_eq!(crate::profile::DISTRIBUTION_SIZE, 8, "If you change distribution size, update the number of classes used");
++        set_num_profiles(60);
++        set_call_threshold(64);
++        eval("
++        def len(x) = x.length
++        def test = len([1, 2, 3])
++
++        a = [1, 2, 3]
++        40.times { len(a) }
++        [{}, 'x', :y, 1..2, Struct.new(:length).new(1), Set.new, [].each, [].lazy, ObjectSpace::WeakMap.new].each { |o| len(o) rescue nil }
++        5.times { test }
++        ");
++        assert_snapshot!(hir_string("test"), @"
++        fn test@<compiled>:3:
++        bb1():
++          EntryPoint interpreter
++          v1:BasicObject = LoadSelf
++          Jump bb3(v1)
++        bb2():
++          EntryPoint JIT(0)
++          v4:BasicObject = LoadArg :self@0
++          Jump bb3(v4)
++        bb3(v6:BasicObject):
++          v11:ArrayExact[VALUE(0x1000)] = Const Value(VALUE(0x1000))
++          v12:ArrayExact = ArrayDup v11
++          PatchPoint MethodRedefined(#<Class:#<Object>>@0x1008, len@0x1010, cme:0x1018)
++          v21:ObjectSubclass[class_exact:#<Class:#<Object>>] = GuardType v6, ObjectSubclass[class_exact:#<Class:#<Object>>] recompile
++          PushInlineFrame :len, v21 (0x1040), num_args=1
++          PatchPoint NoSingletonClass(Array@0x1060)
++          PatchPoint MethodRedefined(Array@0x1060, length@0x1068, cme:0x1070)
++          v42:CInt64 = ArrayLength v12
++          v43:Fixnum = BoxFixnum v42
++          PopInlineFrame
++          CheckInterrupts
++          Return v43
++        ");
++    }
++
+     #[test]
+     fn specialize_polymorphic_send_preserves_argument_profiles() {
+         // Each arm of a polymorphic dispatch must still see the profiled types of
+-- 
+2.50.1 (Apple Git-155)
+
