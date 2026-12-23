@@ -1,0 +1,9 @@
+== trim-ossl4
+bundle: /Users/irinanazarova/Projects/ruby-vs-python-bench/research/sessionsign/build/trim-ossl4/openssl.bundle (OpenSSL 4.1.1 1 Dec 2026)
+10 tests, 62 assertions, 0 failures, 0 errors, 0 skips
+== trim
+bundle: /Users/irinanazarova/Projects/ruby-vs-python-bench/research/sessionsign/build/trim/openssl.bundle (OpenSSL 3.6.5 29 Sep 2026)
+10 tests, 62 assertions, 0 failures, 0 errors, 0 skips
+== trim-libressl
+bundle: /Users/irinanazarova/Projects/ruby-vs-python-bench/research/sessionsign/build/trim-libressl/openssl.bundle (LibreSSL 4.2.1)
+10 tests, 62 assertions, 0 failures, 0 errors, 0 skips

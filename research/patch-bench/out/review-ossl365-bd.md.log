@@ -1,0 +1,121 @@
+== 2026-12-23 12:59:21 -0800 ["master::../../opt/ruby-master-fresh/bin/ruby -I../sessionsign/openssl-gem-master/lib -I../sessionsign/build/base", "patched::../../opt/ruby-master-fresh/bin/ruby -I../sessionsign/openssl-gem/lib -I../sessionsign/build/patched", "master-yjit::../../opt/ruby-master-fresh/bin/ruby --yjit -I../sessionsign/openssl-gem-master/lib -I../sessionsign/build/base", "patched-yjit::../../opt/ruby-master-fresh/bin/ruby --yjit -I../sessionsign/openssl-gem/lib -I../sessionsign/build/patched", "master-zjit::../../opt/ruby-master-fresh/bin/ruby --zjit -I../sessionsign/openssl-gem-master/lib -I../sessionsign/build/base", "patched-zjit::../../opt/ruby-master-fresh/bin/ruby --zjit -I../sessionsign/openssl-gem/lib -I../sessionsign/build/patched"] ["../../patches/openssl-gem/1-hmac-oneshot.bench.yml", "../../patches/openssl-gem/1-hmac-oneshot.varied.bench.yml"] rounds=5 run_duration=1
+quiet (< 5.0): 13:05  up 29 days, 11:18, 26 users, load averages: 3.76 6.82 7.94
+-- round 1 ../../patches/openssl-gem/1-hmac-oneshot.bench.yml
+warming up......
+# Iteration per second (i/s)
+
+|                           |  master| patched|master-yjit|patched-yjit|master-zjit|patched-zjit|
+|:--------------------------|-------:|-------:|----------:|-----------:|----------:|-----------:|
+|hmac_hexdigest             |313.411k|882.861k|   318.319k|    992.825k|   316.370k|    983.400k|
+|hmac_digest                |315.763k|  1.001M|   298.518k|    987.561k|   303.245k|      1.004M|
+|hmac_digest_digest_object  |321.811k|  1.051M|   320.841k|    933.783k|   319.968k|      1.047M|
+|hmac_base64digest          |297.525k|891.639k|   303.840k|    884.561k|   283.877k|    898.584k|
+|hmac_keyed_dup_hexdigest   |736.889k|647.857k|   644.670k|    728.911k|   754.285k|    753.003k|
+|hmac_new_hexdigest         |307.141k|298.982k|   283.065k|    301.694k|   303.941k|    304.612k|
+-- round 1 ../../patches/openssl-gem/1-hmac-oneshot.varied.bench.yml
+warming up....
+# Iteration per second (i/s)
+
+|                      |  master| patched|master-yjit|patched-yjit|master-zjit|patched-zjit|
+|:---------------------|-------:|-------:|----------:|-----------:|----------:|-----------:|
+|varied_rotate_only    | 15.508M| 15.729M|    37.191M|     33.552M|    36.778M|     36.592M|
+|varied_hexdigest      |286.536k|875.503k|   292.258k|    872.643k|   278.636k|    908.313k|
+|varied_digest         |289.841k|871.536k|   278.292k|    901.654k|   293.924k|    916.755k|
+|varied_new_hexdigest  |277.241k|287.299k|   291.242k|    292.423k|   287.815k|    297.875k|
+after round 1: 13:06  up 29 days, 11:19, 26 users, load averages: 4.72 6.43 7.71
+quiet (< 3.0): 13:08  up 29 days, 11:22, 26 users, load averages: 1.88 4.63 6.78
+-- round 2 ../../patches/openssl-gem/1-hmac-oneshot.bench.yml
+warming up......
+# Iteration per second (i/s)
+
+|                           |  master| patched|master-yjit|patched-yjit|master-zjit|patched-zjit|
+|:--------------------------|-------:|-------:|----------:|-----------:|----------:|-----------:|
+|hmac_hexdigest             |325.495k|  1.022M|   326.544k|      1.026M|   307.899k|      1.002M|
+|hmac_digest                |312.493k|  1.015M|   318.886k|      1.041M|   324.202k|      1.038M|
+|hmac_digest_digest_object  |305.291k|  1.076M|   331.911k|      1.108M|   333.029k|      1.105M|
+|hmac_base64digest          |291.530k|928.691k|   298.858k|    924.052k|   310.532k|    929.338k|
+|hmac_keyed_dup_hexdigest   |751.571k|727.953k|   736.126k|    755.257k|   765.367k|    758.889k|
+|hmac_new_hexdigest         |324.547k|302.131k|   324.501k|    320.943k|   315.904k|    311.615k|
+-- round 2 ../../patches/openssl-gem/1-hmac-oneshot.varied.bench.yml
+warming up....
+# Iteration per second (i/s)
+
+|                      |  master| patched|master-yjit|patched-yjit|master-zjit|patched-zjit|
+|:---------------------|-------:|-------:|----------:|-----------:|----------:|-----------:|
+|varied_rotate_only    | 15.941M| 16.188M|    33.000M|     37.996M|    36.449M|     37.702M|
+|varied_hexdigest      |307.817k|923.021k|   316.367k|    836.462k|   313.858k|    952.756k|
+|varied_digest         |304.869k|926.857k|   313.233k|    953.987k|   292.904k|    936.052k|
+|varied_new_hexdigest  |288.361k|302.324k|   308.901k|    296.361k|   312.711k|    310.904k|
+after round 2: 13:09  up 29 days, 11:23, 26 users, load averages: 2.22 4.27 6.52
+quiet (< 3.0): 13:10  up 29 days, 11:24, 26 users, load averages: 3.51 4.16 6.31
+-- round 3 ../../patches/openssl-gem/1-hmac-oneshot.bench.yml
+warming up......
+# Iteration per second (i/s)
+
+|                           |  master| patched|master-yjit|patched-yjit|master-zjit|patched-zjit|
+|:--------------------------|-------:|-------:|----------:|-----------:|----------:|-----------:|
+|hmac_hexdigest             |299.214k|  1.044M|   318.410k|      1.017M|   327.523k|    995.021k|
+|hmac_digest                |323.934k|881.848k|   325.003k|      1.024M|   320.809k|      1.046M|
+|hmac_digest_digest_object  |327.600k|  1.071M|   310.928k|      1.091M|   335.607k|      1.082M|
+|hmac_base64digest          |312.310k|922.304k|   313.215k|    923.846k|   294.940k|    935.921k|
+|hmac_keyed_dup_hexdigest   |779.835k|785.204k|   778.580k|    742.379k|   777.926k|    787.764k|
+|hmac_new_hexdigest         |324.877k|320.850k|   304.572k|    324.718k|   318.319k|    309.438k|
+-- round 3 ../../patches/openssl-gem/1-hmac-oneshot.varied.bench.yml
+warming up....
+# Iteration per second (i/s)
+
+|                      |  master| patched|master-yjit|patched-yjit|master-zjit|patched-zjit|
+|:---------------------|-------:|-------:|----------:|-----------:|----------:|-----------:|
+|varied_rotate_only    | 16.025M| 16.299M|    38.006M|     32.289M|    37.096M|     37.669M|
+|varied_hexdigest      |302.077k|929.217k|   312.930k|    955.470k|   291.636k|    963.164k|
+|varied_digest         |309.104k|944.597k|   315.408k|    961.425k|   310.732k|    894.702k|
+|varied_new_hexdigest  |291.698k|312.390k|   313.720k|    305.872k|   299.524k|    313.465k|
+after round 3: 13:11  up 29 days, 11:25, 26 users, load averages: 2.32 3.70 6.01
+quiet (< 3.0): 13:12  up 29 days, 11:26, 26 users, load averages: 1.52 3.20 5.66
+-- round 4 ../../patches/openssl-gem/1-hmac-oneshot.bench.yml
+warming up......
+# Iteration per second (i/s)
+
+|                           |  master| patched|master-yjit|patched-yjit|master-zjit|patched-zjit|
+|:--------------------------|-------:|-------:|----------:|-----------:|----------:|-----------:|
+|hmac_hexdigest             |310.639k|863.957k|   311.210k|    968.912k|   315.877k|    973.634k|
+|hmac_digest                |309.995k|973.200k|   297.782k|    971.797k|   309.011k|    980.478k|
+|hmac_digest_digest_object  |314.894k|  1.049M|   315.918k|    911.189k|   314.648k|      1.022M|
+|hmac_base64digest          |293.375k|894.120k|   296.863k|    895.269k|   267.863k|    874.566k|
+|hmac_keyed_dup_hexdigest   |742.324k|746.644k|   735.426k|    705.886k|   734.327k|    730.436k|
+|hmac_new_hexdigest         |309.158k|310.176k|   300.390k|    305.671k|   308.389k|    307.111k|
+-- round 4 ../../patches/openssl-gem/1-hmac-oneshot.varied.bench.yml
+warming up....
+# Iteration per second (i/s)
+
+|                      |  master| patched|master-yjit|patched-yjit|master-zjit|patched-zjit|
+|:---------------------|-------:|-------:|----------:|-----------:|----------:|-----------:|
+|varied_rotate_only    | 16.016M| 14.777M|    37.522M|     32.230M|    37.066M|     36.865M|
+|varied_hexdigest      |294.916k|877.524k|   173.314k|    560.522k|   277.299k|    903.266k|
+|varied_digest         |275.726k|871.966k|   294.589k|    919.999k|   282.554k|    924.203k|
+|varied_new_hexdigest  |297.125k|299.778k|   305.789k|    296.123k|   308.273k|    307.456k|
+after round 4: 13:13  up 29 days, 11:27, 26 users, load averages: 2.32 3.13 5.46
+quiet (< 3.0): 13:14  up 29 days, 11:28, 26 users, load averages: 1.77 2.82 5.18
+-- round 5 ../../patches/openssl-gem/1-hmac-oneshot.bench.yml
+warming up......
+# Iteration per second (i/s)
+
+|                           |  master| patched|master-yjit|patched-yjit|master-zjit|patched-zjit|
+|:--------------------------|-------:|-------:|----------:|-----------:|----------:|-----------:|
+|hmac_hexdigest             |299.732k|  1.037M|   327.840k|      1.021M|   328.631k|      1.037M|
+|hmac_digest                |320.141k|847.350k|   326.382k|      1.031M|   329.634k|      1.024M|
+|hmac_digest_digest_object  |330.811k|  1.085M|   320.638k|      1.074M|   333.356k|      1.062M|
+|hmac_base64digest          |310.351k|943.529k|   311.087k|    916.281k|   312.332k|    900.592k|
+|hmac_keyed_dup_hexdigest   |778.211k|751.070k|   766.478k|    746.372k|   775.840k|    783.498k|
+|hmac_new_hexdigest         |323.190k|311.259k|   321.918k|    323.538k|   322.581k|    325.376k|
+-- round 5 ../../patches/openssl-gem/1-hmac-oneshot.varied.bench.yml
+warming up....
+# Iteration per second (i/s)
+
+|                      |  master| patched|master-yjit|patched-yjit|master-zjit|patched-zjit|
+|:---------------------|-------:|-------:|----------:|-----------:|----------:|-----------:|
+|varied_rotate_only    | 16.246M| 16.452M|    38.316M|     34.150M|    36.748M|     38.209M|
+|varied_hexdigest      |305.173k|928.522k|   312.967k|    950.464k|   303.341k|    972.729k|
+|varied_digest         |306.537k|939.339k|   309.518k|    966.327k|   317.805k|    800.939k|
+|varied_new_hexdigest  |304.556k|305.516k|   309.014k|    313.403k|   297.647k|    311.034k|
+after round 5: 13:15  up 29 days, 11:29, 26 users, load averages: 2.58 2.95 5.09

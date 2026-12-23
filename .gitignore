@@ -28,3 +28,10 @@ research/**/upstream-prs/
 *.profraw
 research/**/out/diff-*.txt
 logs/*-install.log
+
+# Rails app PGO experiment: app copy, data, builds
+research/rails-pgo/app/
+research/rails-pgo/src/
+research/rails-pgo/build-*/
+research/rails-pgo/gems-*/
+research/rails-pgo/*.tar.gz

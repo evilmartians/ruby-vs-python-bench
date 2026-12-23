@@ -1,0 +1,9 @@
+Wed Dec 23 11:54:06 PST 2026 start bd ossl4
+== restart Wed Dec 23 12:11:13 PST 2026
+Wed Dec 23 12:11:14 PST 2026 start bd ossl4
+Wed Dec 23 12:33:33 PST 2026 start conc ossl4
+Wed Dec 23 12:59:21 PST 2026 start bd ossl365
+Wed Dec 23 13:15:46 PST 2026 start conc ossl365
+Wed Dec 23 13:27:13 PST 2026 start bd libressl
+Wed Dec 23 14:24:05 PST 2026 start conc libressl
+Wed Dec 23 14:24:24 PST 2026 stopped by hand after bd libressl: no time for 5 concurrency rounds before 14:50

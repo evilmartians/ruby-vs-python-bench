@@ -14,15 +14,18 @@ The fallback matters under FIPS. On OpenSSL 3, `HMAC()` is `EVP_Q_mac()`, which 
 
 ### Cost per call
 
-Microseconds per call, benchmark-driver, median of 5 runs. HMAC-SHA256 of a 144-byte message with a 50-byte key, Ruby master (`-O3`), macOS arm64. The benchmark file is attached.
+Microseconds per call for HMAC-SHA256 of a 144-byte message with a 50-byte key. Ruby master (`-O3`), macOS arm64, benchmark-driver, median of 5 runs. The benchmark files are attached.
 
-| | OpenSSL 3.6.5 | this PR | LibreSSL 4.2.1 | this PR |
-|---|---:|---:|---:|---:|
-| `HMAC.hexdigest("SHA256", key, data)` | 3.31 | 0.98 | 1.74 | 1.26 |
-| `HMAC.digest("SHA256", key, data)` | 3.09 | 0.96 | 1.84 | 1.23 |
-| `hmac.dup.update(data).hexdigest`, keyed instance | 1.28 | 1.28 | 1.23 | 1.22 |
+| | OpenSSL 4.1.1 | this PR | OpenSSL 3.6.5 | this PR | LibreSSL 4.2.1 | this PR |
+|---|---:|---:|---:|---:|---:|---:|
+| `HMAC.hexdigest("SHA256", key, data)` | 2.51 | 0.76 | 3.22 | 0.98 | 1.79 | 1.25 |
+| `HMAC.digest("SHA256", key, data)` | 2.53 | 0.76 | 3.17 | 1.03 | 1.75 | 1.24 |
+| `HMAC.hexdigest`, 1,024 different keys and messages | 2.70 | 0.85 | 3.31 | 1.08 | 1.84 | 1.32 |
+| `hmac.dup.update(data).hexdigest`, keyed instance | 1.23 | 1.22 | 1.33 | 1.34 | 1.23 | 1.23 |
 
-On OpenSSL 3.6 the one-shot now costs less than copying a keyed instance. On LibreSSL it costs about the same. Each call allocates one Ruby object instead of three. Not measured: OpenSSL 1.1.1 and 3.0, and Linux.
+YJIT and ZJIT give the same ratios (3.2x to 3.3x on 4.1.1), because the time is spent inside the library. With OpenSSL the one-shot now costs less than copying a keyed instance; with LibreSSL it costs about the same. Each call allocates one Ruby object instead of three.
+
+With 8 worker processes on OpenSSL 4.1.1, both versions scale alike (about 80% per worker) and this PR stays 3.2x faster. With 8 Ractors in one process it stays 2.7x faster but scales a little worse (47% per worker against 54%); on 3.6.5 neither version scales well across Ractors. Not measured: OpenSSL 1.1.1 and 3.0, and Linux.
 
 ### Behaviour changes
 

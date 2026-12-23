@@ -1,0 +1,71 @@
+== 2026-12-23 13:15:46 -0800 ["master::../../opt/ruby-master-fresh/bin/ruby -I../sessionsign/openssl-gem-master/lib -I../sessionsign/build/base", "patched::../../opt/ruby-master-fresh/bin/ruby -I../sessionsign/openssl-gem/lib -I../sessionsign/build/patched"] rounds=5 seconds=3 method=hexdigest
+quiet (< 3.0): 13:16  up 29 days, 11:30, 26 users, load averages: 2.19 2.75 4.86
+round 1 ractors 1 master: sigs_per_s=319403 per_worker=319403 max_overrun_ms=0.4
+round 1 ractors 1 patched: sigs_per_s=963840 per_worker=963840 max_overrun_ms=0.3
+round 1 ractors 4 master: sigs_per_s=540587 per_worker=135424,135083,134741,135339 max_overrun_ms=1.2
+round 1 ractors 4 patched: sigs_per_s=1579435 per_worker=394155,395691,395264,394325 max_overrun_ms=0.5
+round 1 ractors 8 master: sigs_per_s=577365 per_worker=72448,72363,71680,72448,71680,71595,72619,72533 max_overrun_ms=2.6
+round 1 ractors 8 patched: sigs_per_s=1389227 per_worker=172715,172971,174592,173824,172885,174421,174677,173141 max_overrun_ms=0.6
+round 1 processes 1 master: sigs_per_s=296448 per_worker=296448 max_overrun_ms=0.3
+round 1 processes 1 patched: sigs_per_s=969813 per_worker=969813 max_overrun_ms=0.2
+round 1 processes 4 master: sigs_per_s=1196373 per_worker=297557,299776,300459,298581 max_overrun_ms=0.6
+round 1 processes 4 patched: sigs_per_s=3620949 per_worker=905216,902315,906325,907093 max_overrun_ms=0.3
+round 1 processes 8 master: sigs_per_s=1944661 per_worker=246357,240640,240981,241408,243371,243200,243285,245419 max_overrun_ms=10.4
+round 1 processes 8 patched: sigs_per_s=6343595 per_worker=797013,792747,780800,799573,793173,789675,793429,797184 max_overrun_ms=0.5
+after round 1: 13:17  up 29 days, 11:30, 26 users, load averages: 4.46 3.24 4.93
+quiet (< 3.0): 13:19  up 29 days, 11:32, 26 users, load averages: 2.15 2.75 4.55
+round 2 ractors 1 master: sigs_per_s=310613 per_worker=310613 max_overrun_ms=0.4
+round 2 ractors 1 patched: sigs_per_s=966912 per_worker=966912 max_overrun_ms=0.2
+round 2 ractors 4 master: sigs_per_s=539733 per_worker=134144,134656,134997,135936 max_overrun_ms=1.4
+round 2 ractors 4 patched: sigs_per_s=1566805 per_worker=393813,390741,392363,389888 max_overrun_ms=0.5
+round 2 ractors 8 master: sigs_per_s=570027 per_worker=71936,71083,71765,70827,71765,71083,70912,70656 max_overrun_ms=1.9
+round 2 ractors 8 patched: sigs_per_s=1387264 per_worker=172800,174080,173739,173824,173824,173909,174251,170837 max_overrun_ms=0.7
+round 2 processes 1 master: sigs_per_s=305237 per_worker=305237 max_overrun_ms=0.1
+round 2 processes 1 patched: sigs_per_s=965376 per_worker=965376 max_overrun_ms=0.3
+round 2 processes 4 master: sigs_per_s=1197739 per_worker=299008,299435,300800,298496 max_overrun_ms=1.1
+round 2 processes 4 patched: sigs_per_s=3720960 per_worker=931755,928256,930389,930560 max_overrun_ms=0.3
+round 2 processes 8 master: sigs_per_s=1965824 per_worker=247296,247723,248235,243285,244139,245845,244224,245077 max_overrun_ms=0.7
+round 2 processes 8 patched: sigs_per_s=6142208 per_worker=762368,763819,763221,772437,770816,769792,770560,769195 max_overrun_ms=0.6
+after round 2: 13:19  up 29 days, 11:33, 26 users, load averages: 6.11 3.65 4.78
+quiet (< 3.0): 13:21  up 29 days, 11:35, 26 users, load averages: 2.20 2.91 4.33
+round 3 ractors 1 master: sigs_per_s=312320 per_worker=312320 max_overrun_ms=0.9
+round 3 ractors 1 patched: sigs_per_s=945835 per_worker=945835 max_overrun_ms=0.2
+round 3 ractors 4 master: sigs_per_s=546816 per_worker=136192,136619,136960,137045 max_overrun_ms=1.5
+round 3 ractors 4 patched: sigs_per_s=1551957 per_worker=387755,389461,388693,386048 max_overrun_ms=0.3
+round 3 ractors 8 master: sigs_per_s=573611 per_worker=71424,71424,74240,71424,71595,70997,71168,71339 max_overrun_ms=2.4
+round 3 ractors 8 patched: sigs_per_s=1357739 per_worker=165035,171264,172117,170240,170411,167851,170667,170155 max_overrun_ms=0.9
+round 3 processes 1 master: sigs_per_s=308992 per_worker=308992 max_overrun_ms=0.5
+round 3 processes 1 patched: sigs_per_s=943957 per_worker=943957 max_overrun_ms=0.2
+round 3 processes 4 master: sigs_per_s=1126827 per_worker=280832,281771,282112,282112 max_overrun_ms=0.7
+round 3 processes 4 patched: sigs_per_s=3705173 per_worker=924160,932523,922709,925781 max_overrun_ms=0.3
+round 3 processes 8 master: sigs_per_s=2034773 per_worker=254720,254805,256256,247893,256512,256427,258816,249344 max_overrun_ms=9.1
+round 3 processes 8 patched: sigs_per_s=6128384 per_worker=753749,766208,742912,766464,785152,773205,776533,764160 max_overrun_ms=0.2
+after round 3: 13:22  up 29 days, 11:35, 26 users, load averages: 3.78 3.19 4.36
+quiet (< 3.0): 13:24  up 29 days, 11:37, 26 users, load averages: 4.19 3.25 4.26
+round 4 ractors 1 master: sigs_per_s=317611 per_worker=317611 max_overrun_ms=0.6
+round 4 ractors 1 patched: sigs_per_s=946176 per_worker=946176 max_overrun_ms=0.2
+round 4 ractors 4 master: sigs_per_s=542464 per_worker=134656,135509,136533,135765 max_overrun_ms=1.0
+round 4 ractors 4 patched: sigs_per_s=1571499 per_worker=390315,393472,393728,393984 max_overrun_ms=0.4
+round 4 ractors 8 master: sigs_per_s=576683 per_worker=72448,71339,72192,71765,71936,72277,72363,72363 max_overrun_ms=2.4
+round 4 ractors 8 patched: sigs_per_s=1389909 per_worker=173312,171861,179968,172885,172971,172629,173312,172971 max_overrun_ms=0.5
+round 4 processes 1 master: sigs_per_s=301653 per_worker=301653 max_overrun_ms=0.6
+round 4 processes 1 patched: sigs_per_s=942251 per_worker=942251 max_overrun_ms=0.1
+round 4 processes 4 master: sigs_per_s=1203712 per_worker=300032,301056,302421,300203 max_overrun_ms=0.7
+round 4 processes 4 patched: sigs_per_s=3630165 per_worker=904619,904704,909739,911104 max_overrun_ms=0.3
+round 4 processes 8 master: sigs_per_s=1969920 per_worker=249685,251051,245675,245760,245760,247040,241835,243115 max_overrun_ms=0.9
+round 4 processes 8 patched: sigs_per_s=6347179 per_worker=786859,797184,788907,788395,798805,786859,804267,795904 max_overrun_ms=44.8
+after round 4: 13:24  up 29 days, 11:38, 26 users, load averages: 4.65 3.47 4.29
+quiet (< 3.0): 13:26  up 29 days, 11:39, 26 users, load averages: 1.79 2.79 3.93
+round 5 ractors 1 master: sigs_per_s=304469 per_worker=304469 max_overrun_ms=0.5
+round 5 ractors 1 patched: sigs_per_s=963499 per_worker=963499 max_overrun_ms=0.2
+round 5 ractors 4 master: sigs_per_s=540928 per_worker=134571,135424,136107,134827 max_overrun_ms=0.7
+round 5 ractors 4 patched: sigs_per_s=1524651 per_worker=372992,384939,382293,384427 max_overrun_ms=0.5
+round 5 ractors 8 master: sigs_per_s=562091 per_worker=71680,71680,68523,69888,69547,71253,69973,69547 max_overrun_ms=2.8
+round 5 ractors 8 patched: sigs_per_s=1384107 per_worker=172971,173483,172373,172885,172800,173568,172971,173056 max_overrun_ms=0.7
+round 5 processes 1 master: sigs_per_s=311125 per_worker=311125 max_overrun_ms=0.1
+round 5 processes 1 patched: sigs_per_s=947200 per_worker=947200 max_overrun_ms=0.1
+round 5 processes 4 master: sigs_per_s=1169237 per_worker=293717,292096,292437,290987 max_overrun_ms=8.5
+round 5 processes 4 patched: sigs_per_s=3719680 per_worker=929792,928000,929877,932011 max_overrun_ms=0.3
+round 5 processes 8 master: sigs_per_s=2009941 per_worker=254123,247040,252843,251733,246443,251392,252587,253781 max_overrun_ms=1.2
+round 5 processes 8 patched: sigs_per_s=6180864 per_worker=777472,767915,783019,778496,769877,770560,764672,768853 max_overrun_ms=0.4
+after round 5: 13:27  up 29 days, 11:40, 26 users, load averages: 3.69 3.12 3.99

@@ -11,7 +11,7 @@ def parse_num(s)
   m[1].to_f * { "" => 1, "k" => 1e3, "M" => 1e6, "G" => 1e9, "T" => 1e12 }[m[2]]
 end
 vals = Hash.new { |h, k| h[k] = Hash.new { |h2, k2| h2[k2] = [] } }
-uptimes = txt.lines.grep(/^quiet: /).map { _1.sub("quiet: ", "").strip }
+uptimes = txt.lines.grep(/^quiet/).map { _1.sub(/\Aquiet: /, "").strip }
 txt.each_line do |line|
   next unless line.start_with?("|") && !line.start_with?("|:")
   cells = line.split("|").map(&:strip).reject(&:empty?)

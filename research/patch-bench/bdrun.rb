@@ -4,7 +4,7 @@
 #
 # Each round is one benchmark-driver invocation (ips runner, every executable, every file).
 # Before each round it waits until the 1-minute load average is under 3 for three checks
-# 30 s apart, and records `uptime` (other sessions on this machine run test suites).
+# QUIET_SLEEP s apart (default 30), and records `uptime` (other sessions on this machine run test suites).
 # OUT gets the raw per-round values and a Markdown table of medians.
 require "open3"
 
@@ -16,17 +16,28 @@ execs = rest[0...sep]
 ymls = rest[(sep + 1)..]
 rounds = Integer(rounds)
 RUN_DURATION = ENV.fetch("RUN_DURATION", "2")
+QUIET_SLEEP = Integer(ENV.fetch("QUIET_SLEEP", "30"))
 
 def load1 = `sysctl -n vm.loadavg`.split[1].to_f
 
 def quiet(log)
+  # A round doesn't start while $PAUSE_FILE exists (used to build or test between rounds).
+  sleep 5 while ENV["PAUSE_FILE"] && File.exist?(ENV["PAUSE_FILE"])
+  # QUIET_LOAD (default 3) is the threshold; after QUIET_MAX_WAIT seconds without three quiet
+  # checks it becomes QUIET_FALLBACK_LOAD, and the uptime line says so.
+  limit = Float(ENV.fetch("QUIET_LOAD", "3"))
+  t0 = Time.now
   n = 0
   while n < 3
-    load1 < 3 ? n += 1 : n = 0
-    sleep 30
+    if ENV["QUIET_MAX_WAIT"] && Time.now - t0 > Integer(ENV["QUIET_MAX_WAIT"]) && limit < Float(ENV.fetch("QUIET_FALLBACK_LOAD", "5"))
+      limit = Float(ENV.fetch("QUIET_FALLBACK_LOAD", "5"))
+      n = 0
+    end
+    load1 < limit ? n += 1 : n = 0
+    sleep QUIET_SLEEP
   end
   u = `uptime`.strip
-  log.puts "quiet: #{u}"
+  log.puts "quiet (< #{limit}): #{u}"
   log.flush
   u
 end

@@ -554,3 +554,165 @@ is `nil` only on the patched builds). Outputs: `research/patch-bench/out/time-hm
   and the patched one ties the copy (1.26 against 1.22).
 - OpenSSL 1.1.1 isn't installed here, so that column of the placeholder stays unmeasured; the PR
   text says so. Filled into `patches/openssl-gem/1-hmac-oneshot.pr.md`.
+
+## 8. Review questions: JITs, varied keys, concurrency, OpenSSL 4.1.1, shorter comments (December 23, 2026, afternoon)
+
+Four questions from a review of the PR text, answered with timings on OpenSSL 4.1.1 first, then 3.6.5.
+
+- **YJIT and ZJIT don't make the Ruby version faster** (2.51 µs interpreted, 2.49 YJIT, 2.48 ZJIT on 4.1.1), because its cost is inside OpenSSL. The C one-shot is 3.2x to 3.3x faster in all three modes, on 4.1.1 and 3.6.5.
+- **With 1,024 different keys and messages the speedup is 3.2x on 4.1.1 and 3.0x to 3.3x on 3.6.5.** Neither path caches anything per key.
+- **Patched is faster at every worker count, and scales a little worse across Ractors.** With processes both scale the same. Inside one process OpenSSL 3.6.5 barely scales for either version (8 Ractors: master 1.8x, patched 1.4x their single rate), and 4.1.1 mostly does (4.4x and 3.8x).
+- **Comments trimmed** in 7067de5 (39 comment lines left, 32 of them the rdoc moved from Ruby); same machine code, full suites pass on 4.1.1, 3.6.5 and LibreSSL.
+
+**Setup.** `opt/ruby-master-fresh` (8b26712bad, `-O3`), benchmark-driver 0.17.0 ips runner, run-duration 1 s, 5 rounds, median i/s converted to µs per call. One benchmark-driver invocation per round runs all six executables: master (be6d828: `openssl-gem-master/lib` + `build/base*`) and patched (`openssl-gem/lib` + `build/patched*`), each under the interpreter, `--yjit` and `--zjit`. `build/base-ossl4` is new: be6d828 configured with `--with-openssl-dir=/opt/homebrew/opt/openssl@4`, the same way `patched-ossl4` was built. Which bundle and which `HMAC.hexdigest` loads was checked for all six builds (`$LOADED_FEATURES`, `OPENSSL_LIBRARY_VERSION`, `source_location` is the Ruby file on master builds and `nil` on patched ones). Script: `research/patch-bench/time_hmac_review.sh`; tables: `research/patch-bench/review_tables.rb` and `conc_tables.rb`.
+
+**Quiet machine.** The rule was three 1-minute load checks under 3, 20 s apart. From 11:50 to about 13:00 the background load sat near 4.5 (`mediaanalysisd` at 150 to 170% CPU, Chrome, sysmond, other sessions' test suites), so no round started in the first 15 minutes. `bdrun.rb` and the concurrency runner now take `QUIET_LOAD` (3), `QUIET_MAX_WAIT` (180 s) and `QUIET_FALLBACK_LOAD` (5): after 3 minutes without three checks under 3, a round accepts three checks under 5, and the log line says which threshold applied. Each table below gives the load at the start of each round. These are single-threaded timings on a 10-core machine (6 performance, 4 efficiency), and master and patched run interleaved in the same round, so the ratios are what to read; the absolute µs carry a few percent of noise.
+
+### 1. Does moving the class methods back to C cost anything under YJIT or ZJIT? No: the JITs don't speed up the Ruby version
+
+`patches/openssl-gem/1-hmac-oneshot.bench.yml` (fixed 50-byte key, 144-byte message, calls at the top level of the benchmark loop, so the JIT compiles master's Ruby `HMAC.hexdigest` and not the caller). Output: `research/patch-bench/out/review-ossl4-bd.md` (raw rounds in `.md.log`, µs tables in `review-ossl4-bd.tables.md`).
+
+OpenSSL 4.1.1, µs per call (median of 5), speedup = master µs / patched µs. Load at round starts: 4.00, 4.15, 3.79, 4.20 (threshold 5), 2.07 (threshold 3).
+
+| benchmark | interp master | patched | speedup | YJIT master | patched | speedup | ZJIT master | patched | speedup |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| `HMAC.hexdigest` | 2.51 | 0.76 | 3.32x | 2.49 | 0.77 | 3.25x | 2.48 | 0.76 | 3.26x |
+| `HMAC.digest` | 2.53 | 0.76 | 3.33x | 2.48 | 0.75 | 3.31x | 2.50 | 0.77 | 3.26x |
+| `HMAC.digest(Digest obj)` | 2.48 | 0.71 | 3.50x | 2.42 | 0.71 | 3.39x | 2.45 | 0.72 | 3.42x |
+| `HMAC.base64digest` | 2.66 | 0.87 | 3.07x | 2.59 | 0.87 | 2.97x | 2.58 | 0.86 | 2.99x |
+| `keyed.dup.update.hexdigest` | 1.23 | 1.22 | 1.01x | 1.23 | 1.22 | 1.00x | 1.22 | 1.22 | 1.00x |
+| `HMAC.new.update.hexdigest` | 2.49 | 2.51 | 0.99x | 2.52 | 2.52 | 1.00x | 2.53 | 2.53 | 1.00x |
+
+- Master's Ruby `HMAC.hexdigest` takes 2.51 µs interpreted, 2.49 µs with YJIT and 2.48 µs with ZJIT. The JITs save at most 0.05 µs because almost all of the 2.5 µs is inside OpenSSL (`EVP_PKEY` creation, `EVP_DigestSignInit`, the `EVP_PKEY_CTX` dup in `EVP_DigestSignFinal`), which no Ruby JIT reaches. The Ruby part is three method calls and an allocation.
+- The C one-shot is the same speed in all three modes (0.76 to 0.77 µs), so the speedup is 3.25x to 3.32x for `hexdigest` whichever mode runs it.
+- The unchanged paths (`dup`, `HMAC.new`) match within 1% in every mode, which bounds the noise.
+- Per-round speedup ranges are in the tables file; for `hexdigest` they are 3.26 to 3.38 (interpreter), 3.19 to 3.28 (YJIT), 3.21 to 3.31 (ZJIT).
+
+OpenSSL 3.6.5 (`out/review-ossl365-bd.md`, `review-ossl365-bd.tables.md`). Load at round starts: 3.76 (threshold 5), 1.88, 3.51, 1.52, 1.77 (threshold 3). Noisier than the 4.1.1 run: the unchanged rows spread 0.96x to 1.05x.
+
+| benchmark | interp master | patched | speedup | YJIT master | patched | speedup | ZJIT master | patched | speedup |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| `HMAC.hexdigest` | 3.22 | 0.98 | 3.29x | 3.14 | 0.98 | 3.19x | 3.16 | 1.01 | 3.15x |
+| `HMAC.digest` | 3.17 | 1.03 | 3.08x | 3.14 | 0.98 | 3.21x | 3.12 | 0.98 | 3.19x |
+| `HMAC.digest(Digest obj)` | 3.11 | 0.93 | 3.33x | 3.12 | 0.93 | 3.35x | 3.00 | 0.94 | 3.19x |
+| `HMAC.base64digest` | 3.36 | 1.08 | 3.10x | 3.29 | 1.09 | 3.02x | 3.39 | 1.11 | 3.05x |
+| `keyed.dup.update.hexdigest` | 1.33 | 1.34 | 0.99x | 1.36 | 1.35 | 1.01x | 1.31 | 1.32 | 0.99x |
+| `HMAC.new.update.hexdigest` | 3.09 | 3.22 | 0.96x | 3.28 | 3.12 | 1.05x | 3.17 | 3.23 | 0.98x |
+
+- Same picture as 4.1.1: master's Ruby version is 3.1 to 3.2 µs in all three modes, the C version about 1 µs in all three.
+- OpenSSL 4.1.1 is faster than 3.6.5 on both paths: master's `hexdigest` 2.51 against 3.22 µs, the one-shot 0.76 against 0.98 µs. The ratio between the two paths is the same on both libraries.
+
+### 2a. With a different key and message on every call, the speedup holds
+
+`patches/openssl-gem/1-hmac-oneshot.varied.bench.yml` (new): 1,024 keys of 16 to 64 bytes and 1,024 messages of 100 to 200 bytes from `Random.new(20261223)`; each call takes the next pair through a global index. Each call sits in a method, so under YJIT and ZJIT the caller is compiled too. `HMAC.new(k, "SHA256").update(d).hexdigest` replaces the keyed-instance `dup` row, which needs one fixed key. `rotate_only` is the index and the two array reads alone.
+
+OpenSSL 4.1.1, same runs and load as the first 4.1.1 table:
+
+| benchmark | interp master | patched | speedup | YJIT master | patched | speedup | ZJIT master | patched | speedup |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| `rotate_only` | 0.06 | 0.06 | 1.00x | 0.03 | 0.03 | 1.01x | 0.03 | 0.03 | 1.00x |
+| `HMAC.hexdigest` | 2.70 | 0.85 | 3.17x | 2.65 | 0.83 | 3.20x | 2.60 | 0.81 | 3.23x |
+| `HMAC.digest` | 2.69 | 0.85 | 3.16x | 2.58 | 0.81 | 3.18x | 2.61 | 0.81 | 3.24x |
+| `HMAC.new.update.hexdigest` | 2.64 | 2.66 | 0.99x | 2.60 | 2.60 | 1.00x | 2.60 | 2.60 | 1.00x |
+
+OpenSSL 3.6.5, same runs as the 3.6.5 table above:
+
+| benchmark | interp master | patched | speedup | YJIT master | patched | speedup | ZJIT master | patched | speedup |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| `rotate_only` | 0.06 | 0.06 | 1.01x | 0.03 | 0.03 | 0.89x | 0.03 | 0.03 | 1.02x |
+| `HMAC.hexdigest` | 3.31 | 1.08 | 3.06x | 3.20 | 1.15 | 2.79x | 3.43 | 1.05 | 3.27x |
+| `HMAC.digest` | 3.28 | 1.08 | 3.04x | 3.23 | 1.05 | 3.08x | 3.40 | 1.09 | 3.12x |
+| `HMAC.new.update.hexdigest` | 3.43 | 3.31 | 1.04x | 3.24 | 3.37 | 0.96x | 3.34 | 3.22 | 1.04x |
+
+(The YJIT `hexdigest` 2.79x comes from one slow patched round, range 2.64 to 3.23; the other modes and `digest` are 3.0x to 3.3x.)
+
+- On 4.1.1, varied keys cost both versions about 0.1 to 0.2 µs more than the fixed key (longer messages on average: 150 against 144 bytes, keys up to 64 bytes, and different cache lines on each call). The speedup goes from 3.3x to 3.2x.
+- There is no key cache in either path to flatter the fixed-key numbers: `HMAC()` (`EVP_Q_mac`) and `EVP_DigestSignInit` both rebuild the key schedule (two SHA-256 compressions over the padded key) on every call. What is cached is the method lookup: OpenSSL 3 and 4 keep fetched algorithms in the library context's method store, keyed by name and properties, not by key. That cache works the same for every key.
+
+### Questions 1 and 2a on LibreSSL 4.2.1 (benchmark-driver only; no time for the concurrency runs)
+
+`out/review-libressl-bd.md`, `.tables.md`. Load at round starts: 1.55, 1.43 (threshold 3), 3.93, 4.35, 4.82 (threshold 5).
+
+| benchmark | interp master | patched | speedup | YJIT master | patched | speedup | ZJIT master | patched | speedup |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| `HMAC.hexdigest` | 1.79 | 1.25 | 1.43x | 1.72 | 1.26 | 1.36x | 1.74 | 1.25 | 1.39x |
+| `HMAC.digest` | 1.75 | 1.24 | 1.41x | 1.73 | 1.25 | 1.39x | 1.73 | 1.25 | 1.39x |
+| `keyed.dup.update.hexdigest` | 1.23 | 1.23 | 1.00x | 1.23 | 1.25 | 0.98x | 1.22 | 1.24 | 0.99x |
+| `HMAC.new.update.hexdigest` | 1.72 | 1.72 | 1.00x | 1.79 | 1.75 | 1.02x | 1.74 | 1.76 | 0.99x |
+| varied `HMAC.hexdigest` | 1.84 | 1.32 | 1.40x | 1.80 | 1.30 | 1.38x | 1.82 | 1.29 | 1.41x |
+| varied `HMAC.digest` | 1.82 | 1.30 | 1.40x | 1.80 | 1.29 | 1.40x | 1.82 | 1.29 | 1.42x |
+| varied `HMAC.new.update.hexdigest` | 1.84 | 1.84 | 1.00x | 1.81 | 1.85 | 0.97x | 1.80 | 1.78 | 1.02x |
+
+LibreSSL's `EVP_DigestSign` path is already cheap, so the gain is 1.4x, the same in all three modes and with varied keys, matching section 7's interpreter numbers (1.74 to 1.26 µs).
+
+### 2b. Concurrency: Ractors and forked processes at 1, 4 and 8 workers
+
+`research/patch-bench/hmac_concurrency.rb MODE WORKERS SECONDS` (interpreter): each worker makes its own 1,024 keys and messages (same size ranges, seed `1000 + worker`), all workers start and stop at the same `CLOCK_MONOTONIC` instant, and the result is total `HMAC.hexdigest` calls per second over 3 s. `hmac_concurrency_run.rb` runs master and patched alternately for every mode and worker count, 5 rounds, with the same quiet rule before each round. Output: `research/patch-bench/out/review-ossl4-conc.md` (+ `.md.log`, `.tables.md`).
+
+OpenSSL 4.1.1. In round 2 another process pushed the load to 35 mid-round (single-worker rates fell to a third, `after round 2: load averages: 35.04`), so the table is the median of rounds 1, 3, 4 and 5. The median of all 5 is in `review-ossl4-conc.tables.md` and differs by at most 4%. Load at round starts: 3.84, 5.07 (round 2), 3.57, 4.52, 1.89. "Per worker vs 1" is the rate per worker as a share of the single-worker rate.
+
+| mode | workers | master sigs/s | patched sigs/s | patched/master | master per worker vs 1 | patched per worker vs 1 |
+|---|---:|---:|---:|---:|---:|---:|
+| Ractors | 1 | 372k | 1,169k | 3.14x | 100% | 100% |
+| Ractors | 4 | 1,103k | 3,828k | 3.47x | 74% | 82% |
+| Ractors | 8 | 1,620k | 4,426k | 2.73x | 54% | 47% |
+| processes | 1 | 355k | 1,178k | 3.32x | 100% | 100% |
+| processes | 4 | 1,437k | 4,570k | 3.18x | 101% | 97% |
+| processes | 8 | 2,293k | 7,373k | 3.22x | 81% | 78% |
+
+- Patched is 2.7x to 3.5x master at every worker count, in both modes.
+- With processes the two scale the same (78 to 81% per worker at 8; the drop from 4 to 8 is the four efficiency cores).
+- With Ractors in one process both scale worse than processes, as the December probe found on 3.6.5. At 4 Ractors patched scales better than master (82% against 74%). At 8 Ractors patched scales a little worse (47% against 54%), so its lead narrows from 3.5x to 2.7x. That fits the reviewer's guess: the one-shot fetches the `HMAC` MAC by name on every call (`EVP_Q_mac`), and each fetch takes the library context's method-store read lock and bumps the method's reference count, shared state that eight threads write. Master's path fetches too (inside `EVP_DigestSignInit`), but it spends three times as long per call elsewhere, so the shared part is a smaller share of its time. This is an inference from the numbers and the 3.x source; no lock profile was taken.
+- In absolute terms the patched 8-Ractor rate (4.4M/s) is still above master's 8-process rate (2.3M/s).
+
+OpenSSL 3.6.5 (`out/review-ossl365-conc.md`, `.tables.md`), median of 5 rounds, all five started under load 3 (1-minute load 1.79 to 2.20 at four starts; 4.19 at the fourth, read 20 s after its third quiet check):
+
+| mode | workers | master sigs/s | patched sigs/s | patched/master | master per worker vs 1 | patched per worker vs 1 |
+|---|---:|---:|---:|---:|---:|---:|
+| Ractors | 1 | 312k | 963k | 3.08x | 100% | 100% |
+| Ractors | 4 | 541k | 1,567k | 2.90x | 43% | 41% |
+| Ractors | 8 | 574k | 1,387k | 2.42x | 23% | 18% |
+| processes | 1 | 305k | 947k | 3.10x | 100% | 100% |
+| processes | 4 | 1,196k | 3,705k | 3.10x | 98% | 98% |
+| processes | 8 | 1,970k | 6,181k | 3.14x | 81% | 82% |
+
+- **OpenSSL 3.6.5 barely scales across Ractors on either path, and 4.1.1 mostly does.** Eight Ractors give master 1.8x its single-Ractor rate on 3.6.5 and 4.4x on 4.1.1; patched gets 1.4x on 3.6.5 (fewer signatures at 8 than at 4) and 3.8x on 4.1.1. Processes scale the same on both libraries (81 to 82% per worker at 8). The Ruby side is the same build in all four runs, so the in-process limit is in OpenSSL 3.6.5's shared state, and 4.1.1 removed most of it. The December probe (`logs/sign-probe.log`) saw the 3.6.5 limit; this run shows 4.1.1 lifts it.
+- **Patched does scale somewhat worse than master inside one process, on both libraries**: at 8 Ractors, 18% against 23% per worker on 3.6.5 and 47% against 54% on 4.1.1. It is still faster at every count: 2.4x master on 3.6.5 and 2.7x on 4.1.1 at 8 Ractors, and 3.1x to 3.4x with processes.
+- Puma workers and Sidekiq processes are separate processes, where the gain is the full 3.1x to 3.3x at every count measured. Threads in one process share the GVL, and neither path releases it during the HMAC, so threads don't run HMACs in parallel on either version.
+
+### 4. Shorter comments: 7067de5
+
+New commit **7067de5** ("hmac: shorten comments") on top of e7bc380 in `openssl-gem`. Comment and test-comment changes only:
+
+- `ossl_hmac_oneshot_evp`: three lines of comment became one.
+- `ossl_hmac_oneshot`: eleven lines became three, keeping only why the fallback exists (FIPS providers up to 3.5.8, 3.6.4 and 4.0.2 with `hmac-key-check` reject short keys in `EVP_MAC` only).
+- The `data#to_str` comment: four lines became one.
+- `test_hmac.rb`: two comments dropped (the code says it), one reworded, the four-line FIPS comment became one line pointing at `ossl_hmac_oneshot`.
+- The rdoc for `HMAC.digest` and `HMAC.hexdigest` stays as it was. It is the public documentation moved from `lib/openssl/hmac.rb`, and dropping it would remove the methods from `ri`.
+
+The patch now adds 160 lines (e7bc380: 177, by `git diff --stat`), of which 39 are comments: 32 rdoc lines moved from Ruby, 7 new. `otool -tvX` of `ossl_hmac.o` from 7067de5 is identical to e7bc380's for all three libraries, so the timings above (taken on the e7bc380 builds) apply unchanged. Builds: `build/trim`, `build/trim-ossl4`, `build/trim-libressl` (copies of the patched build directories with `ossl_hmac.o` recompiled).
+
+Tests on 7067de5 (`logs-tests-7067de5-hmac.txt`, `logs-tests-7067de5-full-{trim-ossl4,trim,trim-libressl}.txt`):
+
+| library | `test_hmac.rb` | full suite |
+|---|---|---|
+| OpenSSL 4.1.1 | 10 tests, 62 assertions, 0 failures | 744 tests, 6,672 assertions, 0 failures, 0 errors, 2 skips |
+| OpenSSL 3.6.5 | 10 tests, 62 assertions, 0 failures | 744 tests, 6,659 assertions, 0 failures, 0 errors, 3 skips |
+| LibreSSL 4.2.1 | 10 tests, 62 assertions, 0 failures | 724 tests, 6,103 assertions, 0 failures, 0 errors, 47 skips |
+
+The counts match e7bc380's runs in section 6. `patches/openssl-gem/1-hmac-oneshot.patch` (and `patches/0001-...patch` here) is regenerated as one commit against be6d828, with e7bc380's message: `git commit-tree` of 7067de5's tree with parent be6d828 gives dc54f08 (kept as the local branch `hmac-oneshot-squashed`), then `git format-patch -1`. `git apply --check` passes on be6d828 in `openssl-gem-master`. The FIPS runs of section 6 were not repeated; the machine code is the same.
+
+### Not done in this round
+
+- LibreSSL concurrency: the pipeline was stopped at 14:24 after the LibreSSL benchmark-driver rounds, since five concurrency rounds would not have finished before the 14:50 cutoff (`out/review-libressl-conc.md.log` holds only the header).
+- No lock profile of the 8-Ractor runs, so the method-store explanation in 2b is an inference.
+- FIPS runs were not repeated on 7067de5 (same machine code as e7bc380).
+- Rounds that started under the fallback threshold (load under 5, not 3) are marked in each load list.
+
+### Files added or changed in this round
+
+- `patches/openssl-gem/1-hmac-oneshot.varied.bench.yml` (new), `patches/openssl-gem/1-hmac-oneshot.patch` and `research/sessionsign/patches/0001-...patch` (regenerated from 7067de5's tree)
+- `research/patch-bench/`: `time_hmac_review.sh`, `hmac_concurrency.rb`, `hmac_concurrency_run.rb`, `review_tables.rb`, `conc_tables.rb` (new); `bdrun.rb` (`QUIET_SLEEP`, `QUIET_LOAD`, `QUIET_MAX_WAIT`, `QUIET_FALLBACK_LOAD`, `PAUSE_FILE`; defaults keep the old behaviour) and `summarize.rb` (reads the new quiet lines)
+- `research/patch-bench/out/review-{ossl4,ossl365,libressl}-bd.md{,.log,.tables.md}`, `review-{ossl4,ossl365}-conc.md{,.log,.tables.md}`, `review-pipeline.log`, `review-ossl4-bd.aborted-wait.log` (the first start, which never got a quiet round)
+- `research/sessionsign/`: `logs-tests-7067de5-hmac.txt`, `logs-tests-7067de5-full-{trim-ossl4,trim,trim-libressl}.txt`; `build/base-ossl4`, `build/trim`, `build/trim-ossl4`, `build/trim-libressl` (gitignored)
+- `openssl-gem`: commit 7067de5 on `hmac-oneshot`, local branch `hmac-oneshot-squashed` (dc54f08)
