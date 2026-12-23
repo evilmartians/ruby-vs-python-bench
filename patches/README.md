@@ -24,7 +24,7 @@ Patches 1 to 3 stack, in order, on master 8b26712bad (the `proposed-core` set). 
 
 | # | Patch | Problem | Effect | Tests | Verified by | Upstream context | Notes |
 |---|---|---|---|---|---|---|---|
-| 1 | [`1-hmac-oneshot.patch`](openssl-gem/1-hmac-oneshot.patch) | `OpenSSL::HMAC.hexdigest` builds a full HMAC object per call (an `EVP_PKEY`, a sign init and a context copy): 42,500 instructions against Python's 24,300. | SessionSign 234 ms to 102, against Python's 173 with its own one-shot `hmac.digest` (1.69x) | `test/openssl/test_hmac.rb`, including a `to_str` that changes the key | Full gem suite on OpenSSL 3.6.5 (743 tests, 0 failures); HMAC and digest tests plus an 11,400-case fuzz on OpenSSL 4.1.1 and LibreSSL 4.2.1. Not tested: OpenSSL 1.1.1, 3.0, AWS-LC. | Partly reverts ruby/openssl#371 (2020); answers the objection in issue #1133 | `research/sessionsign/` |
+| 1 | [`1-hmac-oneshot.patch`](openssl-gem/1-hmac-oneshot.patch) | `OpenSSL::HMAC.hexdigest` builds a full HMAC object per call (an `EVP_PKEY`, a sign init and a context copy): 42,500 instructions against Python's 24,300. | SessionSign 234 ms to 102, against Python's 173 with its own one-shot `hmac.digest` (1.69x) | `test/openssl/test_hmac.rb`, including a `to_str` that changes the key and a FIPS short-key case | Full gem suite on e7bc380: OpenSSL 3.6.5 and 4.1.1 (744 tests each), LibreSSL 4.2.1 (724), and FIPS mode on OpenSSL 3.6.5 with the 3.6.5 and 3.6.4 FIPS providers (732), all 0 failures; 11,400-case fuzz (10,200 on LibreSSL). Not tested locally: OpenSSL 1.1.1, 3.0, AWS-LC (in upstream CI). | Partly reverts ruby/openssl#371 (2020); answers the objection in issue #1133 | `research/sessionsign/` |
 
 Applies on ruby/openssl master be6d828.
 

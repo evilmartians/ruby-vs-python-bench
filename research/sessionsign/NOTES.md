@@ -404,3 +404,125 @@ Also worth timing after 15:00: `concurrency/sign_probe.rb ractors full 1/6/10` w
   (2c22ed8, HMAC/digest tests and fuzz), `logs-tests-patched-ossl4.final.txt` and
   `logs-tests-patched-libressl.txt` (1e2a630, full suites)
 - `deps/libressl` (LibreSSL 4.2.1 from cdn.openbsd.org, SHA256 verified, static build for testing)
+
+## 6. Design review follow-up (December 22, 2026, night)
+
+The branch is now **e7bc380**. It replaces 2c22ed8 and adds one thing: if `HMAC()` fails, the one-shot runs the `HMAC.new` code path (`ossl_hmac_oneshot_evp`) and raises its error. There's also a new test, `test_singleton_methods_accept_what_new_accepts`. The success path is unchanged, so the instruction counts above still hold. Nothing was timed. The patch is regenerated in `patches/openssl-gem/1-hmac-oneshot.patch` (and `patches/0001-...patch` here); it applies on be6d828 (`git apply --check`). PR.md and `1-hmac-oneshot.pr.md` are updated and identical.
+
+### FIPS: 2c22ed8 raised where `HMAC.new` didn't (verified)
+
+**Under a FIPS provider from 3.4.0 up to 3.5.8, 3.6.4 or 4.0.2 with `hmac-key-check = 1`, 2c22ed8's `HMAC.digest`/`.hexdigest`/`.base64digest` raised `HMACError: HMAC: invalid key length` for keys of 0 to 13 bytes. `HMAC.new(...).digest` returned a result there.** e7bc380 agrees with `HMAC.new` in every configuration tested.
+
+Why, from the 3.6.5 source (`build-fips/src/openssl-3.6.5`):
+
+- `HMAC()` is `EVP_Q_mac(NULL, "HMAC", NULL, EVP_MD_get0_name(md), ...)` (`crypto/hmac/hmac.c` 250 to 267). That fetches the FIPS provider's public `HMAC` (`providers/fips/fipsprov.c` 396, `ossl_hmac_functions`). Its `hmac_setkey` runs `ossl_mac_check_key_size` (112 bits) unless `macctx->internal` (`providers/implementations/macs/hmac_prov.c.in` 161 to 183).
+- `HMAC.new` uses `EVP_DigestSignInit` with an `EVP_PKEY_HMAC` key. That reaches the FIPS module's legacy MAC signature, which fetches `HMAC` in the module's own library context (`providers/implementations/signature/mac_legacy_sig.c` 76 and 80). The module's internal provider answers with `ossl_hmac_internal_functions` (`fipsprov.c` 402 to 409, 740 to 755), which sets `internal = 1` (`hmac_prov.c.in` 389 to 396), so the key check is skipped.
+- In 3.6.5, `mac_legacy_sig.c` got its own check (`hmac_check_key`, lines 114 to 134, called at 173). The comment at line 116 reads: "The fips indicator check is done at this level because HMAC will be created as an 'internal' sub-algorithm which will not perform the tests in hmac_prov.c".
+- `hmac_keysize_check` in `mac_legacy_sig.c`, by release tarball (SHA256 checked against the `.sha256` next to each tarball; 3.6.5's also matches openssl.org): absent in 3.4.0, 3.4.4 to 3.4.8, 3.5.0, 3.5.6 to 3.5.8, 3.6.0 to 3.6.4, 4.0.0 to 4.0.2. Present in 3.5.9, 3.6.5, 4.0.3, 4.1.0, 4.1.1. 3.3.0 has no HMAC key check anywhere. The check in `hmac_prov.c` (and `fipsinstall -hmac_key_check`) starts at 3.4.0.
+- What matters is the FIPS provider's version, which can be older than libcrypto's. The CI's 3.4.6, 3.5.7, 3.6.2 and 4.0.1 jobs install providers without the fix, but with the key check off.
+- czj's line in ruby/openssl#1133 ("keys under 112 bits would also start raising, since the old path skipped that check") holds for those providers, and the same applies to `HMAC()`.
+
+Tested on OpenSSL 3.6.5 built from source with `enable-fips no-tests` into `build-fips/ossl-3.6.5`, the same configure line as the CI. I also built the 3.6.4 FIPS module alone (`make providers/fips.dylib`) and loaded it under 3.6.5's libcrypto. `fipsinstall` was run with and without `-hmac_key_check` for each module (`build-fips/conf/`). The top-level config is the gem's `tool/openssl_fips.cnf.tmpl`: fips + base, `default_properties = fips=yes`. `openssl list -providers` shows version 3.6.4 or 3.6.5. `fips_compare.sh BUILD CONF` runs `fips_compare.rb`, which compares `HMAC.new` with the three class methods over 11 key lengths (0 to 200 bytes) and six digest arguments (SHA256 by name and as `OpenSSL::Digest`, SHA512, SHA3-256, MD5, KECCAK-256). That gives 66 cases. Gem builds against that OpenSSL are in `build-fips/{base,patched-2c22ed8,patched-fix}`; logs are in `build-fips/logs/`.
+
+| provider, key check | master | 2c22ed8 | e7bc380 |
+|---|---|---|---|
+| 3.6.5, off | 66 same | 55 same, 11 same class with a different message | 66 same |
+| 3.6.5, on | 66 same | 39 same, 27 same class with a different message | 66 same |
+| 3.6.4, off | 66 same | 55 same, 11 different message | 66 same |
+| 3.6.4, on | 66 same | **16 different outcome** (SHA256 by name and as `Digest`, SHA512, SHA3-256 at 0, 1, 8 and 13 bytes: `HMAC.new` succeeds, the one-shot raises); 11 different message | 66 same |
+| no config (non-FIPS) | 66 same | 66 same | 66 same |
+
+"Same" includes the exception message. 2c22ed8 said `HMAC: invalid key length` where master says `EVP_DigestSignInit: invalid key length`; e7bc380 says what master says.
+
+`test_hmac.rb` + `test_fips.rb` under each config (`TEST_RUBY_OPENSSL_FIPS_ENABLED=true`): 14 tests, 0 failures, 3 skips everywhere, except 2c22ed8 under the 3.6.4 provider with the key check, where the new test errors.
+
+**Fix: fall back to the `EVP_DigestSign` path when `HMAC()` fails** (e7bc380, about 40 lines of C). This keeps master's behaviour exactly: same results, same exception class and message, under every provider. The fallback costs nothing on success. It doesn't weaken FIPS relative to master, since it is master's own path. With a fixed provider, both paths reject the key. The alternative was to document the difference. That would make the class methods stricter than `HMAC.new` only on some provider versions, and the new test could not be written as an invariant. The CI's FIPS job installs the provider without `-hmac_key_check`, so the CI wouldn't exercise the fallback. The test still holds there, and it fails on 2c22ed8 under the configuration above.
+
+A real case where it matters: TOTP secrets of 16 base32 characters are 80 bits, and rotp calls `OpenSSL::HMAC.digest` with them.
+
+### Providers, property queries, library contexts: same on both paths (verified from source, checked in tests)
+
+- `ossl_evp_md_fetch` (`ext/openssl/ossl_digest.c` 64 to 99) returns `EVP_get_digestbyname`/`EVP_get_digestbyobj`, or `EVP_MD_fetch(NULL, name, NULL)`, or the `EVP_MD` of an `OpenSSL::Digest`, which was itself made the same way. The gem has no API for a property query or a non-default `OSSL_LIB_CTX`. Its only global controls are `OpenSSL.fips_mode=` (`EVP_default_properties_enable_fips(NULL, ...)`) and `OpenSSL::Provider.load`, and both act on the default library context.
+- Both paths hand the provider the digest's name, not the `EVP_MD`. `HMAC()` passes `EVP_MD_get0_name(md)` to `EVP_Q_mac` with libctx NULL and propq NULL. `EVP_DigestSignInit(ctx, NULL, md, NULL, pkey)` takes `mdname = EVP_MD_get0_name(type)` (`crypto/evp/m_sigver.c` 211 to 212) and passes it to `digest_sign_init` (263 to 271). There, `mac_digest_sign_init` sets it on the MAC context with the key's properties, which are NULL for a key made with `EVP_PKEY_new_raw_private_key(..., NULL, ...)` (`mac_legacy_sig.c` 136 to 170). So a `Digest` fetched from a particular provider doesn't pin the provider on either path.
+- Checked in `build-fips/logs/cmp-*-3.6.5-check-loaddefault.txt`: under the FIPS config with `OpenSSL::Provider.load("default")` and `OpenSSL.fips_mode = false`, master and e7bc380 agree on all 66 cases. Both still reject MD5 and KECCAK-256 there, with "unsupported (FIPS internal library context ...)": the HMAC implementation itself still comes from the FIPS provider. 2c22ed8 agreed on outcome, with different messages.
+- One remaining difference, from earlier in these notes: an ENGINE that supplies the HMAC key type would be used by `HMAC.new` and not by `HMAC()`. Under e7bc380 that path is used only if `HMAC()` fails.
+
+### Test suite counts
+
+On 2c22ed8, before the fix (`logs-tests-2c22ed8-full-*.txt`):
+
+| library | result |
+|---|---|
+| OpenSSL 3.6.5 (Homebrew) | 743 tests, 6,645 assertions, 0 failures, 0 errors, 3 skips |
+| OpenSSL 4.1.1 (Homebrew) | 743 tests, 6,653 assertions, 1 failure, 0 errors, 2 skips. The failure is `TestSSL#test_client_auth_success`: "[start_server] thread did not exit in 30 secs" while the load average was 89. That test doesn't touch HMAC, and it passes on e7bc380 below. |
+| LibreSSL 4.2.1 (static, `deps/`) | 723 tests, 6,091 assertions, 0 failures, 0 errors, 47 skips |
+
+On e7bc380, the final commit (`logs-tests-e7bc380-*.txt`):
+
+| library | result |
+|---|---|
+| OpenSSL 3.6.5 (Homebrew) | 744 tests, 6,659 assertions, 0 failures, 0 errors, 3 skips |
+| OpenSSL 4.1.1 (Homebrew) | 744 tests, 6,672 assertions, 0 failures, 0 errors, 2 skips |
+| LibreSSL 4.2.1 | 724 tests, 6,103 assertions, 0 failures, 0 errors, 47 skips |
+| FIPS: OpenSSL 3.6.5 + its FIPS provider, key check off (the CI's `test_fips` setup) | 732 tests, 6,240 assertions, 0 failures, 0 errors, 72 skips |
+| FIPS: OpenSSL 3.6.5 + the 3.6.4 FIPS provider, key check on | 732 tests, 6,238 assertions, 0 failures, 0 errors, 72 skips |
+| master in FIPS mode, same two configs | 732 tests, 0 failures, 72 skips, except one timing failure with the key check off (`TestDTLS#test_connect_timeout`) |
+| `fuzz_oneshot.rb` | 11,400 cases ok on OpenSSL 3.6.5 and 4.1.1; 10,200 on LibreSSL (`logs-tests-e7bc380-fuzz.txt`) |
+
+Assertion counts vary by a few between runs of the same build; some tests use random inputs.
+
+**Upstream CI** (`.github/workflows/test.yml` on be6d828):
+
+- `test` runs on ubuntu-latest, macos-latest and windows-latest (plus ucrt and mswin) across Ruby 2.7 up to head and TruffleRuby, with each runner's own OpenSSL.
+- `test-ibm` runs on ppc64le and s390x.
+- `test-openssls` runs on ubuntu with Ruby 3.0 against source builds:
+  - OpenSSL 1.1.1w, 3.0.21, 3.1.8, 3.2.6, 3.3.7, 3.4.6, 3.5.7, 3.6.2, 4.0.1 and master, plus 4.0.1 `no-legacy`
+  - LibreSSL 3.9.2, 4.0.1, 4.1.2, 4.2.1 and 4.3.2
+  - AWS-LC latest
+- Every OpenSSL 3.x/4.x/master job configures `enable-fips`, runs `make install_fips`, and then runs `rake test_fips` with `OPENSSL_CONF` from `tool/openssl_fips.cnf.tmpl`. That runs all test files with `TEST_RUBY_OPENSSL_FIPS_ENABLED=true`, using the default `fipsmodule.cnf`, so `hmac-key-check` is 0.
+- Not covered locally and left to CI: 1.1.1, 3.0 to 3.5, AWS-LC, Windows, Linux.
+
+`run_gem_tests.sh` now takes `BUILDDIR` (default `build`), for `build-fips`.
+
+### Real callers of the one-shots
+
+Read from gem sources (`gem fetch` + `unpack`) and shallow clones of rails `main` (c8df218) and `8-1-stable` (ba1708c), December 22. jwt, aws-sigv4, devise, stripe, rotp, rack-session and the two Rails 8.1 lines were reread here.
+
+| gem, version | file:line | method | use |
+|---|---|---|---|
+| activesupport 8.1.4.1 | `lib/active_support/message_verifier.rb:353` | hexdigest | `generate_digest`: signed cookies, signed ids, Active Storage URLs |
+| actionpack 8.1.4.1 | `lib/action_controller/metal/request_forgery_protection.rb:595` | digest | `csrf_token_hmac` |
+| activerecord 8.1.4.1 | `lib/active_record/encryption/cipher/aes256_gcm.rb:96` (main 101) | digest | deterministic encryption IV |
+| actionmailbox 8.1.4.1 | `app/controllers/action_mailbox/ingresses/mandrill/inbound_emails_controller.rb:78`, `.../mailgun/inbound_emails_controller.rb:106` | digest, hexdigest | webhook signatures |
+| rails main | `message_verifier.rb:371` | hexdigest | frozen verifiers only; unfrozen ones copy a keyed instance (#59430). CSRF copies a keyed instance (#59197, lines 842 to 846) |
+| jwt 3.5.0 | `lib/jwt/jwa/hmac.rb:31`, `:37` | digest | HS256/384/512 sign, verify |
+| aws-sigv4 1.12.1 | `lib/aws-sigv4/signer.rb:665`, `:669`; `asymmetric_credentials.rb:26` | digest, hexdigest | SigV4: 4 digests + 1 hexdigest per request, each with a new key; SigV4a KDF |
+| rack-session 2.1.2 | `lib/rack/session/encryptor.rb:176`, `:187`, `:324`; `cookie.rb:291` | digest, hexdigest | encrypted cookie key and signature; legacy HMAC cookie |
+| devise 5.0.4 | `lib/devise/token_generator.rb:13`, `:21` | hexdigest | reset, confirmation and unlock tokens |
+| stripe 22.0.0 | `lib/stripe/webhook.rb:94` | hexdigest | webhook signature |
+| rotp 6.4.0 | `lib/rotp/otp.rb:42` | digest | HOTP/TOTP |
+| omniauth-facebook 11.0.0 | `lib/omniauth/strategies/facebook.rb:179`; `lib/omniauth/facebook/signed_request.rb:43` | hexdigest, digest | appsecret_proof; signed_request |
+| oauth 1.1.9 | `lib/oauth/signature/hmac/sha1.rb:18`, `sha256.rb:18` | digest | OAuth 1.0a signing (omniauth-oauth goes through it) |
+| simple_oauth 1.0.4 | `lib/simple_oauth/signature.rb:245` | digest | OAuth 1.0 header signing |
+| signet 0.22.6 | `lib/signet/oauth_1/signature_methods/hmac_sha1.rb:17` | digest | OAuth 1 HMAC-SHA1 |
+| twilio-ruby 7.14.1 | `lib/twilio-ruby/security/request_validator.rb:109` | digest | webhook validation |
+| slack-ruby-client 3.4.0 | `lib/slack/events/request.rb:62` | hexdigest | Events API signature |
+| shopify_api 16.5.0 | `lib/shopify_api/utils/hmac_validator.rb:37`, `session_utils.rb:115` | hexdigest | OAuth callback HMAC, session cookie |
+| shopify_app 23.0.6 | `controller_concerns/payload_verification.rb:23`, `app_proxy_verification.rb:99` | digest, hexdigest | webhook, app proxy |
+| googleauth 1.18.0 | `lib/googleauth/external_account/aws_credentials.rb:365`, `:369` | digest, hexdigest | its own SigV4 (line numbers from grep; the file wasn't opened) |
+
+- **No `OpenSSL::HMAC` calls:** rack 3.2.9 (sessions moved to rack-session), faraday 2.17.0, faraday-retry 2.4.0, omniauth 2.4.3, omniauth-oauth2 1.10.2, oauth2 2.1.0, doorkeeper 5.9.10 (grep only), octokit 10.0.0, sidekiq 8.1.8, rack-attack 6.8.0.
+- **ActiveSupport `KeyGenerator` uses `OpenSSL::PKCS5.pbkdf2_hmac`**, not the one-shots.
+- **No gem in the survey keeps a keyed `OpenSSL::HMAC` instance.** Rails main is the only place we found doing that.
+
+### Files added in this round
+
+- `fips_compare.rb`, `fips_compare.sh`
+- `logs-tests-2c22ed8-full-{patched,patched-ossl4,patched-libressl}.txt`
+- `logs-tests-e7bc380-full-*.txt`, `logs-tests-e7bc380-fips-*.txt`, `logs-tests-e7bc380-fuzz.txt`
+- Under `build-fips/` (gitignored), to reproduce:
+  - `src/`: OpenSSL tarballs, the 3.6.5 and 3.6.4 trees, and a worktree of 2c22ed8 at `src/gem-2c22ed8`
+  - `ossl-3.6.5/`: the install
+  - `modules/{3.6.4,3.6.5}/fips.dylib`
+  - `conf/`: `fipsmodule-*.cnf` and `openssl-fips-*.cnf`
+  - the gem builds, and `logs/`

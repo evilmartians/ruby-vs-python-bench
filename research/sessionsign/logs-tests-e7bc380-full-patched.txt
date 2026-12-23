@@ -1,0 +1,10 @@
+bundle: /Users/irinanazarova/Projects/ruby-vs-python-bench/research/sessionsign/build/patched/openssl.bundle (OpenSSL 3.6.5 29 Sep 2026)
+Run options: 
+  --seed=7412
+
+# Running tests:
+
+Finished tests in 82.758670s, 8.9900 tests/s, 80.4629 assertions/s.
+744 tests, 6659 assertions, 0 failures, 0 errors, 3 skips
+
+ruby -v: ruby 4.1.0dev (2026-12-21T19:49:49Z master 8b26712bad) +PRISM [arm64-darwin25]

@@ -1,0 +1,27 @@
+bundle: /Users/irinanazarova/Projects/ruby-vs-python-bench/research/sessionsign/build/patched-ossl4/openssl.bundle (OpenSSL 4.1.1 1 Dec 2026)
+Run options: 
+  --seed=19848
+
+# Running tests:
+
+
+  1) Failure:
+OpenSSL::TestSSL#test_client_auth_success [/Users/irinanazarova/Projects/ruby-vs-python-bench/research/sessionsign/openssl-gem/test/openssl/utils.rb:264]:
+exceptions on 1 threads:
+#<Thread:0x00000001183252a8 /Users/irinanazarova/Projects/ruby-vs-python-bench/research/sessionsign/openssl-gem/test/openssl/utils.rb:238 dead>:
+/Users/irinanazarova/Projects/ruby-vs-python-bench/research/sessionsign/openssl-gem/lib/openssl/ssl.rb:434:in 'IO#wait_readable': [start_server] thread did not exit in 30 secs (RuntimeError)
+	from /Users/irinanazarova/Projects/ruby-vs-python-bench/research/sessionsign/openssl-gem/lib/openssl/ssl.rb:434:in 'OpenSSL::SSL::SSLSocket#blocking'
+	from /Users/irinanazarova/Projects/ruby-vs-python-bench/research/sessionsign/openssl-gem/lib/openssl/ssl.rb:544:in 'OpenSSL::SSL::SSLSocket#sysread'
+	from /Users/irinanazarova/Projects/ruby-vs-python-bench/research/sessionsign/openssl-gem/lib/openssl/buffering.rb:73:in 'OpenSSL::Buffering#fill_rbuff'
+	from /Users/irinanazarova/Projects/ruby-vs-python-bench/research/sessionsign/openssl-gem/lib/openssl/buffering.rb:248:in 'OpenSSL::Buffering#gets_string'
+	from /Users/irinanazarova/Projects/ruby-vs-python-bench/research/sessionsign/openssl-gem/lib/openssl/buffering.rb:237:in 'OpenSSL::Buffering#gets'
+	from /Users/irinanazarova/Projects/ruby-vs-python-bench/research/sessionsign/openssl-gem/test/openssl/test_ssl.rb:792:in 'block (2 levels) in OpenSSL::TestSSL#test_client_auth_success'
+	from /Users/irinanazarova/Projects/ruby-vs-python-bench/research/sessionsign/openssl-gem/test/openssl/test_ssl.rb:2878:in 'OpenSSL::TestSSL#server_connect'
+	from /Users/irinanazarova/Projects/ruby-vs-python-bench/research/sessionsign/openssl-gem/test/openssl/test_ssl.rb:790:in 'block in OpenSSL::TestSSL#test_client_auth_success'
+	from /Users/irinanazarova/Projects/ruby-vs-python-bench/research/sessionsign/openssl-gem/test/openssl/utils.rb:241:in 'block (2 levels) in OpenSSL::SSLTestCase#start_server_proc'
+
+
+Finished tests in 175.372652s, 4.2367 tests/s, 37.9364 assertions/s.
+743 tests, 6653 assertions, 1 failures, 0 errors, 2 skips
+
+ruby -v: ruby 4.1.0dev (2026-12-21T19:49:49Z master 8b26712bad) +PRISM [arm64-darwin25]

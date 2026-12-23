@@ -1,4 +1,4 @@
-From 2c22ed8b693ed1fa70e073020c5ea52e94b84153 Mon Sep 17 00:00:00 2001
+From e7bc38047564b21f808401f2915138d5481b6303 Mon Sep 17 00:00:00 2001
 From: Irina Nazarova <inazarova@evilmartians.com>
 Date: Tue, 22 Dec 2026 13:48:26 -0800
 Subject: [PATCH] hmac: compute HMAC.digest and HMAC.hexdigest with HMAC()
@@ -20,8 +20,14 @@ and the only Ruby object allocated is the result.
 This partly reverts commit 0317e2f ("hmac: migrate from the low-level
 HMAC API to the EVP API"), which moved these methods to Ruby when the
 HMAC_CTX API was deprecated. Unlike the code removed there, the result
-is written to a buffer on the stack, not to HMAC()'s static buffer, and
-a failure raises OpenSSL::HMACError.
+is written to a buffer on the stack, not to HMAC()'s static buffer.
+
+If HMAC() fails, the HMAC.new code path runs instead, so the class
+methods accept the same inputs as before and raise the same
+OpenSSL::HMACError. The two paths can disagree under a FIPS provider
+configured with hmac-key-check: up to OpenSSL 3.5.8, 3.6.4 and 4.0.2,
+it rejected keys shorter than 112 bits in EVP_MAC, which HMAC() uses
+on OpenSSL 3, but not in EVP_DigestSign*().
 
 The output and the exceptions raised for a bad digest name or a
 non-String key or data are unchanged. The key bytes are the ones read
@@ -32,24 +38,67 @@ HMAC.digest and gets the same speedup.
 A subclass or a prepended module that overrides #initialize or #update
 no longer affects the two class methods, as before 0317e2f.
 ---
- ext/openssl/ossl_hmac.c   | 87 +++++++++++++++++++++++++++++++++++++++
- lib/openssl/hmac.rb       | 38 -----------------
- test/openssl/test_hmac.rb | 27 ++++++++++++
- 3 files changed, 114 insertions(+), 38 deletions(-)
+ ext/openssl/ossl_hmac.c   | 132 ++++++++++++++++++++++++++++++++++++++
+ lib/openssl/hmac.rb       |  38 -----------
+ test/openssl/test_hmac.rb |  45 +++++++++++++
+ 3 files changed, 177 insertions(+), 38 deletions(-)
 
 diff --git a/ext/openssl/ossl_hmac.c b/ext/openssl/ossl_hmac.c
-index daead02..d4cdd3d 100644
+index daead02..a3bff77 100644
 --- a/ext/openssl/ossl_hmac.c
 +++ b/ext/openssl/ossl_hmac.c
-@@ -251,6 +251,91 @@ ossl_hmac_reset(VALUE self)
+@@ -251,6 +251,136 @@ ossl_hmac_reset(VALUE self)
      return self;
  }
  
++/*
++ * Computes the HMAC the way HMAC.new(key, md).update(data).digest does, with
++ * the same exception messages.
++ */
++static unsigned int
++ossl_hmac_oneshot_evp(const EVP_MD *md, VALUE key, VALUE data,
++                      unsigned char *buf)
++{
++    EVP_MD_CTX *ctx;
++    EVP_PKEY *pkey;
++    size_t buf_len = EVP_MAX_MD_SIZE;
++    const char *failed = NULL;
++
++    pkey = EVP_PKEY_new_raw_private_key(EVP_PKEY_HMAC, NULL,
++                                        (unsigned char *)RSTRING_PTR(key),
++                                        RSTRING_LENINT(key));
++    if (!pkey)
++        ossl_raise(eHMACError, "EVP_PKEY_new_raw_private_key");
++    ctx = EVP_MD_CTX_new();
++    if (!ctx) {
++        EVP_PKEY_free(pkey);
++        ossl_raise(eHMACError, "EVP_MD_CTX_new");
++    }
++    if (EVP_DigestSignInit(ctx, NULL, md, NULL, pkey) != 1)
++        failed = "EVP_DigestSignInit";
++    else if (EVP_DigestSignUpdate(ctx, RSTRING_PTR(data),
++                                  RSTRING_LEN(data)) != 1)
++        failed = "EVP_DigestSignUpdate";
++    else if (EVP_DigestSignFinal(ctx, buf, &buf_len) != 1)
++        failed = "EVP_DigestSignFinal";
++    EVP_MD_CTX_free(ctx);
++    EVP_PKEY_free(pkey);
++    if (failed)
++        ossl_raise(eHMACError, "%s", failed);
++
++    return (unsigned int)buf_len;
++}
++
 +/*
 + * Computes the HMAC of _data_ in one call with HMAC(), which every supported
 + * library provides (on OpenSSL 3.0 and later it is EVP_Q_mac()). Unlike
 + * HMAC.new, this builds no EVP_PKEY and no EVP_MD_CTX, and allocates no
 + * Ruby object besides the result.
++ *
++ * If HMAC() fails, the HMAC.new path runs instead, so that both accept the
++ * same inputs. They can differ: a FIPS provider from OpenSSL 3.4 up to 3.5.8,
++ * 3.6.4 or 4.0.2, configured with hmac-key-check, rejects keys shorter than
++ * 112 bits in EVP_MAC (and so in HMAC()) but not in EVP_DigestSign*().
 + */
 +static unsigned int
 +ossl_hmac_oneshot(VALUE digest, VALUE key, VALUE data, unsigned char *buf)
@@ -70,8 +119,10 @@ index daead02..d4cdd3d 100644
 +    }
 +    if (!HMAC(md, RSTRING_PTR(key), RSTRING_LENINT(key),
 +              (const unsigned char *)RSTRING_PTR(data), RSTRING_LEN(data),
-+              buf, &buf_len))
-+        ossl_raise(eHMACError, "HMAC");
++              buf, &buf_len)) {
++        ossl_clear_error();
++        buf_len = ossl_hmac_oneshot_evp(md, key, data, buf);
++    }
 +    RB_GC_GUARD(key);
 +    RB_GC_GUARD(data);
 +    RB_GC_GUARD(md_holder);
@@ -133,7 +184,7 @@ index daead02..d4cdd3d 100644
  /*
   * INIT
   */
-@@ -289,6 +374,8 @@ Init_ossl_hmac(void)
+@@ -289,6 +419,8 @@ Init_ossl_hmac(void)
      cHMAC = rb_define_class_under(mOSSL, "HMAC", rb_cObject);
  
      rb_define_alloc_func(cHMAC, ossl_hmac_alloc);
@@ -192,10 +243,10 @@ index c8c844d..b20efc3 100644
        #    HMAC.base64digest(digest, key, data) -> aString
        #
 diff --git a/test/openssl/test_hmac.rb b/test/openssl/test_hmac.rb
-index a34783d..52275fc 100644
+index a34783d..6ac7cb5 100644
 --- a/test/openssl/test_hmac.rb
 +++ b/test/openssl/test_hmac.rb
-@@ -71,6 +71,33 @@ class OpenSSL::TestHMAC < OpenSSL::TestCase
+@@ -71,6 +71,51 @@ class OpenSSL::TestHMAC < OpenSSL::TestCase
      assert_equal "b0344c61d8db38535ca8afceaf0bf12b881dc200c9833da726e9376c2e32cff7", hexdigest
      b64digest = OpenSSL::HMAC.base64digest("SHA256", key, "Hi There")
      assert_equal "sDRMYdjbOFNcqK/OrwvxK4gdwgDJgz2nJuk3bC4yz/c=", b64digest
@@ -225,6 +276,24 @@ index a34783d..52275fc 100644
 +      data.define_singleton_method(:to_str) { k.replace("x" * 100); "Hi There" }
 +      assert_equal OpenSSL::HMAC.public_send(m, "SHA256", key, "Hi There"),
 +                   OpenSSL::HMAC.public_send(m, "SHA256", k, data)
++    end
++  end
++
++  def test_singleton_methods_accept_what_new_accepts
++    # A FIPS provider configured with hmac-key-check rejects keys shorter
++    # than 112 bits. Up to OpenSSL 3.5.8, 3.6.4 and 4.0.2 it checked them in
++    # EVP_MAC, which HMAC() uses, and not in EVP_DigestSign*(), which
++    # HMAC.new uses. The class methods must accept what HMAC.new accepts.
++    ["", "k", "k" * 13, "k" * 14, "k" * 32].each do |key|
++      begin
++        expected = OpenSSL::HMAC.new(key, "SHA256").update("data").digest
++      rescue OpenSSL::HMACError
++        assert_raise(OpenSSL::HMACError) { OpenSSL::HMAC.digest("SHA256", key, "data") }
++        assert_raise(OpenSSL::HMACError) { OpenSSL::HMAC.hexdigest("SHA256", key, "data") }
++        next
++      end
++      assert_equal expected, OpenSSL::HMAC.digest("SHA256", key, "data")
++      assert_equal expected.unpack1("H*"), OpenSSL::HMAC.hexdigest("SHA256", key, "data")
 +    end
    end
  

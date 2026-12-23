@@ -1,0 +1,12 @@
+== fuzz patched
+error case 5: TypeError
+error case 6: OpenSSL::HMACError
+ok 11400 cases
+== fuzz patched-ossl4
+error case 5: TypeError
+error case 6: OpenSSL::HMACError
+ok 11400 cases
+== fuzz patched-libressl
+error case 5: TypeError
+error case 6: OpenSSL::Digest::DigestError
+ok 10200 cases
