@@ -1,0 +1,7 @@
+OrmHydrate       ruby threads (GVL)               rps@[1, 2, 4, 6, 8, 10]:   1322.5   1473.9   1390.2   1496.2   1486.7   1525.5
+OrmHydrate       ruby ractors                     rps@[1, 2, 4, 6, 8, 10]:   1364.3   2620.6   4929.3   7033.5   6813.0   7787.4
+OrmHydrate       ruby processes                   rps@[1, 2, 4, 6, 8, 10]:   1197.2   2472.3   4311.9   5470.9   6680.4   7666.8
+OrmHydrate       python threads (GIL)             rps@[1, 2, 4, 6, 8, 10]:    848.5    832.1    845.1    835.6    825.9    837.8
+OrmHydrate       python threads (free-threaded)   rps@[1, 2, 4, 6, 8, 10]:    800.0   1251.2   1676.9   1822.8   1505.8   1496.9
+OrmHydrate       python subinterpreters           rps@[1, 2, 4, 6, 8, 10]:    632.3   1196.3   2320.3   3344.1   3654.8   3499.4
+OrmHydrate       python processes                 rps@[1, 2, 4, 6, 8, 10]:    799.5   1544.0   3023.5   4297.2   4690.8   5016.9

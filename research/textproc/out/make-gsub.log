@@ -1,0 +1,195 @@
+	BASERUBY = /opt/homebrew/opt/ruby/bin/ruby --disable=gems
+	CC = clang -std=gnu23
+	LD = ld
+	LDSHARED = clang -std=gnu23 -dynamiclib
+	CFLAGS = -fstack-protector-strong -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=2 -fdeclspec  -O3 -fno-fast-math -ggdb3 -Wall -Wextra -Wextra-tokens -Wdeprecated-declarations -Wdivision-by-zero -Wdiv-by-zero -Wimplicit-function-declaration -Wimplicit-int -Wpointer-arith -Wwrite-strings -Wold-style-definition -Wmissing-noreturn -Wno-cast-function-type -Wno-long-long -Wno-missing-field-initializers -Wno-overlength-strings -Wno-tautological-compare -Wno-unused-parameter -Wno-unused-value -Wunused-variable -Wno-constant-logical-operand -Wno-parentheses-equality -Wno-self-assign -Wmisleading-indentation -Wshorten-64-to-32 -Wundef  -pipe -arch arm64
+	XCFLAGS = -fno-strict-overflow -fvisibility=hidden -fexcess-precision=standard -DRUBY_EXPORT -fPIE -DPRISM_XALLOCATOR -I. -I.ext/include/arm64-darwin25 -I.ext/include -I./include -I. -I./prism -I./enc/unicode/18.0.0 -I/opt/homebrew/Cellar/openssl@3/3.6.5/include -I/opt/homebrew/Cellar/libyaml/0.2.5/include -I/opt/homebrew/Cellar/libffi/3.8.3/include -I/opt/homebrew/Cellar/readline/8.3.6/include -I/opt/homebrew/Cellar/gmp/6.3.0/include  -Dmodular_gc_dir=
+	CPPFLAGS = -D_XOPEN_SOURCE -D_DARWIN_C_SOURCE -D_DARWIN_UNLIMITED_SELECT -D_REENTRANT   
+	DLDFLAGS = -L/opt/homebrew/Cellar/openssl@3/3.6.5/lib -L/opt/homebrew/Cellar/libyaml/0.2.5/lib -L/opt/homebrew/Cellar/libffi/3.8.3/lib -L/opt/homebrew/Cellar/readline/8.3.6/lib -L/opt/homebrew/Cellar/gmp/6.3.0/lib -Wl,-undefined,dynamic_lookup -fstack-protector-strong -Wl,-pie -framework CoreFoundation  -arch arm64
+	SOLIBS = -lgmp -ldl -lobjc -lpthread 
+	LANG = C.UTF-8
+	LC_ALL = 
+	LC_CTYPE = 
+	MFLAGS = - --jobserver-fds=3,4 -j
+	RUSTC = rustc
+	YJIT_RUSTC_ARGS = --crate-name=yjit --crate-type=rlib -g -C lto=thin -C opt-level=3 -C overflow-checks=on --edition=2021 '--out-dir=/Users/irinanazarova/Projects/ruby-vs-python-bench/src/ruby-textproc/target/release/' './yjit/src/lib.rs'
+	ZJIT_RUSTC_ARGS = --crate-name=zjit --crate-type=rlib -g -C lto=thin -C opt-level=3 -C overflow-checks=on --edition=2024 '--out-dir=/Users/irinanazarova/Projects/ruby-vs-python-bench/src/ruby-textproc/target/release/' './zjit/src/lib.rs'
+revision.h updated
+/opt/homebrew/opt/ruby/bin/ruby --disable=gems "./tool/mkdepend.rb" --root="." \
+	     --scope=core --output=.deps
+Apple clang version 21.0.0 (clang-2100.1.1.101)
+Target: arm64-apple-darwin25.6.0
+Thread model: posix
+InstalledDir: /Library/Developer/CommandLineTools/usr/bin
+compiling compile.c
+compiling enum.c
+compiling gc.c
+compiling marshal.c
+compiling parse.c
+compiling ractor.c
+compiling re.c
+re.c:5838:9: error: use of undeclared identifier 'rb_enc_cr_str_buf_cat'; did you mean 'rb_enc_str_buf_cat'?
+ 5838 |         CAT_STR(p, ss-p);
+      |         ^
+re.c:5815:27: note: expanded from macro 'CAT_STR'
+ 5815 | #define CAT_STR(ptr, len) rb_enc_cr_str_buf_cat(val, (ptr), (len), str_encidx, str_cr, NULL)
+      |                           ^
+./include/ruby/internal/encoding/string.h:176:7: note: 'rb_enc_str_buf_cat' declared here
+  176 | VALUE rb_enc_str_buf_cat(VALUE str, const char *ptr, rb_len_t len, rb_encoding *enc);
+      |       ^
+re.c:5838:9: error: too many arguments to function call, expected 4, have 6
+ 5838 |         CAT_STR(p, ss-p);
+      |         ^~~~~~~~~~~~~~~~
+re.c:5815:80: note: expanded from macro 'CAT_STR'
+ 5815 | #define CAT_STR(ptr, len) rb_enc_cr_str_buf_cat(val, (ptr), (len), str_encidx, str_cr, NULL)
+      |                           ~~~~~~~~~~~~~~~~~~~~~                                ^~~~~~~~~~~~
+./include/ruby/internal/encoding/string.h:176:7: note: 'rb_enc_str_buf_cat' declared here
+  176 | VALUE rb_enc_str_buf_cat(VALUE str, const char *ptr, rb_len_t len, rb_encoding *enc);
+      |       ^                  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+re.c:5843:13: error: use of undeclared identifier 'rb_enc_cr_str_buf_cat'; did you mean 'rb_enc_str_buf_cat'?
+ 5843 |             CAT_STR(ss, s-ss);
+      |             ^
+re.c:5815:27: note: expanded from macro 'CAT_STR'
+ 5815 | #define CAT_STR(ptr, len) rb_enc_cr_str_buf_cat(val, (ptr), (len), str_encidx, str_cr, NULL)
+      |                           ^
+./include/ruby/internal/encoding/string.h:176:7: note: 'rb_enc_str_buf_cat' declared here
+  176 | VALUE rb_enc_str_buf_cat(VALUE str, const char *ptr, rb_len_t len, rb_encoding *enc);
+      |       ^
+re.c:5843:13: error: too many arguments to function call, expected 4, have 6
+ 5843 |             CAT_STR(ss, s-ss);
+      |             ^~~~~~~~~~~~~~~~~
+re.c:5815:80: note: expanded from macro 'CAT_STR'
+ 5815 | #define CAT_STR(ptr, len) rb_enc_cr_str_buf_cat(val, (ptr), (len), str_encidx, str_cr, NULL)
+      |                           ~~~~~~~~~~~~~~~~~~~~~                                ^~~~~~~~~~~~
+./include/ruby/internal/encoding/string.h:176:7: note: 'rb_enc_str_buf_cat' declared here
+  176 | VALUE rb_enc_str_buf_cat(VALUE str, const char *ptr, rb_len_t len, rb_encoding *enc);
+      |       ^                  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+re.c:5891:13: error: use of undeclared identifier 'rb_enc_cr_str_buf_cat'; did you mean 'rb_enc_str_buf_cat'?
+ 5891 |             CAT_STR(ss, s-ss);
+      |             ^
+re.c:5815:27: note: expanded from macro 'CAT_STR'
+ 5815 | #define CAT_STR(ptr, len) rb_enc_cr_str_buf_cat(val, (ptr), (len), str_encidx, str_cr, NULL)
+      |                           ^
+./include/ruby/internal/encoding/string.h:176:7: note: 'rb_enc_str_buf_cat' declared here
+  176 | VALUE rb_enc_str_buf_cat(VALUE str, const char *ptr, rb_len_t len, rb_encoding *enc);
+      |       ^
+re.c:5891:13: error: too many arguments to function call, expected 4, have 6
+ 5891 |             CAT_STR(ss, s-ss);
+      |             ^~~~~~~~~~~~~~~~~
+re.c:5815:80: note: expanded from macro 'CAT_STR'
+ 5815 | #define CAT_STR(ptr, len) rb_enc_cr_str_buf_cat(val, (ptr), (len), str_encidx, str_cr, NULL)
+      |                           ~~~~~~~~~~~~~~~~~~~~~                                ^~~~~~~~~~~~
+./include/ruby/internal/encoding/string.h:176:7: note: 'rb_enc_str_buf_cat' declared here
+  176 | VALUE rb_enc_str_buf_cat(VALUE str, const char *ptr, rb_len_t len, rb_encoding *enc);
+      |       ^                  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+re.c:5900:13: error: use of undeclared identifier 'rb_enc_cr_str_buf_cat'; did you mean 'rb_enc_str_buf_cat'?
+ 5900 |             CAT_SRC(RSTRING_PTR(src), beg[0]);
+      |             ^
+re.c:5816:27: note: expanded from macro 'CAT_SRC'
+ 5816 | #define CAT_SRC(ptr, len) rb_enc_cr_str_buf_cat(val, (ptr), (len), src_encidx, src_cr, NULL)
+      |                           ^
+./include/ruby/internal/encoding/string.h:176:7: note: 'rb_enc_str_buf_cat' declared here
+  176 | VALUE rb_enc_str_buf_cat(VALUE str, const char *ptr, rb_len_t len, rb_encoding *enc);
+      |       ^
+re.c:5900:13: error: too many arguments to function call, expected 4, have 6
+ 5900 |             CAT_SRC(RSTRING_PTR(src), beg[0]);
+      |             ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+re.c:5816:80: note: expanded from macro 'CAT_SRC'
+ 5816 | #define CAT_SRC(ptr, len) rb_enc_cr_str_buf_cat(val, (ptr), (len), src_encidx, src_cr, NULL)
+      |                           ~~~~~~~~~~~~~~~~~~~~~                                ^~~~~~~~~~~~
+./include/ruby/internal/encoding/string.h:176:7: note: 'rb_enc_str_buf_cat' declared here
+  176 | VALUE rb_enc_str_buf_cat(VALUE str, const char *ptr, rb_len_t len, rb_encoding *enc);
+      |       ^                  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+re.c:5904:13: error: use of undeclared identifier 'rb_enc_cr_str_buf_cat'; did you mean 'rb_enc_str_buf_cat'?
+ 5904 |             CAT_SRC(RSTRING_PTR(src)+end[0], RSTRING_LEN(src)-end[0]);
+      |             ^
+re.c:5816:27: note: expanded from macro 'CAT_SRC'
+ 5816 | #define CAT_SRC(ptr, len) rb_enc_cr_str_buf_cat(val, (ptr), (len), src_encidx, src_cr, NULL)
+      |                           ^
+./include/ruby/internal/encoding/string.h:176:7: note: 'rb_enc_str_buf_cat' declared here
+  176 | VALUE rb_enc_str_buf_cat(VALUE str, const char *ptr, rb_len_t len, rb_encoding *enc);
+      |       ^
+re.c:5904:13: error: too many arguments to function call, expected 4, have 6
+ 5904 |             CAT_SRC(RSTRING_PTR(src)+end[0], RSTRING_LEN(src)-end[0]);
+      |             ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+re.c:5816:80: note: expanded from macro 'CAT_SRC'
+ 5816 | #define CAT_SRC(ptr, len) rb_enc_cr_str_buf_cat(val, (ptr), (len), src_encidx, src_cr, NULL)
+      |                           ~~~~~~~~~~~~~~~~~~~~~                                ^~~~~~~~~~~~
+./include/ruby/internal/encoding/string.h:176:7: note: 'rb_enc_str_buf_cat' declared here
+  176 | VALUE rb_enc_str_buf_cat(VALUE str, const char *ptr, rb_len_t len, rb_encoding *enc);
+      |       ^                  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+re.c:5914:13: error: use of undeclared identifier 'rb_enc_cr_str_buf_cat'; did you mean 'rb_enc_str_buf_cat'?
+ 5914 |             CAT_STR(s-clen, clen);
+      |             ^
+re.c:5815:27: note: expanded from macro 'CAT_STR'
+ 5815 | #define CAT_STR(ptr, len) rb_enc_cr_str_buf_cat(val, (ptr), (len), str_encidx, str_cr, NULL)
+      |                           ^
+./include/ruby/internal/encoding/string.h:176:7: note: 'rb_enc_str_buf_cat' declared here
+  176 | VALUE rb_enc_str_buf_cat(VALUE str, const char *ptr, rb_len_t len, rb_encoding *enc);
+      |       ^
+re.c:5914:13: error: too many arguments to function call, expected 4, have 6
+ 5914 |             CAT_STR(s-clen, clen);
+      |             ^~~~~~~~~~~~~~~~~~~~~
+re.c:5815:80: note: expanded from macro 'CAT_STR'
+ 5815 | #define CAT_STR(ptr, len) rb_enc_cr_str_buf_cat(val, (ptr), (len), str_encidx, str_cr, NULL)
+      |                           ~~~~~~~~~~~~~~~~~~~~~                                ^~~~~~~~~~~~
+./include/ruby/internal/encoding/string.h:176:7: note: 'rb_enc_str_buf_cat' declared here
+  176 | VALUE rb_enc_str_buf_cat(VALUE str, const char *ptr, rb_len_t len, rb_encoding *enc);
+      |       ^                  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+re.c:5918:13: error: use of undeclared identifier 'rb_enc_cr_str_buf_cat'; did you mean 'rb_enc_str_buf_cat'?
+ 5918 |             CAT_STR(ss, s-ss);
+      |             ^
+re.c:5815:27: note: expanded from macro 'CAT_STR'
+ 5815 | #define CAT_STR(ptr, len) rb_enc_cr_str_buf_cat(val, (ptr), (len), str_encidx, str_cr, NULL)
+      |                           ^
+./include/ruby/internal/encoding/string.h:176:7: note: 'rb_enc_str_buf_cat' declared here
+  176 | VALUE rb_enc_str_buf_cat(VALUE str, const char *ptr, rb_len_t len, rb_encoding *enc);
+      |       ^
+re.c:5918:13: error: too many arguments to function call, expected 4, have 6
+ 5918 |             CAT_STR(ss, s-ss);
+      |             ^~~~~~~~~~~~~~~~~
+re.c:5815:80: note: expanded from macro 'CAT_STR'
+ 5815 | #define CAT_STR(ptr, len) rb_enc_cr_str_buf_cat(val, (ptr), (len), str_encidx, str_cr, NULL)
+      |                           ~~~~~~~~~~~~~~~~~~~~~                                ^~~~~~~~~~~~
+./include/ruby/internal/encoding/string.h:176:7: note: 'rb_enc_str_buf_cat' declared here
+  176 | VALUE rb_enc_str_buf_cat(VALUE str, const char *ptr, rb_len_t len, rb_encoding *enc);
+      |       ^                  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+re.c:5925:13: error: use of undeclared identifier 'rb_enc_cr_str_buf_cat'; did you mean 'rb_enc_str_buf_cat'?
+ 5925 |             CAT_SRC(RSTRING_PTR(src)+beg[no], end[no]-beg[no]);
+      |             ^
+re.c:5816:27: note: expanded from macro 'CAT_SRC'
+ 5816 | #define CAT_SRC(ptr, len) rb_enc_cr_str_buf_cat(val, (ptr), (len), src_encidx, src_cr, NULL)
+      |                           ^
+./include/ruby/internal/encoding/string.h:176:7: note: 'rb_enc_str_buf_cat' declared here
+  176 | VALUE rb_enc_str_buf_cat(VALUE str, const char *ptr, rb_len_t len, rb_encoding *enc);
+      |       ^
+re.c:5925:13: error: too many arguments to function call, expected 4, have 6
+ 5925 |             CAT_SRC(RSTRING_PTR(src)+beg[no], end[no]-beg[no]);
+      |             ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+re.c:5816:80: note: expanded from macro 'CAT_SRC'
+ 5816 | #define CAT_SRC(ptr, len) rb_enc_cr_str_buf_cat(val, (ptr), (len), src_encidx, src_cr, NULL)
+      |                           ~~~~~~~~~~~~~~~~~~~~~                                ^~~~~~~~~~~~
+./include/ruby/internal/encoding/string.h:176:7: note: 'rb_enc_str_buf_cat' declared here
+  176 | VALUE rb_enc_str_buf_cat(VALUE str, const char *ptr, rb_len_t len, rb_encoding *enc);
+      |       ^                  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+re.c:5931:9: error: use of undeclared identifier 'rb_enc_cr_str_buf_cat'; did you mean 'rb_enc_str_buf_cat'?
+ 5931 |         CAT_STR(p, e-p);
+      |         ^
+re.c:5815:27: note: expanded from macro 'CAT_STR'
+ 5815 | #define CAT_STR(ptr, len) rb_enc_cr_str_buf_cat(val, (ptr), (len), str_encidx, str_cr, NULL)
+      |                           ^
+./include/ruby/internal/encoding/string.h:176:7: note: 'rb_enc_str_buf_cat' declared here
+  176 | VALUE rb_enc_str_buf_cat(VALUE str, const char *ptr, rb_len_t len, rb_encoding *enc);
+      |       ^
+re.c:5931:9: error: too many arguments to function call, expected 4, have 6
+ 5931 |         CAT_STR(p, e-p);
+      |         ^~~~~~~~~~~~~~~
+re.c:5815:80: note: expanded from macro 'CAT_STR'
+ 5815 | #define CAT_STR(ptr, len) rb_enc_cr_str_buf_cat(val, (ptr), (len), str_encidx, str_cr, NULL)
+      |                           ~~~~~~~~~~~~~~~~~~~~~                                ^~~~~~~~~~~~
+./include/ruby/internal/encoding/string.h:176:7: note: 'rb_enc_str_buf_cat' declared here
+  176 | VALUE rb_enc_str_buf_cat(VALUE str, const char *ptr, rb_len_t len, rb_encoding *enc);
+      |       ^                  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+18 errors generated.
+make: *** [re.o] Error 1
+make: *** Waiting for unfinished jobs....

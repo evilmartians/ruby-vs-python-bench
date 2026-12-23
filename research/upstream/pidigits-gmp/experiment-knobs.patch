@@ -1,0 +1,80 @@
+diff --git a/bignum.c b/bignum.c
+index 6ffcc61..f077c3f 100644
+--- a/bignum.c
++++ b/bignum.c
+@@ -2340,10 +2340,36 @@ rb_big_mul_toom3(VALUE x, VALUE y)
+ }
+ 
+ #if USE_GMP
++/* EXPERIMENT ONLY: runtime knobs, read once.
++ * RB_GMPDIV_MODE: 0 master rule, 1 xn>20 && xn-yn>20, 2 qn>K, 3 qn>K && yn>K, 4 never GMP
++ * RB_GMPDIV_K: threshold for modes 2 and 3
++ * RB_GMPCONV_FAST: 1 copies limbs with mpz_limbs_write/read instead of mpz_import/export */
++static int exp_inited, exp_mode, exp_k = 20, exp_fast;
++static void
++exp_init(void)
++{
++    const char *e;
++    if (exp_inited) return;
++    if ((e = getenv("RB_GMPDIV_MODE"))) exp_mode = atoi(e);
++    if ((e = getenv("RB_GMPDIV_K"))) exp_k = atoi(e);
++    if ((e = getenv("RB_GMPCONV_FAST"))) exp_fast = atoi(e);
++    exp_inited = 1;
++}
++
+ static inline void
+ bdigits_to_mpz(mpz_t mp, const BDIGIT *digits, size_t len)
+ {
+     const size_t nails = (sizeof(BDIGIT)-SIZEOF_BDIGIT)*CHAR_BIT;
++    exp_init();
++    if (exp_fast && len > 0 && SIZEOF_BDIGIT * 2 == sizeof(mp_limb_t) && GMP_NAIL_BITS == 0) {
++        size_t i, ln = (len + 1) / 2;
++        mp_limb_t *p = mpz_limbs_write(mp, (mp_size_t)ln);
++        for (i = 0; i < len / 2; i++)
++            p[i] = (mp_limb_t)digits[2*i] | ((mp_limb_t)digits[2*i+1] << BITSPERDIG);
++        if (len % 2) p[ln - 1] = digits[len - 1];
++        mpz_limbs_finish(mp, (mp_size_t)ln);
++        return;
++    }
+     mpz_import(mp, len, -1, sizeof(BDIGIT), 0, nails, digits);
+ }
+ 
+@@ -2351,6 +2377,20 @@ static inline void
+ bdigits_from_mpz(mpz_t mp, BDIGIT *digits, size_t *len)
+ {
+     const size_t nails = (sizeof(BDIGIT)-SIZEOF_BDIGIT)*CHAR_BIT;
++    exp_init();
++    if (exp_fast && SIZEOF_BDIGIT * 2 == sizeof(mp_limb_t) && GMP_NAIL_BITS == 0) {
++        size_t ln = mpz_size(mp), n = ln * 2;
++        const mp_limb_t *p = mpz_limbs_read(mp);
++        size_t i;
++        if (n && (p[ln - 1] >> BITSPERDIG) == 0) n--;
++        for (i = 0; i < n / 2; i++) {
++            digits[2*i] = BIGLO(p[i]);
++            digits[2*i+1] = (BDIGIT)(p[i] >> BITSPERDIG);
++        }
++        if (n % 2) digits[n - 1] = BIGLO(p[n / 2]);
++        *len = n;
++        return;
++    }
+     mpz_export(digits, len, -1, sizeof(BDIGIT), 0, nails, mp);
+ }
+ 
+@@ -2932,7 +2972,16 @@ static void
+ bary_divmod_branch(BDIGIT *qds, size_t qn, BDIGIT *rds, size_t rn, const BDIGIT *xds, size_t xn, const BDIGIT *yds, size_t yn)
+ {
+ #if USE_GMP
+-    if (GMP_DIV_DIGITS < xn) {
++    int use;
++    exp_init();
++    switch (exp_mode) {
++      case 1: use = GMP_DIV_DIGITS < xn && GMP_DIV_DIGITS < xn - yn; break;
++      case 2: use = (size_t)exp_k < xn - yn + 1; break;
++      case 3: use = (size_t)exp_k < xn - yn + 1 && (size_t)exp_k < yn; break;
++      case 4: use = 0; break;
++      default: use = GMP_DIV_DIGITS < xn;
++    }
++    if (use) {
+         bary_divmod_gmp(qds, qn, rds, rn, xds, xn, yds, yn);
+         return;
+     }

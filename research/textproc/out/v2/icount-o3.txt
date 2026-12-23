@@ -1,0 +1,6 @@
+fix-O3 TextProcessing: checksum=123286811 per_run_instructions=86656704
+fix-O3 TextProcessing: checksum=123286811 per_run_instructions=86337210
+fix-O3--yjit TextProcessing: checksum=123286811 per_run_instructions=84953930
+fix-O3--yjit TextProcessing: checksum=123286811 per_run_instructions=84980639
+fix-O3--zjit TextProcessing: checksum=123286811 per_run_instructions=85736216
+fix-O3--zjit TextProcessing: checksum=123286811 per_run_instructions=85697106

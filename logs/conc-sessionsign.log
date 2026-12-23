@@ -1,0 +1,7 @@
+SessionSign      ruby threads (GVL)               rps@[1, 2, 4, 6, 8, 10]:    223.8    223.8    229.8    233.5    227.5    229.8
+SessionSign      ruby ractors                     rps@[1, 2, 4, 6, 8, 10]:    228.6    416.8    483.7    594.2    524.0    508.4
+SessionSign      ruby processes                   rps@[1, 2, 4, 6, 8, 10]:    202.6    397.7    809.9   1166.0   1385.5   1226.7
+SessionSign      python threads (GIL)             rps@[1, 2, 4, 6, 8, 10]:    292.2    274.7    277.4    273.0    282.4    272.6
+SessionSign      python threads (free-threaded)   rps@[1, 2, 4, 6, 8, 10]:    298.0    512.5    638.5    980.3    752.6    678.2
+SessionSign      python subinterpreters           rps@[1, 2, 4, 6, 8, 10]:    217.6    411.6    581.2    679.9    641.9    607.5
+SessionSign      python processes                 rps@[1, 2, 4, 6, 8, 10]:    263.0    549.3   1031.0   1469.6   1599.0   1941.5

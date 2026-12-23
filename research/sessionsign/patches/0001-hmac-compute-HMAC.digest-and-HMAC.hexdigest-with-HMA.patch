@@ -1,0 +1,234 @@
+From 2c22ed8b693ed1fa70e073020c5ea52e94b84153 Mon Sep 17 00:00:00 2001
+From: Irina Nazarova <inazarova@evilmartians.com>
+Date: Tue, 22 Dec 2026 13:48:26 -0800
+Subject: [PATCH] hmac: compute HMAC.digest and HMAC.hexdigest with HMAC()
+
+OpenSSL::HMAC.digest and .hexdigest created an OpenSSL::HMAC instance
+for every call: an EVP_PKEY built from the key, an EVP_MD_CTX, and
+EVP_DigestSignInit(). On OpenSSL 3 that path goes through the legacy
+EVP_PKEY-to-provider bridge, and EVP_DigestSignFinal() duplicates the
+EVP_PKEY_CTX once more, so most of the time goes to setup rather than
+hashing.
+
+Implement both in C with the one-shot HMAC() function instead. It is
+available in every library we support: OpenSSL 1.1.1, OpenSSL 3.x
+(where it is EVP_Q_mac()), LibreSSL and AWS-LC. OpenSSL 3.0 deprecated
+every other function in <openssl/hmac.h> but not HMAC(), and it carries
+no deprecation marker in the 3.6 or 4.1 headers. It needs no EVP_PKEY,
+and the only Ruby object allocated is the result.
+
+This partly reverts commit 0317e2f ("hmac: migrate from the low-level
+HMAC API to the EVP API"), which moved these methods to Ruby when the
+HMAC_CTX API was deprecated. Unlike the code removed there, the result
+is written to a buffer on the stack, not to HMAC()'s static buffer, and
+a failure raises OpenSSL::HMACError.
+
+The output and the exceptions raised for a bad digest name or a
+non-String key or data are unchanged. The key bytes are the ones read
+before data is converted, as with HMAC.new(key, digest) << data, even
+if data#to_str modifies the key string. HMAC.base64digest is built on
+HMAC.digest and gets the same speedup.
+
+A subclass or a prepended module that overrides #initialize or #update
+no longer affects the two class methods, as before 0317e2f.
+---
+ ext/openssl/ossl_hmac.c   | 87 +++++++++++++++++++++++++++++++++++++++
+ lib/openssl/hmac.rb       | 38 -----------------
+ test/openssl/test_hmac.rb | 27 ++++++++++++
+ 3 files changed, 114 insertions(+), 38 deletions(-)
+
+diff --git a/ext/openssl/ossl_hmac.c b/ext/openssl/ossl_hmac.c
+index daead02..d4cdd3d 100644
+--- a/ext/openssl/ossl_hmac.c
++++ b/ext/openssl/ossl_hmac.c
+@@ -251,6 +251,91 @@ ossl_hmac_reset(VALUE self)
+     return self;
+ }
+ 
++/*
++ * Computes the HMAC of _data_ in one call with HMAC(), which every supported
++ * library provides (on OpenSSL 3.0 and later it is EVP_Q_mac()). Unlike
++ * HMAC.new, this builds no EVP_PKEY and no EVP_MD_CTX, and allocates no
++ * Ruby object besides the result.
++ */
++static unsigned int
++ossl_hmac_oneshot(VALUE digest, VALUE key, VALUE data, unsigned char *buf)
++{
++    const EVP_MD *md;
++    VALUE md_holder;
++    unsigned int buf_len = 0;
++
++    StringValue(key);
++    md = ossl_evp_md_fetch(digest, &md_holder);
++    if (!RB_TYPE_P(data, T_STRING)) {
++        /*
++         * data#to_str runs Ruby code that may modify key. HMAC.new reads the
++         * key before #update converts data, so keep the bytes it would see.
++         */
++        key = rb_str_new_frozen(key);
++        StringValue(data);
++    }
++    if (!HMAC(md, RSTRING_PTR(key), RSTRING_LENINT(key),
++              (const unsigned char *)RSTRING_PTR(data), RSTRING_LEN(data),
++              buf, &buf_len))
++        ossl_raise(eHMACError, "HMAC");
++    RB_GC_GUARD(key);
++    RB_GC_GUARD(data);
++    RB_GC_GUARD(md_holder);
++
++    return buf_len;
++}
++
++/*
++ *  call-seq:
++ *     HMAC.digest(digest, key, data) -> aString
++ *
++ * Returns the authentication code as a binary string. The _digest_ parameter
++ * specifies the digest algorithm to use. This may be a String representing
++ * the algorithm name or an instance of OpenSSL::Digest.
++ *
++ * === Example
++ *  key = 'key'
++ *  data = 'The quick brown fox jumps over the lazy dog'
++ *
++ *  hmac = OpenSSL::HMAC.digest('SHA1', key, data)
++ *  #=> "\xDE|\x9B\x85\xB8\xB7\x8A\xA6\xBC\x8Az6\xF7\n\x90p\x1C\x9D\xB4\xD9"
++ */
++static VALUE
++ossl_hmac_s_digest(VALUE klass, VALUE digest, VALUE key, VALUE data)
++{
++    unsigned char buf[EVP_MAX_MD_SIZE];
++    unsigned int buf_len = ossl_hmac_oneshot(digest, key, data, buf);
++
++    return rb_str_new((const char *)buf, buf_len);
++}
++
++/*
++ *  call-seq:
++ *     HMAC.hexdigest(digest, key, data) -> aString
++ *
++ * Returns the authentication code as a hex-encoded string. The _digest_
++ * parameter specifies the digest algorithm to use. This may be a String
++ * representing the algorithm name or an instance of OpenSSL::Digest.
++ *
++ * === Example
++ *  key = 'key'
++ *  data = 'The quick brown fox jumps over the lazy dog'
++ *
++ *  hmac = OpenSSL::HMAC.hexdigest('SHA1', key, data)
++ *  #=> "de7c9b85b8b78aa6bc8a7a36f70a90701c9db4d9"
++ */
++static VALUE
++ossl_hmac_s_hexdigest(VALUE klass, VALUE digest, VALUE key, VALUE data)
++{
++    unsigned char buf[EVP_MAX_MD_SIZE];
++    unsigned int buf_len = ossl_hmac_oneshot(digest, key, data, buf);
++    VALUE ret = rb_str_new(NULL, buf_len * 2);
++
++    ossl_bin2hex(buf, RSTRING_PTR(ret), buf_len);
++
++    return ret;
++}
++
+ /*
+  * INIT
+  */
+@@ -289,6 +374,8 @@ Init_ossl_hmac(void)
+     cHMAC = rb_define_class_under(mOSSL, "HMAC", rb_cObject);
+ 
+     rb_define_alloc_func(cHMAC, ossl_hmac_alloc);
++    rb_define_singleton_method(cHMAC, "digest", ossl_hmac_s_digest, 3);
++    rb_define_singleton_method(cHMAC, "hexdigest", ossl_hmac_s_hexdigest, 3);
+ 
+     rb_define_method(cHMAC, "initialize", ossl_hmac_initialize, 2);
+     rb_define_method(cHMAC, "initialize_copy", ossl_hmac_copy, 1);
+diff --git a/lib/openssl/hmac.rb b/lib/openssl/hmac.rb
+index c8c844d..b20efc3 100644
+--- a/lib/openssl/hmac.rb
++++ b/lib/openssl/hmac.rb
+@@ -19,44 +19,6 @@ module OpenSSL
+     end
+ 
+     class << self
+-      # :call-seq:
+-      #    HMAC.digest(digest, key, data) -> aString
+-      #
+-      # Returns the authentication code as a binary string. The _digest_ parameter
+-      # specifies the digest algorithm to use. This may be a String representing
+-      # the algorithm name or an instance of OpenSSL::Digest.
+-      #
+-      # === Example
+-      #  key = 'key'
+-      #  data = 'The quick brown fox jumps over the lazy dog'
+-      #
+-      #  hmac = OpenSSL::HMAC.digest('SHA1', key, data)
+-      #  #=> "\xDE|\x9B\x85\xB8\xB7\x8A\xA6\xBC\x8Az6\xF7\n\x90p\x1C\x9D\xB4\xD9"
+-      def digest(digest, key, data)
+-        hmac = new(key, digest)
+-        hmac << data
+-        hmac.digest
+-      end
+-
+-      # :call-seq:
+-      #    HMAC.hexdigest(digest, key, data) -> aString
+-      #
+-      # Returns the authentication code as a hex-encoded string. The _digest_
+-      # parameter specifies the digest algorithm to use. This may be a String
+-      # representing the algorithm name or an instance of OpenSSL::Digest.
+-      #
+-      # === Example
+-      #  key = 'key'
+-      #  data = 'The quick brown fox jumps over the lazy dog'
+-      #
+-      #  hmac = OpenSSL::HMAC.hexdigest('SHA1', key, data)
+-      #  #=> "de7c9b85b8b78aa6bc8a7a36f70a90701c9db4d9"
+-      def hexdigest(digest, key, data)
+-        hmac = new(key, digest)
+-        hmac << data
+-        hmac.hexdigest
+-      end
+-
+       # :call-seq:
+       #    HMAC.base64digest(digest, key, data) -> aString
+       #
+diff --git a/test/openssl/test_hmac.rb b/test/openssl/test_hmac.rb
+index a34783d..52275fc 100644
+--- a/test/openssl/test_hmac.rb
++++ b/test/openssl/test_hmac.rb
+@@ -71,6 +71,33 @@ class OpenSSL::TestHMAC < OpenSSL::TestCase
+     assert_equal "b0344c61d8db38535ca8afceaf0bf12b881dc200c9833da726e9376c2e32cff7", hexdigest
+     b64digest = OpenSSL::HMAC.base64digest("SHA256", key, "Hi There")
+     assert_equal "sDRMYdjbOFNcqK/OrwvxK4gdwgDJgz2nJuk3bC4yz/c=", b64digest
++
++    # The digest may be given as an OpenSSL::Digest instance
++    md = OpenSSL::Digest.new("SHA256")
++    assert_equal digest, OpenSSL::HMAC.digest(md, key, "Hi There")
++    assert_equal hexdigest, OpenSSL::HMAC.hexdigest(md, key, "Hi There")
++
++    # Same result as the incremental interface, including for empty data
++    ["", "Hi There", "a" * 1000].each do |data|
++      hmac = OpenSSL::HMAC.new(key, "SHA256").update(data)
++      assert_equal hmac.digest, OpenSSL::HMAC.digest("SHA256", key, data)
++      assert_equal hmac.hexdigest, OpenSSL::HMAC.hexdigest("SHA256", key, data)
++    end
++
++    assert_raise(OpenSSL::Digest::DigestError) {
++      OpenSSL::HMAC.digest("no-such-digest", key, "Hi There")
++    }
++    assert_raise(TypeError) { OpenSSL::HMAC.digest("SHA256", nil, "Hi There") }
++    assert_raise(TypeError) { OpenSSL::HMAC.hexdigest("SHA256", key, nil) }
++
++    # The key is read before data is converted, as in HMAC.new(key, md) << data
++    %i[digest hexdigest].each do |m|
++      k = key.dup
++      data = Object.new
++      data.define_singleton_method(:to_str) { k.replace("x" * 100); "Hi There" }
++      assert_equal OpenSSL::HMAC.public_send(m, "SHA256", key, "Hi There"),
++                   OpenSSL::HMAC.public_send(m, "SHA256", k, data)
++    end
+   end
+ 
+   def test_zero_length_key
+-- 
+2.50.1 (Apple Git-155)
+

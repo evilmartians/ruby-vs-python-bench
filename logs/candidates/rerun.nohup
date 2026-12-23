@@ -1,0 +1,10 @@
+[12:36:03] build CPython 096bd53 with --with-tail-call-interp, same flags as opt/python-main
+[12:40:50] tail-call build OK: Python 3.16.0a3+dev (heads/main:096bd53, Dec 22 2026, 12:39:33) [Clang 21.0.0 (clang-2100.1.1.101)]
+Now drawing from 'AC Power'
+ lowpowermode         0
+12:41  up 28 days, 10:55, 26 users, load averages: 15.10 19.06 11.21
+[12:41:50] web round 1
+Now drawing from 'AC Power'
+ lowpowermode         0
+13:02  up 28 days, 11:15, 25 users, load averages: 26.49 19.53 12.87
+[13:02:37] web round 2

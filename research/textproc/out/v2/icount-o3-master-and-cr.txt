@@ -1,0 +1,6 @@
+master-O3-interp per_run_instructions=110456262
+master-O3-interp per_run_instructions=110708841
+master-O3--yjit per_run_instructions=108920856
+master-O3--yjit per_run_instructions=109402712
+nocr-O3-intree-yjit (do_regsub without code range forwarding) 85302674 85433730
+fixed-O3-intree-yjit 84022941 83902445

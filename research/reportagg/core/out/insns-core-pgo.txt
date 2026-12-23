@@ -1,0 +1,5 @@
+ruby-master-proposed-core-pgo--zjit ReportAggregate insns/iter=7608651 (N1=20:873731558 N2=220:2395461930)
+ruby-master-proposed-core-pgo--zjit Router insns/iter=40846884 (N1=5:840060379 N2=45:2473935743)
+ruby-master-proposed-core-pgo--yjit ReportAggregate insns/iter=8064001 (N1=20:848513203 N2=220:2461313476)
+ruby-master-proposed-core-pgo--yjit Router insns/iter=39037332 (N1=5:799544872 N2=45:2361038154)
+ruby-master-proposed-core-pgointerp ReportAggregate insns/iter=11045874 (N1=20:734585351 N2=220:2943760297)

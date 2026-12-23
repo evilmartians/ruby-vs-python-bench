@@ -1,0 +1,26 @@
+/Users/irinanazarova/Projects/ruby-vs-python-bench/src/ruby-zjit-receiver-type-build-rel/.ext/common/openssl.rb:13:in 'Kernel#require': cannot load such file -- openssl.so (LoadError)
+Did you mean?  openssl
+               openssl/ssl
+	from /Users/irinanazarova/Projects/ruby-vs-python-bench/src/ruby-zjit-receiver-type-build-rel/.ext/common/openssl.rb:13:in '<top (required)>'
+	from /Users/irinanazarova/Projects/ruby-vs-python-bench/web/ruby/workloads.rb:10:in 'Kernel#require'
+	from /Users/irinanazarova/Projects/ruby-vs-python-bench/web/ruby/workloads.rb:10:in '<top (required)>'
+	from harness.rb:4:in 'Kernel#require_relative'
+	from harness.rb:4:in '<main>'
+       64.84 real         0.16 user         0.22 sys
+            22544384  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+                2308  page reclaims
+                 215  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                   0  voluntary context switches
+                1607  involuntary context switches
+          1061289598  instructions retired
+           688045090  cycles elapsed
+            14385680  peak memory footprint

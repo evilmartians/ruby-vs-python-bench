@@ -1,0 +1,123 @@
+/opt/homebrew/opt/ruby/bin/ruby --disable=gems "../src/tool/mkdepend.rb" --root="../src" \
+	     --scope=core --output=.deps
+generating arm64-darwin25-fake.rb
+arm64-darwin25-fake.rb updated
+	BASERUBY = /opt/homebrew/opt/ruby/bin/ruby --disable=gems
+	CC = clang -std=gnu23
+	LD = ld
+	LDSHARED = clang -std=gnu23 -dynamiclib
+	CFLAGS = -fstack-protector-strong -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=2 -fdeclspec  -O3 -fno-fast-math -fprofile-instr-generate -ggdb3 -Wall -Wextra -Wextra-tokens -Wdeprecated-declarations -Wdivision-by-zero -Wdiv-by-zero -Wimplicit-function-declaration -Wimplicit-int -Wpointer-arith -Wwrite-strings -Wold-style-definition -Wmissing-noreturn -Wno-cast-function-type -Wno-long-long -Wno-missing-field-initializers -Wno-overlength-strings -Wno-tautological-compare -Wno-unused-parameter -Wno-unused-value -Wunused-variable -Wno-constant-logical-operand -Wno-parentheses-equality -Wno-self-assign -Wmisleading-indentation -Wshorten-64-to-32 -Wundef  -pipe -arch arm64
+	XCFLAGS = -fno-strict-overflow -fvisibility=hidden -fexcess-precision=standard -DRUBY_EXPORT -fPIE -DPRISM_XALLOCATOR -I. -I.ext/include/arm64-darwin25 -I.ext/include -I../src/include -I../src -I../src/prism -I../src/enc/unicode/18.0.0 -I/opt/homebrew/Cellar/openssl@3/3.6.5/include -I/opt/homebrew/Cellar/libyaml/0.2.5/include -I/opt/homebrew/Cellar/libffi/3.8.3/include -I/opt/homebrew/Cellar/readline/8.3.6/include -I/opt/homebrew/Cellar/gmp/6.3.0/include  -Dmodular_gc_dir=
+	CPPFLAGS = -D_XOPEN_SOURCE -D_DARWIN_C_SOURCE -D_DARWIN_UNLIMITED_SELECT -D_REENTRANT   
+	DLDFLAGS = -fprofile-instr-generate -L/opt/homebrew/Cellar/openssl@3/3.6.5/lib -L/opt/homebrew/Cellar/libyaml/0.2.5/lib -L/opt/homebrew/Cellar/libffi/3.8.3/lib -L/opt/homebrew/Cellar/readline/8.3.6/lib -L/opt/homebrew/Cellar/gmp/6.3.0/lib -Wl,-undefined,dynamic_lookup -fstack-protector-strong -Wl,-pie -framework CoreFoundation  -arch arm64
+	SOLIBS = -lgmp -ldl -lobjc -lpthread 
+	LANG = C.UTF-8
+	LC_ALL = 
+	LC_CTYPE = 
+	MFLAGS = 
+	RUSTC = rustc
+	YJIT_RUSTC_ARGS = --crate-name=yjit --crate-type=rlib -g -C lto=thin -C opt-level=3 -C overflow-checks=on --edition=2021 '--out-dir=/Users/irinanazarova/Projects/ruby-vs-python-bench/research/reportagg/core/build-pgo-gen/target/release/' '../src/yjit/src/lib.rs'
+	ZJIT_RUSTC_ARGS = --crate-name=zjit --crate-type=rlib -g -C lto=thin -C opt-level=3 -C overflow-checks=on --edition=2024 '--out-dir=/Users/irinanazarova/Projects/ruby-vs-python-bench/research/reportagg/core/build-pgo-gen/target/release/' '../src/zjit/src/lib.rs'
+Apple clang version 21.0.0 (clang-2100.1.1.101)
+Target: arm64-apple-darwin25.6.0
+Thread model: posix
+InstalledDir: /Library/Developer/CommandLineTools/usr/bin
+generating enc.mk
+making enc
+make[1]: Nothing to be done for `enc'.
+making srcs under enc
+make[1]: Nothing to be done for `srcs'.
+generating transdb.h
+transdb.h unchanged
+making trans
+make[1]: Nothing to be done for `trans'.
+making encs
+make[1]: Nothing to be done for `encs'.
+rm -rf .bundle/gems/win32ole-1.9.3/
+Update prism to 7ff20e7095fc78a5aaec89b007885295c77c1f7e
+echo 7ff20e7095fc78a5aaec89b007885295c77c1f7e | /bin/sh ../src/tool/ifchange ../src/.bundle/.timestamp/prism.revision -
+../src/.bundle/.timestamp/prism.revision unchanged
+generating makefiles ext/configure-ext.mk
+ext/configure-ext.mk updated
+generating makefile exts.mk
+exts.mk unchanged
+/opt/homebrew/opt/ruby/bin/ruby --disable=gems "../src/tool/mkdepend.rb" --root="../src" \
+	     --scope=core --output=.deps
+make[2]: `ruby' is up to date.
+make[1]: Nothing to be done for `note'.
+Run options: 
+  --seed=9426
+  "--ruby=./miniruby -I../src/lib -I. -I.ext/common  ../src/tool/runruby.rb --extout=.ext  -- --disable-gems"
+  --excludes-dir=../src/test/.excludes
+  --name=!/memory_leak/
+  -j4
+
+# Running tests:
+
+[ 1/62] 64134=json/json_ext_parser_test
+[ 2/62] 64137=ruby/test_rational
+[ 3/62] 64136=json/test_helper
+[ 4/62] 64138=ruby/test_transcode
+[ 5/62] 64136=ruby/test_lazy_enumerator
+[ 6/62] 64134=ruby/test_regexp
+[ 7/62] 64136=/Users/irinanazarova/Projects/ruby-vs-python-bench/research/reportagg/train-tests/test_array
+[ 8/62] 64137=strscan/test_ractor
+[ 9/62] 64137=ruby/test_math
+[10/62] 64137=date/test_date_strptime
+[11/62] 64137=date/test_date_arith
+[12/62] 64137=ruby/test_bignum
+[13/62] 64137=json/ractor_test
+[14/62] 64137=date/test_date_marshal
+[15/62] 64137=ruby/test_pattern_matching
+[16/62] 64137=ruby/test_m17n
+[17/62] 64137=ruby/test_hash
+[18/62] 64136=ruby/test_time_tz
+[19/62] 64136=date/test_date
+[20/62] 64136=json/resumable_parser_test
+[21/62] 64136=strscan/test_stringscanner
+[22/62] 64136=ruby/test_proc
+[23/62] 64138=zlib/test_zlib
+[24/62] 64134=json/json_encoding_test
+[25/62] 64134=ruby/test_integer
+[26/62] 64137=json/json_minefield_parser_test
+[27/62] 64137=ruby/test_struct
+[28/62] 64137=ruby/test_marshal
+[29/62] 64137=ruby/test_time
+[30/62] 64137=json/json_float_parser_fallback_test
+[31/62] 64137=openssl/test_digest
+[32/62] 64137=stringio/test_stringio
+[33/62] 64136=ruby/test_pack
+[34/62] 64137=digest/test_digest_extend
+[35/62] 64137=ruby/test_data
+[36/62] 64137=json/json_fixtures_test
+[37/62] 64137=date/test_date_attr
+[38/62] 64137=ruby/test_enum
+[39/62] 64136=date/test_date_new
+[40/62] 64136=ruby/test_method
+[41/62] 64134=openssl/test_hmac
+[42/62] 64134=json/json_generator_test
+[43/62] 64134=json/json_parser_test
+[44/62] 64134=date/test_date_strftime
+[45/62] 64134=date/test_date_compat
+[46/62] 64134=ruby/test_set
+[47/62] 64134=date/test_date_parse
+[48/62] 64134=ruby/test_complex
+[49/62] 64137=ruby/test_float
+[50/62] 64134=ruby/test_string
+[51/62] 64136=json/json_coder_test
+[52/62] 64137=date/test_switch_hitter
+[53/62] 64137=ruby/test_fiber
+[54/62] 64136=date/test_date_conv
+[55/62] 64136=ruby/test_enumerator
+[56/62] 64137=digest/test_ractor
+[57/62] 64137=digest/test_digest
+[58/62] 64136=date/test_date_ractor
+[59/62] 64137=ruby/test_sprintf
+[60/62] 64137=json/json_common_interface_test
+[61/62] 64136=test_pp
+[62/62] 64137=stringio/test_ractor
+Finished tests in 86.392064s, 60.3412 tests/s, 12315.2400 assertions/s.
+5213 tests, 1063939 assertions, 0 failures, 0 errors, 6 skips
+
+ruby -v: ruby 4.1.0dev (2026-12-22T17:55:43Z proposed-core e4f2c76c62) +PRISM [arm64-darwin25]
+test-all exit 0

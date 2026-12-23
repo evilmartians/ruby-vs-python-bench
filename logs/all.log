@@ -1,0 +1,28 @@
+== web start 15:30:29 load: { 6.30 7.20 7.12 }
+== web exit 0 15:39:23 load: { 6.42 7.23 7.15 }
+== awfy start 15:39:23 load: { 6.42 7.23 7.15 }
+== awfy exit 0 15:54:16 load: { 2.93 3.21 4.47 }
+== benchmarksgame start 15:54:16 load: { 2.93 3.21 4.47 }
+== benchmarksgame exit 0 18:06:50 load: { 8.21 10.90 12.73 }
+== conc start 18:06:50 load: { 8.21 10.90 12.73 }
+== conc start 18:30:13 load: { 9.07 7.65 8.26 }
+== conc exit 0 19:19:39 load: { 3.04 5.21 6.31 }
+== kernels start 19:19:39 load: { 3.04 5.21 6.31 }
+== kernels exit 0 19:34:35 load: { 1.91 2.58 3.84 }
+== all done 19:34:35
+== mem start 19:34:54 load: { 1.73 2.49 3.78 }
+== mem start 19:37:47 load: { 1.42 2.20 3.42 }
+== mem exit 0 20:23:18 load: { 14.22 8.06 6.38 }
+== web-ormhydrate start 20:23:18 load: { 14.22 8.06 6.38 }
+== web-ormhydrate exit 0 20:24:04 load: { 7.94 7.30 6.18 }
+== conc-ormhydrate start 20:24:04 load: { 7.94 7.30 6.18 }
+== conc-ormhydrate exit 0 20:24:44 load: { 6.50 7.03 6.14 }
+== next done 20:24:44
+== web-sessionsign start 20:25:11 load: { 4.92 6.62 6.02 }
+== web-sessionsign exit 0 20:26:21
+== conc-sessionsign start 20:26:21 load: { 3.17 5.73 5.72 }
+== conc-sessionsign exit 0 20:27:24
+== mem-ractor-heap start 20:27:36
+== fresh-master start 20:27:40
+== mem-ractor-heap exit 0 20:42:25
+== fresh-master exit 0 20:42:39

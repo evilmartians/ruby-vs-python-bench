@@ -1,0 +1,377 @@
+diff --git a/internal/re.h b/internal/re.h
+index ea34606..d73dcd8 100644
+--- a/internal/re.h
++++ b/internal/re.h
+@@ -66,8 +66,11 @@ VALUE rb_reg_s_alloc(VALUE klass);
+ VALUE rb_reg_compile(VALUE str, int options, const char *sourcefile, int sourceline);
+ VALUE rb_reg_check_preprocess(VALUE);
+ rb_len_t rb_reg_search0(VALUE, VALUE, rb_len_t, int, int, VALUE *);
++rb_len_t rb_reg_search_quiet(VALUE re, VALUE str, rb_len_t pos, VALUE *match);
+ VALUE rb_reg_match_p(VALUE re, VALUE str, rb_len_t pos);
+ VALUE rb_reg_regsub_match(VALUE str, VALUE src, VALUE match);
++void rb_reg_regsub_match_append(VALUE dest, VALUE str, VALUE src, VALUE match);
++void rb_match_set_backref_str(VALUE match, VALUE str);
+ VALUE rb_reg_init_copy(VALUE copy, VALUE re);
+ VALUE rb_match_init_copy(VALUE copy, VALUE orig);
+ /* MatchData transfer for the Ractor courier (ractor.c). */
+diff --git a/internal/string.h b/internal/string.h
+index 9778d79..9398cd6 100644
+--- a/internal/string.h
++++ b/internal/string.h
+@@ -140,6 +140,7 @@ VALUE rb_obj_as_string_result(VALUE str, VALUE obj);
+ VALUE rb_str_alloc_enc_capa(VALUE klass, VALUE encoding, VALUE capacity);
+ VALUE rb_str_opt_plus(VALUE x, VALUE y);
+ VALUE rb_str_new_owned(char *ptr, rb_len_t len, rb_len_t capa, int encindex);
++VALUE rb_str_buf_cat_enc_cr(VALUE str, const char *ptr, rb_len_t len, int ptr_encindex, int ptr_cr);
+ VALUE rb_str_concat_literals(size_t num, const VALUE *strary);
+ VALUE rb_str_format_ary(int argc, const VALUE *argv, VALUE fmt, VALUE ary);
+ VALUE rb_str_eql(VALUE str1, VALUE str2);
+diff --git a/re.c b/re.c
+index 070c8f7..bcbf271 100644
+--- a/re.c
++++ b/re.c
+@@ -2748,13 +2748,14 @@ reg_onig_search(regex_t *reg, VALUE str, struct re_registers *regs, void *args_p
+         ONIG_OPTION_NONE);
+ }
+ 
+-/* returns byte offset */
++/* returns byte offset.  With +touch_backref+ false, $~ is read (to reuse its
++ * MatchData) but never set: the caller sets it when it is done. */
+ static rb_len_t
+-rb_reg_search_set_match(VALUE re, VALUE str, rb_len_t pos, int reverse, int set_backref_str, VALUE *set_match)
++reg_search_set_match(VALUE re, VALUE str, rb_len_t pos, int reverse, int set_backref_str, VALUE *set_match, bool touch_backref)
+ {
+     rb_len_t len = RSTRING_LEN(str);
+     if (pos > len || pos < 0) {
+-        rb_backref_set(Qnil);
++        if (touch_backref) rb_backref_set(Qnil);
+         return -1;
+     }
+ 
+@@ -2782,7 +2783,7 @@ rb_reg_search_set_match(VALUE re, VALUE str, rb_len_t pos, int reverse, int set_
+ 
+     if (result == ONIG_MISMATCH) {
+         ALLOCV_END(regs_buf);
+-        rb_backref_set(Qnil);
++        if (touch_backref) rb_backref_set(Qnil);
+         return ONIG_MISMATCH;
+     }
+ 
+@@ -2805,12 +2806,27 @@ rb_reg_search_set_match(VALUE re, VALUE str, rb_len_t pos, int reverse, int set_
+     }
+ 
+     RB_OBJ_WRITE(match, &RMATCH(match)->regexp, re);
+-    rb_backref_set(match);
++    if (touch_backref) rb_backref_set(match);
+     if (set_match) *set_match = match;
+ 
+     return result;
+ }
+ 
++static rb_len_t
++rb_reg_search_set_match(VALUE re, VALUE str, rb_len_t pos, int reverse, int set_backref_str, VALUE *set_match)
++{
++    return reg_search_set_match(re, str, pos, reverse, set_backref_str, set_match, true);
++}
++
++/* Forward search that leaves $~ alone, for callers that run no Ruby code
++ * between searches and set $~ themselves at the end (String#gsub with a
++ * String replacement).  *match is reused when it is not nil. */
++rb_len_t
++rb_reg_search_quiet(VALUE re, VALUE str, rb_len_t pos, VALUE *match)
++{
++    return reg_search_set_match(re, str, pos, 0, 0, match, false);
++}
++
+ rb_len_t
+ rb_reg_search0(VALUE re, VALUE str, rb_len_t pos, int reverse, int set_backref_str, VALUE *match)
+ {
+@@ -5777,17 +5793,27 @@ rb_reg_init_copy(VALUE copy, VALUE re)
+     return reg_copy(copy, re);
+ }
+ 
++/* Expand the replacement template +str+ for one match of +src+.  With +val+
++ * 0, returns a new String, or +str+ itself when it has no backslash.  With a
++ * String +val+ (the gsub result buffer), appends the expansion to it. */
+ static VALUE
+-do_regsub(VALUE str, VALUE src, VALUE regexp, int num_regs, const OnigPosition *beg, const OnigPosition *end)
++do_regsub(VALUE val, VALUE str, VALUE src, VALUE regexp, int num_regs, const OnigPosition *beg, const OnigPosition *end)
+ {
+-    VALUE val = 0;
+     char *p, *s, *e;
+     int no, clen;
+     rb_encoding *str_enc = rb_enc_get(str);
+     rb_encoding *src_enc = rb_enc_get(src);
++    int str_encidx = rb_enc_to_index(str_enc);
++    int src_encidx = rb_enc_to_index(src_enc);
++    /* A piece of a 7-bit string is 7-bit: pass that on so the pieces are not
++     * scanned again. Anything else stays unknown and is scanned as before. */
++    int str_cr = rb_enc_str_coderange(str) == ENC_CODERANGE_7BIT ? ENC_CODERANGE_7BIT : ENC_CODERANGE_UNKNOWN;
++    int src_cr = ENC_CODERANGE(src) == ENC_CODERANGE_7BIT ? ENC_CODERANGE_7BIT : ENC_CODERANGE_UNKNOWN;
+     int acompat = rb_enc_asciicompat(str_enc);
+     rb_len_t n;
+ #define ASCGET(s,e,cl) (acompat ? (*(cl)=1,ISASCII((s)[0])?(s)[0]:-1) : rb_enc_ascget((s), (e), (cl), str_enc))
++#define CAT_STR(ptr, len) rb_str_buf_cat_enc_cr(val, (ptr), (len), str_encidx, str_cr)
++#define CAT_SRC(ptr, len) rb_str_buf_cat_enc_cr(val, (ptr), (len), src_encidx, src_cr)
+ 
+     RSTRING_GETMEM(str, s, n);
+     p = s;
+@@ -5809,12 +5835,12 @@ do_regsub(VALUE str, VALUE src, VALUE regexp, int num_regs, const OnigPosition *
+         if (!val) {
+             val = rb_str_buf_new(ss-p);
+         }
+-        rb_enc_str_buf_cat(val, p, ss-p, str_enc);
++        CAT_STR(p, ss-p);
+ 
+         c = ASCGET(s, e, &clen);
+         if (c == -1) {
+             s += mbclen(s, e, str_enc);
+-            rb_enc_str_buf_cat(val, ss, s-ss, str_enc);
++            CAT_STR(ss, s-ss);
+             p = s;
+             continue;
+         }
+@@ -5862,7 +5888,7 @@ do_regsub(VALUE str, VALUE src, VALUE regexp, int num_regs, const OnigPosition *
+                 }
+             }
+ 
+-            rb_enc_str_buf_cat(val, ss, s-ss, str_enc);
++            CAT_STR(ss, s-ss);
+             continue;
+ 
+           case '0':
+@@ -5871,11 +5897,11 @@ do_regsub(VALUE str, VALUE src, VALUE regexp, int num_regs, const OnigPosition *
+             break;
+ 
+           case '`':
+-            rb_enc_str_buf_cat(val, RSTRING_PTR(src), beg[0], src_enc);
++            CAT_SRC(RSTRING_PTR(src), beg[0]);
+             continue;
+ 
+           case '\'':
+-            rb_enc_str_buf_cat(val, RSTRING_PTR(src)+end[0], RSTRING_LEN(src)-end[0], src_enc);
++            CAT_SRC(RSTRING_PTR(src)+end[0], RSTRING_LEN(src)-end[0]);
+             continue;
+ 
+           case '+':
+@@ -5885,43 +5911,64 @@ do_regsub(VALUE str, VALUE src, VALUE regexp, int num_regs, const OnigPosition *
+             break;
+ 
+           case '\\':
+-            rb_enc_str_buf_cat(val, s-clen, clen, str_enc);
++            CAT_STR(s-clen, clen);
+             continue;
+ 
+           default:
+-            rb_enc_str_buf_cat(val, ss, s-ss, str_enc);
++            CAT_STR(ss, s-ss);
+             continue;
+         }
+ 
+         if (no >= 0) {
+             if (no >= num_regs) continue;
+             if (beg[no] == -1) continue;
+-            rb_enc_str_buf_cat(val, RSTRING_PTR(src)+beg[no], end[no]-beg[no], src_enc);
++            CAT_SRC(RSTRING_PTR(src)+beg[no], end[no]-beg[no]);
+         }
+     }
+ 
+     if (!val) return str;
+     if (p < e) {
+-        rb_enc_str_buf_cat(val, p, e-p, str_enc);
++        CAT_STR(p, e-p);
+     }
+ 
+     return val;
+ #undef ASCGET
++#undef CAT_STR
++#undef CAT_SRC
+ }
+ 
+ VALUE
+ rb_reg_regsub(VALUE str, VALUE src, struct re_registers *regs, VALUE regexp)
+ {
+-    return do_regsub(str, src, regexp, regs->num_regs, regs->beg, regs->end);
++    return do_regsub(0, str, src, regexp, regs->num_regs, regs->beg, regs->end);
+ }
+ 
+ VALUE
+ rb_reg_regsub_match(VALUE str, VALUE src, VALUE match)
+ {
+-    return do_regsub(str, src, RMATCH(match)->regexp,
++    return do_regsub(0, str, src, RMATCH(match)->regexp,
+                      RMATCH_NREGS(match), RMATCH_BEG_PTR(match), RMATCH_END_PTR(match));
+ }
+ 
++/* Append the expansion of template +str+ for +match+ of +src+ to +dest+,
++ * without building an intermediate String. */
++void
++rb_reg_regsub_match_append(VALUE dest, VALUE str, VALUE src, VALUE match)
++{
++    do_regsub(dest, str, src, RMATCH(match)->regexp,
++              RMATCH_NREGS(match), RMATCH_BEG_PTR(match), RMATCH_END_PTR(match));
++}
++
++/* Complete +match+, filled by searches that did not set its string, so it can
++ * become $~: give it a frozen copy of +str+, make it visible, and set it. */
++void
++rb_match_set_backref_str(VALUE match, VALUE str)
++{
++    RB_OBJ_WRITE(match, &RMATCH(match)->str, rb_str_new4(str));
++    rb_obj_reveal(match, rb_cMatch);
++    rb_backref_set(match);
++}
++
+ static VALUE
+ ignorecase_getter(ID _x, VALUE *_y)
+ {
+diff --git a/string.c b/string.c
+index 5caf067..216b626 100644
+--- a/string.c
++++ b/string.c
+@@ -4078,6 +4078,14 @@ rb_enc_str_buf_cat(VALUE str, const char *ptr, rb_len_t len, rb_encoding *ptr_en
+         rb_enc_to_index(ptr_enc), ENC_CODERANGE_UNKNOWN, NULL);
+ }
+ 
++/* Like rb_enc_str_buf_cat, with the code range of the appended bytes when the
++ * caller knows it (ENC_CODERANGE_UNKNOWN to have them scanned). */
++VALUE
++rb_str_buf_cat_enc_cr(VALUE str, const char *ptr, rb_len_t len, int ptr_encindex, int ptr_cr)
++{
++    return rb_enc_cr_str_buf_cat(str, ptr, len, ptr_encindex, ptr_cr, NULL);
++}
++
+ VALUE
+ rb_str_buf_cat_ascii(VALUE str, const char *ptr)
+ {
+@@ -7243,9 +7251,14 @@ str_gsub(int argc, VALUE *argv, VALUE str, int bang)
+     rb_len_t beg, beg0, end0;
+     rb_len_t offset, blen, slen, len, last;
+     enum {STR, ITER, FAST_MAP, MAP} mode = STR;
++    /* How a STR-mode replacement for a Regexp pattern is expanded */
++    enum {TMPL_NONE, TMPL_VAL, TMPL_DIRECT} tmpl = TMPL_NONE;
+     char *sp, *cp;
+     int need_backref_str = -1;
++    /* STR mode with a Regexp: search without setting $~, set it once at the end */
++    bool quiet = false;
+     rb_encoding *str_enc;
++    int str_encidx;
+ 
+     switch (argc) {
+       case 1:
+@@ -7273,9 +7286,30 @@ str_gsub(int argc, VALUE *argv, VALUE str, int bang)
+     }
+ 
+     pat = get_pat_quoted(argv[0], 1);
+-    beg = rb_pat_search0(pat, str, 0, need_backref_str, &match);
++    if (mode == STR && !RB_TYPE_P(pat, T_STRING)) {
++        /* No Ruby code runs between the searches, and the template reads the
++         * registers and +str+ directly, so the MatchData needs no string until
++         * it becomes $~ at the end. */
++        need_backref_str = 0;
++        quiet = true;
++        if (memchr(RSTRING_PTR(repl), '\\', RSTRING_LEN(repl))) {
++            rb_encoding *repl_enc = STR_ENC_GET(repl);
++            if (rb_enc_asciicompat(STR_ENC_GET(str)) && rb_enc_asciicompat(repl_enc) &&
++                (ENCODING_GET(repl) == ENCODING_GET(str) ||
++                 rb_enc_str_coderange(repl) == ENC_CODERANGE_7BIT)) {
++                tmpl = TMPL_DIRECT;
++            }
++            else {
++                tmpl = TMPL_VAL;
++            }
++        }
++    }
++#define GSUB_SEARCH(pos) (quiet ? rb_reg_search_quiet(pat, str, (pos), &match) : \
++                          rb_pat_search0(pat, str, (pos), need_backref_str, &match))
++    beg = GSUB_SEARCH(0);
+ 
+     if (beg < 0) {
++        if (quiet) rb_backref_set(Qnil);
+         if (bang) return Qnil;	/* no match, no substitution */
+         return str_duplicate(rb_cString, str);
+     }
+@@ -7288,8 +7322,13 @@ str_gsub(int argc, VALUE *argv, VALUE str, int bang)
+     slen = RSTRING_LEN(str);
+     cp = sp;
+     str_enc = STR_ENC_GET(str);
++    str_encidx = rb_enc_to_index(str_enc);
+     rb_enc_associate(dest, str_enc);
+     ENC_CODERANGE_SET(dest, rb_enc_asciicompat(str_enc) ? ENC_CODERANGE_7BIT : ENC_CODERANGE_VALID);
++    /* Pieces copied from a 7-bit +str+ are 7-bit; read the flag at each copy,
++     * since a block may change +str+. */
++#define STR_PIECE_CR() (ENC_CODERANGE(str) == ENC_CODERANGE_7BIT ? ENC_CODERANGE_7BIT : ENC_CODERANGE_UNKNOWN)
++#define CAT_STR_PIECE(ptr, len) rb_enc_cr_str_buf_cat(dest, (ptr), (len), str_encidx, STR_PIECE_CR(), NULL)
+ 
+     do {
+         if (RB_TYPE_P(pat, T_STRING)) {
+@@ -7335,6 +7374,12 @@ str_gsub(int argc, VALUE *argv, VALUE str, int bang)
+                 rb_raise(rb_eRuntimeError, "block should not cheat");
+             }
+         }
++        else if (tmpl == TMPL_DIRECT) {
++            val = Qundef;
++        }
++        else if (tmpl == TMPL_VAL) {
++            val = rb_reg_regsub_match(repl, str, match);
++        }
+         else if (need_backref_str) {
+             val = rb_reg_regsub_match(repl, str, match);
+             if (need_backref_str < 0) {
+@@ -7347,10 +7392,15 @@ str_gsub(int argc, VALUE *argv, VALUE str, int bang)
+ 
+         len = beg0 - offset;	/* copy pre-match substr */
+         if (len) {
+-            rb_enc_str_buf_cat(dest, cp, len, str_enc);
++            CAT_STR_PIECE(cp, len);
+         }
+ 
+-        rb_str_buf_append(dest, val);
++        if (UNDEF_P(val)) {
++            rb_reg_regsub_match_append(dest, repl, str, match);
++        }
++        else if (RSTRING_LEN(val)) {
++            rb_str_buf_append(dest, val);
++        }
+ 
+         last = offset;
+         offset = end0;
+@@ -7361,7 +7411,7 @@ str_gsub(int argc, VALUE *argv, VALUE str, int bang)
+              */
+             if (RSTRING_LEN(str) <= end0) break;
+             len = rb_enc_fast_mbclen(RSTRING_PTR(str)+end0, RSTRING_END(str), str_enc);
+-            rb_enc_str_buf_cat(dest, RSTRING_PTR(str)+end0, len, str_enc);
++            CAT_STR_PIECE(RSTRING_PTR(str)+end0, len);
+             offset = end0 + len;
+         }
+         cp = RSTRING_PTR(str) + offset;
+@@ -7371,15 +7421,26 @@ str_gsub(int argc, VALUE *argv, VALUE str, int bang)
+         if (mode != FAST_MAP && mode != STR) {
+             match = Qnil;
+         }
+-        beg = rb_pat_search0(pat, str, offset, need_backref_str, &match);
++        beg = GSUB_SEARCH(offset);
+ 
+         RB_GC_GUARD(match);
+     } while (beg >= 0);
++#undef GSUB_SEARCH
+ 
+     if (RSTRING_LEN(str) > offset) {
+-        rb_enc_str_buf_cat(dest, cp, RSTRING_LEN(str) - offset, str_enc);
++        CAT_STR_PIECE(cp, RSTRING_LEN(str) - offset);
++    }
++#undef CAT_STR_PIECE
++#undef STR_PIECE_CR
++    if ((mode == STR || mode == FAST_MAP) && !RB_TYPE_P(pat, T_STRING)) {
++        /* No Ruby code ran, and +match+ was reused for every search, so it
++         * still holds the last successful match: make it $~ instead of
++         * searching from +last+ again. */
++        rb_match_set_backref_str(match, str);
++    }
++    else {
++        rb_pat_search0(pat, str, last, 1, &match);
+     }
+-    rb_pat_search0(pat, str, last, 1, &match);
+     if (bang) {
+         str_shared_replace(str, dest);
+     }

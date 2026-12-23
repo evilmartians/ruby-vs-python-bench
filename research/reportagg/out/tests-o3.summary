@@ -1,0 +1,27 @@
+=== test-all RUN_OPTS=''
+928 tests, 35927 assertions, 0 failures, 1 errors, 1 skips
+exit 1
+=== test-all RUN_OPTS='--yjit'
+931 tests, 35968 assertions, 0 failures, 2 errors, 1 skips
+exit 2
+931 tests, 35968 assertions, 0 failures, 2 errors, 1 skips
+exit 2
+=== test-all RUN_OPTS='--zjit'
+928 tests, 35928 assertions, 0 failures, 0 errors, 1 skips
+exit 0
+=== test-all RUN_OPTS='--zjit --zjit-call-threshold=1'
+928 tests, 35927 assertions, 0 failures, 1 errors, 1 skips
+exit 1
+=== test-all RUN_OPTS='--yjit --yjit-call-threshold=1'
+931 tests, 35970 assertions, 0 failures, 1 errors, 1 skips
+exit 1
+=== btest RUN_OPTS=''
+PASS all 2162 tests
+exit 0
+=== btest RUN_OPTS='--zjit'
+PASS all 2162 tests
+exit 0
+=== btest RUN_OPTS='--yjit'
+PASS all 2159 tests
+exit 0
+done

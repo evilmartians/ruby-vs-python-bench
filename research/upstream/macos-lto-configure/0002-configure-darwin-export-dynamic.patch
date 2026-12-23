@@ -1,0 +1,17 @@
+--- a/configure.ac
++++ b/configure.ac
+@@ -3268,6 +3268,14 @@
+             ])
+             rm -fr conftest.*
+ 	done
++        AS_CASE(["$EXTDLDFLAGS"], [*-bundle_loader*], [
++            # Extension bundles bind to symbols in the ruby executable.  Under
++            # LTO, ld64 may drop or hide the globals the executable itself never
++            # calls, unless told to keep them all.
++            flag=-Wl,-export_dynamic
++            RUBY_TRY_LDFLAGS([$flag], [], [flag=])
++            AS_IF([test -n "$flag"], [LDFLAGS="$LDFLAGS $flag"])
++        ])
+     ])
+ ])
+ 

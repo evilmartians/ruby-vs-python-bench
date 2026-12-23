@@ -1,0 +1,4 @@
+default        Router: checksum=3339975284 insns=924782113 dyn=9,000 mega= exits=9,291 exc=9,291
+it200          Router: checksum=3339975284 insns=928975452 dyn=9,000 mega= exits=9,291 exc=9,291
+prelude        Router: checksum=3339975284 insns=876153517 dyn=234,599 mega= exits=9,291 exc=9,291
+prelude_it200  Router: checksum=3339975284 insns=774612500 dyn=0 mega= exits=0 exc=

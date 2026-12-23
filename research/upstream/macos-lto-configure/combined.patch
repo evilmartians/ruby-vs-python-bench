@@ -1,0 +1,37 @@
+diff --git a/configure.ac b/configure.ac
+index 962bae1..b0e5159 100644
+--- a/configure.ac
++++ b/configure.ac
+@@ -3268,6 +3268,14 @@ AS_IF([test "$rb_cv_dlopen" = yes], [
+             ])
+             rm -fr conftest.*
+ 	done
++        AS_CASE(["$EXTDLDFLAGS"], [*-bundle_loader*], [
++            # Extension bundles bind to symbols in the ruby executable.  Under
++            # LTO, ld64 may drop or hide the globals the executable itself never
++            # calls, unless told to keep them all.
++            flag=-Wl,-export_dynamic
++            RUBY_TRY_LDFLAGS([$flag], [], [flag=])
++            AS_IF([test -n "$flag"], [LDFLAGS="$LDFLAGS $flag"])
++        ])
+     ])
+ ])
+ 
+@@ -4131,11 +4139,17 @@ AC_SUBST(JIT_CARGO_SUPPORT)dnl "no" or the cargo profile of the rust code
+ 
+ [begin]_group "build section" && {
+ AC_CACHE_CHECK([for prefix of external symbols], rb_cv_symbol_prefix, [
++    # The prefix belongs to the platform ABI, not to LTO.  Under -flto the
++    # object would be LLVM bitcode or GCC IR, which $NM may not read (it
++    # carries --no-llvm-bc), so build a native object here.
++    save_CFLAGS="$CFLAGS"
++    AS_IF([test "$GCC" = yes], [CFLAGS="$CFLAGS -fno-lto"])
+     AC_COMPILE_IFELSE([AC_LANG_PROGRAM([[extern void conftest_external(void) {}]], [[]])],[
+ 	rb_cv_symbol_prefix=`$NM conftest.$ac_objext 2>/dev/null |
+ 			     sed -n ['/.*T[ 	]\([^ 	]*\)conftest_external.*/!d;s//\1/p;q']`
+ 	],
+ 	[rb_cv_symbol_prefix=''])
++    CFLAGS="$save_CFLAGS"
+     test -n "$rb_cv_symbol_prefix" || rb_cv_symbol_prefix=NONE
+ ])
+ SYMBOL_PREFIX="$rb_cv_symbol_prefix"

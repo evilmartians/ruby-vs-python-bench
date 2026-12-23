@@ -1,0 +1,2 @@
+fresh-interp ReportAggregate insns/iter=16184110 (N1=20:936734036 N2=220:4173556231)
+fresh-zjit-nobudget ReportAggregate insns/iter=12817719 (N1=20:1045561902 N2=220:3609105760)

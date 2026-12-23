@@ -1,0 +1,56 @@
+JsonApi          ruby threads (GVL)               rps@[1, 2, 4, 6, 8, 10]:   1266.8   1307.5   1355.1   1302.0   1356.5   1361.1
+JsonApi          ruby ractors                     rps@[1, 2, 4, 6, 8, 10]:   1209.4   2347.1   4535.3   6718.3   7615.7   8816.6
+JsonApi          ruby processes                   rps@[1, 2, 4, 6, 8, 10]:   1164.1   2281.7   4593.4   6894.2   7821.7   8700.1
+JsonApi          python threads (GIL)             rps@[1, 2, 4, 6, 8, 10]:    682.9    675.1    678.2    668.0    673.2    675.0
+JsonApi          python threads (free-threaded)   rps@[1, 2, 4, 6, 8, 10]:    639.2   1281.0   2476.3   3693.5   4075.3   4670.3
+JsonApi          python subinterpreters           rps@[1, 2, 4, 6, 8, 10]:    560.5   1115.1   2175.5   3225.2   3727.8   4187.8
+JsonApi          python processes                 rps@[1, 2, 4, 6, 8, 10]:    651.7   1306.8   2594.3   3824.4   4468.0   5097.9
+HtmlRender       ruby threads (GVL)               rps@[1, 2, 4, 6, 8, 10]:   4470.6   4680.4   4776.0   4820.7   4850.6   4837.3
+HtmlRender       ruby ractors                     rps@[1, 2, 4, 6, 8, 10]:   4300.0   8403.9  16119.6  23704.0  26625.2  29837.7
+HtmlRender       ruby processes                   rps@[1, 2, 4, 6, 8, 10]:   4214.9   8340.2  16505.5  24233.6  27885.1  30702.0
+HtmlRender       python threads (GIL)             rps@[1, 2, 4, 6, 8, 10]:   3621.9   3612.5   3609.1   3604.1   3590.8   3576.9
+HtmlRender       python threads (free-threaded)   rps@[1, 2, 4, 6, 8, 10]:   3415.4   6629.6  10487.8  12900.2  11026.2   9654.6
+HtmlRender       python subinterpreters           rps@[1, 2, 4, 6, 8, 10]:   2792.1   5552.3  10731.2  15991.6  17790.8  20381.9
+HtmlRender       python processes                 rps@[1, 2, 4, 6, 8, 10]:   3446.7   6813.1  13489.8  19995.5  23051.7  25607.7
+Router           ruby threads (GVL)               rps@[1, 2, 4, 6, 8, 10]:    278.4    283.4    287.9    288.1    289.0    289.6
+Router           ruby ractors                     rps@[1, 2, 4, 6, 8, 10]:    275.8    548.4   1047.8   1542.7   1811.1   2057.7
+Router           ruby processes                   rps@[1, 2, 4, 6, 8, 10]:    270.4    536.9   1072.4   1587.3   1873.9   2083.5
+Router           python threads (GIL)             rps@[1, 2, 4, 6, 8, 10]:    329.4    328.1    335.2    335.1    327.8    331.9
+Router           python threads (free-threaded)   rps@[1, 2, 4, 6, 8, 10]:    399.4    729.6    886.9   1165.4   1150.0   1185.6
+Router           python subinterpreters           rps@[1, 2, 4, 6, 8, 10]:    266.5    506.8    999.0   1189.1   1585.5   1678.6
+Router           python processes                 rps@[1, 2, 4, 6, 8, 10]:    312.1    630.1   1222.7   1810.2   2207.6   2401.9
+RequestParse     ruby threads (GVL)               rps@[1, 2, 4, 6, 8, 10]:    217.8    226.5    229.6    231.5    234.2    231.5
+RequestParse     ruby ractors                     rps@[1, 2, 4, 6, 8, 10]:    207.9    405.2    789.3   1157.1   1332.7   1528.5
+RequestParse     ruby processes                   rps@[1, 2, 4, 6, 8, 10]:    209.7    416.4    830.4   1217.3   1377.5   1573.2
+RequestParse     python threads (GIL)             rps@[1, 2, 4, 6, 8, 10]:    243.3    243.0    240.7    239.6    239.8    239.9
+RequestParse     python threads (free-threaded)   rps@[1, 2, 4, 6, 8, 10]:    233.7    455.6    790.1   1014.8    726.2    691.2
+RequestParse     python subinterpreters           rps@[1, 2, 4, 6, 8, 10]:    184.8    368.8    719.4   1056.5   1190.1   1316.1
+RequestParse     python processes                 rps@[1, 2, 4, 6, 8, 10]:    228.8    458.4    906.1   1331.0   1537.8   1710.0
+OrmHydrate       ruby threads (GVL)               rps@[1, 2, 4, 6, 8, 10]:    451.8    460.3    457.5    474.8    464.5    478.3
+OrmHydrate       ruby ractors                     rps@[1, 2, 4, 6, 8, 10]:    437.0    666.6    282.6    213.8    229.9    220.8
+OrmHydrate       ruby processes                   rps@[1, 2, 4, 6, 8, 10]:      1.6      2.8      3.2      4.3      4.5      4.6
+OrmHydrate       python threads (GIL)             rps@[1, 2, 4, 6, 8, 10]:    607.7    601.1    601.9    601.4    593.9    601.8
+OrmHydrate       python threads (free-threaded)   rps@[1, 2, 4, 6, 8, 10]:    577.0    947.8   1316.0   1573.5   1375.5   1229.8
+OrmHydrate       python subinterpreters           rps@[1, 2, 4, 6, 8, 10]:    467.8    888.7   1760.3   2363.1   2944.0   3309.6
+OrmHydrate       python processes                 rps@[1, 2, 4, 6, 8, 10]:    570.8   1125.1   2266.5   3289.3   3885.6   4572.2
+ReportAggregate  ruby threads (GVL)               rps@[1, 2, 4, 6, 8, 10]:   1213.4   1230.9   1246.0   1252.8   1243.7   1254.7
+ReportAggregate  ruby ractors                     rps@[1, 2, 4, 6, 8, 10]:   1188.7   2371.3   4631.7   6880.8   7873.2   8578.3
+ReportAggregate  ruby processes                   rps@[1, 2, 4, 6, 8, 10]:   1171.6   2345.2   4673.7   6938.9   7963.1   9172.0
+ReportAggregate  python threads (GIL)             rps@[1, 2, 4, 6, 8, 10]:   1700.7   1689.6   1674.0   1687.4   1682.5   1659.5
+ReportAggregate  python threads (free-threaded)   rps@[1, 2, 4, 6, 8, 10]:   1355.2   2626.7   2951.7   2504.9   1614.0   1083.4
+ReportAggregate  python subinterpreters           rps@[1, 2, 4, 6, 8, 10]:   1306.0   2655.5   5159.2   7599.9   8360.6   9202.8
+ReportAggregate  python processes                 rps@[1, 2, 4, 6, 8, 10]:   1581.9   3212.2   6339.1   9446.3  10686.7  11971.7
+TextProcessing   ruby threads (GVL)               rps@[1, 2, 4, 6, 8, 10]:    100.1    102.5    104.3    104.5    105.5    104.5
+TextProcessing   ruby ractors                     rps@[1, 2, 4, 6, 8, 10]:     94.6    182.9    345.4    521.2    596.3    671.4
+TextProcessing   ruby processes                   rps@[1, 2, 4, 6, 8, 10]:     96.9    189.9    377.3    559.6    657.9    742.6
+TextProcessing   python threads (GIL)             rps@[1, 2, 4, 6, 8, 10]:    150.5    153.5    150.5    150.4    153.5    149.7
+TextProcessing   python threads (free-threaded)   rps@[1, 2, 4, 6, 8, 10]:    158.4    247.6    191.9    143.5    141.8    136.5
+TextProcessing   python subinterpreters           rps@[1, 2, 4, 6, 8, 10]:    112.1    201.1    356.2    506.7    610.8    767.1
+TextProcessing   python processes                 rps@[1, 2, 4, 6, 8, 10]:    143.9    286.0    570.4    835.5    988.4   1128.3
+SessionSign      ruby threads (GVL)               rps@[1, 2, 4, 6, 8, 10]:    136.5    136.8    138.3    139.8    138.9    138.9
+SessionSign      ruby ractors                     rps@[1, 2, 4, 6, 8, 10]:    140.2    250.9    302.3    336.8    300.7    254.8
+SessionSign      ruby processes                   rps@[1, 2, 4, 6, 8, 10]:    129.1    256.6    522.6    774.5    900.8   1010.6
+SessionSign      python threads (GIL)             rps@[1, 2, 4, 6, 8, 10]:    207.8    205.9    203.6    203.7    204.2    203.8
+SessionSign      python threads (free-threaded)   rps@[1, 2, 4, 6, 8, 10]:    210.5    388.8    482.0    774.9    613.9    603.7
+SessionSign      python subinterpreters           rps@[1, 2, 4, 6, 8, 10]:    164.6    309.9    471.0    608.3    517.2    513.2
+SessionSign      python processes                 rps@[1, 2, 4, 6, 8, 10]:    200.1    389.9    788.3   1176.5   1323.5   1473.7

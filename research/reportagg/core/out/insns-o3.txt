@@ -1,0 +1,6 @@
+ruby-master-freshinterp ReportAggregate insns/iter=15885871 (N1=20:940225733 N2=220:4117400052)
+ruby-master-fresh--zjit ReportAggregate insns/iter=12803252 (N1=20:1027066286 N2=220:3587716869)
+ruby-master-fresh--yjit ReportAggregate insns/iter=12935277 (N1=20:994636189 N2=220:3581691652)
+ruby-master-proposed-coreinterp ReportAggregate insns/iter=13036611 (N1=20:855795430 N2=220:3463117796)
+ruby-master-proposed-core--zjit ReportAggregate insns/iter=7909954 (N1=20:941996878 N2=220:2523987840)
+ruby-master-proposed-core--yjit ReportAggregate insns/iter=8484566 (N1=20:903424166 N2=220:2600337525)

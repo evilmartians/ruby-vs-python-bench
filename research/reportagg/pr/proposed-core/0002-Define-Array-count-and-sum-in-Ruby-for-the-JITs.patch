@@ -1,0 +1,481 @@
+From 2bc1ded86f7d9a7166e41097afc0e23c07c0071e Mon Sep 17 00:00:00 2001
+From: Irina Nazarova <inazarova@evilmartians.com>
+Date: Tue, 22 Dec 2026 17:55:43 -0800
+Subject: [PATCH 2/3] Define Array#count and #sum in Ruby for the JITs
+
+array.rb already replaces Array#each, #map, #select and #find with Ruby
+definitions when YJIT or ZJIT is enabled, so the JIT can call or inline
+the block directly instead of going C -> VM -> JIT for every element.
+Do the same for #count and #sum. Array defines both in C already, so the
+method owner does not change.
+
+Each Ruby definition runs only the block form itself and hands everything
+else to C. count(obj) and blockless count go to C as before. sum adds
+Fixnum block values to a Fixnum init and, at the first other value or a
+total past Fixnum range, continues in rb_ary_sum's own loop from that
+element (split out as ary_sum_from), so Float compensation, Rational,
+Bignum and init#+ handling are unchanged. Blockless sum and any other
+init call rb_ary_sum directly.
+
+The "given block not used" warning of count(obj) { } names the caller's
+line. rb_ec_caller_source_location reads it from the backtrace without
+calling Thread::Backtrace::Location#path or #lineno.
+
+Two ZJIT HIR snapshot tests call a blockless Array#sum, which is now an
+inlined Ruby frame rather than a C call under ZJIT, so their snapshots
+are updated.
+---
+ array.c                       | 98 +++++++++++++++++++++++++++++++----
+ array.rb                      | 51 ++++++++++++++++++
+ benchmark/array_sum_count.yml | 16 ++++++
+ internal/vm.h                 |  1 +
+ test/ruby/test_array.rb       | 67 ++++++++++++++++++++++++
+ vm_backtrace.c                | 27 ++++++++++
+ zjit/src/hir/opt_tests.rs     | 50 +++++++++++++++---
+ 7 files changed, 291 insertions(+), 19 deletions(-)
+ create mode 100644 benchmark/array_sum_count.yml
+
+diff --git a/array.c b/array.c
+index ad61430..c9b426a 100644
+--- a/array.c
++++ b/array.c
+@@ -6793,6 +6793,17 @@ rb_ary_compact(VALUE ary)
+  *  Related: see {Methods for Querying}[rdoc-ref:Array@Methods+for+Querying].
+  */
+ 
++static VALUE
++ary_count_equal(VALUE ary, VALUE obj)
++{
++    rb_len_t i, n = 0;
++
++    for (i = 0; i < RARRAY_LEN(ary); i++) {
++        if (rb_equal(RARRAY_AREF(ary, i), obj)) n++;
++    }
++    return LEN2NUM(n);
++}
++
+ static VALUE
+ rb_ary_count(int argc, VALUE *argv, VALUE ary)
+ {
+@@ -6810,14 +6821,10 @@ rb_ary_count(int argc, VALUE *argv, VALUE ary)
+         }
+     }
+     else {
+-        VALUE obj = argv[0];
+-
+         if (rb_block_given_p()) {
+             rb_warn("given block not used");
+         }
+-        for (i = 0; i < RARRAY_LEN(ary); i++) {
+-            if (rb_equal(RARRAY_AREF(ary, i), obj)) n++;
+-        }
++        return ary_count_equal(ary, argv[0]);
+     }
+ 
+     return LEN2NUM(n);
+@@ -8490,19 +8497,30 @@ finish_exact_sum(long n, VALUE r, VALUE v, int z)
+  *
+  */
+ 
++/*
++ * The body of Array#sum. Starts at index +start+. If +pending+ is not Qundef,
++ * it is the value already taken for index +start+ (the block's result, when a
++ * block is given), and argv[0] is an Integer running total of the elements
++ * before it. That is how the Ruby definition of Array#sum hands over to this
++ * function at the first value it does not sum itself.
++ *
++ * Always inlined, so that rb_ary_sum gets a copy with start == 0 and no
++ * pending value, compiled like the loop it had before this was split out.
++ */
++ALWAYS_INLINE(static VALUE ary_sum_from(int argc, VALUE *argv, VALUE ary, rb_len_t start, VALUE pending));
+ static VALUE
+-rb_ary_sum(int argc, VALUE *argv, VALUE ary)
++ary_sum_from(int argc, VALUE *argv, VALUE ary, rb_len_t start, VALUE pending)
+ {
+     VALUE e, v, r;
+-    rb_len_t i;
++    rb_len_t i = start;
+     long n;
+     int block_given;
+ 
+-    v = (rb_check_arity(argc, 0, 1) ? argv[0] : LONG2FIX(0));
++    v = argc ? argv[0] : LONG2FIX(0);
+ 
+     block_given = rb_block_given_p();
+ 
+-    if (RARRAY_LEN(ary) == 0)
++    if (UNDEF_P(pending) && RARRAY_LEN(ary) == 0)
+         return v;
+ 
+     n = 0;
+@@ -8513,14 +8531,18 @@ rb_ary_sum(int argc, VALUE *argv, VALUE ary)
+         v = LONG2FIX(0);
+     }
+     else if (!RB_INTEGER_TYPE_P(v) && !RB_TYPE_P(v, T_RATIONAL)) {
+-        i = 0;
+         goto init_is_a_value;
+     }
+ 
+-    for (i = 0; i < RARRAY_LEN(ary); i++) {
++    if (!UNDEF_P(pending)) {
++        e = pending;
++        goto exact_value;
++    }
++    for (; i < RARRAY_LEN(ary); i++) {
+         e = RARRAY_AREF(ary, i);
+         if (block_given)
+             e = rb_yield(e);
++      exact_value:
+         if (FIXNUM_P(e)) {
+             n += FIX2LONG(e); /* should not overflow long type */
+             if (!FIXABLE(n)) {
+@@ -8623,6 +8645,13 @@ rb_ary_sum(int argc, VALUE *argv, VALUE ary)
+     return v;
+ }
+ 
++static VALUE
++rb_ary_sum(int argc, VALUE *argv, VALUE ary)
++{
++    rb_check_arity(argc, 0, 1);
++    return ary_sum_from(argc, argv, ary, 0, Qundef);
++}
++
+ /* :nodoc: */
+ static VALUE
+ rb_ary_deconstruct(VALUE ary)
+@@ -9268,4 +9297,51 @@ Init_Array(void)
+     rb_vm_register_global_object(rb_cArray_empty_frozen);
+ }
+ 
++/*
++ * Primitives for the Ruby definitions of Array#sum and #count in array.rb,
++ * which replace the C ones when a JIT is enabled. They keep the Ruby
++ * versions to the same results and the same method calls as the C
++ * implementations they replace.
++ */
++
++// Array#count(obj). Same as rb_ary_count, but the "given block not used"
++// warning names the caller's line, not the Ruby definition's.
++static VALUE
++ary_count_obj(rb_execution_context_t *ec, VALUE self, VALUE obj)
++{
++    if (rb_block_given_p() && !NIL_P(ruby_verbose)) {
++        int line = 0;
++        VALUE path = rb_ec_caller_source_location(ec, &line);
++        if (NIL_P(path)) {
++            rb_warn("given block not used");
++        }
++        else {
++            rb_compile_warn(RSTRING_PTR(path), line, "given block not used");
++            RB_GC_GUARD(path);
++        }
++    }
++    return ary_count_equal(self, obj);
++}
++
++// Array#sum: add a Fixnum block value to a Fixnum running total, as
++// rb_ary_sum does. Returns false if the value is not a Fixnum or the total
++// would leave Fixnum range; the caller then calls ary_sum_resume.
++static VALUE
++ary_sum_fixnum_add(rb_execution_context_t *ec, VALUE self, VALUE total, VALUE e)
++{
++    if (FIXNUM_P(e)) {
++        long n = FIX2LONG(total) + FIX2LONG(e);
++        if (FIXABLE(n)) return LONG2FIX(n);
++    }
++    return Qfalse;
++}
++
++// Array#sum: finish in C from index +index+, whose block value +e+ has
++// already been computed, with +total+ the sum so far.
++static VALUE
++ary_sum_resume(rb_execution_context_t *ec, VALUE self, VALUE index, VALUE total, VALUE e)
++{
++    return ary_sum_from(1, &total, self, FIX2LEN(index), e);
++}
++
+ #include "array.rbinc"
+diff --git a/array.rb b/array.rb
+index 975257b..5087402 100644
+--- a/array.rb
++++ b/array.rb
+@@ -356,5 +356,56 @@ def find(if_none_proc = (if_none_proc_omitted = true; nil)) # :nodoc:
+         alias detect find
+       end
+     end
++
++    if Primitive.rb_builtin_basic_definition_p(:count)
++      undef :count
++
++      def count(obj = (obj_omitted = true; nil)) # :nodoc:
++        Primitive.attr! :inline_block, :always_inline, :c_trace, :without_interrupts
++
++        return Primitive.ary_count_obj(obj) unless obj_omitted
++        return Primitive.cexpr!('LEN2NUM(RARRAY_LEN(self))') unless defined?(yield)
++        n = 0
++        i = 0
++        until Primitive.rb_builtin_ary_at_end(i)
++          if yield(Primitive.rb_builtin_ary_at(i))
++            n = Primitive.rb_builtin_fixnum_inc(n)
++          end
++          i = Primitive.rb_builtin_fixnum_inc(i)
++        end
++        n
++      end
++    end
++
++    if Primitive.rb_builtin_basic_definition_p(:sum)
++      undef :sum
++
++      def sum(init = (init_omitted = true; 0)) # :nodoc:
++        Primitive.attr! :inline_block, :always_inline, :c_trace, :without_interrupts
++
++        # Only Fixnum block values added to a Fixnum init are summed here. At the
++        # first other value (or a total past Fixnum range) the C implementation
++        # takes over from that element, so Floats still get compensated summation
++        # and Rationals, Bignums and other types behave exactly as in C.
++        unless defined?(yield) && Primitive.cexpr!('RBOOL(FIXNUM_P(init))')
++          if init_omitted
++            return Primitive.cexpr! 'rb_ary_sum(0, 0, self)'
++          else
++            return Primitive.cstmt! %{ VALUE argv = init; return rb_ary_sum(1, &argv, self); }
++          end
++        end
++        total = init
++        i = 0
++        until Primitive.rb_builtin_ary_at_end(i)
++          value = yield(Primitive.rb_builtin_ary_at(i))
++          unless (next_total = Primitive.ary_sum_fixnum_add(total, value))
++            return Primitive.ary_sum_resume(i, total, value)
++          end
++          total = next_total
++          i = Primitive.rb_builtin_fixnum_inc(i)
++        end
++        total
++      end
++    end
+   end
+ end
+diff --git a/benchmark/array_sum_count.yml b/benchmark/array_sum_count.yml
+new file mode 100644
+index 0000000..7bd015d
+--- /dev/null
++++ b/benchmark/array_sum_count.yml
+@@ -0,0 +1,16 @@
++# Array#sum and #count. With --yjit or --zjit the block forms run the Ruby
++# definitions in array.rb; without a JIT, the C ones. The blockless forms
++# run C either way and show what the Ruby method frame costs.
++prelude: |
++  orders = Array.new(3000) { |i| { id: i, total: 500 + (i * 7919) % 100000, paid: i.odd? } }
++  ints = Array.new(3000) { |i| i }
++  small = [1, 2, 3]
++benchmark:
++  array_count_block: orders.count { |o| o[:paid] }
++  array_sum_block: orders.sum { |o| o[:total] }
++  array_sum_block_float: orders.sum { |o| o[:total] * 0.01 }
++  array_sum: ints.sum
++  array_count_obj: ints.count(7)
++  array_sum_small: small.sum
++  array_count_small: small.count
++loop_count: 2000
+diff --git a/internal/vm.h b/internal/vm.h
+index b0a6d0e..88b3bd5 100644
+--- a/internal/vm.h
++++ b/internal/vm.h
+@@ -123,6 +123,7 @@ VALUE rb_make_backtrace(void);
+ void rb_backtrace_print_as_bugreport(FILE*);
+ int rb_backtrace_p(VALUE obj);
+ VALUE rb_backtrace_dup(VALUE btobj);
++VALUE rb_ec_caller_source_location(const struct rb_execution_context_struct *ec, int *pline);
+ void *rb_backtrace_blob_dump(VALUE btobj, int *size_out);
+ VALUE rb_backtrace_blob_load(const void *blob, int size);
+ void rb_backtrace_blob_mark_ctx(const struct rb_gc_mark_ctx *ctx, const void *blob, int size);
+diff --git a/test/ruby/test_array.rb b/test/ruby/test_array.rb
+index ca51080..ef51477 100644
+--- a/test/ruby/test_array.rb
++++ b/test/ruby/test_array.rb
+@@ -4210,6 +4210,73 @@ def test_sum
+     assert_raise(TypeError) {[1].sum("")}
+   end
+ 
++  # With a block, a JIT runs the Ruby definition of Array#sum in array.rb, which
++  # hands over to the C implementation at the first value that is not a Fixnum.
++  def test_sum_with_block_same_as_without
++    [
++      [], [3], [1, 2, 3], [0.1] * 10, [1e100, 1.0, -1e100], [3, 5, 7.0], [3, 5r, 7.0],
++      [3, 5r, 1i], [1, 1/2r, 2], [1/2r, 1/3r], [FIXNUM_MAX, 1], [FIXNUM_MAX, FIXNUM_MAX, 0.5],
++      [FIXNUM_MAX + 1, -1] * 3, [FIXNUM_MIN, FIXNUM_MIN], [1, 2**70, 3], [2, 3.5, 2**70],
++      [1, Float::INFINITY], [Float::INFINITY, -Float::INFINITY], [1, Float::NAN, 2],
++      [100000000, *[1e-17] * 10], [1, 1, 1.0, 1.0, 1.0],
++    ].each do |ary|
++      [[], [0], [10], [0.0], [10.5], [1r], [2**70]].each do |init|
++        expected = ary.sum(*init)
++        actual = ary.sum(*init) {|x| x }
++        msg = "#{ary.inspect}.sum(#{init.join})"
++        if expected.is_a?(Float) && expected.nan?
++          assert_predicate(actual, :nan?, msg)
++        else
++          assert_equal(expected, actual, msg)
++          assert_equal(expected.class, actual.class, msg)
++        end
++      end
++    end
++    assert_equal(1.0, ([0.1] * 10).sum {|x| x })
++    assert_equal(1.0, [1e100, 1.0, -1e100].sum {|x| x })
++    assert_equal("abc", %w[a b c].sum("") {|x| x })
++    assert_equal([1, 2], [[1], [2]].sum([]) {|x| x })
++    assert_equal(2.5, [1, 2].sum(0) {|x| x == 2 ? 1.5 : x })
++    assert_raise(TypeError) { [1, "a"].sum {|x| x } }
++    assert_raise(TypeError) { [1, nil].sum(10) {|x| x } }
++    assert_raise(ArgumentError) { [1].sum(0, 1) {|x| x } }
++  end
++
++  def test_sum_with_block_modifying_receiver
++    a = [1, 2, 3]
++    assert_equal(1, a.sum {|x| a.clear; x })
++    a = [1, 2, 3]
++    assert_equal(0.5, a.sum {|x| a.clear; 0.5 })
++    a = [1, 2]
++    assert_equal(1 + 2 + 3.0, a.sum {|x| a << 3.0 if x == 2; x })
++  end
++
++  def test_count_with_block_and_argument
++    assert_equal(2, [1, 2, 3].count(&:odd?))
++    assert_equal(0, [].count {|x| x })
++    assert_equal(1, [1, nil, false].count {|x| x })
++    assert_equal(2, [1, 2, 1].count(1))
++  end
++
++  def test_count_given_block_not_used_warning_location
++    line = __LINE__ + 1
++    assert_warning(/\A#{Regexp.quote(__FILE__)}:#{line}: warning: given block not used\n\z/) { [1, 2, 1].count(1) {} }
++    assert_warning("") { $VERBOSE = nil; [1].count(1) {} }
++  end
++
++  def test_count_given_block_not_used_warning_calls_no_location_methods
++    assert_separately([], "#{<<~"begin;"}\n#{<<~'end;'}")
++    begin;
++      $VERBOSE = nil
++      class Thread::Backtrace::Location
++        def path = raise("Location#path called")
++        def lineno = raise("Location#lineno called")
++      end
++      $VERBOSE = false
++      assert_warning(/given block not used/) { assert_equal(2, [1, 2, 1].count(1) {}) }
++    end;
++  end
++
+   def test_big_array_literal_with_kwsplat
+     lit = "["
+     10000.times { lit << "{}," }
+diff --git a/vm_backtrace.c b/vm_backtrace.c
+index f5c1432..67cb59b 100644
+--- a/vm_backtrace.c
++++ b/vm_backtrace.c
+@@ -1312,6 +1312,33 @@ rb_ec_backtrace_location_ary(const rb_execution_context_t *ec, long lev, long n,
+     return rb_backtrace_to_location_ary(rb_ec_partial_backtrace_object(ec, lev, n, NULL, skip_internal, FALSE));
+ }
+ 
++/*
++ * The path and line number of the innermost frame that is not
++ * <internal:...>: what caller_locations(0, 1) reports from a builtin
++ * method written in Ruby, read without calling
++ * Thread::Backtrace::Location#path and #lineno. Returns Qnil when there
++ * is no such frame.
++ */
++VALUE
++rb_ec_caller_source_location(const rb_execution_context_t *ec, int *pline)
++{
++    rb_backtrace_t *bt;
++    VALUE path = Qnil;
++    VALUE btobj = rb_ec_partial_backtrace_object(ec, 0, 1, NULL, TRUE, FALSE);
++
++    TypedData_Get_Struct(btobj, rb_backtrace_t, &backtrace_data_type, bt);
++    if (bt->backtrace_size > 0) {
++        rb_backtrace_location_t *loc = &bt->backtrace[0];
++        const rb_iseq_t *iseq = location_iseq(loc);
++        if (iseq) {
++            *pline = location_lineno(loc);
++            path = rb_iseq_path(iseq);
++        }
++    }
++    RB_GC_GUARD(btobj);
++    return path;
++}
++
+ /* make old style backtrace directly */
+ 
+ static void
+diff --git a/zjit/src/hir/opt_tests.rs b/zjit/src/hir/opt_tests.rs
+index 5583e9d..f52311b 100644
+--- a/zjit/src/hir/opt_tests.rs
++++ b/zjit/src/hir/opt_tests.rs
+@@ -14579,13 +14579,29 @@ mod hir_opt_tests {
+           PushInlineFrame :foo, v40 (0x1098), num_args=4, block=&v42
+           PatchPoint NoSingletonClass(Array@0x10b8)
+           PatchPoint MethodRedefined(Array@0x10b8, sum@0x10c0, cme:0x10c8)
+-          v88:BasicObject = CCallVariadic v46, :Array#sum@0x10f0
++          v370:NilClass = Const Value(nil)
++          v371:NilClass = Const Value(nil)
++          v372:NilClass = Const Value(nil)
++          v373:NilClass = Const Value(nil)
++          PushInlineFrame :sum, v46 (0x10f0), num_args=0
++          v108:TrueClass = Const Value(true)
++          v111:Fixnum[0] = Const Value(0)
++          v165:CPtr = LoadSP
++          StoreField v165, :init@0x1110, v111
++          StoreField v165, :init_omitted@0x1111, v108
++          StoreField v165, :total@0x1112, v370
++          StoreField v165, :i@0x1113, v371
++          StoreField v165, :value@0x1114, v372
++          StoreField v165, :next_total@0x1115, v373
++          v173:BasicObject = InvokeBuiltin <inline_expr>, v46
++          PatchPoint NoEPEscape(sum)
++          PopInlineFrame
+           PatchPoint NoEPEscape(foo)
+-          PatchPoint MethodRedefined(Integer@0x10f8, +@0x1100, cme:0x1108)
+-          v92:Fixnum = GuardType v88, Fixnum recompile
+-          v93:Fixnum = FixnumAdd v25, v92
+-          v97:Fixnum = FixnumAdd v93, v47
+-          v73:BasicObject = InvokeBlock v97 # SendFallbackReason: InvokeBlock: not yet specialized
++          PatchPoint MethodRedefined(Integer@0x1118, +@0x1120, cme:0x1128)
++          v91:Fixnum = GuardType v173, Fixnum recompile
++          v92:Fixnum = FixnumAdd v25, v91
++          v96:Fixnum = FixnumAdd v92, v47
++          v73:BasicObject = InvokeBlock v96 # SendFallbackReason: InvokeBlock: not yet specialized
+           PatchPoint NoEPEscape(foo)
+           PopInlineFrame
+           CheckInterrupts
+@@ -31779,9 +31795,27 @@ mod hir_opt_tests {
+           v54:ArrayExact = ArrayDup v53
+           PatchPoint NoSingletonClass(Array@0x10e0)
+           PatchPoint MethodRedefined(Array@0x10e0, sum@0x10e8, cme:0x10f0)
+-          v131:BasicObject = CCallVariadic v54, :Array#sum@0x1118
++          v402:NilClass = Const Value(nil)
++          v403:NilClass = Const Value(nil)
++          v404:NilClass = Const Value(nil)
++          v405:NilClass = Const Value(nil)
++          v406:NilClass = Const Value(nil)
++          v407:NilClass = Const Value(nil)
++          PushInlineFrame :sum, v54 (0x1118), num_args=0
++          v142:TrueClass = Const Value(true)
++          v145:Fixnum[0] = Const Value(0)
++          v199:CPtr = LoadSP
++          StoreField v199, :init@0x1138, v145
++          StoreField v199, :init_omitted@0x1139, v142
++          StoreField v199, :total@0x113a, v404
++          StoreField v199, :i@0x113b, v405
++          StoreField v199, :value@0x1000, v406
++          StoreField v199, :next_total@0x1001, v407
++          v207:BasicObject = InvokeBuiltin <inline_expr>, v54
++          PatchPoint NoEPEscape(sum)
++          PopInlineFrame
+           PatchPoint NoEPEscape(m)
+-          Jump bb4(v131)
++          Jump bb4(v207)
+         bb6():
+           v67:NilClass = Const Value(nil)
+           Jump bb4(v67)
+-- 
+2.50.1 (Apple Git-155)
+

@@ -1,0 +1,2 @@
+block in run@/Users/irinanazarova/Projects/ruby-vs-python-bench/web/ruby/workloads.rb:141
+run@/Users/irinanazarova/Projects/ruby-vs-python-bench/web/ruby/workloads.rb:139

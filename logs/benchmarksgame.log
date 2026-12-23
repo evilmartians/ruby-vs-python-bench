@@ -1,0 +1,10 @@
+fannkuch-redux      outputs agree  ruby-4.1dev=194.50s ruby-4.1dev-yjit=49.93s ruby-4.1dev-zjit=29.43s python-3.16a=60.07s python-3.16a-jit=63.49s python-3.16a-ft=66.32s ruby-4.0.5-yjit=64.68s python-3.14.5=86.10s
+n-body              outputs agree  ruby-4.1dev=160.17s ruby-4.1dev-yjit=70.16s ruby-4.1dev-zjit=70.14s python-3.16a=138.61s python-3.16a-jit=135.27s python-3.16a-ft=170.79s ruby-4.0.5-yjit=68.30s python-3.14.5=245.68s
+spectral-norm       outputs agree  ruby-4.1dev=29.59s ruby-4.1dev-yjit=16.56s ruby-4.1dev-zjit=15.79s python-3.16a=23.77s python-3.16a-jit=28.09s python-3.16a-ft=28.02s ruby-4.0.5-yjit=17.49s python-3.14.5=38.09s
+mandelbrot          outputs agree  ruby-4.1dev=91.86s ruby-4.1dev-yjit=32.01s ruby-4.1dev-zjit=34.69s python-3.16a=32.24s python-3.16a-jit=33.58s python-3.16a-ft=37.02s ruby-4.0.5-yjit=31.81s python-3.14.5=53.60s
+fasta               outputs agree  ruby-4.1dev=26.40s ruby-4.1dev-yjit=12.86s ruby-4.1dev-zjit=13.73s python-3.16a=14.90s python-3.16a-jit=15.66s python-3.16a-ft=17.81s ruby-4.0.5-yjit=13.32s python-3.14.5=18.44s
+k-nucleotide        outputs agree  ruby-4.1dev=21.60s ruby-4.1dev-yjit=17.69s ruby-4.1dev-zjit=17.62s python-3.16a=8.96s python-3.16a-jit=8.49s python-3.16a-ft=9.49s ruby-4.0.5-yjit=19.75s python-3.14.5=12.25s
+reverse-complement  outputs agree  ruby-4.1dev=3.50s ruby-4.1dev-yjit=3.56s ruby-4.1dev-zjit=3.54s python-3.16a=1.67s python-3.16a-jit=1.78s python-3.16a-ft=3.00s ruby-4.0.5-yjit=3.84s python-3.14.5=2.31s
+binary-trees        outputs agree  ruby-4.1dev=7.60s ruby-4.1dev-yjit=3.82s ruby-4.1dev-zjit=2.98s python-3.16a=7.39s python-3.16a-jit=7.28s python-3.16a-ft=7.68s ruby-4.0.5-yjit=4.65s python-3.14.5=10.47s
+pidigits            outputs agree  ruby-4.1dev=10.91s ruby-4.1dev-yjit=11.12s ruby-4.1dev-zjit=11.06s python-3.16a=0.57s python-3.16a-jit=0.57s python-3.16a-ft=0.57s ruby-4.0.5-yjit=6.29s python-3.14.5=0.59s
+regex-redux         outputs agree  ruby-4.1dev=4.13s ruby-4.1dev-yjit=4.11s ruby-4.1dev-zjit=4.23s python-3.16a=0.95s python-3.16a-jit=0.92s python-3.16a-ft=0.91s ruby-4.0.5-yjit=4.76s python-3.14.5=0.90s

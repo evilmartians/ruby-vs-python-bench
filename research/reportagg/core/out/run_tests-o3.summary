@@ -1,0 +1,19 @@
+=== test-all RUN_OPTS=''
+973 tests, 39951 assertions, 0 failures, 0 errors, 1 skips
+exit 0
+=== test-all RUN_OPTS='--yjit'
+976 tests, 39994 assertions, 0 failures, 0 errors, 1 skips
+exit 0
+=== test-all RUN_OPTS='--zjit'
+973 tests, 39951 assertions, 0 failures, 0 errors, 1 skips
+exit 0
+=== btest RUN_OPTS=''
+PASS all 2162 tests
+exit 0
+=== btest RUN_OPTS='--zjit'
+PASS all 2162 tests
+exit 0
+=== btest RUN_OPTS='--yjit'
+PASS all 2159 tests
+exit 0
+exit 0

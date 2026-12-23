@@ -1,0 +1,326 @@
+JIT list:
+  block in run@/Users/irinanazarova/Projects/ruby-vs-python-bench/web/ruby/workloads.rb:141
+  run@/Users/irinanazarova/Projects/ruby-vs-python-bench/web/ruby/workloads.rb:139
+Optimized HIR:
+fn block in run@/Users/irinanazarova/Projects/ruby-vs-python-bench/web/ruby/workloads.rb:141:
+bb1():
+  EntryPoint interpreter
+  v1:BasicObject = LoadSelf
+  v2:CPtr = LoadSP
+  v3:BasicObject = LoadField v2, :path@-0x30
+  Jump bb3(v1, v3)
+bb2():
+  EntryPoint JIT(0)
+  v8:BasicObject = LoadArg :self@0
+  v9:BasicObject = LoadArg :path@1
+  Jump bb3(v8, v9)
+bb3(v13:BasicObject, v14:BasicObject):
+  v362:NilClass = Const Value(nil)
+  v361:NilClass = Const Value(nil)
+  v20:Fixnum[-1] = Const Value(-1)
+  v24:HashExact = NewHash
+  PatchPoint NoEPEscape(block in run)
+  v30:HeapBasicObject = GuardType v13, HeapBasicObject
+  v31:CShape = LoadField v30, :shape_id@0x4
+  v32:CShape[0x1000a2] = GuardBitEquals v31, CShape(0x1000a2) recompile
+  v33:BasicObject = LoadField v30, :@routes@0x10
+  v37:CPtr = LoadSP
+  StoreField v37, :path@-0x30, v14
+  StoreField v37, :index@-0x28, v20
+  StoreField v37, :params@-0x20, v24
+  PatchPoint NoSingletonClass(Array@0x1058ed040)
+  PatchPoint MethodRedefined(Array@0x1058ed040, each_with_index@0x1831, cme:0x11c5f1618)
+  v83:ArrayExact = GuardType v33, ArrayExact recompile
+  v84:ArrayExact = NewArray
+  v280:NilClass = Const Value(nil)
+  v281:NilClass = Const Value(nil)
+  PushInlineFrame :each_with_index, v83 (0x105a83e00), num_args=1, block=0x105a844a0
+  v109:CPtr = GetEP 0
+  v110:CUInt64 = LoadField v109, :VM_ENV_DATA_INDEX_FLAGS@0x0
+  v111:CBool = IsBlockParamModified v110
+  CondBranch v111, bb10(), bb11()
+bb10():
+  v113:BasicObject = LoadField v109, :blk@-0x20
+  Jump bb12(v113, v113)
+bb11():
+  v115:CInt64 = LoadField v109, :VM_ENV_DATA_INDEX_SPECVAL@-0x8
+  v116:CInt64[1] = Const CInt64(1)
+  v117:CInt64 = IntAnd v115, v116
+  v118:CBool = IsBitEqual v117, v116
+  CondBranch v118, bb13(), bb14()
+bb13():
+  v120:ObjectSubclass[BlockParamProxy] = Const Value(VALUE(0x1058f0860))
+  Jump bb12(v120, v280)
+bb14():
+  v122:CInt64[0] = Const CInt64(0)
+  v123:CBool = IsBitEqual v115, v122
+  CondBranch v123, bb15(), bb16()
+bb15():
+  v125:NilClass = Const Value(nil)
+  Jump bb12(v125, v280)
+bb16():
+  v127:CInt64[255] = Const CInt64(255)
+  v128:CInt64 = IntAnd v115, v127
+  v129:CInt64[12] = Const CInt64(12)
+  v130:CBool = IsBitEqual v128, v129
+  CondBranch v130, bb17(), bb18()
+bb18():
+  v132:CUInt64 = LoadField v115, :RBASIC_FLAGS@0x0
+  v133:CUInt64[31] = Const CUInt64(31)
+  v134:CInt64 = IntAnd v132, v133
+  v135:CUInt64[20] = Const CUInt64(20)
+  v136:CBool = IsBitEqual v134, v135
+  CondBranch v136, bb17(), bb19()
+bb17():
+  v138:BasicObject = SymToProc :blk, l0, EP@4
+  Jump bb12(v138, v138)
+bb19():
+  v140:BasicObject = LoadField v109, :VM_ENV_DATA_INDEX_SPECVAL@-0x8
+  Jump bb12(v140, v280)
+bb12(v107:BasicObject, v108:BasicObject):
+  CondBranchTest v107, bb20(), bb6()
+bb20():
+  PatchPoint NoSingletonClass(Array@0x1058ed040)
+  PatchPoint MethodRedefined(Array@0x1058ed040, empty?@0x9b, cme:0x105930ed0)
+  v367:CInt64 = ArrayLength v84
+  v368:CInt64[0] = Const CInt64(0)
+  v369:CBool = IsBitEqual v367, v368
+  CondBranch v369, bb7(), bb21()
+bb7():
+  v216:Fixnum[0] = Const Value(0)
+  Jump bb9(v216)
+bb9(v224:Fixnum):
+  PatchPoint NoSingletonClass(Array@0x1058ed040)
+  PatchPoint MethodRedefined(Array@0x1058ed040, length@0xc11, cme:0x105930e80)
+  v375:CInt64 = ArrayLength v83
+  v376:Fixnum = BoxFixnum v375
+  PatchPoint MethodRedefined(Integer@0x1058e4580, <@0x3c, cme:0x1058cc728)
+  v380:BoolExact = FixnumLt v224, v376
+  CheckInterrupts
+  CondBranchTest v380, bb8(), bb32()
+bb8():
+  PatchPoint NoSingletonClass(Array@0x1058ed040)
+  PatchPoint MethodRedefined(Array@0x1058ed040, []@0x91, cme:0x1059309d0)
+  v386:CInt64 = UnboxFixnum v224
+  v387:CInt64 = ArrayLength v83
+  v388:CInt64 = AdjustBounds v386, v387
+  v389:BasicObject = ArrayArefChecked v83, v388, v387
+  PatchPoint NoEPEscape(each_with_index)
+  v263:CPtr = GetEP 0
+  v264:CInt64 = LoadField v263, :VM_ENV_DATA_INDEX_SPECVAL@-0x8
+  v265:CInt64[-4] = Const CInt64(-4)
+  v266:CInt64 = IntAnd v264, v265
+  v353:BasicObject = LoadField v266, :captured_self@0x0
+  v354:NilClass = Const Value(nil)
+  v355:NilClass = Const Value(nil)
+  v356:NilClass = Const Value(nil)
+  PushInlineFrame <block>, v353 (0x105a844a0), captured=v266, num_args=2
+  v296:ArrayExact = GuardType v389, ArrayExact
+  v297:CInt64 = ArrayLength v296
+  v298:CInt64[1] = Const CInt64(1)
+  v299:BasicObject = ArrayArefChecked v296, v298, v297
+  v300:CInt64[0] = Const CInt64(0)
+  v301:BasicObject = ArrayArefChecked v296, v300, v297
+  PatchPoint NoEPEscape(block (2 levels) in run)
+  v311:CPtr = GetEP 1
+  v312:BasicObject = LoadField v311, :path@-0x28
+  PatchPoint NoSingletonClass(Regexp@0x1058ed9a0)
+  PatchPoint MethodRedefined(Regexp@0x1058ed9a0, match@0x1ab1, cme:0x1059342d8)
+  v393:RegexpExact = GuardType v299, RegexpExact recompile
+  v394:BasicObject = CCallVariadic v393, :Regexp#match@0x1050885f0, v312
+  PatchPoint NoEPEscape(block (2 levels) in run)
+  v320:Falsy = RefineType v394, Falsy
+  CondBranchTest v394, bb36(), bb35()
+bb36():
+  v322:Truthy = RefineType v394, Truthy
+  SetLocal :index, l1, EP@4, v224
+  PatchPoint NoSingletonClass(MatchData@0x1058edc20)
+  PatchPoint MethodRedefined(MatchData@0x1058edc20, named_captures@0x3b91, cme:0x105934bc0)
+  v398:ObjectSubclass[class_exact:MatchData] = GuardType v322, ObjectSubclass[class_exact:MatchData] recompile
+  v399:BasicObject = CCallVariadic v398, :MatchData#named_captures@0x1050897f8
+  PatchPoint NoEPEscape(block (2 levels) in run)
+  SetLocal :params, l1, EP@3, v399
+  v337:NilClass = Const Value(nil)
+  PopInlineFrame
+  Jump bb4(v337)
+bb35():
+  v349:NilClass = Const Value(nil)
+  PopInlineFrame
+  PatchPoint NoEPEscape(each_with_index)
+  v274:Fixnum[1] = Const Value(1)
+  PatchPoint MethodRedefined(Integer@0x1058e4580, +@0x2b, cme:0x1058cc480)
+  v403:Fixnum = FixnumAdd v224, v274
+  Jump bb9(v403)
+bb32():
+  Jump bb4(v83)
+bb21():
+  Jump bb6()
+bb6():
+  v163:ArrayExact = ToArray v84
+  PatchPoint NoEPEscape(each_with_index)
+  v169:CPtr = GetEP 0
+  v170:CUInt64 = LoadField v169, :VM_ENV_DATA_INDEX_FLAGS@0x0
+  v171:CBool = IsBlockParamModified v170
+  CondBranch v171, bb22(), bb23()
+bb22():
+  v173:BasicObject = LoadField v169, :blk@-0x20
+  Jump bb24(v173, v173)
+bb23():
+  v175:CInt64 = LoadField v169, :VM_ENV_DATA_INDEX_SPECVAL@-0x8
+  v176:CInt64[1] = Const CInt64(1)
+  v177:CInt64 = IntAnd v175, v176
+  v178:CBool = IsBitEqual v177, v176
+  CondBranch v178, bb25(), bb26()
+bb25():
+  v180:ObjectSubclass[BlockParamProxy] = Const Value(VALUE(0x1058f0860))
+  Jump bb24(v180, v108)
+bb26():
+  v182:CInt64[0] = Const CInt64(0)
+  v183:CBool = IsBitEqual v175, v182
+  CondBranch v183, bb27(), bb28()
+bb27():
+  v185:NilClass = Const Value(nil)
+  Jump bb24(v185, v108)
+bb28():
+  v187:CInt64[255] = Const CInt64(255)
+  v188:CInt64 = IntAnd v175, v187
+  v189:CInt64[12] = Const CInt64(12)
+  v190:CBool = IsBitEqual v188, v189
+  CondBranch v190, bb29(), bb30()
+bb30():
+  v192:CUInt64 = LoadField v175, :RBASIC_FLAGS@0x0
+  v193:CUInt64[31] = Const CUInt64(31)
+  v194:CInt64 = IntAnd v192, v193
+  v195:CUInt64[20] = Const CUInt64(20)
+  v196:CBool = IsBitEqual v194, v195
+  CondBranch v196, bb29(), bb31()
+bb29():
+  v198:BasicObject = SymToProc :blk, l0, EP@4
+  Jump bb24(v198, v198)
+bb31():
+  v200:BasicObject = LoadField v169, :VM_ENV_DATA_INDEX_SPECVAL@-0x8
+  Jump bb24(v200, v108)
+bb24(v167:BasicObject, v168:BasicObject):
+  v203:BasicObject = Send v83, &block, :__c_each_with_index, v163, v167 # SendFallbackReason: Complex argument passing
+  PatchPoint NoEPEscape(each_with_index)
+  Jump bb4(v203)
+bb4(v282:BasicObject):
+  PopInlineFrame
+  v43:CPtr = LoadSP
+  v44:BasicObject = LoadField v43, :index@-0x28
+  v45:BasicObject = LoadField v43, :params@-0x20
+  PatchPoint NoEPEscape(block in run)
+  PatchPoint StableConstantNames(0x7765, Workloads)
+  v52:ModuleSubclass[Workloads@0x11c750ae0] = Const Value(VALUE(0x11c750ae0))
+  v56:CPtr = GetEP 1
+  v57:BasicObject = LoadField v56, :acc@-0x18
+  v60:Fixnum[1] = Const Value(1)
+  PatchPoint MethodRedefined(Integer@0x1058e4580, +@0x2b, cme:0x1058cc480)
+  v89:Fixnum = GuardType v44, Fixnum recompile
+  v90:Fixnum = FixnumAdd v89, v60
+  PatchPoint MethodRedefined(#<Class:Workloads>@0x11c750cc0, mix@0xeff1, cme:0x11c729ee0)
+  v93:BasicObject = SendDirect v52, 0x0, :mix (0x105a840e0), v57, v90
+  PatchPoint NoEPEscape(block in run)
+  SetLocal :acc, l1, EP@3, v93
+  PatchPoint NoSingletonClass(Hash@0x1058ed220)
+  PatchPoint MethodRedefined(Hash@0x1058ed220, each_value@0x38b1, cme:0x105932488)
+  v97:HashExact = GuardType v45, HashExact recompile
+  v98:BasicObject = CCallWithFrame v97, :Hash#each_value@0x104fb1720, block=0x105a844c0
+  PatchPoint NoEPEscape(block in run)
+  CheckInterrupts
+  Return v98
+
+Optimized HIR:
+fn run@/Users/irinanazarova/Projects/ruby-vs-python-bench/web/ruby/workloads.rb:139:
+bb1():
+  EntryPoint interpreter
+  v1:HeapBasicObject = LoadSelf
+  Jump bb3(v1)
+bb2():
+  EntryPoint JIT(0)
+  v5:HeapBasicObject = LoadArg :self@0
+  Jump bb3(v5)
+bb3(v8:HeapBasicObject):
+  v143:NilClass = Const Value(nil)
+  v13:Fixnum[0] = Const Value(0)
+  v18:CShape = LoadField v8, :shape_id@0x4
+  v19:CShape[0x1000a2] = GuardBitEquals v18, CShape(0x1000a2) recompile
+  v20:BasicObject = LoadField v8, :@paths@0x18
+  PatchPoint NoEPEscape(run)
+  v24:CPtr = LoadSP
+  StoreField v24, :acc@-0x20, v13
+  PatchPoint NoSingletonClass(Array@0x1058ed040)
+  PatchPoint MethodRedefined(Array@0x1058ed040, each@0xc61, cme:0x11c5f1050)
+  v42:ArrayExact = GuardType v20, ArrayExact recompile
+  PushInlineFrame :each, v42 (0x1058f5b00), num_args=0, block=0x105a84480
+  v76:Fixnum[0] = Const Value(0)
+  Jump bb10(v76)
+bb10(v89:Fixnum):
+  v93:CInt64 = ArrayLength v42
+  v94:Fixnum = BoxFixnum v93
+  v95:BoolExact = FixnumGe v89, v94
+  PatchPoint NoEPEscape(each)
+  CondBranchTest v95, bb13(), bb9()
+bb13():
+  PopInlineFrame
+  v28:CPtr = LoadSP
+  v29:BasicObject = LoadField v28, :acc@-0x20
+  PatchPoint NoEPEscape(run)
+  CheckInterrupts
+  Return v29
+bb9():
+  v116:CInt64 = UnboxFixnum v89
+  v117:BasicObject = ArrayAref v42, v116
+  PatchPoint NoEPEscape(each)
+  v122:CPtr = GetEP 0
+  v123:CInt64 = LoadField v122, :VM_ENV_DATA_INDEX_SPECVAL@-0x8
+  v124:CInt64[-4] = Const CInt64(-4)
+  v125:CInt64 = IntAnd v123, v124
+  v212:BasicObject = LoadField v125, :captured_self@0x0
+  v214:NilClass = Const Value(nil)
+  PushInlineFrame <block>, v212 (0x105a84480), captured=v125, num_args=1
+  v153:Fixnum[-1] = Const Value(-1)
+  v157:HashExact = NewHash
+  PatchPoint NoEPEscape(block in run)
+  v163:HeapBasicObject = GuardType v212, HeapBasicObject
+  v164:CShape = LoadField v163, :shape_id@0x4
+  v165:CShape[0x1000a2] = GuardBitEquals v164, CShape(0x1000a2) recompile
+  v166:BasicObject = LoadField v163, :@routes@0x10
+  v170:CPtr = LoadSP
+  StoreField v170, :path@-0x30, v117
+  StoreField v170, :index@-0x28, v153
+  StoreField v170, :params@-0x20, v157
+  PatchPoint NoSingletonClass(Array@0x1058ed040)
+  PatchPoint MethodRedefined(Array@0x1058ed040, each_with_index@0x1831, cme:0x11c5f1618)
+  v221:ArrayExact = GuardType v166, ArrayExact recompile
+  v222:ArrayExact = NewArray
+  v224:BasicObject = SendDirect v221, 0x105a844a0, :each_with_index (0x105a83e00), v222
+  v176:CPtr = LoadSP
+  v177:BasicObject = LoadField v176, :index@-0x28
+  v178:BasicObject = LoadField v176, :params@-0x20
+  PatchPoint NoEPEscape(block in run)
+  PatchPoint StableConstantNames(0x7765, Workloads)
+  v185:ModuleSubclass[Workloads@0x11c750ae0] = Const Value(VALUE(0x11c750ae0))
+  v189:CPtr = GetEP 1
+  v190:BasicObject = LoadField v189, :acc@-0x18
+  v193:Fixnum[1] = Const Value(1)
+  PatchPoint MethodRedefined(Integer@0x1058e4580, +@0x2b, cme:0x1058cc480)
+  v227:Fixnum = GuardType v177, Fixnum recompile
+  v228:Fixnum = FixnumAdd v227, v193
+  PatchPoint MethodRedefined(#<Class:Workloads>@0x11c750cc0, mix@0xeff1, cme:0x11c729ee0)
+  v231:BasicObject = SendDirect v185, 0x0, :mix (0x105a840e0), v190, v228
+  PatchPoint NoEPEscape(block in run)
+  SetLocal :acc, l1, EP@3, v231
+  PatchPoint NoSingletonClass(Hash@0x1058ed220)
+  PatchPoint MethodRedefined(Hash@0x1058ed220, each_value@0x38b1, cme:0x105932488)
+  v235:HashExact = GuardType v178, HashExact recompile
+  v236:BasicObject = CCallWithFrame v235, :Hash#each_value@0x104fb1720, block=0x105a844c0
+  PatchPoint NoEPEscape(block in run)
+  PopInlineFrame
+  PatchPoint NoEPEscape(each)
+  v132:Fixnum[1] = Const Value(1)
+  v133:Fixnum = FixnumAdd v89, v132
+  Jump bb10(v133)
+
+GC during measured: count=1 minor=1 major=0 time_ms=2 allocated=178266
+Router: checksum=3339975284

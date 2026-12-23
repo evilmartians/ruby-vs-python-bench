@@ -1,0 +1,121 @@
+***ZJIT: Printing ZJIT statistics on exit***
+Top-11 not inlined C methods (100.0% of total 251,336):
+              Regexp#match: 235,251 (93.6%)
+  MatchData#named_captures:   9,319 ( 3.7%)
+                 String#-@:   2,270 ( 0.9%)
+                  String#%:   1,135 ( 0.5%)
+               Integer#chr:   1,135 ( 0.5%)
+               String#gsub:     986 ( 0.4%)
+           Hash#each_value:     678 ( 0.3%)
+              Integer#to_s:     543 ( 0.2%)
+         Regexp#initialize:      15 ( 0.0%)
+          Module#const_set:       2 ( 0.0%)
+     Module#const_defined?:       2 ( 0.0%)
+Top-20 calls to C functions from JIT code (100.0% of total 522,507):
+               Regexp#match: 235,251 (45.0%)
+          rb_vm_invokeblock: 234,599 (44.9%)
+            rb_vm_env_write:  18,638 ( 3.6%)
+              rb_zjit_throw:   9,319 ( 1.8%)
+   MatchData#named_captures:   9,319 ( 1.8%)
+              String#length:   5,691 ( 1.1%)
+                  String#-@:   2,270 ( 0.4%)
+             rb_fix_mod_fix:   1,611 ( 0.3%)
+                   String#%:   1,135 ( 0.2%)
+                Integer#chr:   1,135 ( 0.2%)
+               rb_hash_aset:   1,135 ( 0.2%)
+                String#gsub:     986 ( 0.2%)
+            Hash#each_value:     678 ( 0.1%)
+               Integer#to_s:     543 ( 0.1%)
+     rb_str_concat_literals:      81 ( 0.0%)
+                rb_fix_to_s:      66 ( 0.0%)
+          Regexp#initialize:      15 ( 0.0%)
+          Regexp::allocator:      15 ( 0.0%)
+                rb_hash_new:      12 ( 0.0%)
+  rb_ec_ary_new_from_values:       4 ( 0.0%)
+Top-12 most called JIT functions (100.0% of total 272,222):
+                                block (2 levels) in run@/Users/irinanazarova/Projects/ruby-vs-python-bench/web/ruby/workloads.rb:143: 235,251 (86.4%)
+                                   each_with_index@/Users/irinanazarova/Projects/ruby-vs-python-bench/research/jit/jit_prelude.rb:12:   9,971 ( 3.7%)
+                                           block in run@/Users/irinanazarova/Projects/ruby-vs-python-bench/web/ruby/workloads.rb:141:   9,971 ( 3.7%)
+                                                     mix@/Users/irinanazarova/Projects/ruby-vs-python-bench/web/ruby/workloads.rb:41:   9,322 ( 3.4%)
+                                block (2 levels) in run@/Users/irinanazarova/Projects/ruby-vs-python-bench/web/ruby/workloads.rb:151:   5,691 ( 2.1%)
+                                    block in initialize@/Users/irinanazarova/Projects/ruby-vs-python-bench/web/ruby/workloads.rb:133:     971 ( 0.4%)
+                         block (2 levels) in initialize@/Users/irinanazarova/Projects/ruby-vs-python-bench/web/ruby/workloads.rb:134:     543 ( 0.2%)
+          block in <module:URI>@/Users/irinanazarova/Projects/ruby-vs-python-bench/src/ruby-zjit-receiver-type/lib/uri/common.rb:345:     227 ( 0.1%)
+          block in <module:URI>@/Users/irinanazarova/Projects/ruby-vs-python-bench/src/ruby-zjit-receiver-type/lib/uri/common.rb:352:     227 ( 0.1%)
+                                                     int@/Users/irinanazarova/Projects/ruby-vs-python-bench/web/ruby/workloads.rb:20:      31 ( 0.0%)
+                                    block in initialize@/Users/irinanazarova/Projects/ruby-vs-python-bench/web/ruby/workloads.rb:128:      15 ( 0.0%)
+  block in <module:URI>@/Users/irinanazarova/Projects/ruby-vs-python-bench/src/ruby-zjit-receiver-type/lib/uri/rfc2396_parser.rb:553:       2 ( 0.0%)
+Top-1 send fallback reasons (100.0% of total 234,599):
+  invokeblock_not_specialized: 234,599 (100.0%)
+Top-1 HIR-level inlining rejection reasons (100.0% of total 2):
+  too_large: 2 (100.0%)
+Top-1 side exit reasons (100.0% of total 9,291):
+  exception_handler: 9,291 (100.0%)
+                             send_count: 1,509,216
+                     dynamic_send_count:   234,599 (15.5%)
+                   optimized_send_count: 1,274,617 (84.5%)
+              iseq_optimized_send_count:     9,971 ( 0.7%)
+      inline_cfunc_optimized_send_count: 1,005,361 (66.6%)
+       inline_iseq_optimized_send_count:     7,949 ( 0.5%)
+                    inline_method_count:         5 ( 0.0%)
+      inline_block_optimized_send_count:         0 ( 0.0%)
+                     inline_block_count:         0 ( 0.0%)
+                     inline_throw_count:         0 ( 0.0%)
+               empty_inline_frame_count:         0 ( 0.0%)
+non_variadic_cfunc_optimized_send_count:     4,085 ( 0.3%)
+    variadic_cfunc_optimized_send_count:   247,251 (16.4%)
+                 caller_splat_optimized:         0 ( 0.0%)
+dynamic_setivar_count:                                               0
+dynamic_getivar_count:                                               0
+dynamic_definedivar_count:                                           0
+compiled_iseq_count:                                                12
+compiled_side_exit_count:                                          242
+failed_iseq_count:                                                   0
+jit_frame_count:                                                   328
+jit_frame_iseq_count:                                               12
+compile_time:                                                    118ms
+compile_side_exit_time:                                            1ms
+compile_side_exit_time_ratio:                                     1.1%
+compile_hir_time:                                                  4ms
+compile_hir_build_time:                                            1ms
+compile_hir_strength_reduce_time:                                  0ms
+compile_hir_inline_methods_time:                                   0ms
+compile_hir_remove_trivial_block_params_time:                      0ms
+compile_hir_optimize_load_store_time:                              0ms
+compile_hir_canonicalize_time:                                     0ms
+compile_hir_fold_constants_time:                                   0ms
+compile_hir_clean_cfg_time:                                        0ms
+compile_hir_remove_redundant_patch_points_time:                    0ms
+compile_hir_remove_duplicate_check_interrupts_time:                0ms
+compile_hir_eliminate_empty_inline_frames_time:                    0ms
+compile_hir_eliminate_dead_code_time:                              0ms
+compile_lir_time:                                                113ms
+profile_time:                                                      0ms
+gc_time:                                                           0ms
+invalidation_time:                                                 0ms
+invalidation_count:                                                  3
+method_invalidation_count:                                           0
+constant_invalidation_count:                                         2
+constant_invalidation_kept:                                          0
+iseq_cref_rebound_count:                                             0
+vm_write_jit_frame_count:                                      524,446
+vm_write_sp_count:                                             524,446
+vm_write_stack_count:                                          243,918
+vm_write_to_parent_iseq_local_count:                            25,007
+guard_type_count:                                              784,810
+guard_type_exit_ratio:                                            0.0%
+guard_shape_count:                                              11,582
+guard_shape_exit_ratio:                                           0.0%
+load_field_count:                                            1,029,515
+store_field_count:                                              31,524
+throw_count:                                                     9,319
+side_exit_size_bytes:                                           22,260
+side_exit_size_ratio:                                            34.0%
+jit_frame_heap_bytes:                                            9,698
+jit_frame_region_bytes:                                              0
+code_region_bytes:                                              65,536
+zjit_alloc_bytes:                                               75,075
+total_mem_bytes:                                               140,611
+total_native_stack_bytes:                                        6,336
+side_exit_count:                                                 9,291
+zjit_insn_count:                                             6,956,771

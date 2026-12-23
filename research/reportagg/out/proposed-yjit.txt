@@ -1,0 +1,142 @@
+GC during measured: count=1 minor=1 major=0 time_ms=10 allocated=52441
+***YJIT: Printing YJIT statistics on exit***
+method call fallback reasons: 
+    iseq_arity_error:      2,400 (100.0%)
+invokeblock fallback reasons: 
+    iseq_not_inlined:        151 (96.8%)
+              symbol:          5 ( 3.2%)
+invokesuper fallback reasons: 
+    (all relevant counters are zero)
+method call exit reasons: 
+    (all relevant counters are zero)
+invokeblock exit reasons: 
+    (all relevant counters are zero)
+invokesuper exit reasons: 
+    (all relevant counters are zero)
+getblockparamproxy exit reasons: 
+    (all relevant counters are zero)
+getinstancevariable exit reasons:
+    (all relevant counters are zero)
+setinstancevariable exit reasons:
+    (all relevant counters are zero)
+leave exit reasons:
+    interp_return:     28,131 (100.0%)
+left shift (opt_ltlt) exit reasons: 
+    (all relevant counters are zero)
+right shift (>>) exit reasons: 
+    (all relevant counters are zero)
+invalidation reasons: 
+    (all relevant counters are zero)
+num_send:                     37,160
+num_send_known_class:          3,002 ( 8.1%)
+num_send_polymorphic:              0 ( 0.0%)
+num_send_megamorphic:              0 ( 0.0%)
+num_send_dynamic:              2,555 ( 6.9%)
+num_send_cfunc:                5,408 (14.6%)
+num_send_cfunc_inline:         4,804 (88.8%)
+num_send_iseq:             1,605,759 (4321.2%)
+num_send_iseq_leaf:           24,000 ( 1.5%)
+num_send_iseq_inline:              0 ( 0.0%)
+num_getivar_megamorphic:           0
+num_setivar_megamorphic:           0
+num_opt_case_megamorphic:          0
+num_throw:                         0
+num_throw_break:                   0
+num_throw_retry:                   0
+num_throw_return:                  0
+num_lazy_frame_check:              0
+num_lazy_frame_push:               0
+lazy_frame_count:                  0
+lazy_frame_failure:                0
+iseq_stack_too_large:              0
+iseq_too_long:                     0
+temp_reg_opnd:                   196
+temp_mem_opnd:                   112
+temp_spill:                      106
+bindings_allocations:              0
+bindings_set:                      0
+live_iseq_count:               2,111
+iseq_alloc_count:              2,657
+compiled_iseq_entry:               3
+cold_iseq_entry:                   0 ( 0.0%)
+compiled_iseq_count:               4
+compiled_blockid_count:           24
+compiled_block_count:             50
+inline_block_count:               13 (26.0%)
+deleted_defer_block_count:         0 ( 0.0%)
+versions_per_block:            2.083
+max_inline_versions:               4
+compiled_branch_count:            73
+yjit_active_ms:               14,519
+compile_time_ms:                   5 ( 0.0%)
+block_next_count:                 45
+defer_count:                      17
+defer_empty_count:                 4
+branch_insn_count:                 8
+branch_known_count:                0 ( 0.0%)
+freed_iseq_count:                  3
+invalidation_count:                0
+inline_code_size:            147,632
+outlined_code_size:           82,528
+code_region_size:            327,680
+code_region_overhead:         97,520 (29.8%)
+freed_code_size:                   0
+yjit_alloc_size:             504,127
+context_data_bytes:            7,234
+context_cache_bytes:         131,072
+num_contexts_encoded:            120
+bytes_per_context:             60.28
+context_cache_hit_rate:           89 (74.2%)
+live_page_count:                  20
+freed_page_count:                  0
+code_gc_count:                     0
+num_gc_obj_refs:                  16
+object_shape_count:              162
+side_exit_count:                   0
+total_exit_count:             28,131
+yjit_insns_count:         38,045,815
+avg_len_in_yjit:              1352.5
+total_exits:                       0
+Top-20 most frequent C calls (135.4% of C calls):
+  2,329 (43.1%): String#-@
+  1,135 (21.0%): Integer#chr
+  1,135 (21.0%): String#%
+    516 ( 9.5%): Numeric#nonzero?
+    516 ( 9.5%): String#<=>
+    296 ( 5.5%): String#===
+    182 ( 3.4%): Regexp#match?
+    121 ( 2.2%): Class#new
+    121 ( 2.2%): Hash#transform_values
+    121 ( 2.2%): Array#sort
+    121 ( 2.2%): Hash#keys
+    121 ( 2.2%): Enumerable#sort_by
+    118 ( 2.2%): String#delete_prefix!
+     82 ( 1.5%): Class#open
+     81 ( 1.5%): Array#fetch
+     74 ( 1.4%): String#chomp!
+     74 ( 1.4%): String#split
+     60 ( 1.1%): Array#any?
+     59 ( 1.1%): String#[]
+     59 ( 1.1%): Class#join
+Top-20 most frequent ISEQ calls (106.6% of ISEQ calls):
+  363,000 (22.6%): block in run@/Users/irinanazarova/Projects/ruby-vs-python-bench/web/ruby/workloads.rb:265
+  363,000 (22.6%): block in run@/Users/irinanazarova/Projects/ruby-vs-python-bench/web/ruby/workloads.rb:273
+  262,099 (16.3%): block (2 levels) in run@/Users/irinanazarova/Projects/ruby-vs-python-bench/web/ruby/workloads.rb:271
+  262,099 (16.3%): block (2 levels) in run@/Users/irinanazarova/Projects/ruby-vs-python-bench/web/ruby/workloads.rb:270
+  214,896 (13.4%): block in run@/Users/irinanazarova/Projects/ruby-vs-python-bench/web/ruby/workloads.rb:269
+  214,896 (13.4%): block in run@/Users/irinanazarova/Projects/ruby-vs-python-bench/web/ruby/workloads.rb:267
+   14,855 ( 0.9%): int@/Users/irinanazarova/Projects/ruby-vs-python-bench/web/ruby/workloads.rb:19
+    4,742 ( 0.3%): mix@/Users/irinanazarova/Projects/ruby-vs-python-bench/web/ruby/workloads.rb:40
+    3,542 ( 0.2%): sum@<internal:array>:383
+    2,971 ( 0.2%): pick@/Users/irinanazarova/Projects/ruby-vs-python-bench/web/ruby/workloads.rb:24
+    1,452 ( 0.1%): block in run@/Users/irinanazarova/Projects/ruby-vs-python-bench/web/ruby/workloads.rb:276
+    1,357 ( 0.1%): data@/Users/irinanazarova/Projects/ruby-vs-python-bench/opt/ruby-master-proposed/lib/ruby/4.1.0+8/rubygems/stub_specification.rb:113
+    1,091 ( 0.1%): name@/Users/irinanazarova/Projects/ruby-vs-python-bench/opt/ruby-master-proposed/lib/ruby/4.1.0+8/rubygems/stub_specification.rb:172
+      363 ( 0.0%): each@<internal:array>:263
+      121 ( 0.0%): count@<internal:array>:363
+      121 ( 0.0%): select@<internal:array>:307
+      121 ( 0.0%): first@<internal:array>:129
+      121 ( 0.0%): group_by@<internal:array>:431
+      119 ( 0.0%): new@/Users/irinanazarova/Projects/ruby-vs-python-bench/opt/ruby-master-proposed/lib/ruby/4.1.0+8/rubygems/platform.rb:64
+       92 ( 0.0%): run@/Users/irinanazarova/Projects/ruby-vs-python-bench/web/ruby/workloads.rb:264
+ReportAggregate: checksum=855153012

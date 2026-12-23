@@ -1,0 +1,32 @@
+## unpatched
+skewed: total=3000000
+  dynamic_send_count                      1000000
+  send_fallback_send_megamorphic          1000000
+mega: total=3000000
+  dynamic_send_count                            0
+  send_fallback_send_megamorphic                0
+clean: total=3000000
+  dynamic_send_count                            0
+  send_fallback_send_megamorphic                0
+skewed: n=1000000
+  dynamic_send_count                      1000000
+  send_fallback_send_megamorphic          1000000
+mega: n=1000000
+  dynamic_send_count                            0
+  send_fallback_send_megamorphic                0
+## patched
+skewed: total=3000000
+  dynamic_send_count                            0
+  send_fallback_send_megamorphic                0
+mega: total=3000000
+  dynamic_send_count                            0
+  send_fallback_send_megamorphic                0
+clean: total=3000000
+  dynamic_send_count                            0
+  send_fallback_send_megamorphic                0
+skewed: n=1000000
+  dynamic_send_count                            0
+  send_fallback_send_megamorphic                0
+mega: n=1000000
+  dynamic_send_count                            0
+  send_fallback_send_megamorphic                0

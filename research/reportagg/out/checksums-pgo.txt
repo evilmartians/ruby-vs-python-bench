@@ -1,0 +1,29 @@
+Tue Dec 22 16:34:35 PST 2026
+ruby 4.1.0dev (2026-12-22T14:12:06Z proposed 39b31670bd) +PRISM [arm64-darwin25]
+JsonApi          interp  ok (26697224)
+JsonApi          --yjit  ok (26697224)
+JsonApi          --zjit  ok (26697224)
+HtmlRender       interp  ok (46331)
+HtmlRender       --yjit  ok (46331)
+HtmlRender       --zjit  ok (46331)
+Router           interp  ok (3339975284)
+Router           --yjit  ok (3339975284)
+Router           --zjit  ok (3339975284)
+RequestParse     interp  ok (3910933858)
+RequestParse     --yjit  ok (3910933858)
+RequestParse     --zjit  ok (3910933858)
+OrmHydrate       interp  ok (934668398)
+OrmHydrate       --yjit  ok (934668398)
+OrmHydrate       --zjit  ok (934668398)
+ReportAggregate  interp  ok (855153012)
+ReportAggregate  --yjit  ok (855153012)
+ReportAggregate  --zjit  ok (855153012)
+TextProcessing   interp  ok (123286811)
+TextProcessing   --yjit  ok (123286811)
+TextProcessing   --zjit  ok (123286811)
+SessionSign      interp  ok (3114018251)
+SessionSign      --yjit  ok (3114018251)
+SessionSign      --zjit  ok (3114018251)
+check exit 0
+diff_iterators --zjit identical to stock
+btest exit 0

@@ -1,0 +1,12 @@
+lines 1800 with a bold 1104 TAG matches 10224
+bold search all             3856145
+bold sub static all         6913631
+bold sub tmpl all          10736411
+bold sub func all          10036806
+bold sub count=1 all       10535507
+bold sub tmpl miss          2164383
+bold sub tmpl hit           8584361
+tag finditer               19115529
+tag sub ''                 15139532
+tag findall                13345139
+tag split                  13110266

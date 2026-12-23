@@ -1,0 +1,147 @@
+From 96dd3e123447062ab5fef0cf9f64f0628fa56725 Mon Sep 17 00:00:00 2001
+From: Irina Nazarova <inazarova@evilmartians.com>
+Date: Tue, 22 Dec 2026 14:12:53 -0800
+Subject: [PATCH] Skip the recursion guard in Array#<=> for Integer and String
+ elements
+
+Array#<=> runs every comparison inside rb_exec_recursive_paired and calls
+<=> on each element pair through rb_funcallv. Pairs of two Fixnums or two
+plain Strings can neither recurse nor run user code, so compare them
+directly when Integer#<=> and String#<=> are not redefined, and fall back
+to the full path at the first other pair.
+
+This is the common case of sort_by with an array key, such as
+sort_by { |id, total| [-total, id] }.
+---
+ array.c                 | 36 ++++++++++++++++++++++++++++++++++++
+ benchmark/array_cmp.yml | 11 +++++++++++
+ test/ruby/test_array.rb | 41 +++++++++++++++++++++++++++++++++++++++++
+ 3 files changed, 88 insertions(+)
+ create mode 100644 benchmark/array_cmp.yml
+
+diff --git a/array.c b/array.c
+index d194105..306e8f5 100644
+--- a/array.c
++++ b/array.c
+@@ -5738,6 +5738,40 @@ recursive_cmp(VALUE ary1, VALUE ary2, int recur)
+     return Qundef;
+ }
+ 
++/*
++ * Fast path for Array#<=> when every compared pair is two Fixnums or two
++ * Strings of class String exactly, and Integer#<=> / String#<=> are not
++ * redefined. Such pairs cannot recurse or call user code, so they need
++ * neither the recursion guard nor a method call. Returns Qundef at the first
++ * other pair, and the caller then runs the full comparison from the start.
++ */
++static VALUE
++ary_cmp_flat(VALUE ary1, VALUE ary2)
++{
++    rb_len_t i, len1 = RARRAY_LEN(ary1), len2 = RARRAY_LEN(ary2);
++    rb_len_t len = len1 < len2 ? len1 : len2;
++
++    for (i = 0; i < len; i++) {
++        VALUE e1 = RARRAY_AREF(ary1, i), e2 = RARRAY_AREF(ary2, i);
++        if (FIXNUM_P(e1) && FIXNUM_P(e2)) {
++            if (!CMP_OPTIMIZABLE(INTEGER)) return Qundef;
++            if (e1 != e2) return INT2FIX((long)e1 > (long)e2 ? 1 : -1);
++        }
++        else if (!SPECIAL_CONST_P(e1) && !SPECIAL_CONST_P(e2) &&
++                 RBASIC_CLASS(e1) == rb_cString && RBASIC_CLASS(e2) == rb_cString) {
++            int c;
++            if (!CMP_OPTIMIZABLE(STRING)) return Qundef;
++            c = rb_str_cmp(e1, e2);
++            if (c) return INT2FIX(c);
++        }
++        else {
++            return Qundef;
++        }
++    }
++    if (len1 == len2) return INT2FIX(0);
++    return INT2FIX(len1 > len2 ? 1 : -1);
++}
++
+ /*
+  *  call-seq:
+  *    self <=> other_array -> -1, 0, or 1
+@@ -5785,6 +5819,8 @@ rb_ary_cmp(VALUE ary1, VALUE ary2)
+     ary2 = rb_check_array_type(ary2);
+     if (NIL_P(ary2)) return Qnil;
+     if (ary1 == ary2) return INT2FIX(0);
++    v = ary_cmp_flat(ary1, ary2);
++    if (!UNDEF_P(v)) return v;
+     v = rb_exec_recursive_paired(recursive_cmp, ary1, ary2, ary2);
+     if (!UNDEF_P(v)) return v;
+     len = RARRAY_LEN(ary1) - RARRAY_LEN(ary2);
+diff --git a/benchmark/array_cmp.yml b/benchmark/array_cmp.yml
+new file mode 100644
+index 0000000..833d7b4
+--- /dev/null
++++ b/benchmark/array_cmp.yml
+@@ -0,0 +1,11 @@
++prelude: |
++  ints1 = [5, 7]
++  ints2 = [5, 8]
++  strs1 = ["alpha", "beta"]
++  strs2 = ["alpha", "gamma"]
++  pairs = Array.new(1000) { |i| [-(i * 7919 % 1000), i] }
++benchmark:
++  array_cmp_int_pair: ints1 <=> ints2
++  array_cmp_str_pair: strs1 <=> strs2
++  array_sort_by_pair_key: pairs.sort_by { |a, b| [a, b] }
++loop_count: 1000000
+diff --git a/test/ruby/test_array.rb b/test/ruby/test_array.rb
+index 4a4575e..bccdc63 100644
+--- a/test/ruby/test_array.rb
++++ b/test/ruby/test_array.rb
+@@ -347,6 +347,47 @@ def test_CMP # '<=>'
+     assert_equal(1,  @cls[1, 2, 3, 'dog'] <=> @cls[1, 2, 3, 'cat'])
+   end
+ 
++  def test_CMP_mixed_elements
++    assert_equal(-1, @cls[-1, 'a'] <=> @cls[1, 'a'])
++    assert_equal(1,  @cls[2**40, 'b'] <=> @cls[2**40, 'a'])
++    assert_equal(-1, @cls[1, 2**64] <=> @cls[1, 2**65])
++    assert_equal(1,  @cls[1, 2.5] <=> @cls[1, 2])
++    assert_equal(0,  @cls[1, 2.0] <=> @cls[1, 2])
++    assert_nil(@cls[1, 'a'] <=> @cls[1, 2])
++    assert_nil(@cls[1, Float::NAN] <=> @cls[1, 1.0])
++    assert_equal(-1, @cls[1, [2, 'a']] <=> @cls[1, [2, 'b']])
++    a = @cls[1]
++    a << a
++    assert_equal(0, a <=> a)
++  end
++
++  def test_CMP_string_subclass_and_singleton
++    sub = Class.new(String) { def <=>(other) = -super }
++    assert_equal(1, @cls[sub.new("a")] <=> @cls[sub.new("b")])
++    assert_equal(1, @cls[1, sub.new("a")] <=> @cls[1, "b"])
++
++    str = +"a"
++    def str.<=>(other) = 1
++    assert_equal(1, @cls[str] <=> @cls["b"])
++  end
++
++  def test_CMP_redefined
++    assert_separately([], "#{<<~"begin;"}\n#{<<~'end;'}")
++    begin;
++      $VERBOSE = nil
++      class Integer
++        def <=>(other) = 42
++      end
++      assert_equal(42, [1, 2] <=> [3, 4])
++    end;
++    assert_separately([], "#{<<~"begin;"}\n#{<<~'end;'}")
++    begin;
++      String.prepend(Module.new { def <=>(other) = 42 })
++      assert_equal(42, ["a"] <=> ["b"])
++      assert_equal(-1, [1, "a"] <=> [2, "b"])
++    end;
++  end
++
+   def test_EQUAL # '=='
+     assert_operator(@cls[], :==, @cls[])
+     assert_operator(@cls[1], :==, @cls[1])
+-- 
+2.50.1 (Apple Git-155)
+

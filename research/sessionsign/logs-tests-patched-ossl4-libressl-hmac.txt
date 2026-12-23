@@ -1,0 +1,28 @@
+== patched-ossl4
+bundle: /Users/irinanazarova/Projects/ruby-vs-python-bench/research/sessionsign/build/patched-ossl4/openssl.bundle (OpenSSL 4.1.1 1 Dec 2026)
+25 tests, 142 assertions, 0 failures, 0 errors, 0 skips
+OpenSSL 4.1.1 1 Dec 2026
+/Users/irinanazarova/Projects/ruby-vs-python-bench/research/sessionsign/build/patched-ossl4/openssl.bundle
+error case 0: OpenSSL::Digest::DigestError
+error case 1: TypeError
+error case 2: TypeError
+error case 3: TypeError
+error case 4: OpenSSL::Digest::DigestError
+error case 5: TypeError
+error case 6: OpenSSL::HMACError
+ok 11400 cases
+== patched-libressl
+bundle: /Users/irinanazarova/Projects/ruby-vs-python-bench/research/sessionsign/build/patched-libressl/openssl.bundle (LibreSSL 4.2.1)
+24 tests, 134 assertions, 0 failures, 0 errors, 1 skips
+LibreSSL 4.2.1
+/Users/irinanazarova/Projects/ruby-vs-python-bench/research/sessionsign/build/patched-libressl/openssl.bundle
+skip BLAKE2b512: OpenSSL::Digest::DigestError
+skip BLAKE2s256: OpenSSL::Digest::DigestError
+error case 0: OpenSSL::Digest::DigestError
+error case 1: TypeError
+error case 2: TypeError
+error case 3: TypeError
+error case 4: OpenSSL::Digest::DigestError
+error case 5: TypeError
+error case 6: OpenSSL::Digest::DigestError
+ok 10200 cases

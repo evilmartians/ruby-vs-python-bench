@@ -1,0 +1,1646 @@
+Analysis of sampling ruby (pid 72089) every 1 millisecond
+Process:         ruby [72089]
+Path:            /Users/USER/*/ruby
+Load Address:    0x102484000
+Identifier:      ruby
+Version:         0
+Code Type:       ARM64
+Platform:        macOS
+Parent Process:  zsh [72088]
+Target Type:     live task
+
+Date/Time:       2026-12-22 11:01:39.965 -0800
+Launch Time:     2026-12-22 11:01:37.863 -0800
+OS Version:      macOS 26.7.3 (25G342)
+Report Version:  7
+Analysis Tool:   /usr/bin/sample
+----
+
+Call graph:
+    2242 Thread_42780822   DispatchQueue_1: com.apple.main-thread  (serial)
+    + 2242 start  (in dyld) + 6992  [0x18c0d54e4]
+    +   2242 main  (in ruby) + 104  [0x1024849c8]  main.c:62
+    +     2240 ruby_run_node  (in ruby) + 76  [0x10255183c]  eval.c:339
+    +     ! 2240 rb_ec_exec_node  (in ruby) + 212  [0x102551964]  eval.c:301
+    +     !   2240 rb_vm_exec  (in ruby) + 516  [0x102737658]  vm.c:3091
+    +     !     2234 vm_exec_core  (in ruby) + 672  [0x10273994c]  vm_exec.c:97
+    +     !     : 2234 ???  (in <unknown binary>)  [0x119d30024]
+    +     !     :   463 ???  (in <unknown binary>)  [0x119d46b30]
+    +     !     :   | 463 enum_group_by  (in ruby) + 64  [0x1025343bc]  enum.c:1204
+    +     !     :   |   463 rb_block_call  (in ruby) + 116  [0x1027498d8]  vm_eval.c:1639
+    +     !     :   |     463 rb_iterate0  (in ruby) + 512  [0x102749cc4]  vm_eval.c:1579
+    +     !     :   |       463 rb_call0  (in ruby) + 952  [0x1027667d8]  vm_eval.c:658
+    +     !     :   |         462 rb_vm_exec  (in ruby) + 500  [0x102737648]  vm.c:3090
+    +     !     :   |         + 462 ???  (in <unknown binary>)  [0x119d30024]
+    +     !     :   |         +   445 ???  (in <unknown binary>)  [0x119d37008]
+    +     !     :   |         +   ! 427 rb_vm_yield_with_cfunc  (in ruby) + 116  [0x10273629c]  vm_insnhelper.c:5612
+    +     !     :   |         +   ! : 218 group_by_i  (in ruby) + 52  [0x102537dc0]  enum.c:1165
+    +     !     :   |         +   ! : | 179 rb_yield  (in ruby) + 332  [0x102748eb0]  vm_eval.c:0
+    +     !     :   |         +   ! : | + 115 invoke_block_from_c_bh  (in ruby) + 1200  [0x102768a1c]  vm.c:2095
+    +     !     :   |         +   ! : | + ! 67 rb_vm_exec  (in ruby) + 500  [0x102737648]  vm.c:3090
+    +     !     :   |         +   ! : | + ! : 65 ???  (in <unknown binary>)  [0x119d30024]
+    +     !     :   |         +   ! : | + ! : | 47 ???  (in <unknown binary>)  [0x119d43818]
+    +     !     :   |         +   ! : | + ! : | + 44 rb_hash_aref  (in ruby) + 48  [0x102591544]  hash.c:2408
+    +     !     :   |         +   ! : | + ! : | + ! 25 hash_stlike_lookup  (in ruby) + 328,68,...  [0x1025914a0,0x10259139c,...]  hash.c:2369
+    +     !     :   |         +   ! : | + ! : | + ! 14 hash_stlike_lookup  (in ruby) + 68  [0x10259139c]  hash.c:2369
+    +     !     :   |         +   ! : | + ! : | + ! : 7 any_hash  (in ruby) + 64,12,...  [0x10258f5bc,0x10258f588,...]  hash.c:191
+    +     !     :   |         +   ! : | + ! : | + ! : 3 any_hash  (in ruby) + 256  [0x10258f67c]  hash.c:224
+    +     !     :   |         +   ! : | + ! : | + ! : 2 any_hash  (in ruby) + 0  [0x10258f57c]  hash.c:187
+    +     !     :   |         +   ! : | + ! : | + ! : 1 any_hash  (in ruby) + 104  [0x10258f5e4]  hash.c:193
+    +     !     :   |         +   ! : | + ! : | + ! : 1 any_hash  (in ruby) + 124  [0x10258f5f8]  hash.c:195
+    +     !     :   |         +   ! : | + ! : | + ! :   1 rb_hash_start  (in ruby) + 4  [0x102654ab8]  random.c:1718
+    +     !     :   |         +   ! : | + ! : | + ! 2 hash_stlike_lookup  (in ruby) + 8  [0x102591360]  hash.c:2365
+    +     !     :   |         +   ! : | + ! : | + ! 2 hash_stlike_lookup  (in ruby) + 16  [0x102591368]  hash.c:2368
+    +     !     :   |         +   ! : | + ! : | + ! 1 hash_stlike_lookup  (in ruby) + 308  [0x10259148c]  hash.c:0
+    +     !     :   |         +   ! : | + ! : | + 2 rb_hash_aref  (in ruby) + 124  [0x102591590]  hash.c:0
+    +     !     :   |         +   ! : | + ! : | + 1 rb_hash_aref  (in ruby) + 28  [0x102591530]  hash.c:2405
+    +     !     :   |         +   ! : | + ! : | 4 ???  (in <unknown binary>)  [0x119d437b0]
+    +     !     :   |         +   ! : | + ! : | 4 ???  (in <unknown binary>)  [0x119d437e0]
+    +     !     :   |         +   ! : | + ! : | 4 ???  (in <unknown binary>)  [0x119d43840]
+    +     !     :   |         +   ! : | + ! : | 3 ???  (in <unknown binary>)  [0x119d43800]
+    +     !     :   |         +   ! : | + ! : | 1 ???  (in <unknown binary>)  [0x119d437bc]
+    +     !     :   |         +   ! : | + ! : | 1 ???  (in <unknown binary>)  [0x119d437d8]
+    +     !     :   |         +   ! : | + ! : | 1 ???  (in <unknown binary>)  [0x119d43830]
+    +     !     :   |         +   ! : | + ! : 2 ???  (in <unknown binary>)  [0x119d30030]
+    +     !     :   |         +   ! : | + ! 16 rb_vm_exec  (in ruby) + 136,88,...  [0x1027374dc,0x1027374ac,...]  vm.c:3069
+    +     !     :   |         +   ! : | + ! 13 rb_vm_exec  (in ruby) + 484,340,...  [0x102737638,0x1027375a8,...]  vm.c:3090
+    +     !     :   |         +   ! : | + ! 8 rb_vm_exec  (in ruby) + 188  [0x102737510]  vm.c:3089
+    +     !     :   |         +   ! : | + ! 5 rb_vm_exec  (in ruby) + 188  [0x102737510]  vm.c:3089
+    +     !     :   |         +   ! : | + ! : 3 DYLD-STUB$$_setjmp  (in ruby) + 4  [0x102a0a644]
+    +     !     :   |         +   ! : | + ! : 2 _setjmp  (in libsystem_platform.dylib) + 68  [0x18c4a8768]
+    +     !     :   |         +   ! : | + ! 2 rb_vm_exec  (in ruby) + 0,36  [0x102737454,0x102737478]  vm.c:3066
+    +     !     :   |         +   ! : | + ! 2 rb_vm_exec  (in ruby) + 804  [0x102737778]  vm.c:3101
+    +     !     :   |         +   ! : | + ! 1 rb_vm_exec  (in ruby) + 516  [0x102737658]  vm.c:3094
+    +     !     :   |         +   ! : | + ! 1 rb_vm_exec  (in ruby) + 816  [0x102737784]  vm.c:3102
+    +     !     :   |         +   ! : | + 35 invoke_block_from_c_bh  (in ruby) + 680,664,...  [0x102768814,0x102768804,...]  vm.c:2095
+    +     !     :   |         +   ! : | + 12 invoke_block_from_c_bh  (in ruby) + 524  [0x102768778]  vm.c:2095
+    +     !     :   |         +   ! : | + ! 9 rb_ec_stack_check  (in ruby) + 8,60  [0x1025698ec,0x102569920]  gc.c:3012
+    +     !     :   |         +   ! : | + ! 3 rb_ec_stack_check  (in ruby) + 48,28  [0x102569914,0x102569900]  gc.c:0
+    +     !     :   |         +   ! : | + 8 invoke_block_from_c_bh  (in ruby) + 632  [0x1027687e4]  vm.c:2095
+    +     !     :   |         +   ! : | + ! 7 _platform_memmove  (in libsystem_platform.dylib) + 428,460,...  [0x18c4aa50c,0x18c4aa52c,...]
+    +     !     :   |         +   ! : | + ! 1 DYLD-STUB$$memcpy  (in ruby) + 4  [0x102a0ac68]
+    +     !     :   |         +   ! : | + 7 invoke_block_from_c_bh  (in ruby) + 20,72,...  [0x102768580,0x1027685b4,...]  vm.c:2089
+    +     !     :   |         +   ! : | + 1 invoke_block_from_c_bh  (in ruby) + 264  [0x102768674]  vm.c:2091
+    +     !     :   |         +   ! : | + 1 rb_vm_exec  (in ruby) + 824  [0x10273778c]  vm.c:3102
+    +     !     :   |         +   ! : | 20 rb_yield  (in ruby) + 240,288,...  [0x102748e54,0x102748e84,...]  vm_eval.c:1457
+    +     !     :   |         +   ! : | 7 rb_yield  (in ruby) + 188  [0x102748e20]  vm_eval.c:1457
+    +     !     :   |         +   ! : | + 5 <deduplicated_symbol>  (in ruby) + 28,0  [0x10274c6e4,0x10274c6c8]
+    +     !     :   |         +   ! : | + 2 <deduplicated_symbol>  (in ruby) + 24  [0x10274c6e0]
+    +     !     :   |         +   ! : | +   2 _tlv_get_addr  (in libdyld.dylib) + 12,20  [0x18c09c394,0x18c09c39c]
+    +     !     :   |         +   ! : | 6 rb_yield  (in ruby) + 40  [0x102748d8c]  vm_eval.c:1452
+    +     !     :   |         +   ! : | 3 rb_yield  (in ruby) + 344  [0x102748ebc]  vm_eval.c:0
+    +     !     :   |         +   ! : | 2 rb_yield  (in ruby) + 356  [0x102748ec8]  vm_eval.c:1459
+    +     !     :   |         +   ! : | 1 invoke_block_from_c_bh  (in ruby) + 1244  [0x102768a48]  vm.c:2121
+    +     !     :   |         +   ! : 128 group_by_i  (in ruby) + 128  [0x102537e0c]  enum.c:1166
+    +     !     :   |         +   ! : | 123 rb_hash_aref  (in ruby) + 48  [0x102591544]  hash.c:2408
+    +     !     :   |         +   ! : | + 82 rb_st_lookup  (in ruby) + 164,152,...  [0x1026b2ecc,0x1026b2ec0,...]  st.c:1165
+    +     !     :   |         +   ! : | + 17 rb_st_lookup  (in ruby) + 56  [0x1026b2e60]  st.c:1161
+    +     !     :   |         +   ! : | + ! 9 any_hash  (in ruby) + 64,88  [0x10258f5bc,0x10258f5d4]  hash.c:191
+    +     !     :   |         +   ! : | + ! 3 any_hash  (in ruby) + 196  [0x10258f640]  hash.c:0
+    +     !     :   |         +   ! : | + ! : 3 rb_hash_start  (in ruby) + 4  [0x102654ab8]  random.c:1718
+    +     !     :   |         +   ! : | + ! 2 any_hash  (in ruby) + 0  [0x10258f57c]  hash.c:187
+    +     !     :   |         +   ! : | + ! 2 rb_any_hash  (in ruby) + 0  [0x10258f570]  hash.c:275
+    +     !     :   |         +   ! : | + ! 1 any_hash  (in ruby) + 256  [0x10258f67c]  hash.c:224
+    +     !     :   |         +   ! : | + 6 rb_st_lookup  (in ruby) + 16,0  [0x1026b2e38,0x1026b2e28]  st.c:1159
+    +     !     :   |         +   ! : | + 4 hash_stlike_lookup  (in ruby) + 16  [0x102591368]  hash.c:2368
+    +     !     :   |         +   ! : | + 4 rb_st_lookup  (in ruby) + 44,56  [0x1026b2e54,0x1026b2e60]  st.c:1161
+    +     !     :   |         +   ! : | + 3 rb_st_lookup  (in ruby) + 372  [0x1026b2f9c]  st.c:1182
+    +     !     :   |         +   ! : | + 2 hash_stlike_lookup  (in ruby) + 0  [0x102591358]  hash.c:2365
+    +     !     :   |         +   ! : | + 2 hash_stlike_lookup  (in ruby) + 72  [0x1025913a0]  hash.c:2376
+    +     !     :   |         +   ! : | + 2 rb_st_lookup  (in ruby) + 328  [0x1026b2f70]  st.c:1166
+    +     !     :   |         +   ! : | + 1 rb_st_lookup  (in ruby) + 64  [0x1026b2e68]  st.c:1164
+    +     !     :   |         +   ! : | 2 rb_st_lookup  (in ruby) + 388,392  [0x1026b2fac,0x1026b2fb0]  st.c:1182
+    +     !     :   |         +   ! : | 1 hash_stlike_lookup  (in ruby) + 276  [0x10259146c]  hash.c:2378
+    +     !     :   |         +   ! : | 1 rb_hash_aref  (in ruby) + 36  [0x102591538]  hash.c:2405
+    +     !     :   |         +   ! : | 1 rb_hash_aref  (in ruby) + 48  [0x102591544]  hash.c:2408
+    +     !     :   |         +   ! : 63 group_by_i  (in ruby) + 164  [0x102537e30]  enum.c:1172
+    +     !     :   |         +   ! : | 34 rb_ary_push  (in ruby) + 68  [0x102485db0]  array.c:1395
+    +     !     :   |         +   ! : | + 20 ary_ensure_room_for_push  (in ruby) + 500  [0x102486068]  array.c:632
+    +     !     :   |         +   ! : | + ! 19 ary_resize_capa  (in ruby) + 224  [0x102486660]  array.c:424
+    +     !     :   |         +   ! : | + ! : 19 ruby_xrealloc2_sized  (in ruby) + 224  [0x10257276c]  gc.c:6832
+    +     !     :   |         +   ! : | + ! :   14 rb_gc_impl_realloc  (in ruby) + 124  [0x102588f58]  default.c:12188
+    +     !     :   |         +   ! : | + ! :   | 13 _realloc  (in libsystem_malloc.dylib) + 452  [0x18c2ccf14]
+    +     !     :   |         +   ! : | + ! :   | + 13 _malloc_zone_realloc  (in libsystem_malloc.dylib) + 148  [0x18c2cc6f8]
+    +     !     :   |         +   ! : | + ! :   | +   6 xzm_realloc  (in libsystem_malloc.dylib) + 808  [0x18c2bceac]
+    +     !     :   |         +   ! : | + ! :   | +   ! 2 _xzm_xzone_malloc_freelist_outlined  (in libsystem_malloc.dylib) + 324  [0x18c2c37e4]
+    +     !     :   |         +   ! : | + ! :   | +   ! : 1 _xzm_xzone_find_and_malloc_from_freelist_chunk  (in libsystem_malloc.dylib) + 336  [0x18c2c40cc]
+    +     !     :   |         +   ! : | + ! :   | +   ! : | 1 _xzm_xzone_malloc_from_freelist_chunk  (in libsystem_malloc.dylib) + 968  [0x18c2c3f48]
+    +     !     :   |         +   ! : | + ! :   | +   ! : 1 _xzm_xzone_find_and_malloc_from_freelist_chunk  (in libsystem_malloc.dylib) + 788  [0x18c2c4290]
+    +     !     :   |         +   ! : | + ! :   | +   ! :   1 _xzm_chunk_list_pop  (in libsystem_malloc.dylib) + 136  [0x18c2c4970]
+    +     !     :   |         +   ! : | + ! :   | +   ! 2 _xzm_xzone_malloc_tiny  (in libsystem_malloc.dylib) + 96,420  [0x18c2c1f9c,0x18c2c20e0]
+    +     !     :   |         +   ! : | + ! :   | +   ! 1 <deduplicated_symbol>  (in libsystem_malloc.dylib) + 120  [0x18c2bc1d4]
+    +     !     :   |         +   ! : | + ! :   | +   ! 1 _xzm_xzone_malloc  (in libsystem_malloc.dylib) + 180  [0x18c2bca04]
+    +     !     :   |         +   ! : | + ! :   | +   3 xzm_realloc  (in libsystem_malloc.dylib) + 904  [0x18c2bcf0c]
+    +     !     :   |         +   ! : | + ! :   | +   ! 2 _xzm_free  (in libsystem_malloc.dylib) + 352  [0x18c2bd278]
+    +     !     :   |         +   ! : | + ! :   | +   ! : 2 _platform_memset  (in libsystem_platform.dylib) + 140,160  [0x18c4aa11c,0x18c4aa130]
+    +     !     :   |         +   ! : | + ! :   | +   ! 1 _xzm_free  (in libsystem_malloc.dylib) + 996  [0x18c2bd4fc]
+    +     !     :   |         +   ! : | + ! :   | +   3 xzm_realloc  (in libsystem_malloc.dylib) + 12,880,...  [0x18c2bcb90,0x18c2bcef4,...]
+    +     !     :   |         +   ! : | + ! :   | +   1 xzm_realloc  (in libsystem_malloc.dylib) + 880  [0x18c2bcef4]
+    +     !     :   |         +   ! : | + ! :   | +     1 _platform_memmove  (in libsystem_platform.dylib) + 196  [0x18c4aa424]
+    +     !     :   |         +   ! : | + ! :   | 1 _realloc  (in libsystem_malloc.dylib) + 252  [0x18c2cce4c]
+    +     !     :   |         +   ! : | + ! :   |   1 xzm_malloc_zone_size  (in libsystem_malloc.dylib) + 200  [0x18c2c75d4]
+    +     !     :   |         +   ! : | + ! :   2 rb_gc_impl_realloc  (in ruby) + 316  [0x102589018]  default.c:12190
+    +     !     :   |         +   ! : | + ! :   | 2 malloc_size  (in libsystem_malloc.dylib) + 124  [0x18c2990b0]
+    +     !     :   |         +   ! : | + ! :   |   2 xzm_malloc_zone_size  (in libsystem_malloc.dylib) + 48,80  [0x18c2c753c,0x18c2c755c]
+    +     !     :   |         +   ! : | + ! :   1 rb_gc_impl_realloc  (in ruby) + 96  [0x102588f3c]  default.c:12187
+    +     !     :   |         +   ! : | + ! :   | 1 malloc_size  (in libsystem_malloc.dylib) + 124  [0x18c2990b0]
+    +     !     :   |         +   ! : | + ! :   |   1 xzm_malloc_zone_size  (in libsystem_malloc.dylib) + 604  [0x18c2c7768]
+    +     !     :   |         +   ! : | + ! :   1 rb_gc_impl_realloc  (in ruby) + 304  [0x10258900c]  default.c:12188
+    +     !     :   |         +   ! : | + ! :   1 rb_gc_impl_realloc  (in ruby) + 352  [0x10258903c]  default.c:12200
+    +     !     :   |         +   ! : | + ! :     1 _tlv_get_addr  (in libdyld.dylib) + 0  [0x18c09c388]
+    +     !     :   |         +   ! : | + ! 1 ary_resize_capa  (in ruby) + 4  [0x102486584]  array.c:407
+    +     !     :   |         +   ! : | + 4 ary_ensure_room_for_push  (in ruby) + 64,80  [0x102485eb4,0x102485ec4]  array.c:628
+    +     !     :   |         +   ! : | + 3 ary_ensure_room_for_push  (in ruby) + 20  [0x102485e88]  array.c:594
+    +     !     :   |         +   ! : | + 3 ary_ensure_room_for_push  (in ruby) + 280  [0x102485f8c]  array.c:630
+    +     !     :   |         +   ! : | + 2 ary_ensure_room_for_push  (in ruby) + 296  [0x102485f9c]  array.c:631
+    +     !     :   |         +   ! : | + 1 ary_ensure_room_for_push  (in ruby) + 40  [0x102485e9c]  array.c:595
+    +     !     :   |         +   ! : | + 1 ary_ensure_room_for_push  (in ruby) + 808  [0x10248619c]  array.c:637
+    +     !     :   |         +   ! : | 15 rb_ary_push  (in ruby) + 152  [0x102485e04]  array.c:1396
+    +     !     :   |         +   ! : | + 14 rb_gc_writebarrier  (in ruby) + 28,76,...  [0x10256b800,0x10256b830,...]  gc.c:4195
+    +     !     :   |         +   ! : | + 1 rb_gc_writebarrier  (in ruby) + 0  [0x10256b7e4]  gc.c:4194
+    +     !     :   |         +   ! : | 4 ary_ensure_room_for_push  (in ruby) + 816  [0x1024861a4]  array.c:637
+    +     !     :   |         +   ! : | 3 rb_ary_push  (in ruby) + 112  [0x102485ddc]  array.c:1395
+    +     !     :   |         +   ! : | + 2 ary_ensure_room_for_push  (in ruby) + 64,80  [0x102485eb4,0x102485ec4]  array.c:628
+    +     !     :   |         +   ! : | + 1 ary_ensure_room_for_push  (in ruby) + 500  [0x102486068]  array.c:632
+    +     !     :   |         +   ! : | +   1 ary_resize_capa  (in ruby) + 288  [0x1024866a0]  array.c:418
+    +     !     :   |         +   ! : | +     1 _platform_memmove  (in libsystem_platform.dylib) + 428  [0x18c4aa50c]
+    +     !     :   |         +   ! : | 2 rb_ary_push  (in ruby) + 128  [0x102485dec]  array.c:1396
+    +     !     :   |         +   ! : | 2 rb_ary_push  (in ruby) + 236  [0x102485e58]  array.c:1401
+    +     !     :   |         +   ! : | 1 rb_ary_push  (in ruby) + 40  [0x102485d94]  array.c:1393
+    +     !     :   |         +   ! : | 1 rb_ary_push  (in ruby) + 172  [0x102485e18]  array.c:1399
+    +     !     :   |         +   ! : | 1 rb_gc_writebarrier  (in ruby) + 388  [0x10256b968]  gc.c:4196
+    +     !     :   |         +   ! : 3 group_by_i  (in ruby) + 128,132,...  [0x102537e0c,0x102537e10,...]  enum.c:1167
+    +     !     :   |         +   ! : 3 group_by_i  (in ruby) + 156  [0x102537e28]  enum.c:1172
+    +     !     :   |         +   ! : 3 rb_hash_aref  (in ruby) + 140  [0x1025915a0]  hash.c:2414
+    +     !     :   |         +   ! : 2 group_by_i  (in ruby) + 200  [0x102537e54]  enum.c:1168
+    +     !     :   |         +   ! : | 2 rb_ary_new_from_args  (in ruby) + 64  [0x10248548c]  array.c:761
+    +     !     :   |         +   ! : |   2 ary_new  (in ruby) + 100  [0x10248538c]  array.c:728
+    +     !     :   |         +   ! : |     2 rb_newobj_of  (in ruby) + 96  [0x102567268]  gc.c:1285
+    +     !     :   |         +   ! : |       1 rb_gc_impl_new_obj  (in ruby) + 52  [0x102577488]  default.c:0
+    +     !     :   |         +   ! : |       1 rb_gc_impl_new_obj  (in ruby) + 84  [0x1025774a8]  default.c:3707
+    +     !     :   |         +   ! : 2 rb_ary_push  (in ruby) + 248  [0x102485e64]  array.c:1401
+    +     !     :   |         +   ! : 2 rb_yield  (in ruby) + 360  [0x102748ecc]  vm_eval.c:1459
+    +     !     :   |         +   ! : 1 group_by_i  (in ruby) + 12  [0x102537d98]  enum.c:1159
+    +     !     :   |         +   ! : 1 group_by_i  (in ruby) + 32  [0x102537dac]  enum.c:1163
+    +     !     :   |         +   ! : 1 group_by_i  (in ruby) + 216  [0x102537e64]  enum.c:1169
+    +     !     :   |         +   ! :   1 rb_hash_aset  (in ruby) + 292  [0x1025921ac]  hash.c:0
+    +     !     :   |         +   ! :     1 rb_gc_writebarrier  (in ruby) + 260  [0x10256b8e8]  gc.c:4195
+    +     !     :   |         +   ! 12 rb_vm_yield_with_cfunc  (in ruby) + 104,52,...  [0x102736290,0x10273625c,...]  vm_insnhelper.c:5612
+    +     !     :   |         +   ! 4 rb_vm_yield_with_cfunc  (in ruby) + 8,4  [0x102736230,0x10273622c]  vm_insnhelper.c:5611
+    +     !     :   |         +   ! 2 group_by_i  (in ruby) + 176,228  [0x102537e3c,0x102537e70]  enum.c:1174
+    +     !     :   |         +   3 ???  (in <unknown binary>)  [0x119d36eec]
+    +     !     :   |         +   3 ???  (in <unknown binary>)  [0x119d3701c]
+    +     !     :   |         +   2 ???  (in <unknown binary>)  [0x119d36f58]
+    +     !     :   |         +   2 ???  (in <unknown binary>)  [0x119d36fd0]
+    +     !     :   |         +   2 ???  (in <unknown binary>)  [0x119d37004]
+    +     !     :   |         +   1 ???  (in <unknown binary>)  [0x119d36efc]
+    +     !     :   |         +   1 ???  (in <unknown binary>)  [0x119d36f10]
+    +     !     :   |         +   1 ???  (in <unknown binary>)  [0x119d36f3c]
+    +     !     :   |         +   1 ???  (in <unknown binary>)  [0x119d36ff8]
+    +     !     :   |         +   1 ???  (in <unknown binary>)  [0x119d37024]
+    +     !     :   |         1 rb_vm_exec  (in ruby) + 136  [0x1027374dc]  vm.c:3069
+    +     !     :   422 ???  (in <unknown binary>)  [0x119d46c28]
+    +     !     :   | 421 rb_hash_transform_values  (in ruby) + 416  [0x1025961b8]  hash.c:3840
+    +     !     :   | + 421 rb_ec_ensure  (in ruby) + 228  [0x102552994]  eval.c:1181
+    +     !     :   | +   421 transform_values_call  (in ruby) + 236  [0x10259b2fc]  hash.c:3801
+    +     !     :   | +     421 st_general_foreach  (in ruby) + 228  [0x1026b4c98]  st.c:1685
+    +     !     :   | +       421 transform_values_foreach_replace  (in ruby) + 32  [0x10259b370]  hash.c:3791
+    +     !     :   | +         421 rb_yield  (in ruby) + 332  [0x102748eb0]  vm_eval.c:0
+    +     !     :   | +           420 invoke_block_from_c_bh  (in ruby) + 1200  [0x102768a1c]  vm.c:2095
+    +     !     :   | +           ! 420 rb_vm_exec  (in ruby) + 500  [0x102737648]  vm.c:3090
+    +     !     :   | +           !   420 ???  (in <unknown binary>)  [0x119d30024]
+    +     !     :   | +           !     218 ???  (in <unknown binary>)  [0x119d4486c]
+    +     !     :   | +           !     : 212 rb_ary_sum  (in ruby) + 344  [0x102496778]  array.c:8483
+    +     !     :   | +           !     : | 175 rb_yield  (in ruby) + 332  [0x102748eb0]  vm_eval.c:0
+    +     !     :   | +           !     : | + 112 invoke_block_from_c_bh  (in ruby) + 1200  [0x102768a1c]  vm.c:2095
+    +     !     :   | +           !     : | + ! 70 rb_vm_exec  (in ruby) + 500  [0x102737648]  vm.c:3090
+    +     !     :   | +           !     : | + ! : 65 ???  (in <unknown binary>)  [0x119d30024]
+    +     !     :   | +           !     : | + ! : | 38 ???  (in <unknown binary>)  [0x119d43b58]
+    +     !     :   | +           !     : | + ! : | + 32 rb_hash_aref  (in ruby) + 48  [0x102591544]  hash.c:2408
+    +     !     :   | +           !     : | + ! : | + ! 12 hash_stlike_lookup  (in ruby) + 68  [0x10259139c]  hash.c:2369
+    +     !     :   | +           !     : | + ! : | + ! : 7 any_hash  (in ruby) + 64,88,...  [0x10258f5bc,0x10258f5d4,...]  hash.c:191
+    +     !     :   | +           !     : | + ! : | + ! : 2 any_hash  (in ruby) + 0  [0x10258f57c]  hash.c:187
+    +     !     :   | +           !     : | + ! : | + ! : 2 any_hash  (in ruby) + 124  [0x10258f5f8]  hash.c:195
+    +     !     :   | +           !     : | + ! : | + ! : | 2 rb_hash_start  (in ruby) + 4  [0x102654ab8]  random.c:1718
+    +     !     :   | +           !     : | + ! : | + ! : 1 any_hash  (in ruby) + 124  [0x10258f5f8]  hash.c:209
+    +     !     :   | +           !     : | + ! : | + ! 11 hash_stlike_lookup  (in ruby) + 252,328,...  [0x102591454,0x1025914a0,...]  hash.c:2369
+    +     !     :   | +           !     : | + ! : | + ! 5 hash_stlike_lookup  (in ruby) + 4,8  [0x10259135c,0x102591360]  hash.c:2365
+    +     !     :   | +           !     : | + ! : | + ! 3 hash_stlike_lookup  (in ruby) + 16  [0x102591368]  hash.c:2368
+    +     !     :   | +           !     : | + ! : | + ! 1 hash_stlike_lookup  (in ruby) + 308  [0x10259148c]  hash.c:0
+    +     !     :   | +           !     : | + ! : | + 3 hash_stlike_lookup  (in ruby) + 372  [0x1025914cc]  hash.c:2378
+    +     !     :   | +           !     : | + ! : | + 3 rb_hash_aref  (in ruby) + 124,112  [0x102591590,0x102591584]  hash.c:0
+    +     !     :   | +           !     : | + ! : | 6 ???  (in <unknown binary>)  [0x119d43b40]
+    +     !     :   | +           !     : | + ! : | 5 ???  (in <unknown binary>)  [0x119d43af0]
+    +     !     :   | +           !     : | + ! : | 3 ???  (in <unknown binary>)  [0x119d43afc]
+    +     !     :   | +           !     : | + ! : | 3 ???  (in <unknown binary>)  [0x119d43b80]
+    +     !     :   | +           !     : | + ! : | 3 rb_hash_aref  (in ruby) + 140  [0x1025915a0]  hash.c:2414
+    +     !     :   | +           !     : | + ! : | 2 ???  (in <unknown binary>)  [0x119d43ab4]
+    +     !     :   | +           !     : | + ! : | 1 ???  (in <unknown binary>)  [0x119d43abc]
+    +     !     :   | +           !     : | + ! : | 1 ???  (in <unknown binary>)  [0x119d43b04]
+    +     !     :   | +           !     : | + ! : | 1 ???  (in <unknown binary>)  [0x119d43b18]
+    +     !     :   | +           !     : | + ! : | 1 ???  (in <unknown binary>)  [0x119d43b20]
+    +     !     :   | +           !     : | + ! : | 1 ???  (in <unknown binary>)  [0x119d43b3c]
+    +     !     :   | +           !     : | + ! : 2 ???  (in <unknown binary>)  [0x119d3001c]
+    +     !     :   | +           !     : | + ! : 2 ???  (in <unknown binary>)  [0x119d30030]
+    +     !     :   | +           !     : | + ! : 1 ???  (in <unknown binary>)  [0x119d30024]
+    +     !     :   | +           !     : | + ! 15 rb_vm_exec  (in ruby) + 484,352,...  [0x102737638,0x1027375b4,...]  vm.c:3090
+    +     !     :   | +           !     : | + ! 8 rb_vm_exec  (in ruby) + 48,68,...  [0x102737484,0x102737498,...]  vm.c:3069
+    +     !     :   | +           !     : | + ! 5 rb_vm_exec  (in ruby) + 188,192  [0x102737510,0x102737514]  vm.c:3089
+    +     !     :   | +           !     : | + ! 5 rb_vm_exec  (in ruby) + 516,520  [0x102737658,0x10273765c]  vm.c:3094
+    +     !     :   | +           !     : | + ! 4 rb_vm_exec  (in ruby) + 188  [0x102737510]  vm.c:3089
+    +     !     :   | +           !     : | + ! : 2 DYLD-STUB$$_setjmp  (in ruby) + 4  [0x102a0a644]
+    +     !     :   | +           !     : | + ! : 2 _setjmp  (in libsystem_platform.dylib) + 64  [0x18c4a8764]
+    +     !     :   | +           !     : | + ! 4 rb_vm_exec  (in ruby) + 804,792  [0x102737778,0x10273776c]  vm.c:3101
+    +     !     :   | +           !     : | + ! 1 rb_vm_exec  (in ruby) + 816  [0x102737784]  vm.c:3102
+    +     !     :   | +           !     : | + 28 invoke_block_from_c_bh  (in ruby) + 948,664,...  [0x102768920,0x102768804,...]  vm.c:2095
+    +     !     :   | +           !     : | + 14 invoke_block_from_c_bh  (in ruby) + 632  [0x1027687e4]  vm.c:2095
+    +     !     :   | +           !     : | + ! 12 _platform_memmove  (in libsystem_platform.dylib) + 428,436,...  [0x18c4aa50c,0x18c4aa514,...]
+    +     !     :   | +           !     : | + ! 2 DYLD-STUB$$memcpy  (in ruby) + 4  [0x102a0ac68]
+    +     !     :   | +           !     : | + 9 invoke_block_from_c_bh  (in ruby) + 72,20,...  [0x1027685b4,0x102768580,...]  vm.c:2089
+    +     !     :   | +           !     : | + 8 invoke_block_from_c_bh  (in ruby) + 524  [0x102768778]  vm.c:2095
+    +     !     :   | +           !     : | + ! 5 rb_ec_stack_check  (in ruby) + 8,36  [0x1025698ec,0x102569908]  gc.c:3012
+    +     !     :   | +           !     : | + ! 3 rb_ec_stack_check  (in ruby) + 48,28  [0x102569914,0x102569900]  gc.c:0
+    +     !     :   | +           !     : | + 3 rb_vm_exec  (in ruby) + 824  [0x10273778c]  vm.c:3102
+    +     !     :   | +           !     : | + 1 invoke_block_from_c_bh  (in ruby) + 264  [0x102768674]  vm.c:2091
+    +     !     :   | +           !     : | 18 rb_yield  (in ruby) + 232,240,...  [0x102748e4c,0x102748e54,...]  vm_eval.c:1457
+    +     !     :   | +           !     : | 8 rb_yield  (in ruby) + 188  [0x102748e20]  vm_eval.c:1457
+    +     !     :   | +           !     : | + 5 <deduplicated_symbol>  (in ruby) + 24,16,...  [0x10274c6e0,0x10274c6d8,...]
+    +     !     :   | +           !     : | + 3 <deduplicated_symbol>  (in ruby) + 24  [0x10274c6e0]
+    +     !     :   | +           !     : | +   3 _tlv_get_addr  (in libdyld.dylib) + 12,20  [0x18c09c394,0x18c09c39c]
+    +     !     :   | +           !     : | 5 invoke_block_from_c_bh  (in ruby) + 1244,1232  [0x102768a48,0x102768a3c]  vm.c:2121
+    +     !     :   | +           !     : | 3 rb_yield  (in ruby) + 356  [0x102748ec8]  vm_eval.c:1459
+    +     !     :   | +           !     : | 2 rb_yield  (in ruby) + 24,28  [0x102748d7c,0x102748d80]  vm_eval.c:1452
+    +     !     :   | +           !     : | 1 rb_yield  (in ruby) + 344  [0x102748ebc]  vm_eval.c:0
+    +     !     :   | +           !     : 2 rb_ary_sum  (in ruby) + 296  [0x102496748]  array.c:8480
+    +     !     :   | +           !     : 1 rb_ary_sum  (in ruby) + 332  [0x10249676c]  array.c:8481
+    +     !     :   | +           !     : 1 rb_ary_sum  (in ruby) + 272  [0x102496730]  array.c:8485
+    +     !     :   | +           !     : 1 rb_ary_sum  (in ruby) + 460  [0x1024967ec]  array.c:8502
+    +     !     :   | +           !     : 1 rb_yield  (in ruby) + 360  [0x102748ecc]  vm_eval.c:1459
+    +     !     :   | +           !     196 ???  (in <unknown binary>)  [0x119d446e8]
+    +     !     :   | +           !     : 188 rb_ary_sum  (in ruby) + 344  [0x102496778]  array.c:8483
+    +     !     :   | +           !     : | 159 rb_yield  (in ruby) + 332  [0x102748eb0]  vm_eval.c:0
+    +     !     :   | +           !     : | + 101 invoke_block_from_c_bh  (in ruby) + 1200  [0x102768a1c]  vm.c:2095
+    +     !     :   | +           !     : | + ! 79 rb_vm_exec  (in ruby) + 500  [0x102737648]  vm.c:3090
+    +     !     :   | +           !     : | + ! : 76 ???  (in <unknown binary>)  [0x119d30024]
+    +     !     :   | +           !     : | + ! : | 41 ???  (in <unknown binary>)  [0x119d439b8]
+    +     !     :   | +           !     : | + ! : | + 36 rb_hash_aref  (in ruby) + 48  [0x102591544]  hash.c:2408
+    +     !     :   | +           !     : | + ! : | + ! 22 hash_stlike_lookup  (in ruby) + 328,336,...  [0x1025914a0,0x1025914a8,...]  hash.c:2369
+    +     !     :   | +           !     : | + ! : | + ! 11 hash_stlike_lookup  (in ruby) + 68  [0x10259139c]  hash.c:2369
+    +     !     :   | +           !     : | + ! : | + ! : 6 any_hash  (in ruby) + 64,88,...  [0x10258f5bc,0x10258f5d4,...]  hash.c:191
+    +     !     :   | +           !     : | + ! : | + ! : 2 any_hash  (in ruby) + 124  [0x10258f5f8]  hash.c:195
+    +     !     :   | +           !     : | + ! : | + ! : | 2 rb_hash_start  (in ruby) + 4  [0x102654ab8]  random.c:1718
+    +     !     :   | +           !     : | + ! : | + ! : 2 any_hash  (in ruby) + 256  [0x10258f67c]  hash.c:224
+    +     !     :   | +           !     : | + ! : | + ! : 1 any_hash  (in ruby) + 104  [0x10258f5e4]  hash.c:193
+    +     !     :   | +           !     : | + ! : | + ! 2 hash_stlike_lookup  (in ruby) + 308  [0x10259148c]  hash.c:0
+    +     !     :   | +           !     : | + ! : | + ! 1 hash_stlike_lookup  (in ruby) + 16  [0x102591368]  hash.c:2368
+    +     !     :   | +           !     : | + ! : | + 3 rb_hash_aref  (in ruby) + 124  [0x102591590]  hash.c:0
+    +     !     :   | +           !     : | + ! : | + 2 hash_stlike_lookup  (in ruby) + 372  [0x1025914cc]  hash.c:2378
+    +     !     :   | +           !     : | + ! : | 14 ???  (in <unknown binary>)  [0x119d43980]
+    +     !     :   | +           !     : | + ! : | 4 ???  (in <unknown binary>)  [0x119d43950]
+    +     !     :   | +           !     : | + ! : | 4 ???  (in <unknown binary>)  [0x119d439a0]
+    +     !     :   | +           !     : | + ! : | 2 ???  (in <unknown binary>)  [0x119d4391c]
+    +     !     :   | +           !     : | + ! : | 2 ???  (in <unknown binary>)  [0x119d4395c]
+    +     !     :   | +           !     : | + ! : | 2 ???  (in <unknown binary>)  [0x119d439c4]
+    +     !     :   | +           !     : | + ! : | 2 ???  (in <unknown binary>)  [0x119d439e0]
+    +     !     :   | +           !     : | + ! : | 2 rb_hash_aref  (in ruby) + 140  [0x1025915a0]  hash.c:2414
+    +     !     :   | +           !     : | + ! : | 1 ???  (in <unknown binary>)  [0x119d43978]
+    +     !     :   | +           !     : | + ! : | 1 ???  (in <unknown binary>)  [0x119d439bc]
+    +     !     :   | +           !     : | + ! : | 1 ???  (in <unknown binary>)  [0x119d439d4]
+    +     !     :   | +           !     : | + ! : 1 ???  (in <unknown binary>)  [0x119d3001c]
+    +     !     :   | +           !     : | + ! : 1 ???  (in <unknown binary>)  [0x119d30030]
+    +     !     :   | +           !     : | + ! : 1 ???  (in <unknown binary>)  [0x119d438f4]
+    +     !     :   | +           !     : | + ! 6 rb_vm_exec  (in ruby) + 188  [0x102737510]  vm.c:3089
+    +     !     :   | +           !     : | + ! 5 rb_vm_exec  (in ruby) + 48,60,...  [0x102737484,0x102737490,...]  vm.c:3069
+    +     !     :   | +           !     : | + ! 5 rb_vm_exec  (in ruby) + 204,424,...  [0x102737520,0x1027375fc,...]  vm.c:3090
+    +     !     :   | +           !     : | + ! 3 rb_vm_exec  (in ruby) + 804  [0x102737778]  vm.c:3101
+    +     !     :   | +           !     : | + ! 2 rb_vm_exec  (in ruby) + 516,520  [0x102737658,0x10273765c]  vm.c:3094
+    +     !     :   | +           !     : | + ! 1 rb_vm_exec  (in ruby) + 188  [0x102737510]  vm.c:3089
+    +     !     :   | +           !     : | + !   1 DYLD-STUB$$_setjmp  (in ruby) + 4  [0x102a0a644]
+    +     !     :   | +           !     : | + 28 invoke_block_from_c_bh  (in ruby) + 568,948,...  [0x1027687a4,0x102768920,...]  vm.c:2095
+    +     !     :   | +           !     : | + 16 invoke_block_from_c_bh  (in ruby) + 524  [0x102768778]  vm.c:2095
+    +     !     :   | +           !     : | + ! 11 rb_ec_stack_check  (in ruby) + 8,36  [0x1025698ec,0x102569908]  gc.c:3012
+    +     !     :   | +           !     : | + ! 5 rb_ec_stack_check  (in ruby) + 48  [0x102569914]  gc.c:0
+    +     !     :   | +           !     : | + 9 invoke_block_from_c_bh  (in ruby) + 632  [0x1027687e4]  vm.c:2095
+    +     !     :   | +           !     : | + ! 7 _platform_memmove  (in libsystem_platform.dylib) + 428,460,...  [0x18c4aa50c,0x18c4aa52c,...]
+    +     !     :   | +           !     : | + ! 2 DYLD-STUB$$memcpy  (in ruby) + 4  [0x102a0ac68]
+    +     !     :   | +           !     : | + 3 invoke_block_from_c_bh  (in ruby) + 72,20  [0x1027685b4,0x102768580]  vm.c:2089
+    +     !     :   | +           !     : | + 1 invoke_block_from_c_bh  (in ruby) + 264  [0x102768674]  vm.c:2091
+    +     !     :   | +           !     : | + 1 rb_vm_exec  (in ruby) + 820  [0x102737788]  vm.c:3102
+    +     !     :   | +           !     : | 12 rb_yield  (in ruby) + 240,184,...  [0x102748e54,0x102748e1c,...]  vm_eval.c:1457
+    +     !     :   | +           !     : | 5 rb_yield  (in ruby) + 344,332  [0x102748ebc,0x102748eb0]  vm_eval.c:0
+    +     !     :   | +           !     : | 4 invoke_block_from_c_bh  (in ruby) + 1244,1228  [0x102768a48,0x102768a38]  vm.c:2121
+    +     !     :   | +           !     : | 4 rb_yield  (in ruby) + 356  [0x102748ec8]  vm_eval.c:1459
+    +     !     :   | +           !     : | 3 rb_yield  (in ruby) + 188  [0x102748e20]  vm_eval.c:1457
+    +     !     :   | +           !     : | + 2 <deduplicated_symbol>  (in ruby) + 16  [0x10274c6d8]
+    +     !     :   | +           !     : | + 1 <deduplicated_symbol>  (in ruby) + 24  [0x10274c6e0]
+    +     !     :   | +           !     : | +   1 _tlv_get_addr  (in libdyld.dylib) + 12  [0x18c09c394]
+    +     !     :   | +           !     : | 1 rb_yield  (in ruby) + 28  [0x102748d80]  vm_eval.c:1452
+    +     !     :   | +           !     : 4 rb_ary_sum  (in ruby) + 296,288  [0x102496748,0x102496740]  array.c:8480
+    +     !     :   | +           !     : 3 rb_ary_sum  (in ruby) + 272  [0x102496730]  array.c:8485
+    +     !     :   | +           !     : 1 rb_ary_sum  (in ruby) + 344  [0x102496778]  array.c:8484
+    +     !     :   | +           !     6 ???  (in <unknown binary>)  [0x119d449c0]
+    +     !     :   | +           !       3 rb_hash_bulk_insert  (in ruby) + 360  [0x102592eac]  hash.c:5489
+    +     !     :   | +           !       | 1 ar_insert_direct  (in ruby) + 56  [0x102a01d10]  hash.c:1121
+    +     !     :   | +           !       | 1 ar_insert_direct  (in ruby) + 188  [0x102a01d94]  hash.c:1131
+    +     !     :   | +           !       | 1 ar_insert_direct  (in ruby) + 420  [0x102a01e7c]  hash.c:1136
+    +     !     :   | +           !       2 rb_hash_bulk_insert  (in ruby) + 284,376  [0x102592e60,0x102592ebc]  hash.c:5489
+    +     !     :   | +           !       1 rb_hash_bulk_insert  (in ruby) + 284  [0x102592e60]  hash.c:5489
+    +     !     :   | +           !         1 any_hash  (in ruby) + 0  [0x10258f57c]  hash.c:187
+    +     !     :   | +           1 invoke_block_from_c_bh  (in ruby) + 524  [0x102768778]  vm.c:2095
+    +     !     :   | +             1 rb_ec_stack_check  (in ruby) + 8  [0x1025698ec]  gc.c:3012
+    +     !     :   | 1 rb_hash_transform_values  (in ruby) + 196  [0x1025960dc]  hash.c:3836
+    +     !     :   |   1 hash_copy  (in ruby) + 492  [0x10259a44c]  hash.c:1739
+    +     !     :   |     1 rb_st_replace  (in ruby) + 96  [0x1026b3c88]  st.c:1385
+    +     !     :   |       1 ruby_xmalloc  (in ruby) + 224  [0x10257231c]  gc.c:6724
+    +     !     :   |         1 rb_gc_impl_malloc  (in ruby) + 172  [0x1025889e4]  default.c:12094
+    +     !     :   |           1 malloc_size  (in libsystem_malloc.dylib) + 124  [0x18c2990b0]
+    +     !     :   |             1 xzm_malloc_zone_size  (in libsystem_malloc.dylib) + 404  [0x18c2c76a0]
+    +     !     :   395 ???  (in <unknown binary>)  [0x119d46d44]
+    +     !     :   | 389 rb_ary_count  (in ruby) + 228  [0x10249390c]  array.c:6769
+    +     !     :   | + 330 rb_yield  (in ruby) + 332  [0x102748eb0]  vm_eval.c:0
+    +     !     :   | + ! 224 invoke_block_from_c_bh  (in ruby) + 1200  [0x102768a1c]  vm.c:2095
+    +     !     :   | + ! : 153 rb_vm_exec  (in ruby) + 500  [0x102737648]  vm.c:3090
+    +     !     :   | + ! : | 139 ???  (in <unknown binary>)  [0x119d30024]
+    +     !     :   | + ! : | + 68 ???  (in <unknown binary>)  [0x119d43cf8]
+    +     !     :   | + ! : | + ! 52 rb_hash_aref  (in ruby) + 48  [0x102591544]  hash.c:2408
+    +     !     :   | + ! : | + ! : 23 hash_stlike_lookup  (in ruby) + 336,224,...  [0x1025914a8,0x102591438,...]  hash.c:2369
+    +     !     :   | + ! : | + ! : 21 hash_stlike_lookup  (in ruby) + 68  [0x10259139c]  hash.c:2369
+    +     !     :   | + ! : | + ! : | 12 any_hash  (in ruby) + 12,88,...  [0x10258f588,0x10258f5d4,...]  hash.c:191
+    +     !     :   | + ! : | + ! : | 4 any_hash  (in ruby) + 256  [0x10258f67c]  hash.c:224
+    +     !     :   | + ! : | + ! : | 2 any_hash  (in ruby) + 0  [0x10258f57c]  hash.c:187
+    +     !     :   | + ! : | + ! : | 1 any_hash  (in ruby) + 236  [0x10258f668]  hash.c:0
+    +     !     :   | + ! : | + ! : | 1 any_hash  (in ruby) + 104  [0x10258f5e4]  hash.c:193
+    +     !     :   | + ! : | + ! : | 1 any_hash  (in ruby) + 116  [0x10258f5f0]  hash.c:194
+    +     !     :   | + ! : | + ! : 5 hash_stlike_lookup  (in ruby) + 308  [0x10259148c]  hash.c:0
+    +     !     :   | + ! : | + ! : 2 hash_stlike_lookup  (in ruby) + 0  [0x102591358]  hash.c:2365
+    +     !     :   | + ! : | + ! : 1 hash_stlike_lookup  (in ruby) + 16  [0x102591368]  hash.c:2368
+    +     !     :   | + ! : | + ! 9 rb_hash_aref  (in ruby) + 124,112  [0x102591590,0x102591584]  hash.c:0
+    +     !     :   | + ! : | + ! 7 hash_stlike_lookup  (in ruby) + 372  [0x1025914cc]  hash.c:2378
+    +     !     :   | + ! : | + 36 ???  (in <unknown binary>)  [0x119d43d8c]
+    +     !     :   | + ! : | + ! 32 rb_yarv_str_eql_internal  (in ruby) + 32,20,...  [0x102802384,0x102802378,...]  jit.c:1103
+    +     !     :   | + ! : | + ! 3 rb_yarv_str_eql_internal  (in ruby) + 44  [0x102802390]  jit.c:1103
+    +     !     :   | + ! : | + ! : 2 rb_str_comparable  (in ruby) + 100  [0x1026cb990]  string.c:4578
+    +     !     :   | + ! : | + ! : 1 rb_str_comparable  (in ruby) + 0  [0x1026cb92c]  string.c:4571
+    +     !     :   | + ! : | + ! 1 rb_yarv_str_eql_internal  (in ruby) + 116  [0x1028023d8]  jit.c:0
+    +     !     :   | + ! : | + 5 ???  (in <unknown binary>)  [0x119d43d34]
+    +     !     :   | + ! : | + 4 ???  (in <unknown binary>)  [0x119d43d74]
+    +     !     :   | + ! : | + 4 ???  (in <unknown binary>)  [0x119d43db4]
+    +     !     :   | + ! : | + 4 rb_hash_aref  (in ruby) + 140  [0x1025915a0]  hash.c:2414
+    +     !     :   | + ! : | + 3 ???  (in <unknown binary>)  [0x119d43c90]
+    +     !     :   | + ! : | + 3 ???  (in <unknown binary>)  [0x119d43cc0]
+    +     !     :   | + ! : | + 3 ???  (in <unknown binary>)  [0x119d43ce0]
+    +     !     :   | + ! : | + 2 ???  (in <unknown binary>)  [0x119d43c9c]
+    +     !     :   | + ! : | + 2 ???  (in <unknown binary>)  [0x119d43d98]
+    +     !     :   | + ! : | + 1 ???  (in <unknown binary>)  [0x119d43c54]
+    +     !     :   | + ! : | + 1 ???  (in <unknown binary>)  [0x119d43cfc]
+    +     !     :   | + ! : | + 1 ???  (in <unknown binary>)  [0x119d43d24]
+    +     !     :   | + ! : | + 1 ???  (in <unknown binary>)  [0x119d43d60]
+    +     !     :   | + ! : | + 1 rb_yarv_str_eql_internal  (in ruby) + 128  [0x1028023e4]  jit.c:1103
+    +     !     :   | + ! : | 12 ???  (in <unknown binary>)  [0x119d3001c]
+    +     !     :   | + ! : | 1 ???  (in <unknown binary>)  [0x119d30028]
+    +     !     :   | + ! : | 1 ???  (in <unknown binary>)  [0x119d43c34]
+    +     !     :   | + ! : 18 rb_vm_exec  (in ruby) + 136,60,...  [0x1027374dc,0x102737490,...]  vm.c:3069
+    +     !     :   | + ! : 16 rb_vm_exec  (in ruby) + 484,476,...  [0x102737638,0x102737630,...]  vm.c:3090
+    +     !     :   | + ! : 15 rb_vm_exec  (in ruby) + 188  [0x102737510]  vm.c:3089
+    +     !     :   | + ! : | 8 _setjmp  (in libsystem_platform.dylib) + 68,80,...  [0x18c4a8768,0x18c4a8774,...]
+    +     !     :   | + ! : | 7 DYLD-STUB$$_setjmp  (in ruby) + 4  [0x102a0a644]
+    +     !     :   | + ! : 7 rb_vm_exec  (in ruby) + 188,192  [0x102737510,0x102737514]  vm.c:3089
+    +     !     :   | + ! : 5 rb_vm_exec  (in ruby) + 516  [0x102737658]  vm.c:3094
+    +     !     :   | + ! : 4 rb_vm_exec  (in ruby) + 816  [0x102737784]  vm.c:3102
+    +     !     :   | + ! : 3 rb_vm_exec  (in ruby) + 36,12  [0x102737478,0x102737460]  vm.c:3066
+    +     !     :   | + ! : 3 rb_vm_exec  (in ruby) + 780,804  [0x102737760,0x102737778]  vm.c:3101
+    +     !     :   | + ! 56 invoke_block_from_c_bh  (in ruby) + 560,868,...  [0x10276879c,0x1027688d0,...]  vm.c:2095
+    +     !     :   | + ! 16 invoke_block_from_c_bh  (in ruby) + 632  [0x1027687e4]  vm.c:2095
+    +     !     :   | + ! : 14 _platform_memmove  (in libsystem_platform.dylib) + 428,12,...  [0x18c4aa50c,0x18c4aa36c,...]
+    +     !     :   | + ! : 2 DYLD-STUB$$memcpy  (in ruby) + 4  [0x102a0ac68]
+    +     !     :   | + ! 12 invoke_block_from_c_bh  (in ruby) + 524  [0x102768778]  vm.c:2095
+    +     !     :   | + ! : 6 rb_ec_stack_check  (in ruby) + 48,56  [0x102569914,0x10256991c]  gc.c:0
+    +     !     :   | + ! : 6 rb_ec_stack_check  (in ruby) + 8  [0x1025698ec]  gc.c:3012
+    +     !     :   | + ! 11 invoke_block_from_c_bh  (in ruby) + 72,20,...  [0x1027685b4,0x102768580,...]  vm.c:2089
+    +     !     :   | + ! 5 rb_vm_exec  (in ruby) + 824  [0x10273778c]  vm.c:3102
+    +     !     :   | + ! 3 invoke_block_from_c_bh  (in ruby) + 264  [0x102768674]  vm.c:2091
+    +     !     :   | + ! 3 invoke_block_from_c_bh  (in ruby) + 1224  [0x102768a34]  vm.c:2121
+    +     !     :   | + 27 rb_yield  (in ruby) + 240,264,...  [0x102748e54,0x102748e6c,...]  vm_eval.c:1457
+    +     !     :   | + 11 rb_yield  (in ruby) + 188  [0x102748e20]  vm_eval.c:1457
+    +     !     :   | + ! 6 <deduplicated_symbol>  (in ruby) + 24  [0x10274c6e0]
+    +     !     :   | + ! : 6 _tlv_get_addr  (in libdyld.dylib) + 12,0  [0x18c09c394,0x18c09c388]
+    +     !     :   | + ! 5 <deduplicated_symbol>  (in ruby) + 16,0,...  [0x10274c6d8,0x10274c6c8,...]
+    +     !     :   | + 7 rb_yield  (in ruby) + 28,20,...  [0x102748d80,0x102748d78,...]  vm_eval.c:1452
+    +     !     :   | + 5 rb_yield  (in ruby) + 344,348  [0x102748ebc,0x102748ec0]  vm_eval.c:0
+    +     !     :   | + 4 invoke_block_from_c_bh  (in ruby) + 1244  [0x102768a48]  vm.c:2121
+    +     !     :   | + 3 rb_yield  (in ruby) + 356  [0x102748ec8]  vm_eval.c:1459
+    +     !     :   | + 2 <deduplicated_symbol>  (in ruby) + 32  [0x10274c6e8]
+    +     !     :   | 3 rb_ary_count  (in ruby) + 240  [0x102493918]  array.c:6767
+    +     !     :   | 2 rb_yield  (in ruby) + 360  [0x102748ecc]  vm_eval.c:1459
+    +     !     :   | 1 rb_ary_count  (in ruby) + 184  [0x1024938e0]  array.c:6764
+    +     !     :   |   1 rb_block_given_p  (in ruby) + 32  [0x1025523e0]  eval.c:1041
+    +     !     :   |     1 rb_vm_frame_block_handler  (in ruby) + 40  [0x1027330bc]  vm.c:236
+    +     !     :   369 ???  (in <unknown binary>)  [0x119d46884]
+    +     !     :   | 139 ???  (in <unknown binary>)  [0x119d431e8]
+    +     !     :   | + 101 rb_hash_aset  (in ruby) + 244  [0x10259217c]  hash.c:0
+    +     !     :   | + ! 88 rb_hash_stlike_update  (in ruby) + 796  [0x102590b74]  hash.c:1905
+    +     !     :   | + ! : 17 rb_st_update  (in ruby) + 584  [0x1026b484c]  st.c:1618
+    +     !     :   | + ! : | 5 tbl_update_modify  (in ruby) + 48  [0x10259a5b4]  hash.c:1914
+    +     !     :   | + ! : | 4 tbl_update_modify  (in ruby) + 72,84  [0x10259a5cc,0x10259a5d8]  hash.c:1920
+    +     !     :   | + ! : | 3 tbl_update_modify  (in ruby) + 56,64  [0x10259a5bc,0x10259a5c4]  hash.c:1916
+    +     !     :   | + ! : | 2 tbl_update_modify  (in ruby) + 100,108  [0x10259a5e8,0x10259a5f0]  hash.c:1921
+    +     !     :   | + ! : | 1 tbl_update_modify  (in ruby) + 8  [0x10259a58c]  hash.c:1910
+    +     !     :   | + ! : | 1 tbl_update_modify  (in ruby) + 44  [0x10259a5b0]  hash.c:1913
+    +     !     :   | + ! : | 1 tbl_update_modify  (in ruby) + 56  [0x10259a5bc]  hash.c:1915
+    +     !     :   | + ! : |   1 hash_aset_insert  (in ruby) + 0  [0x102592200]  hash.c:3233
+    +     !     :   | + ! : 14 rb_st_update  (in ruby) + 132  [0x1026b4688]  st.c:1601
+    +     !     :   | + ! : | 8 find_table_bin_ind  (in ruby) + 240,248,...  [0x1026b4528,0x1026b4530,...]  st.c:1034
+    +     !     :   | + ! : | 5 find_table_bin_ind  (in ruby) + 152,80,...  [0x1026b44d0,0x1026b4488,...]  st.c:1032
+    +     !     :   | + ! : | 1 find_table_bin_ind  (in ruby) + 192  [0x1026b44f8]  st.c:1040
+    +     !     :   | + ! : 9 rb_st_update  (in ruby) + 84  [0x1026b4658]  st.c:1588
+    +     !     :   | + ! : | 3 any_hash  (in ruby) + 196  [0x10258f640]  hash.c:0
+    +     !     :   | + ! : | + 3 rb_hash_start  (in ruby) + 4  [0x102654ab8]  random.c:1718
+    +     !     :   | + ! : | 3 any_hash  (in ruby) + 12,64,...  [0x10258f588,0x10258f5bc,...]  hash.c:191
+    +     !     :   | + ! : | 3 rb_any_hash  (in ruby) + 0  [0x10258f570]  hash.c:275
+    +     !     :   | + ! : 9 rb_st_update  (in ruby) + 72,84  [0x1026b464c,0x1026b4658]  st.c:1588
+    +     !     :   | + ! : 9 rb_st_update  (in ruby) + 720  [0x1026b48d4]  st.c:1628
+    +     !     :   | + ! : | 6 st_add_direct_with_hash  (in ruby) + 36  [0x1026b3804]  st.c:1298
+    +     !     :   | + ! : | + 3 rebuild_table_if_necessary  (in ruby) + 292  [0x1026b36c4]  st.c:1220
+    +     !     :   | + ! : | + ! 3 ruby_xmalloc  (in ruby) + 224  [0x10257231c]  gc.c:6724
+    +     !     :   | + ! : | + !   3 rb_gc_impl_malloc  (in ruby) + 100  [0x10258899c]  default.c:12091
+    +     !     :   | + ! : | + !     1 <deduplicated_symbol>  (in libsystem_malloc.dylib) + 160  [0x18c2bc1fc]
+    +     !     :   | + ! : | + !     1 _xzm_xzone_malloc  (in libsystem_malloc.dylib) + 192  [0x18c2bca10]
+    +     !     :   | + ! : | + !     1 _xzm_xzone_malloc_tiny  (in libsystem_malloc.dylib) + 488  [0x18c2c2124]
+    +     !     :   | + ! : | + 2 rebuild_table_if_necessary  (in ruby) + 352  [0x1026b3700]  st.c:1220
+    +     !     :   | + ! : | + ! 1 rebuild_table_with  (in ruby) + 164  [0x1026b612c]  st.c:885
+    +     !     :   | + ! : | + ! 1 rebuild_table_with  (in ruby) + 392  [0x1026b6210]  st.c:889
+    +     !     :   | + ! : | + 1 rebuild_table_if_necessary  (in ruby) + 404  [0x1026b3734]  st.c:1220
+    +     !     :   | + ! : | +   1 ruby_xfree_sized  (in ruby) + 164  [0x102a00cf0]  gc.c:6880
+    +     !     :   | + ! : | +     1 malloc_size  (in libsystem_malloc.dylib) + 124  [0x18c2990b0]
+    +     !     :   | + ! : | +       1 xzm_malloc_zone_size  (in libsystem_malloc.dylib) + 404  [0x18c2c76a0]
+    +     !     :   | + ! : | 2 st_add_direct_with_hash  (in ruby) + 76  [0x1026b382c]  st.c:1305
+    +     !     :   | + ! : | 1 st_add_direct_with_hash  (in ruby) + 4  [0x1026b37e4]  st.c:1291
+    +     !     :   | + ! : 8 rb_st_update  (in ruby) + 412,452,...  [0x1026b47a0,0x1026b47c8,...]  st.c:1606
+    +     !     :   | + ! : 5 find_table_bin_ind  (in ruby) + 432  [0x1026b45e8]  st.c:1051
+    +     !     :   | + ! : 4 rb_st_update  (in ruby) + 900  [0x1026b4988]  st.c:1646
+    +     !     :   | + ! : 3 tbl_update_modify  (in ruby) + 164,168  [0x10259a628,0x10259a62c]  hash.c:1932
+    +     !     :   | + ! : 2 rb_st_update  (in ruby) + 596,876  [0x1026b4858,0x1026b4970]  st.c:0
+    +     !     :   | + ! : 2 rb_st_update  (in ruby) + 576  [0x1026b4844]  st.c:1618
+    +     !     :   | + ! : 2 rb_st_update  (in ruby) + 604  [0x1026b4860]  st.c:1631
+    +     !     :   | + ! : 1 rb_st_update  (in ruby) + 0  [0x1026b4604]  st.c:1581
+    +     !     :   | + ! : 1 rb_st_update  (in ruby) + 104  [0x1026b466c]  st.c:1592
+    +     !     :   | + ! : 1 rb_st_update  (in ruby) + 144  [0x1026b4694]  st.c:1602
+    +     !     :   | + ! : 1 rb_st_update  (in ruby) + 592  [0x1026b4854]  st.c:1625
+    +     !     :   | + ! 4 rb_hash_stlike_update  (in ruby) + 56,8  [0x102590890,0x102590860]  hash.c:1894
+    +     !     :   | + ! 2 rb_hash_stlike_update  (in ruby) + 812  [0x102590b84]  hash.c:0
+    +     !     :   | + ! 2 rb_hash_stlike_update  (in ruby) + 776  [0x102590b60]  hash.c:1898
+    +     !     :   | + ! : 1 ar_force_convert_table  (in ruby) + 152  [0x10259060c]  hash.c:809
+    +     !     :   | + ! : 1 ar_force_convert_table  (in ruby) + 428  [0x102590720]  hash.c:833
+    +     !     :   | + ! :   1 rb_st_init_existing_table_with_size  (in ruby) + 128  [0x1026b27a4]  st.c:624
+    +     !     :   | + ! :     1 ruby_xmalloc  (in ruby) + 224  [0x10257231c]  gc.c:6724
+    +     !     :   | + ! :       1 rb_gc_impl_malloc  (in ruby) + 100  [0x10258899c]  default.c:12091
+    +     !     :   | + ! :         1 _xzm_xzone_malloc  (in libsystem_malloc.dylib) + 52  [0x18c2bc984]
+    +     !     :   | + ! 2 rb_hash_stlike_update  (in ruby) + 780  [0x102590b64]  hash.c:1905
+    +     !     :   | + ! 2 rb_st_update  (in ruby) + 908,924  [0x1026b4990,0x1026b49a0]  st.c:1646
+    +     !     :   | + ! 1 rb_hash_stlike_update  (in ruby) + 824  [0x102590b90]  hash.c:1906
+    +     !     :   | + 16 rb_hash_aset  (in ruby) + 108  [0x1025920f4]  hash.c:3272
+    +     !     :   | + ! 12 rb_obj_class  (in ruby) + 120,112,...  [0x1025fa704,0x1025fa6fc,...]  object.c:292
+    +     !     :   | + ! 3 rb_obj_class  (in ruby) + 128  [0x1025fa70c]  object.c:294
+    +     !     :   | + ! 1 rb_obj_class  (in ruby) + 144  [0x1025fa71c]  object.c:296
+    +     !     :   | + 5 rb_hash_aset  (in ruby) + 220,276,...  [0x102592164,0x10259219c,...]  hash.c:0
+    +     !     :   | + 5 rb_hash_aset  (in ruby) + 36,8  [0x1025920ac,0x102592090]  hash.c:3267
+    +     !     :   | + 5 rb_hash_stlike_update  (in ruby) + 848  [0x102590ba8]  hash.c:1906
+    +     !     :   | + 4 rb_hash_aset  (in ruby) + 52,44  [0x1025920bc,0x1025920b4]  hash.c:3270
+    +     !     :   | + 2 rb_hash_aset  (in ruby) + 316  [0x1025921c4]  hash.c:3278
+    +     !     :   | + 1 rb_hash_aset  (in ruby) + 120  [0x102592100]  hash.c:3272
+    +     !     :   | 94 ???  (in <unknown binary>)  [0x119d4312c]
+    +     !     :   | + 86 rb_hash_aref  (in ruby) + 48  [0x102591544]  hash.c:2408
+    +     !     :   | + ! 44 rb_st_lookup  (in ruby) + 92  [0x1026b2e84]  st.c:1172
+    +     !     :   | + ! : 29 find_table_entry_ind  (in ruby) + 284,252,...  [0x1026b30e0,0x1026b30c0,...]  st.c:988
+    +     !     :   | + ! : 7 find_table_entry_ind  (in ruby) + 84,184,...  [0x1026b3018,0x1026b307c,...]  st.c:986
+    +     !     :   | + ! : 6 find_table_entry_ind  (in ruby) + 196  [0x1026b3088]  st.c:994
+    +     !     :   | + ! : 1 find_table_entry_ind  (in ruby) + 100  [0x1026b3028]  st.c:1000
+    +     !     :   | + ! : 1 find_table_entry_ind  (in ruby) + 192  [0x1026b3084]  st.c:987
+    +     !     :   | + ! 18 rb_st_lookup  (in ruby) + 56  [0x1026b2e60]  st.c:1161
+    +     !     :   | + ! : 5 any_hash  (in ruby) + 80,88,...  [0x10258f5cc,0x10258f5d4,...]  hash.c:191
+    +     !     :   | + ! : 4 any_hash  (in ruby) + 0  [0x10258f57c]  hash.c:187
+    +     !     :   | + ! : 4 any_hash  (in ruby) + 256  [0x10258f67c]  hash.c:224
+    +     !     :   | + ! : 3 any_hash  (in ruby) + 196  [0x10258f640]  hash.c:0
+    +     !     :   | + ! : | 3 rb_hash_start  (in ruby) + 4,0  [0x102654ab8,0x102654ab4]  random.c:1718
+    +     !     :   | + ! : 2 rb_any_hash  (in ruby) + 0  [0x10258f570]  hash.c:275
+    +     !     :   | + ! 10 rb_st_lookup  (in ruby) + 44,56  [0x1026b2e54,0x1026b2e60]  st.c:1161
+    +     !     :   | + ! 3 find_table_entry_ind  (in ruby) + 448  [0x1026b3184]  st.c:1005
+    +     !     :   | + ! 3 rb_st_lookup  (in ruby) + 100,92  [0x1026b2e8c,0x1026b2e84]  st.c:1173
+    +     !     :   | + ! 2 hash_stlike_lookup  (in ruby) + 4,8  [0x10259135c,0x102591360]  hash.c:2365
+    +     !     :   | + ! 2 rb_st_lookup  (in ruby) + 8  [0x1026b2e30]  st.c:1159
+    +     !     :   | + ! 1 hash_stlike_lookup  (in ruby) + 16  [0x102591368]  hash.c:2368
+    +     !     :   | + ! 1 rb_st_lookup  (in ruby) + 64  [0x1026b2e68]  st.c:1164
+    +     !     :   | + ! 1 rb_st_lookup  (in ruby) + 152  [0x1026b2ec0]  st.c:1165
+    +     !     :   | + ! 1 rb_st_lookup  (in ruby) + 352  [0x1026b2f88]  st.c:1180
+    +     !     :   | + 5 rb_hash_aref  (in ruby) + 124,112  [0x102591590,0x102591584]  hash.c:0
+    +     !     :   | + 3 rb_st_lookup  (in ruby) + 392,388  [0x1026b2fb0,0x1026b2fac]  st.c:1182
+    +     !     :   | 54 ???  (in <unknown binary>)  [0x119d4317c]
+    +     !     :   | + 45 rb_hash_aref  (in ruby) + 48  [0x102591544]  hash.c:2408
+    +     !     :   | + ! 29 hash_stlike_lookup  (in ruby) + 252,328,...  [0x102591454,0x1025914a0,...]  hash.c:2369
+    +     !     :   | + ! 12 hash_stlike_lookup  (in ruby) + 68  [0x10259139c]  hash.c:2369
+    +     !     :   | + ! : 4 any_hash  (in ruby) + 12,64  [0x10258f588,0x10258f5bc]  hash.c:191
+    +     !     :   | + ! : 4 any_hash  (in ruby) + 104  [0x10258f5e4]  hash.c:193
+    +     !     :   | + ! : 2 any_hash  (in ruby) + 0  [0x10258f57c]  hash.c:187
+    +     !     :   | + ! : 1 any_hash  (in ruby) + 236  [0x10258f668]  hash.c:0
+    +     !     :   | + ! : 1 any_hash  (in ruby) + 256  [0x10258f67c]  hash.c:224
+    +     !     :   | + ! 3 hash_stlike_lookup  (in ruby) + 16  [0x102591368]  hash.c:2368
+    +     !     :   | + ! 1 hash_stlike_lookup  (in ruby) + 308  [0x10259148c]  hash.c:0
+    +     !     :   | + 6 rb_hash_aref  (in ruby) + 124,112  [0x102591590,0x102591584]  hash.c:0
+    +     !     :   | + 2 hash_stlike_lookup  (in ruby) + 372  [0x1025914cc]  hash.c:2378
+    +     !     :   | + 1 rb_hash_aref  (in ruby) + 8  [0x10259151c]  hash.c:2405
+    +     !     :   | 39 ???  (in <unknown binary>)  [0x119d430b4]
+    +     !     :   | + 35 rb_hash_aref  (in ruby) + 48  [0x102591544]  hash.c:2408
+    +     !     :   | + ! 18 hash_stlike_lookup  (in ruby) + 328,336,...  [0x1025914a0,0x1025914a8,...]  hash.c:2369
+    +     !     :   | + ! 9 hash_stlike_lookup  (in ruby) + 68  [0x10259139c]  hash.c:2369
+    +     !     :   | + ! : 3 any_hash  (in ruby) + 64,80,...  [0x10258f5bc,0x10258f5cc,...]  hash.c:191
+    +     !     :   | + ! : 3 any_hash  (in ruby) + 256  [0x10258f67c]  hash.c:224
+    +     !     :   | + ! : 2 any_hash  (in ruby) + 124  [0x10258f5f8]  hash.c:195
+    +     !     :   | + ! : | 2 rb_hash_start  (in ruby) + 4  [0x102654ab8]  random.c:1718
+    +     !     :   | + ! : 1 any_hash  (in ruby) + 124  [0x10258f5f8]  hash.c:209
+    +     !     :   | + ! 3 hash_stlike_lookup  (in ruby) + 308  [0x10259148c]  hash.c:0
+    +     !     :   | + ! 3 hash_stlike_lookup  (in ruby) + 16  [0x102591368]  hash.c:2368
+    +     !     :   | + ! 2 hash_stlike_lookup  (in ruby) + 8  [0x102591360]  hash.c:2365
+    +     !     :   | + 3 rb_hash_aref  (in ruby) + 124  [0x102591590]  hash.c:0
+    +     !     :   | + 1 rb_hash_aref  (in ruby) + 136  [0x10259159c]  hash.c:2414
+    +     !     :   | 9 rb_hash_aref  (in ruby) + 140,148  [0x1025915a0,0x1025915a8]  hash.c:2414
+    +     !     :   | 4 ???  (in <unknown binary>)  [0x119d43184]
+    +     !     :   | 3 ???  (in <unknown binary>)  [0x119d43058]
+    +     !     :   | 3 rb_hash_aset  (in ruby) + 328  [0x1025921d0]  hash.c:3278
+    +     !     :   | 2 ???  (in <unknown binary>)  [0x119d43074]
+    +     !     :   | 2 ???  (in <unknown binary>)  [0x119d4307c]
+    +     !     :   | 2 ???  (in <unknown binary>)  [0x119d430ac]
+    +     !     :   | 2 ???  (in <unknown binary>)  [0x119d4315c]
+    +     !     :   | 2 ???  (in <unknown binary>)  [0x119d43164]
+    +     !     :   | 2 ???  (in <unknown binary>)  [0x119d431f4]
+    +     !     :   | 1 ???  (in <unknown binary>)  [0x119d43040]
+    +     !     :   | 1 ???  (in <unknown binary>)  [0x119d43044]
+    +     !     :   | 1 ???  (in <unknown binary>)  [0x119d4309c]
+    +     !     :   | 1 ???  (in <unknown binary>)  [0x119d430b8]
+    +     !     :   | 1 ???  (in <unknown binary>)  [0x119d43108]
+    +     !     :   | 1 ???  (in <unknown binary>)  [0x119d43114]
+    +     !     :   | 1 ???  (in <unknown binary>)  [0x119d43160]
+    +     !     :   | 1 ???  (in <unknown binary>)  [0x119d43194]
+    +     !     :   | 1 ???  (in <unknown binary>)  [0x119d4319c]
+    +     !     :   | 1 ???  (in <unknown binary>)  [0x119d431cc]
+    +     !     :   | 1 ???  (in <unknown binary>)  [0x119d431e8]
+    +     !     :   | 1 ???  (in <unknown binary>)  [0x119d43210]
+    +     !     :   255 ???  (in <unknown binary>)  [0x119d469a4]
+    +     !     :   | 154 enum_sort_by  (in ruby) + 716  [0x102533538]  enum.c:1753
+    +     !     :   | + 154 ruby_qsort  (in ruby) + 48  [0x102723c64]  util.c:223
+    +     !     :   | +   50 _qsort  (in libsystem_c.dylib) + 2024  [0x18c35c3e8]
+    +     !     :   | +   ! 16 _qsort  (in libsystem_c.dylib) + 2024  [0x18c35c3e8]
+    +     !     :   | +   ! : 6 _qsort  (in libsystem_c.dylib) + 1304  [0x18c35c118]
+    +     !     :   | +   ! : | 5 sort_by_cmp  (in ruby) + 420  [0x10253698c]  enum.c:1454
+    +     !     :   | +   ! : | + 4 rb_funcallv_scope  (in ruby) + 588  [0x102748234]  vm_eval.c:1151
+    +     !     :   | +   ! : | + ! 2 vm_call0_body  (in ruby) + 944,1040  [0x102765154,0x1027651b4]  vm_eval.c:275
+    +     !     :   | +   ! : | + ! 1 vm_call0_body  (in ruby) + 24  [0x102764dbc]  vm_eval.c:233
+    +     !     :   | +   ! : | + ! 1 vm_call0_body  (in ruby) + 984  [0x10276517c]  vm_eval.c:275
+    +     !     :   | +   ! : | + !   1 ractor_safe_call_cfunc_1  (in ruby) + 0  [0x102763a8c]  vm_insnhelper.c:3871
+    +     !     :   | +   ! : | + 1 rb_funcallv_scope  (in ruby) + 8  [0x102747ff0]  vm_eval.c:1138
+    +     !     :   | +   ! : | 1 cmp_bsd_qsort  (in ruby) + 0  [0x102723c8c]  util.c:212
+    +     !     :   | +   ! : 2 _qsort  (in libsystem_c.dylib) + 1000  [0x18c35bfe8]
+    +     !     :   | +   ! : | 2 sort_by_cmp  (in ruby) + 420  [0x10253698c]  enum.c:1454
+    +     !     :   | +   ! : |   2 rb_funcallv_scope  (in ruby) + 588  [0x102748234]  vm_eval.c:1151
+    +     !     :   | +   ! : |     1 vm_call0_body  (in ruby) + 984  [0x10276517c]  vm_eval.c:275
+    +     !     :   | +   ! : |     + 1 rb_ary_cmp  (in ruby) + 328  [0x10248abc0]  array.c:5795
+    +     !     :   | +   ! : |     1 vm_call0_body  (in ruby) + 1040  [0x1027651b4]  vm_eval.c:275
+    +     !     :   | +   ! : 2 _qsort  (in libsystem_c.dylib) + 2024  [0x18c35c3e8]
+    +     !     :   | +   ! : | 2 _isort  (in libsystem_c.dylib) + 132  [0x18c33ae74]
+    +     !     :   | +   ! : |   2 sort_by_cmp  (in ruby) + 420  [0x10253698c]  enum.c:1454
+    +     !     :   | +   ! : |     1 rb_funcallv_scope  (in ruby) + 84  [0x10274803c]  vm_eval.c:1139
+    +     !     :   | +   ! : |     1 rb_funcallv_scope  (in ruby) + 244  [0x1027480dc]  vm_eval.c:1144
+    +     !     :   | +   ! : 2 _qsort  (in libsystem_c.dylib) + 2096  [0x18c35c430]
+    +     !     :   | +   ! : | 2 _isort  (in libsystem_c.dylib) + 132  [0x18c33ae74]
+    +     !     :   | +   ! : |   2 sort_by_cmp  (in ruby) + 420  [0x10253698c]  enum.c:1454
+    +     !     :   | +   ! : |     1 rb_funcallv_scope  (in ruby) + 348  [0x102748144]  vm_eval.c:1144
+    +     !     :   | +   ! : |     1 rb_funcallv_scope  (in ruby) + 588  [0x102748234]  vm_eval.c:1151
+    +     !     :   | +   ! : |       1 vm_call0_body  (in ruby) + 1040  [0x1027651b4]  vm_eval.c:275
+    +     !     :   | +   ! : 1 _isort  (in libsystem_c.dylib) + 384  [0x18c33af70]
+    +     !     :   | +   ! : 1 _qsort  (in libsystem_c.dylib) + 664  [0x18c35be98]
+    +     !     :   | +   ! : | 1 cmp_bsd_qsort  (in ruby) + 4  [0x102723c90]  util.c:214
+    +     !     :   | +   ! : 1 _qsort  (in libsystem_c.dylib) + 720  [0x18c35bed0]
+    +     !     :   | +   ! : | 1 sort_by_cmp  (in ruby) + 420  [0x10253698c]  enum.c:1454
+    +     !     :   | +   ! : |   1 rb_funcallv_scope  (in ruby) + 416  [0x102748188]  vm_eval.c:1148
+    +     !     :   | +   ! : 1 _qsort  (in libsystem_c.dylib) + 732  [0x18c35bedc]
+    +     !     :   | +   ! 12 _qsort  (in libsystem_c.dylib) + 1000  [0x18c35bfe8]
+    +     !     :   | +   ! : 11 sort_by_cmp  (in ruby) + 420  [0x10253698c]  enum.c:1454
+    +     !     :   | +   ! : | 4 rb_funcallv_scope  (in ruby) + 588  [0x102748234]  vm_eval.c:1151
+    +     !     :   | +   ! : | + 2 vm_call0_body  (in ruby) + 984  [0x10276517c]  vm_eval.c:275
+    +     !     :   | +   ! : | + ! 1 rb_ary_cmp  (in ruby) + 324  [0x10248abbc]  array.c:5795
+    +     !     :   | +   ! : | + ! 1 rb_ary_cmp  (in ruby) + 376  [0x10248abf0]  array.c:5796
+    +     !     :   | +   ! : | + 1 vm_call0_body  (in ruby) + 176  [0x102764e54]  vm_eval.c:275
+    +     !     :   | +   ! : | + 1 vm_call0_body  (in ruby) + 2536  [0x10276578c]  vm_eval.c:375
+    +     !     :   | +   ! : | 3 rb_funcallv_scope  (in ruby) + 336,360  [0x102748138,0x102748150]  vm_eval.c:1144
+    +     !     :   | +   ! : | 2 rb_funcallv_scope  (in ruby) + 116  [0x10274805c]  vm_eval.c:1144
+    +     !     :   | +   ! : | + 2 rb_current_box  (in ruby) + 68  [0x1024b6268]  box.c:128
+    +     !     :   | +   ! : | 1 rb_funcallv_scope  (in ruby) + 480  [0x1027481c8]  vm_eval.c:1150
+    +     !     :   | +   ! : | + 1 rb_ec_stack_check  (in ruby) + 4  [0x1025698e8]  gc.c:3012
+    +     !     :   | +   ! : | 1 rb_funcallv_scope  (in ruby) + 536  [0x102748200]  vm_eval.c:1151
+    +     !     :   | +   ! : 1 sort_by_cmp  (in ruby) + 456  [0x1025369b0]  enum.c:1454
+    +     !     :   | +   ! 8 _qsort  (in libsystem_c.dylib) + 2096  [0x18c35c430]
+    +     !     :   | +   ! : 4 _qsort  (in libsystem_c.dylib) + 1304  [0x18c35c118]
+    +     !     :   | +   ! : | 4 sort_by_cmp  (in ruby) + 420  [0x10253698c]  enum.c:1454
+    +     !     :   | +   ! : |   2 rb_funcallv_scope  (in ruby) + 588  [0x102748234]  vm_eval.c:1151
+    +     !     :   | +   ! : |   + 1 vm_call0_body  (in ruby) + 984  [0x10276517c]  vm_eval.c:275
+    +     !     :   | +   ! : |   + ! 1 ractor_safe_call_cfunc_1  (in ruby) + 0  [0x102763a8c]  vm_insnhelper.c:3871
+    +     !     :   | +   ! : |   + 1 vm_call0_body  (in ruby) + 1020  [0x1027651a0]  vm_eval.c:275
+    +     !     :   | +   ! : |   1 rb_funcallv_scope  (in ruby) + 80  [0x102748038]  vm_eval.c:1139
+    +     !     :   | +   ! : |   + 1 <deduplicated_symbol>  (in ruby) + 0  [0x10274c6c8]
+    +     !     :   | +   ! : |   1 rb_funcallv_scope  (in ruby) + 244  [0x1027480dc]  vm_eval.c:1144
+    +     !     :   | +   ! : 1 _isort  (in libsystem_c.dylib) + 356  [0x18c33af54]
+    +     !     :   | +   ! : 1 _qsort  (in libsystem_c.dylib) + 1000  [0x18c35bfe8]
+    +     !     :   | +   ! : | 1 sort_by_cmp  (in ruby) + 420  [0x10253698c]  enum.c:1454
+    +     !     :   | +   ! : |   1 rb_funcallv_scope  (in ruby) + 352  [0x102748148]  vm_eval.c:1144
+    +     !     :   | +   ! : 1 _qsort  (in libsystem_c.dylib) + 2096  [0x18c35c430]
+    +     !     :   | +   ! : | 1 _isort  (in libsystem_c.dylib) + 132  [0x18c33ae74]
+    +     !     :   | +   ! : |   1 sort_by_cmp  (in ruby) + 420  [0x10253698c]  enum.c:1454
+    +     !     :   | +   ! : |     1 rb_funcallv_scope  (in ruby) + 120  [0x102748060]  vm_eval.c:1144
+    +     !     :   | +   ! : 1 _qsort  (in libsystem_c.dylib) + 1276  [0x18c35c0fc]
+    +     !     :   | +   ! 7 _qsort  (in libsystem_c.dylib) + 1324,732,...  [0x18c35c12c,0x18c35bedc,...]
+    +     !     :   | +   ! 2 _qsort  (in libsystem_c.dylib) + 664  [0x18c35be98]
+    +     !     :   | +   ! : 1 sort_by_cmp  (in ruby) + 420  [0x10253698c]  enum.c:1454
+    +     !     :   | +   ! : | 1 rb_funcallv_scope  (in ruby) + 588  [0x102748234]  vm_eval.c:1151
+    +     !     :   | +   ! : |   1 vm_call0_body  (in ruby) + 984  [0x10276517c]  vm_eval.c:275
+    +     !     :   | +   ! : |     1 rb_ary_cmp  (in ruby) + 180  [0x10248ab2c]  array.c:5792
+    +     !     :   | +   ! : 1 sort_by_cmp  (in ruby) + 168  [0x102536890]  enum.c:1454
+    +     !     :   | +   ! 2 _qsort  (in libsystem_c.dylib) + 1304  [0x18c35c118]
+    +     !     :   | +   ! : 1 sort_by_cmp  (in ruby) + 0  [0x1025367e8]  enum.c:1442
+    +     !     :   | +   ! : 1 sort_by_cmp  (in ruby) + 456  [0x1025369b0]  enum.c:1454
+    +     !     :   | +   ! 1 _isort  (in libsystem_c.dylib) + 132  [0x18c33ae74]
+    +     !     :   | +   ! : 1 rb_funcallv_scope  (in ruby) + 632  [0x102748260]  vm_eval.c:1156
+    +     !     :   | +   ! 1 _isort  (in libsystem_c.dylib) + 168  [0x18c33ae98]
+    +     !     :   | +   ! 1 _qsort  (in libsystem_c.dylib) + 684  [0x18c35beac]
+    +     !     :   | +   !   1 sort_by_cmp  (in ruby) + 420  [0x10253698c]  enum.c:1454
+    +     !     :   | +   !     1 rb_funcallv_scope  (in ruby) + 588  [0x102748234]  vm_eval.c:1151
+    +     !     :   | +   !       1 vm_call0_body  (in ruby) + 984  [0x10276517c]  vm_eval.c:275
+    +     !     :   | +   50 _qsort  (in libsystem_c.dylib) + 2096  [0x18c35c430]
+    +     !     :   | +   ! 14 _qsort  (in libsystem_c.dylib) + 1000  [0x18c35bfe8]
+    +     !     :   | +   ! : 10 sort_by_cmp  (in ruby) + 420  [0x10253698c]  enum.c:1454
+    +     !     :   | +   ! : | 5 rb_funcallv_scope  (in ruby) + 588  [0x102748234]  vm_eval.c:1151
+    +     !     :   | +   ! : | + 3 vm_call0_body  (in ruby) + 904,944,...  [0x10276512c,0x102765154,...]  vm_eval.c:275
+    +     !     :   | +   ! : | + 1 vm_call0_body  (in ruby) + 76  [0x102764df0]  vm_eval.c:240
+    +     !     :   | +   ! : | + 1 vm_call0_body  (in ruby) + 984  [0x10276517c]  vm_eval.c:275
+    +     !     :   | +   ! : | +   1 rb_ary_cmp  (in ruby) + 36  [0x10248aa9c]  array.c:5785
+    +     !     :   | +   ! : | 1 rb_funcallv_scope  (in ruby) + 80  [0x102748038]  vm_eval.c:1139
+    +     !     :   | +   ! : | + 1 <deduplicated_symbol>  (in ruby) + 4  [0x10274c6cc]
+    +     !     :   | +   ! : | 1 rb_funcallv_scope  (in ruby) + 116  [0x10274805c]  vm_eval.c:1144
+    +     !     :   | +   ! : | + 1 rb_current_box  (in ruby) + 0  [0x1024b6224]  box.c:122
+    +     !     :   | +   ! : | 1 rb_funcallv_scope  (in ruby) + 320  [0x102748128]  vm_eval.c:1144
+    +     !     :   | +   ! : | 1 rb_funcallv_scope  (in ruby) + 416  [0x102748188]  vm_eval.c:1148
+    +     !     :   | +   ! : | 1 vm_call0_body  (in ruby) + 2552  [0x10276579c]  vm_eval.c:375
+    +     !     :   | +   ! : 2 rb_cmpint  (in ruby) + 116  [0x1024a5c00]  bignum.c:3020
+    +     !     :   | +   ! : 1 cmp_bsd_qsort  (in ruby) + 0  [0x102723c8c]  util.c:212
+    +     !     :   | +   ! : 1 rb_funcallv_scope  (in ruby) + 632  [0x102748260]  vm_eval.c:1156
+    +     !     :   | +   ! 12 _qsort  (in libsystem_c.dylib) + 2024  [0x18c35c3e8]
+    +     !     :   | +   ! : 6 _isort  (in libsystem_c.dylib) + 132  [0x18c33ae74]
+    +     !     :   | +   ! : | 4 sort_by_cmp  (in ruby) + 420  [0x10253698c]  enum.c:1454
+    +     !     :   | +   ! : | + 2 rb_funcallv_scope  (in ruby) + 588  [0x102748234]  vm_eval.c:1151
+    +     !     :   | +   ! : | + ! 1 vm_call0_body  (in ruby) + 984  [0x10276517c]  vm_eval.c:275
+    +     !     :   | +   ! : | + ! : 1 rb_ary_cmp  (in ruby) + 124  [0x10248aaf4]  array.c:5787
+    +     !     :   | +   ! : | + ! 1 vm_call0_body  (in ruby) + 896  [0x102765124]  vm_eval.c:275
+    +     !     :   | +   ! : | + 1 rb_funcallv_scope  (in ruby) + 80  [0x102748038]  vm_eval.c:1139
+    +     !     :   | +   ! : | + ! 1 <deduplicated_symbol>  (in ruby) + 24  [0x10274c6e0]
+    +     !     :   | +   ! : | + !   1 _tlv_get_addr  (in libdyld.dylib) + 0  [0x18c09c388]
+    +     !     :   | +   ! : | + 1 rb_funcallv_scope  (in ruby) + 440  [0x1027481a0]  vm_eval.c:1148
+    +     !     :   | +   ! : | 1 sort_by_cmp  (in ruby) + 432  [0x102536998]  enum.c:1454
+    +     !     :   | +   ! : | + 1 rb_cmpint  (in ruby) + 8  [0x1024a5b94]  bignum.c:3002
+    +     !     :   | +   ! : | 1 sort_by_cmp  (in ruby) + 152  [0x102536880]  enum.c:1454
+    +     !     :   | +   ! : 2 _qsort  (in libsystem_c.dylib) + 2096  [0x18c35c430]
+    +     !     :   | +   ! : | 1 _isort  (in libsystem_c.dylib) + 132  [0x18c33ae74]
+    +     !     :   | +   ! : | + 1 sort_by_cmp  (in ruby) + 432  [0x102536998]  enum.c:1454
+    +     !     :   | +   ! : | +   1 rb_cmpint  (in ruby) + 8  [0x1024a5b94]  bignum.c:3002
+    +     !     :   | +   ! : | 1 _isort  (in libsystem_c.dylib) + 152  [0x18c33ae88]
+    +     !     :   | +   ! : 1 _qsort  (in libsystem_c.dylib) + 684  [0x18c35beac]
+    +     !     :   | +   ! : | 1 sort_by_cmp  (in ruby) + 420  [0x10253698c]  enum.c:1454
+    +     !     :   | +   ! : |   1 vm_call0_body  (in ruby) + 2560  [0x1027657a4]  vm_eval.c:375
+    +     !     :   | +   ! : 1 _qsort  (in libsystem_c.dylib) + 1000  [0x18c35bfe8]
+    +     !     :   | +   ! : | 1 cmp_bsd_qsort  (in ruby) + 4  [0x102723c90]  util.c:214
+    +     !     :   | +   ! : 1 _qsort  (in libsystem_c.dylib) + 1304  [0x18c35c118]
+    +     !     :   | +   ! : | 1 sort_by_cmp  (in ruby) + 420  [0x10253698c]  enum.c:1454
+    +     !     :   | +   ! : |   1 rb_funcallv_scope  (in ruby) + 448  [0x1027481a8]  vm_eval.c:1148
+    +     !     :   | +   ! : 1 _qsort  (in libsystem_c.dylib) + 2024  [0x18c35c3e8]
+    +     !     :   | +   ! :   1 _isort  (in libsystem_c.dylib) + 152  [0x18c33ae88]
+    +     !     :   | +   ! 6 _qsort  (in libsystem_c.dylib) + 1304  [0x18c35c118]
+    +     !     :   | +   ! : 5 sort_by_cmp  (in ruby) + 420  [0x10253698c]  enum.c:1454
+    +     !     :   | +   ! : | 4 rb_funcallv_scope  (in ruby) + 588  [0x102748234]  vm_eval.c:1151
+    +     !     :   | +   ! : | + 3 vm_call0_body  (in ruby) + 960,188  [0x102765164,0x102764e60]  vm_eval.c:275
+    +     !     :   | +   ! : | + 1 vm_call0_body  (in ruby) + 80  [0x102764df4]  vm_eval.c:240
+    +     !     :   | +   ! : | 1 rb_funcallv_scope  (in ruby) + 80  [0x102748038]  vm_eval.c:1139
+    +     !     :   | +   ! : |   1 <deduplicated_symbol>  (in ruby) + 4  [0x10274c6cc]
+    +     !     :   | +   ! : 1 sort_by_cmp  (in ruby) + 432  [0x102536998]  enum.c:1454
+    +     !     :   | +   ! :   1 rb_cmpint  (in ruby) + 8  [0x1024a5b94]  bignum.c:3002
+    +     !     :   | +   ! 4 _isort  (in libsystem_c.dylib) + 132  [0x18c33ae74]
+    +     !     :   | +   ! : 3 sort_by_cmp  (in ruby) + 420  [0x10253698c]  enum.c:1454
+    +     !     :   | +   ! : | 1 rb_funcallv_scope  (in ruby) + 80  [0x102748038]  vm_eval.c:1139
+    +     !     :   | +   ! : | + 1 <deduplicated_symbol>  (in ruby) + 24  [0x10274c6e0]
+    +     !     :   | +   ! : | +   1 _tlv_get_addr  (in libdyld.dylib) + 12  [0x18c09c394]
+    +     !     :   | +   ! : | 1 rb_funcallv_scope  (in ruby) + 116  [0x10274805c]  vm_eval.c:1144
+    +     !     :   | +   ! : | + 1 rb_current_box  (in ruby) + 8  [0x1024b622c]  box.c:122
+    +     !     :   | +   ! : | 1 rb_funcallv_scope  (in ruby) + 588  [0x102748234]  vm_eval.c:1151
+    +     !     :   | +   ! : |   1 vm_call0_body  (in ruby) + 1004  [0x102765190]  vm_eval.c:275
+    +     !     :   | +   ! : 1 rb_funcallv_scope  (in ruby) + 632  [0x102748260]  vm_eval.c:1156
+    +     !     :   | +   ! 4 _qsort  (in libsystem_c.dylib) + 992,1008  [0x18c35bfe0,0x18c35bff0]
+    +     !     :   | +   ! 2 _qsort  (in libsystem_c.dylib) + 664  [0x18c35be98]
+    +     !     :   | +   ! : 2 sort_by_cmp  (in ruby) + 420  [0x10253698c]  enum.c:1454
+    +     !     :   | +   ! :   1 rb_funcallv_scope  (in ruby) + 80  [0x102748038]  vm_eval.c:1139
+    +     !     :   | +   ! :   1 rb_funcallv_scope  (in ruby) + 588  [0x102748234]  vm_eval.c:1151
+    +     !     :   | +   ! :     1 vm_call0_body  (in ruby) + 1040  [0x1027651b4]  vm_eval.c:275
+    +     !     :   | +   ! 2 _qsort  (in libsystem_c.dylib) + 684  [0x18c35beac]
+    +     !     :   | +   ! : 2 sort_by_cmp  (in ruby) + 420  [0x10253698c]  enum.c:1454
+    +     !     :   | +   ! :   2 rb_funcallv_scope  (in ruby) + 588  [0x102748234]  vm_eval.c:1151
+    +     !     :   | +   ! :     1 vm_call0_body  (in ruby) + 984  [0x10276517c]  vm_eval.c:275
+    +     !     :   | +   ! :     | 1 rb_ary_cmp  (in ruby) + 328  [0x10248abc0]  array.c:5795
+    +     !     :   | +   ! :     1 vm_call0_body  (in ruby) + 1040  [0x1027651b4]  vm_eval.c:275
+    +     !     :   | +   ! 2 _qsort  (in libsystem_c.dylib) + 760  [0x18c35bef8]
+    +     !     :   | +   ! : 2 sort_by_cmp  (in ruby) + 420  [0x10253698c]  enum.c:1454
+    +     !     :   | +   ! :   1 rb_funcallv_scope  (in ruby) + 328  [0x102748130]  vm_eval.c:1144
+    +     !     :   | +   ! :   1 rb_funcallv_scope  (in ruby) + 588  [0x102748234]  vm_eval.c:1151
+    +     !     :   | +   ! :     1 vm_call0_body  (in ruby) + 776  [0x1027650ac]  vm_eval.c:275
+    +     !     :   | +   ! 2 _qsort  (in libsystem_c.dylib) + 1968  [0x18c35c3b0]
+    +     !     :   | +   ! : 2 _isort  (in libsystem_c.dylib) + 132  [0x18c33ae74]
+    +     !     :   | +   ! :   2 sort_by_cmp  (in ruby) + 420  [0x10253698c]  enum.c:1454
+    +     !     :   | +   ! :     1 rb_funcallv_scope  (in ruby) + 336  [0x102748138]  vm_eval.c:1144
+    +     !     :   | +   ! :     1 rb_funcallv_scope  (in ruby) + 480  [0x1027481c8]  vm_eval.c:1150
+    +     !     :   | +   ! 1 _qsort  (in libsystem_c.dylib) + 412  [0x18c35bd9c]
+    +     !     :   | +   ! : 1 sort_by_cmp  (in ruby) + 420  [0x10253698c]  enum.c:1454
+    +     !     :   | +   ! :   1 rb_funcallv_scope  (in ruby) + 588  [0x102748234]  vm_eval.c:1151
+    +     !     :   | +   ! :     1 vm_call0_body  (in ruby) + 880  [0x102765114]  vm_eval.c:275
+    +     !     :   | +   ! 1 _qsort  (in libsystem_c.dylib) + 2096  [0x18c35c430]
+    +     !     :   | +   !   1 _isort  (in libsystem_c.dylib) + 132  [0x18c33ae74]
+    +     !     :   | +   !     1 rb_funcallv_scope  (in ruby) + 632  [0x102748260]  vm_eval.c:1156
+    +     !     :   | +   22 _qsort  (in libsystem_c.dylib) + 1000  [0x18c35bfe8]
+    +     !     :   | +   ! 16 sort_by_cmp  (in ruby) + 420  [0x10253698c]  enum.c:1454
+    +     !     :   | +   ! : 10 rb_funcallv_scope  (in ruby) + 588  [0x102748234]  vm_eval.c:1151
+    +     !     :   | +   ! : | 3 rb_ary_cmp  (in ruby) + 760  [0x10248ad70]  array.c:5816
+    +     !     :   | +   ! : | 3 vm_call0_body  (in ruby) + 984  [0x10276517c]  vm_eval.c:275
+    +     !     :   | +   ! : | + 1 ractor_safe_call_cfunc_1  (in ruby) + 0  [0x102763a8c]  vm_insnhelper.c:3871
+    +     !     :   | +   ! : | + 1 rb_ary_cmp  (in ruby) + 180  [0x10248ab2c]  array.c:5792
+    +     !     :   | +   ! : | + 1 rb_ary_cmp  (in ruby) + 300  [0x10248aba4]  array.c:5795
+    +     !     :   | +   ! : | 3 vm_call0_body  (in ruby) + 860,896,...  [0x102765100,0x102765124,...]  vm_eval.c:275
+    +     !     :   | +   ! : | 1 vm_call0_body  (in ruby) + 2524  [0x102765780]  vm_core.h:0
+    +     !     :   | +   ! : 3 rb_funcallv_scope  (in ruby) + 80  [0x102748038]  vm_eval.c:1139
+    +     !     :   | +   ! : | 2 <deduplicated_symbol>  (in ruby) + 24  [0x10274c6e0]
+    +     !     :   | +   ! : | + 2 _tlv_get_addr  (in libdyld.dylib) + 12  [0x18c09c394]
+    +     !     :   | +   ! : | 1 <deduplicated_symbol>  (in ruby) + 16  [0x10274c6d8]
+    +     !     :   | +   ! : 1 rb_funcallv_scope  (in ruby) + 352  [0x102748148]  vm_eval.c:1144
+    +     !     :   | +   ! : 1 rb_funcallv_scope  (in ruby) + 416  [0x102748188]  vm_eval.c:1148
+    +     !     :   | +   ! : 1 vm_call0_body  (in ruby) + 2560  [0x1027657a4]  vm_eval.c:375
+    +     !     :   | +   ! 3 sort_by_cmp  (in ruby) + 168,128  [0x102536890,0x102536868]  enum.c:1454
+    +     !     :   | +   ! 2 cmp_bsd_qsort  (in ruby) + 4  [0x102723c90]  util.c:214
+    +     !     :   | +   ! 1 sort_by_cmp  (in ruby) + 40  [0x102536810]  enum.c:1451
+    +     !     :   | +   22 _qsort  (in libsystem_c.dylib) + 1304  [0x18c35c118]
+    +     !     :   | +   ! 19 sort_by_cmp  (in ruby) + 420  [0x10253698c]  enum.c:1454
+    +     !     :   | +   ! : 11 rb_funcallv_scope  (in ruby) + 588  [0x102748234]  vm_eval.c:1151
+    +     !     :   | +   ! : | 6 vm_call0_body  (in ruby) + 984,196,...  [0x10276517c,0x102764e68,...]  vm_eval.c:275
+    +     !     :   | +   ! : | 2 vm_call0_body  (in ruby) + 24  [0x102764dbc]  vm_eval.c:233
+    +     !     :   | +   ! : | 1 vm_call0_body  (in ruby) + 2524  [0x102765780]  vm_core.h:0
+    +     !     :   | +   ! : | 1 vm_call0_body  (in ruby) + 164  [0x102764e48]  vm_eval.c:240
+    +     !     :   | +   ! : | 1 vm_call0_body  (in ruby) + 984  [0x10276517c]  vm_eval.c:275
+    +     !     :   | +   ! : |   1 ractor_safe_call_cfunc_1  (in ruby) + 0  [0x102763a8c]  vm_insnhelper.c:3871
+    +     !     :   | +   ! : 2 rb_funcallv_scope  (in ruby) + 328,336  [0x102748130,0x102748138]  vm_eval.c:1144
+    +     !     :   | +   ! : 2 rb_funcallv_scope  (in ruby) + 492,536  [0x1027481d4,0x102748200]  vm_eval.c:1151
+    +     !     :   | +   ! : 1 rb_funcallv_scope  (in ruby) + 488  [0x1027481d0]  vm_eval.c:0
+    +     !     :   | +   ! : 1 rb_funcallv_scope  (in ruby) + 80  [0x102748038]  vm_eval.c:1139
+    +     !     :   | +   ! : | 1 <deduplicated_symbol>  (in ruby) + 16  [0x10274c6d8]
+    +     !     :   | +   ! : 1 rb_funcallv_scope  (in ruby) + 116  [0x10274805c]  vm_eval.c:1144
+    +     !     :   | +   ! : | 1 rb_current_box  (in ruby) + 8  [0x1024b622c]  box.c:122
+    +     !     :   | +   ! : 1 vm_call0_body  (in ruby) + 2560  [0x1027657a4]  vm_eval.c:375
+    +     !     :   | +   ! 1 sort_by_cmp  (in ruby) + 0  [0x1025367e8]  enum.c:1442
+    +     !     :   | +   ! 1 sort_by_cmp  (in ruby) + 32  [0x102536808]  enum.c:1447
+    +     !     :   | +   ! 1 sort_by_cmp  (in ruby) + 168  [0x102536890]  enum.c:1454
+    +     !     :   | +   8 _qsort  (in libsystem_c.dylib) + 1308,972,...  [0x18c35c11c,0x18c35bfcc,...]
+    +     !     :   | +   1 _isort  (in libsystem_c.dylib) + 132  [0x18c33ae74]
+    +     !     :   | +   ! 1 sort_by_cmp  (in ruby) + 420  [0x10253698c]  enum.c:1454
+    +     !     :   | +   !   1 rb_funcallv_scope  (in ruby) + 588  [0x102748234]  vm_eval.c:1151
+    +     !     :   | +   !     1 vm_call0_body  (in ruby) + 764  [0x1027650a0]  vm_eval.c:275
+    +     !     :   | +   1 sort_by_cmp  (in ruby) + 460  [0x1025369b4]  enum.c:1454
+    +     !     :   | 94 enum_sort_by  (in ruby) + 288  [0x10253338c]  enum.c:1739
+    +     !     :   | + 94 rb_block_call  (in ruby) + 116  [0x1027498d8]  vm_eval.c:1639
+    +     !     :   | +   94 rb_iterate0  (in ruby) + 512  [0x102749cc4]  vm_eval.c:1579
+    +     !     :   | +     94 rb_call0  (in ruby) + 952  [0x1027667d8]  vm_eval.c:658
+    +     !     :   | +       94 vm_call0_body  (in ruby) + 984  [0x10276517c]  vm_eval.c:275
+    +     !     :   | +         94 rb_hash_each_pair  (in ruby) + 112  [0x102595a48]  hash.c:0
+    +     !     :   | +           94 rb_hash_foreach  (in ruby) + 248  [0x10258fe78]  hash.c:1555
+    +     !     :   | +             94 rb_ec_ensure  (in ruby) + 228  [0x102552994]  eval.c:1181
+    +     !     :   | +               94 hash_foreach_call  (in ruby) + 116  [0x10258ff18]  hash.c:1531
+    +     !     :   | +                 89 st_general_foreach  (in ruby) + 180  [0x1026b4c68]  st.c:1680
+    +     !     :   | +                 ! 88 hash_foreach_iter  (in ruby) + 28  [0x10259a020]  hash.c:1410
+    +     !     :   | +                 ! : 75 each_pair_i  (in ruby) + 16  [0x10259b0c4]  hash.c:3445
+    +     !     :   | +                 ! : | 70 rb_yield  (in ruby) + 332  [0x102748eb0]  vm_eval.c:0
+    +     !     :   | +                 ! : | + 65 vm_yield_with_cfunc  (in ruby) + 288  [0x102736438]  vm_insnhelper.c:5603
+    +     !     :   | +                 ! : | + ! 43 sort_by_i  (in ruby) + 72  [0x1025365d8]  enum.c:1416
+    +     !     :   | +                 ! : | + ! : 38 rb_yield  (in ruby) + 332  [0x102748eb0]  vm_eval.c:0
+    +     !     :   | +                 ! : | + ! : | 24 invoke_block_from_c_bh  (in ruby) + 1200  [0x102768a1c]  vm.c:2095
+    +     !     :   | +                 ! : | + ! : | + 21 rb_vm_exec  (in ruby) + 500  [0x102737648]  vm.c:3090
+    +     !     :   | +                 ! : | + ! : | + ! 20 ???  (in <unknown binary>)  [0x119d30024]
+    +     !     :   | +                 ! : | + ! : | + ! : 16 ???  (in <unknown binary>)  [0x119d43614]
+    +     !     :   | +                 ! : | + ! : | + ! : | 16 rb_ec_ary_new_from_values  (in ruby) + 120  [0x1024856e0]  array.c:849
+    +     !     :   | +                 ! : | + ! : | + ! : |   16 rb_ec_newobj_of  (in ruby) + 64  [0x102567174]  gc.c:1273
+    +     !     :   | +                 ! : | + ! : | + ! : |     16 rb_gc_impl_new_obj  (in ruby) + 268  [0x102577560]  default.c:3709
+    +     !     :   | +                 ! : | + ! : | + ! : |       9 newobj_refill  (in ruby) + 280  [0x102577c1c]  default.c:3604
+    +     !     :   | +                 ! : | + ! : | + ! : |       + 9 gc_continue  (in ruby) + 564  [0x102578094]  default.c:3204
+    +     !     :   | +                 ! : | + ! : | + ! : |       +   9 gc_sweep_step  (in ruby) + 560  [0x10257b210]  default.c:5940
+    +     !     :   | +                 ! : | + ! : | + ! : |       +     5 gc_sweep_page  (in ruby) + 468,500,...  [0x10257da30,0x10257da50,...]  default.c:5508
+    +     !     :   | +                 ! : | + ! : | + ! : |       +     4 gc_sweep_page  (in ruby) + 1024  [0x10257dc5c]  default.c:5508
+    +     !     :   | +                 ! : | + ! : | + ! : |       +       4 rb_gc_obj_free  (in ruby) + 468  [0x10257e388]  gc.c:1833
+    +     !     :   | +                 ! : | + ! : | + ! : |       +         2 ruby_xfree_sized  (in ruby) + 204  [0x102a00d18]  gc.c:6880
+    +     !     :   | +                 ! : | + ! : | + ! : |       +         : 1 _xzm_free  (in libsystem_malloc.dylib) + 164  [0x18c2bd1bc]
+    +     !     :   | +                 ! : | + ! : | + ! : |       +         : 1 _xzm_xzone_madvise_batch  (in libsystem_malloc.dylib) + 456  [0x18c2c5098]
+    +     !     :   | +                 ! : | + ! : | + ! : |       +         :   1 xzm_reclaim_mark_free_locked  (in libsystem_malloc.dylib) + 116  [0x18c2a4968]
+    +     !     :   | +                 ! : | + ! : | + ! : |       +         :     1 mach_vm_reclaim_try_enter  (in libsystem_kernel.dylib) + 296  [0x18c47017c]
+    +     !     :   | +                 ! : | + ! : | + ! : |       +         :       1 mach_absolute_time  (in libsystem_kernel.dylib) + 108  [0x18c45d10c]
+    +     !     :   | +                 ! : | + ! : | + ! : |       +         1 ruby_xfree_sized  (in ruby) + 164  [0x102a00cf0]  gc.c:6880
+    +     !     :   | +                 ! : | + ! : | + ! : |       +         : 1 malloc_size  (in libsystem_malloc.dylib) + 124  [0x18c2990b0]
+    +     !     :   | +                 ! : | + ! : | + ! : |       +         :   1 xzm_malloc_zone_size  (in libsystem_malloc.dylib) + 164  [0x18c2c75b0]
+    +     !     :   | +                 ! : | + ! : | + ! : |       +         1 ruby_xfree_sized  (in ruby) + 260  [0x102a00d50]  gc.c:6880
+    +     !     :   | +                 ! : | + ! : | + ! : |       +           1 _xzm_xzone_free_freelist  (in libsystem_malloc.dylib) + 696  [0x18c2c5df8]
+    +     !     :   | +                 ! : | + ! : | + ! : |       6 newobj_refill  (in ruby) + 320  [0x102577c44]  default.c:3604
+    +     !     :   | +                 ! : | + ! : | + ! : |       + 5 gc_start  (in ruby) + 2916  [0x1025825a8]  default.c:9179
+    +     !     :   | +                 ! : | + ! : | + ! : |       + ! 2 gc_sweep  (in ruby) + 216  [0x1025788c4]  default.c:6222
+    +     !     :   | +                 ! : | + ! : | + ! : |       + ! : 2 gc_sweep_step  (in ruby) + 560  [0x10257b210]  default.c:5940
+    +     !     :   | +                 ! : | + ! : | + ! : |       + ! :   2 gc_sweep_page  (in ruby) + 468,856  [0x10257da30,0x10257dbb4]  default.c:5508
+    +     !     :   | +                 ! : | + ! : | + ! : |       + ! 1 gc_sweep  (in ruby) + 240  [0x1025788dc]  default.c:6222
+    +     !     :   | +                 ! : | + ! : | + ! : |       + ! : 1 gc_sweep_step  (in ruby) + 560  [0x10257b210]  default.c:5940
+    +     !     :   | +                 ! : | + ! : | + ! : |       + ! :   1 gc_sweep_page  (in ruby) + 528  [0x10257da6c]  default.c:5508
+    +     !     :   | +                 ! : | + ! : | + ! : |       + ! 1 gc_sweep  (in ruby) + 264  [0x1025788f4]  default.c:6222
+    +     !     :   | +                 ! : | + ! : | + ! : |       + ! : 1 gc_sweep_step  (in ruby) + 560  [0x10257b210]  default.c:5940
+    +     !     :   | +                 ! : | + ! : | + ! : |       + ! :   1 gc_sweep_page  (in ruby) + 644  [0x10257dae0]  default.c:5508
+    +     !     :   | +                 ! : | + ! : | + ! : |       + ! 1 gc_sweep  (in ruby) + 288  [0x10257890c]  default.c:6222
+    +     !     :   | +                 ! : | + ! : | + ! : |       + !   1 gc_sweep_step  (in ruby) + 560  [0x10257b210]  default.c:5940
+    +     !     :   | +                 ! : | + ! : | + ! : |       + !     1 gc_sweep_page  (in ruby) + 528  [0x10257da6c]  default.c:5508
+    +     !     :   | +                 ! : | + ! : | + ! : |       + 1 gc_start  (in ruby) + 2808  [0x10258253c]  default.c:9178
+    +     !     :   | +                 ! : | + ! : | + ! : |       +   1 gc_mark_stacked_objects  (in ruby) + 404  [0x102579768]  default.c:6781
+    +     !     :   | +                 ! : | + ! : | + ! : |       +     1 rb_gc_mark_children  (in ruby) + 1488  [0x102573ae0]  gc.c:4131
+    +     !     :   | +                 ! : | + ! : | + ! : |       +       1 gc_mark  (in ruby) + 208  [0x10257a13c]  default.c:0
+    +     !     :   | +                 ! : | + ! : | + ! : |       1 newobj_refill  (in ruby) + 300  [0x102577c30]  default.c:3604
+    +     !     :   | +                 ! : | + ! : | + ! : |         1 heap_page_allocate_and_initialize  (in ruby) + 1272  [0x1025819a8]  default.c:3160
+    +     !     :   | +                 ! : | + ! : | + ! : |           1 heap_add_page  (in ruby) + 328  [0x10257b9c8]  default.c:3117
+    +     !     :   | +                 ! : | + ! : | + ! : |             1 __bzero  (in libsystem_platform.dylib) + 68  [0x18c4aa074]
+    +     !     :   | +                 ! : | + ! : | + ! : 1 ???  (in <unknown binary>)  [0x119d4354c]
+    +     !     :   | +                 ! : | + ! : | + ! : | 1 builtin_inline_class_106  (in ruby) + 36  [0x1025f85a4]  numeric.rb:106
+    +     !     :   | +                 ! : | + ! : | + ! : 1 ???  (in <unknown binary>)  [0x119d4351c]
+    +     !     :   | +                 ! : | + ! : | + ! : 1 ???  (in <unknown binary>)  [0x119d43620]
+    +     !     :   | +                 ! : | + ! : | + ! : 1 ???  (in <unknown binary>)  [0x119d4363c]
+    +     !     :   | +                 ! : | + ! : | + ! 1 ???  (in <unknown binary>)  [0x119d3001c]
+    +     !     :   | +                 ! : | + ! : | + 2 rb_vm_exec  (in ruby) + 88,136  [0x1027374ac,0x1027374dc]  vm.c:3069
+    +     !     :   | +                 ! : | + ! : | + 1 rb_vm_exec  (in ruby) + 188  [0x102737510]  vm.c:3089
+    +     !     :   | +                 ! : | + ! : | +   1 _setjmp  (in libsystem_platform.dylib) + 56  [0x18c4a875c]
+    +     !     :   | +                 ! : | + ! : | 6 invoke_block_from_c_bh  (in ruby) + 932  [0x102768910]  vm.c:2095
+    +     !     :   | +                 ! : | + ! : | + 5 vm_yield_setup_args  (in ruby) + 396,320,...  [0x1027690d4,0x102769088,...]  vm_insnhelper.c:5777
+    +     !     :   | +                 ! : | + ! : | + 1 vm_yield_setup_args  (in ruby) + 32  [0x102768f68]  vm_insnhelper.c:5765
+    +     !     :   | +                 ! : | + ! : | 3 invoke_block_from_c_bh  (in ruby) + 608,1184,...  [0x1027687cc,0x102768a0c,...]  vm.c:2095
+    +     !     :   | +                 ! : | + ! : | 2 invoke_block_from_c_bh  (in ruby) + 632  [0x1027687e4]  vm.c:2095
+    +     !     :   | +                 ! : | + ! : | + 2 _platform_memmove  (in libsystem_platform.dylib) + 12,428  [0x18c4aa36c,0x18c4aa50c]
+    +     !     :   | +                 ! : | + ! : | 1 invoke_block_from_c_bh  (in ruby) + 20  [0x102768580]  vm.c:2089
+    +     !     :   | +                 ! : | + ! : | 1 invoke_block_from_c_bh  (in ruby) + 524  [0x102768778]  vm.c:2095
+    +     !     :   | +                 ! : | + ! : | + 1 rb_ec_stack_check  (in ruby) + 8  [0x1025698ec]  gc.c:3012
+    +     !     :   | +                 ! : | + ! : | 1 vm_yield_setup_args  (in ruby) + 216  [0x102769020]  vm_insnhelper.c:5777
+    +     !     :   | +                 ! : | + ! : 2 rb_yield  (in ruby) + 188  [0x102748e20]  vm_eval.c:1457
+    +     !     :   | +                 ! : | + ! : | 2 <deduplicated_symbol>  (in ruby) + 28  [0x10274c6e4]
+    +     !     :   | +                 ! : | + ! : 2 rb_yield  (in ruby) + 196,232  [0x102748e28,0x102748e4c]  vm_eval.c:1457
+    +     !     :   | +                 ! : | + ! : 1 rb_yield  (in ruby) + 344  [0x102748ebc]  vm_eval.c:0
+    +     !     :   | +                 ! : | + ! 13 sort_by_i  (in ruby) + 464  [0x102536760]  enum.c:1434
+    +     !     :   | +                 ! : | + ! : 13 rb_ary_concat  (in ruby) + 168  [0x10248a5c4]  array.c:5372
+    +     !     :   | +                 ! : | + ! :   11 ary_splice  (in ruby) + 280  [0x102498290]  array.c:2413
+    +     !     :   | +                 ! : | + ! :   | 10 ary_ensure_room_for_push  (in ruby) + 500  [0x102486068]  array.c:632
+    +     !     :   | +                 ! : | + ! :   | + 9 ary_resize_capa  (in ruby) + 224  [0x102486660]  array.c:424
+    +     !     :   | +                 ! : | + ! :   | + ! 9 ruby_xrealloc2_sized  (in ruby) + 224  [0x10257276c]  gc.c:6832
+    +     !     :   | +                 ! : | + ! :   | + !   7 rb_gc_impl_realloc  (in ruby) + 124  [0x102588f58]  default.c:12188
+    +     !     :   | +                 ! : | + ! :   | + !   : 7 _realloc  (in libsystem_malloc.dylib) + 452  [0x18c2ccf14]
+    +     !     :   | +                 ! : | + ! :   | + !   :   7 _malloc_zone_realloc  (in libsystem_malloc.dylib) + 148  [0x18c2cc6f8]
+    +     !     :   | +                 ! : | + ! :   | + !   :     4 xzm_realloc  (in libsystem_malloc.dylib) + 880  [0x18c2bcef4]
+    +     !     :   | +                 ! : | + ! :   | + !   :     | 4 _platform_memmove  (in libsystem_platform.dylib) + 180,204  [0x18c4aa414,0x18c4aa42c]
+    +     !     :   | +                 ! : | + ! :   | + !   :     2 xzm_realloc  (in libsystem_malloc.dylib) + 808  [0x18c2bceac]
+    +     !     :   | +                 ! : | + ! :   | + !   :     | 1 _xzm_xzone_malloc_freelist_outlined  (in libsystem_malloc.dylib) + 324  [0x18c2c37e4]
+    +     !     :   | +                 ! : | + ! :   | + !   :     | + 1 _xzm_xzone_find_and_malloc_from_freelist_chunk  (in libsystem_malloc.dylib) + 168  [0x18c2c4024]
+    +     !     :   | +                 ! : | + ! :   | + !   :     | +   1 _xzm_chunk_list_pop  (in libsystem_malloc.dylib) + 68  [0x18c2c492c]
+    +     !     :   | +                 ! : | + ! :   | + !   :     | 1 _xzm_xzone_malloc_tiny  (in libsystem_malloc.dylib) + 96  [0x18c2c1f9c]
+    +     !     :   | +                 ! : | + ! :   | + !   :     1 xzm_realloc  (in libsystem_malloc.dylib) + 904  [0x18c2bcf0c]
+    +     !     :   | +                 ! : | + ! :   | + !   :       1 _xzm_free  (in libsystem_malloc.dylib) + 1540  [0x18c2bd71c]
+    +     !     :   | +                 ! : | + ! :   | + !   1 rb_gc_impl_realloc  (in ruby) + 96  [0x102588f3c]  default.c:12187
+    +     !     :   | +                 ! : | + ! :   | + !   : 1 malloc_size  (in libsystem_malloc.dylib) + 124  [0x18c2990b0]
+    +     !     :   | +                 ! : | + ! :   | + !   :   1 xzm_malloc_zone_size  (in libsystem_malloc.dylib) + 404  [0x18c2c76a0]
+    +     !     :   | +                 ! : | + ! :   | + !   1 rb_gc_impl_realloc  (in ruby) + 352  [0x10258903c]  default.c:12200
+    +     !     :   | +                 ! : | + ! :   | + !     1 _tlv_get_addr  (in libdyld.dylib) + 0  [0x18c09c388]
+    +     !     :   | +                 ! : | + ! :   | + 1 ary_resize_capa  (in ruby) + 264  [0x102486688]  array.c:416
+    +     !     :   | +                 ! : | + ! :   | +   1 ruby_xmalloc2  (in ruby) + 132  [0x10256b6c8]  gc.c:6770
+    +     !     :   | +                 ! : | + ! :   | +     1 rb_gc_impl_malloc  (in ruby) + 100  [0x10258899c]  default.c:12091
+    +     !     :   | +                 ! : | + ! :   | +       1 _malloc_zone_malloc  (in libsystem_malloc.dylib) + 0  [0x18c2cc0bc]
+    +     !     :   | +                 ! : | + ! :   | 1 ary_ensure_room_for_push  (in ruby) + 28  [0x102485e90]  array.c:594
+    +     !     :   | +                 ! : | + ! :   1 ary_splice  (in ruby) + 252  [0x102498274]  array.c:0
+    +     !     :   | +                 ! : | + ! :   1 ary_splice  (in ruby) + 548  [0x10249839c]  array.c:2421
+    +     !     :   | +                 ! : | + ! 2 sort_by_i  (in ruby) + 300,308  [0x1025366bc,0x1025366c4]  enum.c:1430
+    +     !     :   | +                 ! : | + ! 1 sort_by_i  (in ruby) + 468  [0x102536764]  enum.c:0
+    +     !     :   | +                 ! : | + ! 1 sort_by_i  (in ruby) + 40  [0x1025365b8]  enum.c:1411
+    +     !     :   | +                 ! : | + ! 1 sort_by_i  (in ruby) + 164  [0x102536634]  enum.c:1421
+    +     !     :   | +                 ! : | + ! 1 sort_by_i  (in ruby) + 320  [0x1025366d0]  enum.c:1430
+    +     !     :   | +                 ! : | + ! : 1 rb_gc_writebarrier  (in ruby) + 56  [0x10256b81c]  gc.c:4195
+    +     !     :   | +                 ! : | + ! 1 sort_by_i  (in ruby) + 412  [0x10253672c]  enum.c:1431
+    +     !     :   | +                 ! : | + ! : 1 rb_gc_writebarrier  (in ruby) + 40  [0x10256b80c]  gc.c:4195
+    +     !     :   | +                 ! : | + ! 1 sort_by_i  (in ruby) + 396  [0x10253671c]  enum.c:1431
+    +     !     :   | +                 ! : | + ! 1 sort_by_i  (in ruby) + 452  [0x102536754]  enum.c:1434
+    +     !     :   | +                 ! : | + 2 invoke_block_from_c_bh  (in ruby) + 72  [0x1027685b4]  vm.c:2089
+    +     !     :   | +                 ! : | + 1 vm_yield_with_cfunc  (in ruby) + 32  [0x102736338]  vm_insnhelper.c:5570
+    +     !     :   | +                 ! : | + 1 vm_yield_with_cfunc  (in ruby) + 120  [0x102736390]  vm_insnhelper.c:5586
+    +     !     :   | +                 ! : | + 1 vm_yield_with_cfunc  (in ruby) + 264  [0x102736420]  vm_insnhelper.c:5603
+    +     !     :   | +                 ! : | 2 rb_yield  (in ruby) + 188  [0x102748e20]  vm_eval.c:1457
+    +     !     :   | +                 ! : | + 1 <deduplicated_symbol>  (in ruby) + 24  [0x10274c6e0]
+    +     !     :   | +                 ! : | + ! 1 _tlv_get_addr  (in libdyld.dylib) + 12  [0x18c09c394]
+    +     !     :   | +                 ! : | + 1 <deduplicated_symbol>  (in ruby) + 16  [0x10274c6d8]
+    +     !     :   | +                 ! : | 2 rb_yield  (in ruby) + 232,240  [0x102748e4c,0x102748e54]  vm_eval.c:1457
+    +     !     :   | +                 ! : | 1 rb_yield  (in ruby) + 332  [0x102748eb0]  vm_eval.c:0
+    +     !     :   | +                 ! : 13 each_pair_i  (in ruby) + 12  [0x10259b0c0]  hash.c:3445
+    +     !     :   | +                 ! :   13 rb_assoc_new  (in ruby) + 24  [0x102485944]  array.c:1004
+    +     !     :   | +                 ! :     9 rb_ary_new_from_args  (in ruby) + 64  [0x10248548c]  array.c:761
+    +     !     :   | +                 ! :     + 6 ary_new  (in ruby) + 100  [0x10248538c]  array.c:728
+    +     !     :   | +                 ! :     + ! 4 rb_newobj_of  (in ruby) + 96  [0x102567268]  gc.c:1285
+    +     !     :   | +                 ! :     + ! : 1 rb_gc_impl_new_obj  (in ruby) + 52  [0x102577488]  default.c:0
+    +     !     :   | +                 ! :     + ! : 1 rb_gc_impl_new_obj  (in ruby) + 4  [0x102577458]  default.c:3687
+    +     !     :   | +                 ! :     + ! : 1 rb_gc_impl_new_obj  (in ruby) + 84  [0x1025774a8]  default.c:3707
+    +     !     :   | +                 ! :     + ! : 1 rb_gc_impl_new_obj  (in ruby) + 268  [0x102577560]  default.c:3709
+    +     !     :   | +                 ! :     + ! :   1 newobj_refill  (in ruby) + 280  [0x102577c1c]  default.c:3604
+    +     !     :   | +                 ! :     + ! :     1 gc_continue  (in ruby) + 564  [0x102578094]  default.c:3204
+    +     !     :   | +                 ! :     + ! :       1 gc_sweep_step  (in ruby) + 560  [0x10257b210]  default.c:5940
+    +     !     :   | +                 ! :     + ! :         1 gc_sweep_page  (in ruby) + 660  [0x10257daf0]  default.c:5508
+    +     !     :   | +                 ! :     + ! 1 rb_newobj_of  (in ruby) + 188  [0x1025672c4]  gc.c:0
+    +     !     :   | +                 ! :     + ! 1 rb_newobj_of  (in ruby) + 52  [0x10256723c]  gc.c:1285
+    +     !     :   | +                 ! :     + !   1 <deduplicated_symbol>  (in ruby) + 28  [0x10274c6e4]
+    +     !     :   | +                 ! :     + 1 ary_new  (in ruby) + 8  [0x102485330]  array.c:713
+    +     !     :   | +                 ! :     + 1 ary_new  (in ruby) + 80  [0x102485378]  array.c:727
+    +     !     :   | +                 ! :     + ! 1 rb_gc_size_allocatable_p  (in ruby) + 0  [0x10256f2fc]  gc.c:5106
+    +     !     :   | +                 ! :     + 1 rb_newobj_of  (in ruby) + 212  [0x1025672dc]  gc.c:1285
+    +     !     :   | +                 ! :     2 rb_ary_new_from_args  (in ruby) + 192  [0x10248550c]  array.c:769
+    +     !     :   | +                 ! :     1 ary_new  (in ruby) + 108  [0x102485394]  array.c:739
+    +     !     :   | +                 ! :     1 rb_ary_new_from_args  (in ruby) + 144  [0x1024854dc]  array.c:765
+    +     !     :   | +                 ! 1 hash_foreach_iter  (in ruby) + 12  [0x10259a010]  hash.c:1413
+    +     !     :   | +                 2 st_general_foreach  (in ruby) + 144  [0x1026b4c44]  st.c:1677
+    +     !     :   | +                 2 st_general_foreach  (in ruby) + 248,256  [0x1026b4cac,0x1026b4cb4]  st.c:1690
+    +     !     :   | +                 1 st_general_foreach  (in ruby) + 584  [0x1026b4dfc]  st.c:1714
+    +     !     :   | 3 enum_sort_by  (in ruby) + 912  [0x1025335fc]  enum.c:1764
+    +     !     :   | + 3 rb_ary_resize  (in ruby) + 412  [0x102487c28]  array.c:2535
+    +     !     :   | +   3 ruby_xrealloc2_sized  (in ruby) + 224  [0x10257276c]  gc.c:6832
+    +     !     :   | +     2 rb_gc_impl_realloc  (in ruby) + 124  [0x102588f58]  default.c:12188
+    +     !     :   | +     ! 2 _realloc  (in libsystem_malloc.dylib) + 452  [0x18c2ccf14]
+    +     !     :   | +     !   2 _malloc_zone_realloc  (in libsystem_malloc.dylib) + 148  [0x18c2cc6f8]
+    +     !     :   | +     !     1 xzm_realloc  (in libsystem_malloc.dylib) + 808  [0x18c2bceac]
+    +     !     :   | +     !     : 1 _xzm_xzone_malloc_freelist_outlined  (in libsystem_malloc.dylib) + 324  [0x18c2c37e4]
+    +     !     :   | +     !     :   1 _xzm_xzone_find_and_malloc_from_freelist_chunk  (in libsystem_malloc.dylib) + 860  [0x18c2c42d8]
+    +     !     :   | +     !     :     1 xzm_chunk_mark_used  (in libsystem_malloc.dylib) + 188  [0x18c2a4efc]
+    +     !     :   | +     !     :       1 _xzm_reclaim_mark_used  (in libsystem_malloc.dylib) + 76  [0x18c2a4f7c]
+    +     !     :   | +     !     1 xzm_realloc  (in libsystem_malloc.dylib) + 880  [0x18c2bcef4]
+    +     !     :   | +     !       1 _platform_memmove  (in libsystem_platform.dylib) + 180  [0x18c4aa414]
+    +     !     :   | +     1 rb_gc_impl_realloc  (in ruby) + 96  [0x102588f3c]  default.c:12187
+    +     !     :   | +       1 malloc_size  (in libsystem_malloc.dylib) + 124  [0x18c2990b0]
+    +     !     :   | +         1 xzm_malloc_zone_size  (in libsystem_malloc.dylib) + 556  [0x18c2c7738]
+    +     !     :   | 2 enum_sort_by  (in ruby) + 892  [0x1025335e8]  enum.c:1762
+    +     !     :   | + 2 rb_gc_writebarrier  (in ruby) + 40,260  [0x10256b80c,0x10256b8e8]  gc.c:4195
+    +     !     :   | 1 enum_sort_by  (in ruby) + 120  [0x1025332e4]  enum.c:1729
+    +     !     :   | + 1 rb_ary_hidden_new  (in ruby) + 0  [0x1024857dc]  array.c:860
+    +     !     :   | 1 enum_sort_by  (in ruby) + 136  [0x1025332f4]  enum.c:1730
+    +     !     :   |   1 rb_ary_store  (in ruby) + 248  [0x102485ad8]  array.c:1229
+    +     !     :   |     1 _platform_memset_pattern16  (in libsystem_platform.dylib) + 0  [0x18c4a8120]
+    +     !     :   202 ???  (in <unknown binary>)  [0x119d46500]
+    +     !     :   | 78 ???  (in <unknown binary>)  [0x119d42dd0]
+    +     !     :   | + 72 rb_hash_aref  (in ruby) + 48  [0x102591544]  hash.c:2408
+    +     !     :   | + ! 31 hash_stlike_lookup  (in ruby) + 244,336,...  [0x10259144c,0x1025914a8,...]  hash.c:2369
+    +     !     :   | + ! 25 hash_stlike_lookup  (in ruby) + 68  [0x10259139c]  hash.c:2369
+    +     !     :   | + ! : 9 any_hash  (in ruby) + 64,88,...  [0x10258f5bc,0x10258f5d4,...]  hash.c:191
+    +     !     :   | + ! : 5 any_hash  (in ruby) + 124  [0x10258f5f8]  hash.c:195
+    +     !     :   | + ! : | 5 rb_hash_start  (in ruby) + 4  [0x102654ab8]  random.c:1718
+    +     !     :   | + ! : 4 any_hash  (in ruby) + 4,0  [0x10258f580,0x10258f57c]  hash.c:187
+    +     !     :   | + ! : 3 any_hash  (in ruby) + 104  [0x10258f5e4]  hash.c:193
+    +     !     :   | + ! : 3 any_hash  (in ruby) + 256  [0x10258f67c]  hash.c:224
+    +     !     :   | + ! : 1 any_hash  (in ruby) + 116  [0x10258f5f0]  hash.c:194
+    +     !     :   | + ! 7 hash_stlike_lookup  (in ruby) + 16  [0x102591368]  hash.c:2368
+    +     !     :   | + ! 5 hash_stlike_lookup  (in ruby) + 308  [0x10259148c]  hash.c:0
+    +     !     :   | + ! 4 hash_stlike_lookup  (in ruby) + 8  [0x102591360]  hash.c:2365
+    +     !     :   | + 3 rb_hash_aref  (in ruby) + 112,124  [0x102591584,0x102591590]  hash.c:0
+    +     !     :   | + 1 hash_stlike_lookup  (in ruby) + 372  [0x1025914cc]  hash.c:2378
+    +     !     :   | + 1 rb_hash_aref  (in ruby) + 28  [0x102591530]  hash.c:2405
+    +     !     :   | + 1 rb_hash_aref  (in ruby) + 48  [0x102591544]  hash.c:2408
+    +     !     :   | 75 ???  (in <unknown binary>)  [0x119d42e64]
+    +     !     :   | + 42 rb_yarv_str_eql_internal  (in ruby) + 116  [0x1028023d8]  jit.c:0
+    +     !     :   | + 20 rb_yarv_str_eql_internal  (in ruby) + 32,20,...  [0x102802384,0x102802378,...]  jit.c:1103
+    +     !     :   | + 7 rb_yarv_str_eql_internal  (in ruby) + 44  [0x102802390]  jit.c:1103
+    +     !     :   | + ! 2 rb_str_comparable  (in ruby) + 20  [0x1026cb940]  string.c:4575
+    +     !     :   | + ! 2 rb_str_comparable  (in ruby) + 32  [0x1026cb94c]  string.c:4576
+    +     !     :   | + ! 1 rb_str_comparable  (in ruby) + 44  [0x1026cb958]  string.c:4577
+    +     !     :   | + ! 1 rb_str_comparable  (in ruby) + 100  [0x1026cb990]  string.c:4578
+    +     !     :   | + ! 1 rb_str_comparable  (in ruby) + 444  [0x1026cbae8]  string.c:4592
+    +     !     :   | + 4 rb_str_comparable  (in ruby) + 456  [0x1026cbaf4]  string.c:4592
+    +     !     :   | + 2 rb_yarv_str_eql_internal  (in ruby) + 4  [0x102802368]  jit.c:1101
+    +     !     :   | 9 ???  (in <unknown binary>)  [0x119d42e0c]
+    +     !     :   | 6 ???  (in <unknown binary>)  [0x119d42d60]
+    +     !     :   | 5 ???  (in <unknown binary>)  [0x119d42db8]
+    +     !     :   | 4 ???  (in <unknown binary>)  [0x119d42d90]
+    +     !     :   | 4 ???  (in <unknown binary>)  [0x119d42e30]
+    +     !     :   | 4 ???  (in <unknown binary>)  [0x119d42e8c]
+    +     !     :   | 3 ???  (in <unknown binary>)  [0x119d42e64]
+    +     !     :   | 3 ???  (in <unknown binary>)  [0x119d42e70]
+    +     !     :   | 3 rb_hash_aref  (in ruby) + 140  [0x1025915a0]  hash.c:2414
+    +     !     :   | 3 rb_yarv_str_eql_internal  (in ruby) + 128,176  [0x1028023e4,0x102802414]  jit.c:1103
+    +     !     :   | 2 ???  (in <unknown binary>)  [0x119d42d98]
+    +     !     :   | 2 ???  (in <unknown binary>)  [0x119d42dfc]
+    +     !     :   | 1 ???  (in <unknown binary>)  [0x119d42d7c]
+    +     !     :   44 ???  (in <unknown binary>)  [0x119d4657c]
+    +     !     :   | 12 rb_jit_ary_push  (in ruby) + 152  [0x102497bd0]  array.c:2839
+    +     !     :   | + 11 rb_gc_writebarrier  (in ruby) + 260,36,...  [0x10256b8e8,0x10256b808,...]  gc.c:4195
+    +     !     :   | + 1 rb_gc_writebarrier  (in ruby) + 0  [0x10256b7e4]  gc.c:4194
+    +     !     :   | 11 rb_jit_ary_push  (in ruby) + 68  [0x102497b7c]  array.c:2839
+    +     !     :   | + 4 ary_ensure_room_for_push  (in ruby) + 64,80  [0x102485eb4,0x102485ec4]  array.c:628
+    +     !     :   | + 4 ary_ensure_room_for_push  (in ruby) + 272,280  [0x102485f84,0x102485f8c]  array.c:630
+    +     !     :   | + 1 ary_ensure_room_for_push  (in ruby) + 20  [0x102485e88]  array.c:594
+    +     !     :   | + 1 ary_ensure_room_for_push  (in ruby) + 40  [0x102485e9c]  array.c:595
+    +     !     :   | + 1 ary_ensure_room_for_push  (in ruby) + 808  [0x10248619c]  array.c:637
+    +     !     :   | 10 rb_jit_ary_push  (in ruby) + 44,52,...  [0x102497b64,0x102497b6c,...]  array.c:2839
+    +     !     :   | 6 rb_jit_ary_push  (in ruby) + 220,212,...  [0x102497c14,0x102497c0c,...]  array.c:0
+    +     !     :   | 3 rb_jit_ary_push  (in ruby) + 4,12,...  [0x102497b3c,0x102497b44,...]  array.c:2838
+    +     !     :   | 1 ary_ensure_room_for_push  (in ruby) + 816  [0x1024861a4]  array.c:637
+    +     !     :   | 1 rb_gc_writebarrier  (in ruby) + 388  [0x10256b968]  gc.c:4196
+    +     !     :   6 ???  (in <unknown binary>)  [0x119d4648c]
+    +     !     :   5 ???  (in <unknown binary>)  [0x119d47414]
+    +     !     :   | 4 ???  (in <unknown binary>)  [0x119d44d34]
+    +     !     :   | + 4 rb_hash_aref  (in ruby) + 48  [0x102591544]  hash.c:2408
+    +     !     :   | +   3 rb_st_lookup  (in ruby) + 164,252  [0x1026b2ecc,0x1026b2f24]  st.c:1165
+    +     !     :   | +   1 rb_st_lookup  (in ruby) + 56  [0x1026b2e60]  st.c:1161
+    +     !     :   | +     1 any_hash  (in ruby) + 0  [0x10258f57c]  hash.c:187
+    +     !     :   | 1 ???  (in <unknown binary>)  [0x119d44dd4]
+    +     !     :   5 ???  (in <unknown binary>)  [0x119d46438]
+    +     !     :   5 ???  (in <unknown binary>)  [0x119d46448]
+    +     !     :   5 ???  (in <unknown binary>)  [0x119d46464]
+    +     !     :   5 ???  (in <unknown binary>)  [0x119d46508]
+    +     !     :   4 ???  (in <unknown binary>)  [0x119d46810]
+    +     !     :   3 ???  (in <unknown binary>)  [0x119d46698]
+    +     !     :   | 3 rb_class_new_instance_pass_kw  (in ruby) + 64  [0x1025fbefc]  object.c:2360
+    +     !     :   |   2 rb_call0  (in ruby) + 952  [0x1027667d8]  vm_eval.c:658
+    +     !     :   |   + 2 vm_call0_body  (in ruby) + 2124  [0x1027655f0]  vm_eval.c:268
+    +     !     :   |   +   2 vm_call_iseq_setup  (in ruby) + 108  [0x102756294]  vm_insnhelper.c:3586
+    +     !     :   |   +     1 vm_callee_setup_arg  (in ruby) + 172  [0x102757468]  vm_insnhelper.c:3358
+    +     !     :   |   +     1 vm_callee_setup_arg  (in ruby) + 1472  [0x10275797c]  vm_insnhelper.c:3437
+    +     !     :   |   +       1 args_setup_kw_parameters  (in ruby) + 72  [0x1027582e8]  vm_args.c:371
+    +     !     :   |   1 rb_call0  (in ruby) + 496  [0x102766610]  vm_eval.c:627
+    +     !     :   3 ???  (in <unknown binary>)  [0x119d46a58]
+    +     !     :   | 2 ???  (in <unknown binary>)  [0x119d46144]
+    +     !     :   | + 1 ary_make_partial  (in ruby) + 44  [0x102486f80]  array.c:1245
+    +     !     :   | + 1 builtin_inline_class_137  (in ruby) + 0  [0x1024978b8]  array.rbinc:13
+    +     !     :   | 1 ???  (in <unknown binary>)  [0x119d46104]
+    +     !     :   3 ???  (in <unknown binary>)  [0x119d46564]
+    +     !     :   3 ???  (in <unknown binary>)  [0x119d46590]
+    +     !     :   3 ???  (in <unknown binary>)  [0x119d46594]
+    +     !     :   3 ???  (in <unknown binary>)  [0x119d467b0]
+    +     !     :   3 ???  (in <unknown binary>)  [0x119d467c0]
+    +     !     :   2 ???  (in <unknown binary>)  [0x119d4640c]
+    +     !     :   | 2 ary_new  (in ruby) + 188  [0x1024853e4]  array.c:735
+    +     !     :   |   2 ruby_xmalloc2  (in ruby) + 132  [0x10256b6c8]  gc.c:6770
+    +     !     :   |     2 rb_gc_impl_malloc  (in ruby) + 196  [0x1025889fc]  default.c:12094
+    +     !     :   |       2 objspace_malloc_increase_body  (in ruby) + 176  [0x102588cf4]  default.c:11891
+    +     !     :   2 ???  (in <unknown binary>)  [0x119d464e0]
+    +     !     :   2 ???  (in <unknown binary>)  [0x119d467dc]
+    +     !     :   2 ???  (in <unknown binary>)  [0x119d4688c]
+    +     !     :   1 ???  (in <unknown binary>)  [0x119d46fec]
+    +     !     :   | 1 rb_vm_invokeblock  (in ruby) + 160  [0x1027384b0]  vm_insnhelper.c:6739
+    +     !     :   |   1 vm_invoke_iseq_block  (in ruby) + 164  [0x10275e280]  vm_insnhelper.c:5826
+    +     !     :   1 ???  (in <unknown binary>)  [0x119d47244]
+    +     !     :   | 1 rb_ary_sort_bang  (in ruby) + 1332  [0x10248947c]  array.c:3682
+    +     !     :   1 ???  (in <unknown binary>)  [0x119d42d40]
+    +     !     :   1 ???  (in <unknown binary>)  [0x119d43018]
+    +     !     :   1 ???  (in <unknown binary>)  [0x119d46458]
+    +     !     :   1 ???  (in <unknown binary>)  [0x119d464d8]
+    +     !     :   1 ???  (in <unknown binary>)  [0x119d46500]
+    +     !     :   1 ???  (in <unknown binary>)  [0x119d46504]
+    +     !     :   1 ???  (in <unknown binary>)  [0x119d46518]
+    +     !     :   1 ???  (in <unknown binary>)  [0x119d46520]
+    +     !     :   1 ???  (in <unknown binary>)  [0x119d46550]
+    +     !     :   1 ???  (in <unknown binary>)  [0x119d46648]
+    +     !     :   1 ???  (in <unknown binary>)  [0x119d46790]
+    +     !     :   1 ???  (in <unknown binary>)  [0x119d467a4]
+    +     !     :   1 ???  (in <unknown binary>)  [0x119d4684c]
+    +     !     :   1 ???  (in <unknown binary>)  [0x119d46864]
+    +     !     :   1 ???  (in <unknown binary>)  [0x119d46874]
+    +     !     :   1 ???  (in <unknown binary>)  [0x119d46888]
+    +     !     :   1 ???  (in <unknown binary>)  [0x119d473f0]
+    +     !     :   1 rb_jit_ary_push  (in ruby) + 248  [0x102497c30]  array.c:2840
+    +     !     4 vm_exec_core  (in ruby) + 400  [0x10273983c]  vm_exec.c:97
+    +     !     : 4 vm_call_cfunc_with_frame_  (in ruby) + 240  [0x10275cb40]  vm_insnhelper.c:4048
+    +     !     :   2 rb_clock_gettime  (in ruby) + 220  [0x102642ee8]  process.c:8390
+    +     !     :   | 1 clock_gettime  (in libsystem_c.dylib) + 296  [0x18c33ce4c]
+    +     !     :   | + 1 _mach_boottime_usec  (in libsystem_c.dylib) + 64  [0x18c3624b0]
+    +     !     :   | +   1 gettimeofday  (in libsystem_c.dylib) + 56  [0x18c334dc0]
+    +     !     :   | +     1 __commpage_gettimeofday_internal  (in libsystem_kernel.dylib) + 44  [0x18c45ec24]
+    +     !     :   | +       1 mach_absolute_time  (in libsystem_kernel.dylib) + 108  [0x18c45d10c]
+    +     !     :   | 1 clock_gettime  (in libsystem_c.dylib) + 416  [0x18c33cec4]
+    +     !     :   2 rb_clock_gettime  (in ruby) + 280  [0x102642f24]  process.c:8405
+    +     !     :     1 make_clock_result  (in ruby) + 0  [0x1026465d8]  process.c:7981
+    +     !     :     1 make_clock_result  (in ruby) + 580  [0x10264681c]  process.c:8001
+    +     !     2 vm_exec_core  (in ruby) + 500,13576  [0x1027398a0,0x10273cbb4]  vm_exec.c:97
+    +     2 rb_ec_cleanup  (in ruby) + 664  [0x102551678]  eval.c:275
+    +       1 rb_objspace_call_finalizer  (in ruby) + 828  [0x102568844]  gc.c:2363
+    +       : 1 rb_gc_obj_free  (in ruby) + 668  [0x10257e450]  gc.c:1893
+    +       :   1 X509_STORE_free  (in libcrypto.3.dylib) + 188  [0x11e6431ec]
+    +       :     1 OPENSSL_sk_pop_free  (in libcrypto.3.dylib) + 84  [0x11e619be0]
+    +       :       1 X509_OBJECT_free  (in libcrypto.3.dylib) + 20  [0x11e643240]
+    +       :         1 ASN1_item_free  (in libcrypto.3.dylib) + 28  [0x11e4cb26c]
+    +       :           1 ossl_asn1_item_embed_free  (in libcrypto.3.dylib) + 556  [0x11e4cb4a4]
+    +       :             1 ossl_asn1_template_free  (in libcrypto.3.dylib) + 180  [0x11e4cb5c0]
+    +       :               1 ossl_asn1_item_embed_free  (in libcrypto.3.dylib) + 556  [0x11e4cb4a4]
+    +       :                 1 ossl_asn1_template_free  (in libcrypto.3.dylib) + 180  [0x11e4cb5c0]
+    +       :                   1 ossl_asn1_item_embed_free  (in libcrypto.3.dylib) + 556  [0x11e4cb4a4]
+    +       :                     1 ossl_asn1_item_embed_free  (in libcrypto.3.dylib) + 380  [0x11e4cb3f4]
+    +       1 rb_objspace_call_finalizer  (in ruby) + 980  [0x1025688dc]  gc.c:2363
+    +         1 finalize_list  (in ruby) + 284  [0x102576ab0]  default.c:4349
+    +           1 rb_io_fptr_finalize  (in ruby) + 24  [0x1025a0624]  io.c:5992
+    +             1 rb_io_fptr_cleanup_all  (in ruby) + 44  [0x1025a0668]  io.c:5981
+    +               1 rb_io_fptr_cleanup  (in ruby) + 92  [0x1025b25d8]  io.c:5935
+    +                 1 ruby_xfree_sized  (in ruby) + 164  [0x102a00cf0]  gc.c:6880
+    +                   1 malloc_size  (in libsystem_malloc.dylib) + 124  [0x18c2990b0]
+    +                     1 xzm_malloc_zone_size  (in libsystem_malloc.dylib) + 404  [0x18c2c76a0]
+    2242 Thread_42780824
+      2242 thread_start  (in libsystem_pthread.dylib) + 8  [0x18c49bc1c]
+        2242 _pthread_start  (in libsystem_pthread.dylib) + 136  [0x18c4a0c58]
+          2242 timer_thread_func  (in ruby) + 2376  [0x102708fd4]  thread_sched.c:2556
+            2242 kevent  (in libsystem_kernel.dylib) + 8  [0x18c462fc4]
+
+Total number in stack (recursive counted multiple, when >=5):
+        25       sort_by_cmp  (in ruby) + 420  [0x10253698c]  enum.c:1454
+        18       rb_funcallv_scope  (in ruby) + 588  [0x102748234]  vm_eval.c:1151
+        17       vm_call0_body  (in ruby) + 0  [0x102764da4]  vm_eval.c:275
+        13       <deduplicated_symbol>  (in ruby) + 0  [0x10274c6c8]
+        11       rb_funcallv_scope  (in ruby) + 0  [0x102747fe8]  vm_eval.c:1144
+        11       vm_call0_body  (in ruby) + 984  [0x10276517c]  vm_eval.c:275
+        10       _isort  (in libsystem_c.dylib) + 132  [0x18c33ae74]
+        10       _tlv_get_addr  (in libdyld.dylib) + 0  [0x18c09c388]
+        10       any_hash  (in ruby) + 0  [0x10258f57c]  hash.c:191
+        10       rb_hash_aref  (in ruby) + 48  [0x102591544]  hash.c:2408
+        9       ???  (in <unknown binary>)  [0x119d30024]
+        9       _platform_memmove  (in libsystem_platform.dylib) + 0  [0x18c4aa360]
+        9       any_hash  (in ruby) + 0  [0x10258f57c]  hash.c:187
+        9       hash_stlike_lookup  (in ruby) + 0  [0x102591358]  hash.c:2368
+        9       xzm_malloc_zone_size  (in libsystem_malloc.dylib) + 0  [0x18c2c750c]
+        8       <deduplicated_symbol>  (in ruby) + 24  [0x10274c6e0]
+        8       any_hash  (in ruby) + 0  [0x10258f57c]  hash.c:224
+        8       malloc_size  (in libsystem_malloc.dylib) + 124  [0x18c2990b0]
+        8       rb_hash_aref  (in ruby) + 0  [0x102591514]  hash.c:0
+        8       rb_hash_start  (in ruby) + 0  [0x102654ab4]  random.c:1718
+        7       hash_stlike_lookup  (in ruby) + 0  [0x102591358]  hash.c:0
+        7       hash_stlike_lookup  (in ruby) + 0  [0x102591358]  hash.c:2365
+        7       hash_stlike_lookup  (in ruby) + 0  [0x102591358]  hash.c:2369
+        7       hash_stlike_lookup  (in ruby) + 68  [0x10259139c]  hash.c:2369
+        7       rb_ec_stack_check  (in ruby) + 0  [0x1025698e4]  gc.c:3012
+        7       rb_funcallv_scope  (in ruby) + 80  [0x102748038]  vm_eval.c:1139
+        7       rb_hash_aref  (in ruby) + 0  [0x102591514]  hash.c:2414
+        7       rb_vm_exec  (in ruby) + 0  [0x102737454]  vm.c:3102
+        7       rb_vm_exec  (in ruby) + 500  [0x102737648]  vm.c:3090
+        7       rb_yield  (in ruby) + 0  [0x102748d64]  vm_eval.c:1459
+        7       rb_yield  (in ruby) + 332  [0x102748eb0]  vm_eval.c:0
+        7       sort_by_cmp  (in ruby) + 0  [0x1025367e8]  enum.c:1454
+        6       _qsort  (in libsystem_c.dylib) + 1000  [0x18c35bfe8]
+        6       _qsort  (in libsystem_c.dylib) + 1304  [0x18c35c118]
+        6       _qsort  (in libsystem_c.dylib) + 2096  [0x18c35c430]
+        6       gc_sweep_page  (in ruby) + 0  [0x10257d85c]  default.c:5508
+        6       gc_sweep_step  (in ruby) + 560  [0x10257b210]  default.c:5940
+        6       hash_stlike_lookup  (in ruby) + 0  [0x102591358]  hash.c:2378
+        6       invoke_block_from_c_bh  (in ruby) + 0  [0x10276856c]  vm.c:2089
+        6       invoke_block_from_c_bh  (in ruby) + 1200  [0x102768a1c]  vm.c:2095
+        6       invoke_block_from_c_bh  (in ruby) + 524  [0x102768778]  vm.c:2095
+        6       rb_gc_writebarrier  (in ruby) + 0  [0x10256b7e4]  gc.c:4195
+        6       rb_vm_exec  (in ruby) + 0  [0x102737454]  vm.c:3069
+        6       rb_yield  (in ruby) + 0  [0x102748d64]  vm_eval.c:0
+        6       rb_yield  (in ruby) + 0  [0x102748d64]  vm_eval.c:1457
+        6       rb_yield  (in ruby) + 188  [0x102748e20]  vm_eval.c:1457
+        5       _isort  (in libsystem_c.dylib) + 0  [0x18c33adf0]
+        5       _qsort  (in libsystem_c.dylib) + 0  [0x18c35bc00]
+        5       _qsort  (in libsystem_c.dylib) + 2024  [0x18c35c3e8]
+        5       any_hash  (in ruby) + 0  [0x10258f57c]  hash.c:193
+        5       any_hash  (in ruby) + 124  [0x10258f5f8]  hash.c:195
+        5       invoke_block_from_c_bh  (in ruby) + 0  [0x10276856c]  vm.c:2095
+        5       invoke_block_from_c_bh  (in ruby) + 0  [0x10276856c]  vm.c:2121
+        5       invoke_block_from_c_bh  (in ruby) + 632  [0x1027687e4]  vm.c:2095
+        5       rb_funcallv_scope  (in ruby) + 0  [0x102747fe8]  vm_eval.c:1148
+        5       rb_vm_exec  (in ruby) + 188  [0x102737510]  vm.c:3089
+        5       vm_call0_body  (in ruby) + 0  [0x102764da4]  vm_eval.c:375
+
+Sort by top of stack, same collapsed (when >= 5):
+        kevent  (in libsystem_kernel.dylib)        2242
+        hash_stlike_lookup  (in ruby)        239
+        invoke_block_from_c_bh  (in ruby)        206
+        rb_vm_exec  (in ruby)        171
+        rb_yield  (in ruby)        130
+        rb_st_lookup  (in ruby)        124
+        any_hash  (in ruby)        122
+        rb_yarv_str_eql_internal  (in ruby)        101
+        rb_hash_aref  (in ruby)        65
+        rb_ec_stack_check  (in ruby)        51
+        _platform_memmove  (in libsystem_platform.dylib)        49
+        find_table_entry_ind  (in ruby)        47
+        vm_call0_body  (in ruby)        42
+        rb_gc_writebarrier  (in ruby)        34
+        ary_ensure_room_for_push  (in ruby)        33
+        rb_st_update  (in ruby)        33
+        rb_funcallv_scope  (in ruby)        31
+        <deduplicated_symbol>  (in ruby)        28
+        _qsort  (in libsystem_c.dylib)        21
+        rb_hash_start  (in ruby)        21
+        rb_hash_aset  (in ruby)        20
+        rb_jit_ary_push  (in ruby)        20
+        _tlv_get_addr  (in libdyld.dylib)        19
+        find_table_bin_ind  (in ruby)        19
+        tbl_update_modify  (in ruby)        19
+        ???  (in <unknown binary>)  [0x119d3001c]        16
+        rb_obj_class  (in ruby)        16
+        rb_vm_yield_with_cfunc  (in ruby)        16
+        ???  (in <unknown binary>)  [0x119d43980]        14
+        rb_hash_stlike_update  (in ruby)        14
+        rb_str_comparable  (in ruby)        14
+        DYLD-STUB$$_setjmp  (in ruby)        13
+        _setjmp  (in libsystem_platform.dylib)        13
+        rb_ary_sum  (in ruby)        13
+        sort_by_cmp  (in ruby)        13
+        rb_ary_cmp  (in ruby)        12
+        gc_sweep_page  (in ruby)        11
+        group_by_i  (in ruby)        10
+        xzm_malloc_zone_size  (in libsystem_malloc.dylib)        10
+        ???  (in <unknown binary>)  [0x119d42e0c]        9
+        rb_ary_push  (in ruby)        8
+        DYLD-STUB$$memcpy  (in ruby)        7
+        rb_any_hash  (in ruby)        7
+        sort_by_i  (in ruby)        7
+        vm_yield_setup_args  (in ruby)        7
+        ???  (in <unknown binary>)  [0x119d42d60]        6
+        ???  (in <unknown binary>)  [0x119d43b40]        6
+        ???  (in <unknown binary>)  [0x119d4648c]        6
+        cmp_bsd_qsort  (in ruby)        6
+        ???  (in <unknown binary>)  [0x119d30030]        5
+        ???  (in <unknown binary>)  [0x119d42db8]        5
+        ???  (in <unknown binary>)  [0x119d43af0]        5
+        ???  (in <unknown binary>)  [0x119d43d34]        5
+        ???  (in <unknown binary>)  [0x119d46438]        5
+        ???  (in <unknown binary>)  [0x119d46448]        5
+        ???  (in <unknown binary>)  [0x119d46464]        5
+        ???  (in <unknown binary>)  [0x119d46508]        5
+        _isort  (in libsystem_c.dylib)        5
+        rb_cmpint  (in ruby)        5
+        rb_current_box  (in ruby)        5
+        rb_gc_impl_new_obj  (in ruby)        5
+        st_general_foreach  (in ruby)        5
+
+Binary Images:
+       0x102484000 -        0x102b61287 +ruby (0) <8CAD3649-E857-3641-B710-C8E14F6F7571> /Users/*/ruby
+       0x102e30000 -        0x102e87fff +libgmp.10.dylib (0) <F6A7B957-4314-3EA5-AC52-39A649BD3A58> /opt/homebrew/*/libgmp.10.dylib
+       0x102ea0000 -        0x102ea17a3 +encdb.bundle (0) <B96E004C-DE72-34D7-A2D3-7B101F3E142F> /Users/*/encdb.bundle
+       0x102eb0000 -        0x102eb1b6f +transdb.bundle (0) <B565EB7E-4956-3029-B086-33D20523A087> /Users/*/transdb.bundle
+       0x102ec0000 -        0x102ecbb87 +parser.bundle (0) <F6AE85A3-FF90-352A-ADE6-C6591F67E096> /Users/*/parser.bundle
+       0x102ed8000 -        0x102eda36b +escape.bundle (0) <96F18402-50BF-3C6A-96D6-2E8C8EE09370> /Users/*/escape.bundle
+       0x102ef4000 -        0x102efec8f +generator.bundle (0) <C0CD7FAA-B4EC-351C-A878-3C0AC7B91AF9> /Users/*/generator.bundle
+       0x102f10000 -        0x102f1100f +escape.bundle (0) <12C1036F-25D6-333C-905C-E7BB97ABC223> /Users/*/escape.bundle
+       0x102f20000 -        0x102f222cf +digest.bundle (0) <611A9445-D4AF-3C72-8543-0D8F326287BD> /Users/*/digest.bundle
+       0x11dd30000 -        0x11dd549c7 +socket.bundle (0) <2E06CEB0-E36B-3E43-93C1-6AB42F102049> /Users/*/socket.bundle
+       0x11ddb8000 -        0x11de04d9f +openssl.bundle (0) <B92252B1-8ADD-3B9D-8725-E6E0FC7D1D9A> /Users/*/openssl.bundle
+       0x11df1c000 -        0x11dfad4db +libssl.3.dylib (0) <0DE6402D-1669-30A1-961B-AB9048B3051A> /opt/homebrew/*/libssl.3.dylib
+       0x11e4a0000 -        0x11e7e1647 +libcrypto.3.dylib (0) <A942504F-407F-380E-AA0A-98ADF35692A1> /opt/homebrew/*/libcrypto.3.dylib
+       0x18c02c000 -        0x18c07eb4b  libobjc.A.dylib (951.7) <74772A34-83D8-3B3B-82A0-B5678E177C8D> /usr/lib/libobjc.A.dylib
+       0x18c07f000 -        0x18c0b4115  libdyld.dylib (1387.2) <41529082-1172-3CFC-8ADF-A682ABE693F8> /usr/lib/system/libdyld.dylib
+       0x18c0b5000 -        0x18c168523  dyld (1.0.0 - 1387.2) <57F4E7E7-A497-38BB-A3D2-A459C622460B> /usr/lib/dyld
+       0x18c169000 -        0x18c16c228  libsystem_blocks.dylib (96) <974D6EDA-1213-3D11-B95D-267A66BADDCF> /usr/lib/system/libsystem_blocks.dylib
+       0x18c16d000 -        0x18c1c155f  libxpc.dylib (3102.160.5.700.1) <4E6ADFFF-C2F0-3404-B820-46F7AE2554FF> /usr/lib/system/libxpc.dylib
+       0x18c1c2000 -        0x18c1e2a1f  libsystem_trace.dylib (1861.160.4.700.1) <CFC3D51E-6886-3520-9DCB-C11E276E416D> /usr/lib/system/libsystem_trace.dylib
+       0x18c1e3000 -        0x18c2916b7  libcorecrypto.dylib (1922.160.10.700.1) <1AB30A65-3FE6-3A5A-9078-796D9D590B7C> /usr/lib/system/libcorecrypto.dylib
+       0x18c292000 -        0x18c2e2257  libsystem_malloc.dylib (812.160.5) <8CF02A42-BC33-38BF-B14A-FA9B13B3CA3F> /usr/lib/system/libsystem_malloc.dylib
+       0x18c2e3000 -        0x18c32a23f  libdispatch.dylib (1542.160.2) <7202DA41-6AF6-3268-9EA3-00013AF42D10> /usr/lib/system/libdispatch.dylib
+       0x18c32b000 -        0x18c32dffb  libsystem_featureflags.dylib (103) <2E4939D0-6A88-38BC-B0A3-612870FBC436> /usr/lib/system/libsystem_featureflags.dylib
+       0x18c32e000 -        0x18c3af1e7  libsystem_c.dylib (1752.160.4) <8CA64BC9-6B11-3685-84AE-F0AF4247B0C8> /usr/lib/system/libsystem_c.dylib
+       0x18c3b0000 -        0x18c440ae7  libc++.1.dylib (2100.43) <04D82867-1CBD-3AC4-B744-B27DCD09692F> /usr/lib/libc++.1.dylib
+       0x18c441000 -        0x18c45b75f  libc++abi.dylib (2100.43) <45F8930E-87C7-3EE1-9638-31B9F476CF68> /usr/lib/libc++abi.dylib
+       0x18c45c000 -        0x18c4992f7  libsystem_kernel.dylib (12377.161.15.701.48) <ABE830C7-CBE9-3FEC-8F6D-97E5C691BD54> /usr/lib/system/libsystem_kernel.dylib
+       0x18c49a000 -        0x18c4a6b3b  libsystem_pthread.dylib (539.100.4) <275D7230-23C1-32EF-B22B-14F61E30AA89> /usr/lib/system/libsystem_pthread.dylib
+       0x18c4a7000 -        0x18c4af963  libsystem_platform.dylib (375.120.2) <8BC876D3-95BB-3D23-B7CB-0948531E49EB> /usr/lib/system/libsystem_platform.dylib
+       0x18c4b0000 -        0x18c4df6eb  libsystem_info.dylib (600) <309040CE-F9D3-3BC0-8464-C9F9C96B2F90> /usr/lib/system/libsystem_info.dylib
+       0x18c4e0000 -        0x18ca3e91f  com.apple.CoreFoundation (6.9 - 5026.6.7.5) <F9299355-BB41-3A69-9DD7-FB7B89839B49> /System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation
+       0x18ca3f000 -        0x18cd5a7bf  com.apple.LaunchServices (1141.1 - 1141.1) <DB0B028A-82D8-38F4-BD09-EFA205C2EB4D> /System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/LaunchServices.framework/Versions/A/LaunchServices
+       0x18cd5b000 -        0x18cf4395f  com.apple.gpusw.MetalTools (1.0 - 1) <448A8AA5-CAAA-3679-AE59-2CB9CB6BD76E> /System/Library/PrivateFrameworks/MetalTools.framework/Versions/A/MetalTools
+       0x18cf44000 -        0x18d73e4bf  libBLAS.dylib (1551.160.2) <B5581F3E-1353-3AAC-ACE4-4CA5802DF7D8> /System/Library/Frameworks/Accelerate.framework/Versions/A/Frameworks/vecLib.framework/Versions/A/libBLAS.dylib
+       0x18d73f000 -        0x18d84e35f  com.apple.Lexicon-framework (1.0 - 195.12) <0F92E2F0-D2E3-3400-9928-1CEC60289BCB> /System/Library/PrivateFrameworks/Lexicon.framework/Versions/A/Lexicon
+       0x18d84f000 -        0x18d9be38f  libSparse.dylib (184.160.6) <CBED7FA3-B725-3CEE-9775-F254209C18D9> /System/Library/Frameworks/Accelerate.framework/Versions/A/Frameworks/vecLib.framework/Versions/A/libSparse.dylib
+       0x18d9bf000 -        0x18da5210f  com.apple.SystemConfiguration (1.21 - 1.21) <A6E634C1-2104-3A1F-90E5-48100F18B457> /System/Library/Frameworks/SystemConfiguration.framework/Versions/A/SystemConfiguration
+       0x18da53000 -        0x18da8757b  libCRFSuite.dylib (55) <9A072938-7418-3917-A4DE-85A86FBD5242> /usr/lib/libCRFSuite.dylib
+       0x18dd50000 -        0x18ed368df  com.apple.Foundation (6.9 - 5026.6.7.5) <49A6A088-0B56-326B-A449-26304D8AA0FE> /System/Library/Frameworks/Foundation.framework/Versions/C/Foundation
+       0x18eee7000 -        0x18f007cbf  com.apple.CoreDisplay (291.4 - 291.4) <C8480063-4EF4-38EC-B30C-3AC2458A4DFD> /System/Library/Frameworks/CoreDisplay.framework/Versions/A/CoreDisplay
+       0x18f008000 -        0x18f3cb3bf  com.apple.audio.AudioToolboxCore (1.0 - 1556.709.4) <634D846F-E0F8-3DC5-9367-8ECED905C42A> /System/Library/PrivateFrameworks/AudioToolboxCore.framework/Versions/A/AudioToolboxCore
+       0x18f3cc000 -        0x18f5f5ebf  com.apple.CoreText (877.20.0.2 - 877.20.0.2) <18A7C5C7-3C80-3CF8-9C9B-08F0FB314115> /System/Library/Frameworks/CoreText.framework/Versions/A/CoreText
+       0x18f5f6000 -        0x18fd9019f  com.apple.audio.CoreAudio (5.0 - 5.0) <B9D3847F-0B2E-3AEB-853E-878E9131CAC0> /System/Library/Frameworks/CoreAudio.framework/Versions/A/CoreAudio
+       0x18fd91000 -        0x1901b095f  com.apple.security (7.0 - 61901.160.44.702.12) <14DE7D86-8E5F-3D20-AE58-21438978D0C2> /System/Library/Frameworks/Security.framework/Versions/A/Security
+       0x1901b1000 -        0x190486d53  libicucore.A.dylib (76142.5.2.1) <B33D8006-11B3-3600-B1C4-51B06FE5128C> /usr/lib/libicucore.A.dylib
+       0x190487000 -        0x190490e5f  libsystem_darwin.dylib (1752.160.4) <51EF635C-A89E-336B-8409-4E44C2443F55> /usr/lib/system/libsystem_darwin.dylib
+       0x190491000 -        0x1907860bf  com.apple.CoreServices.CarbonCore (1333 - 1333) <AE92EA43-18C2-373F-9D88-594CA84566C5> /System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/CarbonCore.framework/Versions/A/CarbonCore
+       0x190787000 -        0x1907c6f47  com.apple.CoreServicesInternal (505 - 505) <24A362F4-01D0-380F-AF66-399B31AAD17B> /System/Library/PrivateFrameworks/CoreServicesInternal.framework/Versions/A/CoreServicesInternal
+       0x1907c7000 -        0x1908061bf  com.apple.CSStore (1141.1 - 1141.1) <A4177ED6-153C-30FD-987A-92C081493728> /System/Library/PrivateFrameworks/CoreServicesStore.framework/Versions/A/CoreServicesStore
+       0x190807000 -        0x1908ef45f  com.apple.framework.IOKit (2.0.2 - 100231.120.3.700.1) <2D0E4804-40BD-308F-B6FA-832C68BC6949> /System/Library/Frameworks/IOKit.framework/Versions/A/IOKit
+       0x1908f0000 -        0x1909021b6  libsystem_notify.dylib (348.160.3) <455CFD7F-6F0F-3F8B-83CC-C0B5172E4A00> /usr/lib/system/libsystem_notify.dylib
+       0x19223f000 -        0x1922553ff  com.apple.UniformTypeIdentifiers (709 - 709) <72D35790-C084-37C6-847A-4F9021731C63> /System/Library/Frameworks/UniformTypeIdentifiers.framework/Versions/A/UniformTypeIdentifiers
+       0x192736000 -        0x19280e95f  libboringssl.dylib (532.120.8) <9A50ECB4-C845-3C45-ABB8-5ECCE116DB5C> /usr/lib/libboringssl.dylib
+       0x19280f000 -        0x192bc41df  com.apple.CFNetwork (1.0 - 3860.700.1) <A1333766-2BCE-33F4-8B9E-545D38A1EC88> /System/Library/Frameworks/CFNetwork.framework/Versions/A/CFNetwork
+       0x192bc5000 -        0x192bdff7b  libsystem_networkextension.dylib (2226.161.1.700.2) <76849D08-8FBB-3D8A-A1C5-23FE8D7EDD7D> /usr/lib/system/libsystem_networkextension.dylib
+       0x192be0000 -        0x192be1067  libenergytrace.dylib (23) <006202C4-AE52-3A49-A242-378C753A50D6> /usr/lib/libenergytrace.dylib
+       0x192be2000 -        0x192c618ff  libMobileGestalt.dylib (1484.120.3.700.1) <AF5EC128-B5E3-3DA9-8D07-7C307EA04FBA> /usr/lib/libMobileGestalt.dylib
+       0x192c62000 -        0x192c79fdf  libsystem_asl.dylib (406) <C2379107-E507-325E-BADE-A9E32156D38A> /usr/lib/system/libsystem_asl.dylib
+       0x192c7a000 -        0x192c9d797  com.apple.TCC (1.0 - 1) <6FB92ED3-5258-3FB4-ABBC-81B22F51BF33> /System/Library/PrivateFrameworks/TCC.framework/Versions/A/TCC
+       0x192c9e000 -        0x1932555ff  com.apple.SkyLight (1.600.0 - 922.13.4.3) <D422F0A4-1C28-35B7-A6F5-9EB7BBE0801E> /System/Library/PrivateFrameworks/SkyLight.framework/Versions/A/SkyLight
+       0x193256000 -        0x1939ad3ff  com.apple.CoreGraphics (2.0 - 1965.102.1) <DADA3C11-8FF9-39FC-ABA3-BF8DF722AC19> /System/Library/Frameworks/CoreGraphics.framework/Versions/A/CoreGraphics
+       0x1939ae000 -        0x193b55bf3  com.apple.ColorSync (4.13.0 - 3813.102.1) <F24D7E95-1FC8-35BF-AE0B-6F470A898C11> /System/Library/Frameworks/ColorSync.framework/Versions/A/ColorSync
+       0x193faa000 -        0x194397f5f  com.apple.CoreData (120 - 1526) <5EDBE1CD-0F1E-3B4A-85FF-C954F4D79A73> /System/Library/Frameworks/CoreData.framework/Versions/A/CoreData
+       0x194398000 -        0x1943b3ddf  com.apple.ProtocolBuffer (1 - 310.26.4.23.2) <15AE854F-CF16-32A7-94BA-05341F1F7983> /System/Library/PrivateFrameworks/ProtocolBuffer.framework/Versions/A/ProtocolBuffer
+       0x1943b4000 -        0x19459ca2f  libsqlite3.dylib (382) <3D1B01EA-9838-3BB5-B59A-E334D19EEB9C> /usr/lib/libsqlite3.dylib
+       0x19463a000 -        0x19472b49f  com.apple.BaseBoard (732.1.1 - 732.1.1) <656BC9E5-BA39-3350-8439-28D3C1F16905> /System/Library/PrivateFrameworks/BaseBoard.framework/Versions/A/BaseBoard
+       0x19472c000 -        0x194797d5f  com.apple.RunningBoardServices (1.0 - 1015.160.2.0.1) <F4FC015F-2319-3F10-B3F4-E05231B26657> /System/Library/PrivateFrameworks/RunningBoardServices.framework/Versions/A/RunningBoardServices
+       0x194798000 -        0x19480cc27  com.apple.AE (944 - 944) <899C2106-A1CB-3DE7-B994-2F93EF59E4D3> /System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/AE.framework/Versions/A/AE
+       0x19480d000 -        0x19481ed87  libdns_services.dylib (2881.160.4.703.1) <83478DDC-BCE9-37D6-AF9E-259F994206B6> /usr/lib/libdns_services.dylib
+       0x19481f000 -        0x194827387  libsystem_symptoms.dylib (2169.160.3.701.1) <23506ADC-641A-348A-BBEF-590787FD73FC> /usr/lib/system/libsystem_symptoms.dylib
+       0x194828000 -        0x19604529f  com.apple.Network (1.0 - 5812.160.9) <15EE499E-FA98-3A9A-A8F1-302D811DFE43> /System/Library/Frameworks/Network.framework/Versions/A/Network
+       0x196046000 -        0x196075ddf  com.apple.analyticsd (1.0 - 1) <65EDCDA0-8FC3-3709-8AEB-B167115B6D72> /System/Library/PrivateFrameworks/CoreAnalytics.framework/Versions/A/CoreAnalytics
+       0x196076000 -        0x1960778bb  libDiagnosticMessagesClient.dylib (113) <CDAC3253-F971-30D7-B3C9-3CDF4AE6D69F> /usr/lib/libDiagnosticMessagesClient.dylib
+       0x196078000 -        0x1960e437f  com.apple.spotlight.metadata.utilities (1.0 - 2418.6.3.9.403) <403931A0-BC0E-3FAC-B628-B804D926BB0E> /System/Library/PrivateFrameworks/MetadataUtilities.framework/Versions/A/MetadataUtilities
+       0x1960e5000 -        0x196170b5f  com.apple.Metadata (26.7 - 2418.6.3.9.403) <5553FAD8-87C0-312A-BB59-3CDABA9046D7> /System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/Metadata.framework/Versions/A/Metadata
+       0x196171000 -        0x19617a1eb  com.apple.DiskArbitration (2.7 - 2.7) <B3365165-E7DF-3201-A0DE-48B6E34D88C6> /System/Library/Frameworks/DiskArbitration.framework/Versions/A/DiskArbitration
+       0x19617b000 -        0x19659f06b  com.apple.vImage (8.1 - 632.120.2.703.1) <F2217EF0-B4BD-3433-A78E-F4D969178595> /System/Library/Frameworks/Accelerate.framework/Versions/A/Frameworks/vImage.framework/Versions/A/vImage
+       0x1965a0000 -        0x1969b5e3f  com.apple.QuartzCore (1195.17.2 - 1195.17.2) <A5C7CA4E-9109-34FF-8BBA-59052F03B0F0> /System/Library/Frameworks/QuartzCore.framework/Versions/A/QuartzCore
+       0x1969b6000 -        0x196a06cdf  libFontRegistry.dylib (408.20.0.2) <7268CFEB-8D47-3863-8E8A-EF3BA032E718> /System/Library/Frameworks/ApplicationServices.framework/Versions/A/Frameworks/ATS.framework/Versions/A/Resources/libFontRegistry.dylib
+       0x196ccd000 -        0x196cdaaff  com.apple.OpenDirectory (26.7 - 666.100.1) <EE34C95B-B8B1-3474-A65B-1165278BCFD5> /System/Library/Frameworks/OpenDirectory.framework/Versions/A/OpenDirectory
+       0x196cdb000 -        0x196d0427f  com.apple.CFOpenDirectory (26.7 - 666.100.1) <DC8CA2D2-E02B-3213-9B1C-9258AE624122> /System/Library/Frameworks/OpenDirectory.framework/Versions/A/Frameworks/CFOpenDirectory.framework/Versions/A/CFOpenDirectory
+       0x196d05000 -        0x196d1191b  com.apple.CoreServices.FSEvents (1413.160.2 - 1413.160.2) <44E2AF2E-06AB-33EA-BAA6-14B7B196C0FE> /System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/FSEvents.framework/Versions/A/FSEvents
+       0x196d12000 -        0x196d3b0df  com.apple.coreservices.SharedFileList (225 - 225) <71AA0D12-CB6D-3A88-A9BE-D7C00CF8359A> /System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/SharedFileList.framework/Versions/A/SharedFileList
+       0x196d3c000 -        0x196d3f08f  libapp_launch_measurement.dylib (17) <314737A3-B023-34E0-9FE3-64F353E9D470> /usr/lib/libapp_launch_measurement.dylib
+       0x196d40000 -        0x196d889bf  com.apple.CoreAutoLayout (1.0 - 34) <B8B8064A-6F64-3793-9273-E8B946083C07> /System/Library/PrivateFrameworks/CoreAutoLayout.framework/Versions/A/CoreAutoLayout
+       0x196d89000 -        0x196e6f3c3  libxml2.2.dylib (39.10.3) <9BAB4D9A-63C0-37C3-8CC6-164051B7D922> /usr/lib/libxml2.2.dylib
+       0x196e70000 -        0x196ef0bbf  com.apple.CoreVideo (1.8 - 0.0) <76F663EF-BC03-3B28-9475-A884839D254C> /System/Library/Frameworks/CoreVideo.framework/Versions/A/CoreVideo
+       0x196ef1000 -        0x196ef3f5f  com.apple.loginsupport (3.0 - 264.4.2.100) <D3C912D3-0B3B-3246-A504-990948A59993> /System/Library/PrivateFrameworks/login.framework/Versions/A/Frameworks/loginsupport.framework/Versions/A/loginsupport
+       0x196f32000 -        0x196f5e65f  com.apple.UserManagement (1.0 - 1) <3AEEBF7E-995F-3330-82F5-343757443A29> /System/Library/PrivateFrameworks/UserManagement.framework/Versions/A/UserManagement
+       0x198ac4000 -        0x198afc373  libsystem_containermanager.dylib (725.160.3.701.2) <FEB99D23-5EDA-3471-9982-D5EABEB0444B> /usr/lib/system/libsystem_containermanager.dylib
+       0x198afd000 -        0x198b1925f  com.apple.IOSurface (393.5.11 - 393.5.11) <8927769F-BC1A-3D1F-8CD8-581ABD3A66E3> /System/Library/Frameworks/IOSurface.framework/Versions/A/IOSurface
+       0x198b1a000 -        0x198b2405f  com.apple.IOAccelerator (487.4.4 - 487.4.4) <EC73E0EF-9202-32E3-AA19-5F21C98D24B4> /System/Library/PrivateFrameworks/IOAccelerator.framework/Versions/A/IOAccelerator
+       0x198b25000 -        0x198dff0df  com.apple.Metal (373.7.1 - 373.7.1) <1B6C61DC-EFAF-308F-8030-20FC996404DA> /System/Library/Frameworks/Metal.framework/Versions/A/Metal
+       0x198e00000 -        0x198e293ff  com.apple.audio.caulk (1.0 - 214.701.1) <2ED6CF13-E449-3213-9696-38BFDAB3971E> /System/Library/PrivateFrameworks/caulk.framework/Versions/A/caulk
+       0x198e2a000 -        0x198fcb99f  com.apple.CoreMedia (1.0 - 3330.13.105.4) <A168B775-C9F8-396F-AA6B-0E1CFF6FB616> /System/Library/Frameworks/CoreMedia.framework/Versions/A/CoreMedia
+       0x198fcc000 -        0x19929b4df  libFontParser.dylib (435.20.0.2) <BC33A5D7-6311-39F8-9255-96DDD2E2395F> /System/Library/PrivateFrameworks/FontServices.framework/libFontParser.dylib
+       0x1995f1000 -        0x1999322df  com.apple.ImageIO (3.3.0 - 2784.102.1) <8E95A90E-BEB9-3264-8868-C51458ABE860> /System/Library/Frameworks/ImageIO.framework/Versions/A/ImageIO
+       0x199933000 -        0x199e1dfbf  com.apple.CoreImage (19.0.0 - 1592.120.3) <A0AB97B1-DBAE-3A09-8552-F2ABE645EF1B> /System/Library/Frameworks/CoreImage.framework/Versions/A/CoreImage
+       0x199e1e000 -        0x199ed7ddf  com.apple.MetalPerformanceShaders.MPSCore (1.0 - 1) <7656EF2E-1251-3DB2-A645-14A6C95FCEE4> /System/Library/Frameworks/MetalPerformanceShaders.framework/Versions/A/Frameworks/MPSCore.framework/Versions/A/MPSCore
+       0x199ed8000 -        0x199edc5d7  libsystem_configuration.dylib (1405.160.3.702.2) <2B64BA6F-6B26-3743-A977-D485645E6408> /usr/lib/system/libsystem_configuration.dylib
+       0x199edd000 -        0x199ee399f  libsystem_sandbox.dylib (2680.160.6.701.1) <48D7EC25-49F3-3557-B08C-58CBF6A9495B> /usr/lib/system/libsystem_sandbox.dylib
+       0x199ee4000 -        0x199ee517f  com.apple.AggregateDictionary (1.0 - 1) <8F1E5926-8AA8-3762-A7B9-0B2EEBE9BAD9> /System/Library/PrivateFrameworks/AggregateDictionary.framework/Versions/A/AggregateDictionary
+       0x199ee6000 -        0x199eea4d3  com.apple.AppleSystemInfo (3.1.5 - 3.1.5) <65B1E5C9-EF7B-3641-A8CB-0CF5D0EA98FF> /System/Library/PrivateFrameworks/AppleSystemInfo.framework/Versions/A/AppleSystemInfo
+       0x199eeb000 -        0x199eec46b  liblangid.dylib (140) <80168A43-6E10-324B-8231-A0C09CFF4C52> /usr/lib/liblangid.dylib
+       0x199eed000 -        0x19a00c45f  com.apple.CoreNLP (1.0 - 313) <12480853-2474-381C-954D-85CF63A4406D> /System/Library/PrivateFrameworks/CoreNLP.framework/Versions/A/CoreNLP
+       0x19a00d000 -        0x19a01391f  com.apple.LinguisticData (1.0 - 483.10) <8D51A3D9-8773-3733-ABCE-91E53D29634A> /System/Library/PrivateFrameworks/LinguisticData.framework/Versions/A/LinguisticData
+       0x19a014000 -        0x19b09c41f  libBNNS.dylib (1961.160.8) <C62CF081-FC30-3631-9A4E-4DCA50E34372> /System/Library/Frameworks/Accelerate.framework/Versions/A/Frameworks/vecLib.framework/Versions/A/libBNNS.dylib
+       0x19b09d000 -        0x19b1da46f  libvDSP.dylib (1126.160.2) <C4F25F56-4542-3369-92FE-E409CB6EE179> /System/Library/Frameworks/Accelerate.framework/Versions/A/Frameworks/vecLib.framework/Versions/A/libvDSP.dylib
+       0x19b20f000 -        0x19b248267  com.apple.IOMobileFramebuffer (343.0.0 - 343.0.0) <14AEC59B-4CC9-38DD-94D2-97394850F31B> /System/Library/PrivateFrameworks/IOMobileFramebuffer.framework/Versions/A/IOMobileFramebuffer
+       0x19b441000 -        0x19b4586df  com.apple.MobileKeyBag (2.0 - 1.0) <0D9D9B47-D981-398D-84D1-D6AA2FCAF55C> /System/Library/PrivateFrameworks/MobileKeyBag.framework/Versions/A/MobileKeyBag
+       0x19b459000 -        0x19b4670ff  com.apple.AssertionServices (1.0 - 1015.160.2.0.1) <D0A8C0DC-60DA-35BC-BDC5-AFF3790C77DD> /System/Library/PrivateFrameworks/AssertionServices.framework/Versions/A/AssertionServices
+       0x19b468000 -        0x19b4faa9f  com.apple.securityfoundation (6.0 - 55293) <2AE0DB08-8817-3F9F-AA93-D41EEDC3745D> /System/Library/Frameworks/SecurityFoundation.framework/Versions/A/SecurityFoundation
+       0x19b4fb000 -        0x19b52c2ff  com.apple.coreservices.BackgroundTaskManagement (1.0 - 104) <00FA73A7-39FE-3445-AE7A-083518EC47AC> /System/Library/PrivateFrameworks/BackgroundTaskManagement.framework/Versions/A/BackgroundTaskManagement
+       0x19b538000 -        0x19b53b1db  libquarantine.dylib (196.160.2.701.3) <DA61E1C2-CAC1-3573-84F7-C90BB204A615> /usr/lib/system/libquarantine.dylib
+       0x19b53c000 -        0x19b5472bf  libCheckFix.dylib (33) <7D7B14D9-6482-3560-AAB5-2C458CB6B7BE> /usr/lib/libCheckFix.dylib
+       0x19b548000 -        0x19b55f7ab  libcoretls.dylib (187.100.3) <41CC1599-C714-3F3F-AB2A-5699EF61BC45> /usr/lib/libcoretls.dylib
+       0x19b560000 -        0x19b571283  libbsm.0.dylib (90.0.0.700.1) <5B8E3D58-E197-3BE9-86F4-592423C4185D> /usr/lib/libbsm.0.dylib
+       0x19b572000 -        0x19b5d0c6b  libmecab.dylib (1121.5.1) <344314CC-4963-3D13-9A1E-6F4F27D0C931> /usr/lib/libmecab.dylib
+       0x19b5d1000 -        0x19b5d341b  libgermantok.dylib (31) <24969A68-1B6F-3E71-B4D6-B6437B413E2C> /usr/lib/libgermantok.dylib
+       0x19b5d4000 -        0x19b5e7e3f  libLinearAlgebra.dylib (1551.160.2) <8AC85A70-926A-3942-BD90-5D6A7CF97303> /System/Library/Frameworks/Accelerate.framework/Versions/A/Frameworks/vecLib.framework/Versions/A/libLinearAlgebra.dylib
+       0x19b5e8000 -        0x19b83e17f  com.apple.MetalPerformanceShaders.MPSNeuralNetwork (1.0 - 1) <9B78D5A3-AC97-3DE9-BC2A-B91C8B3D7430> /System/Library/Frameworks/MetalPerformanceShaders.framework/Versions/A/Frameworks/MPSNeuralNetwork.framework/Versions/A/MPSNeuralNetwork
+       0x19b83f000 -        0x19b89319f  com.apple.MetalPerformanceShaders.MPSRayIntersector (1.0 - 1) <485E7288-32FB-3B06-84D6-93CD9402B87A> /System/Library/Frameworks/MetalPerformanceShaders.framework/Versions/A/Frameworks/MPSRayIntersector.framework/Versions/A/MPSRayIntersector
+       0x19ba27000 -        0x19ba5857f  com.apple.MetalPerformanceShaders.MPSMatrix (1.0 - 1) <C4101AE8-0DAD-3113-ABCB-93F930C0E08F> /System/Library/Frameworks/MetalPerformanceShaders.framework/Versions/A/Frameworks/MPSMatrix.framework/Versions/A/MPSMatrix
+       0x19ba59000 -        0x19bc28cdf  com.apple.MetalPerformanceShaders.MPSNDArray (1.0 - 1) <140A929A-C4E7-370B-9FA1-CFEBED216D07> /System/Library/Frameworks/MetalPerformanceShaders.framework/Versions/A/Frameworks/MPSNDArray.framework/Versions/A/MPSNDArray
+       0x19bc29000 -        0x19bcbd1df  com.apple.MetalPerformanceShaders.MPSImage (1.0 - 1) <0552C9BC-C640-3F38-B44F-C72C17341A0C> /System/Library/Frameworks/MetalPerformanceShaders.framework/Versions/A/Frameworks/MPSImage.framework/Versions/A/MPSImage
+       0x19bcbe000 -        0x19bcc94c3  com.apple.AppleFSCompression (174.160.2 - 1.0) <9652FBA8-60BC-388D-B5E2-4077F0146D13> /System/Library/PrivateFrameworks/AppleFSCompression.framework/Versions/A/AppleFSCompression
+       0x19bcca000 -        0x19bcd60a3  libbz2.1.0.dylib (49) <5520F12D-5D4C-3E09-8A3B-84F2D081ACA3> /usr/lib/libbz2.1.0.dylib
+       0x19bcd7000 -        0x19bcddd03  libsystem_coreservices.dylib (191.5.1) <65440E1E-5462-330D-B538-F16B45F4275C> /usr/lib/system/libsystem_coreservices.dylib
+       0x19bcde000 -        0x19bd0fadf  com.apple.CoreServices.OSServices (1141.1 - 1141.1) <2CB23C8A-461F-33FF-852E-C9711B5ED74A> /System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/OSServices.framework/Versions/A/OSServices
+       0x19c257000 -        0x19c265d97  libz.1.dylib (100.120.1) <1CF4E698-325F-3ED4-84E3-7FFBA3ED965B> /usr/lib/libz.1.dylib
+       0x19c266000 -        0x19c2a3a77  libsystem_m.dylib (3312.100.1) <9BFFB8D5-AB8F-3396-AF0F-98A8A4BFBD42> /usr/lib/system/libsystem_m.dylib
+       0x19c2a4000 -        0x19c2a4c9b  libcharset.1.dylib (115.120.2) <21BEE6A3-5B08-350C-8377-336C4C43FE98> /usr/lib/libcharset.1.dylib
+       0x19c2a5000 -        0x19c2a8527  libmacho.dylib (1387.2) <A482169A-B97C-30E5-8A3A-2E98DFBA74E7> /usr/lib/system/libmacho.dylib
+       0x19c2a9000 -        0x19c2c1dc3  libkxld.dylib (12377.161.15.701.48) <71ED9839-E6BB-3352-A8D6-4ED8533B1914> /usr/lib/system/libkxld.dylib
+       0x19c2c2000 -        0x19c2cf3a7  libcommonCrypto.dylib (600035) <3F3A9815-0AB5-378D-BDF9-9981EE44AB03> /usr/lib/system/libcommonCrypto.dylib
+       0x19c2d0000 -        0x19c2d9ca3  libunwind.dylib (2100.2) <EF950883-F36C-3B59-9960-8FAD4BDD66D5> /usr/lib/system/libunwind.dylib
+       0x19c2da000 -        0x19c2e1349  liboah.dylib (367.9) <81C8280C-CB3A-3F3D-82C9-38C2C1E176FB> /usr/lib/liboah.dylib
+       0x19c2e2000 -        0x19c2ecd2b  libcopyfile.dylib (240.160.2.703.1) <8AB5AFDF-C952-3E66-8BE7-F1B22AE7B1E0> /usr/lib/system/libcopyfile.dylib
+       0x19c2ed000 -        0x19c2f0987  libcompiler_rt.dylib (103.3) <C6F39A7B-4194-3C96-B35C-E1007EA16736> /usr/lib/system/libcompiler_rt.dylib
+       0x19c2f1000 -        0x19c2f578b  libsystem_collections.dylib (1752.160.4) <40857856-B232-32C2-B91D-7D13B3D889C4> /usr/lib/system/libsystem_collections.dylib
+       0x19c2f6000 -        0x19c2f94cf  libsystem_secinit.dylib (168.100.7) <FC9F3012-C4B8-3EE4-A6EC-90E2738A46BB> /usr/lib/system/libsystem_secinit.dylib
+       0x19c2fa000 -        0x19c2fcbf7  libremovefile.dylib (85.100.6) <332434B4-C80C-36C1-8C0B-4813EEE16F55> /usr/lib/system/libremovefile.dylib
+       0x19c2fd000 -        0x19c2fdf27  libkeymgr.dylib (31) <7DC4E9CC-C237-3F67-846F-2CCCFAB9000C> /usr/lib/system/libkeymgr.dylib
+       0x19c2fe000 -        0x19c306e3f  libsystem_dnssd.dylib (2881.160.4.703.1) <E0DAC488-6562-3A27-929E-20BEFC6A11E4> /usr/lib/system/libsystem_dnssd.dylib
+       0x19c307000 -        0x19c30c09b  libcache.dylib (95) <D4FAC022-C551-3A65-8EF1-8285532030C7> /usr/lib/system/libcache.dylib
+       0x19c30d000 -        0x19c30ece3  libSystem.B.dylib (1356) <8A197E38-519D-32D1-9011-49E892FA320D> /usr/lib/libSystem.B.dylib
+       0x19c30f000 -        0x19c310fcf  libfakelink.dylib (5) <37FA5FD6-DF7B-3389-A2BD-982FE3AA2FC3> /usr/lib/libfakelink.dylib
+       0x19c311000 -        0x19c311a33  com.apple.SoftLinking (1.0 - 71) <A7EB6DF3-0EF0-3AC1-A52A-1D8EF4AD3775> /System/Library/PrivateFrameworks/SoftLinking.framework/Versions/A/SoftLinking
+       0x19c347000 -        0x19c34e2bb  libiconv.2.dylib (115.120.2) <172C9C21-879E-3BD1-86D2-333739A76F29> /usr/lib/libiconv.2.dylib
+       0x19c362000 -        0x19c459f6f  libarchive.2.dylib (167.160.4.702.1) <7354821C-97F9-3825-8DCE-5D289AE6FC7A> /usr/lib/libarchive.2.dylib
+       0x19c45a000 -        0x19c4bf85b  com.apple.SearchKit (1.4.2 - 1.4.2) <35DF27F7-C5B0-38B0-A2BB-9652D4BF92FA> /System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/SearchKit.framework/Versions/A/SearchKit
+       0x19c4c0000 -        0x19c4c818f  libThaiTokenizer.dylib (28) <0259219E-DE8F-35EA-924B-286FEB732800> /usr/lib/libThaiTokenizer.dylib
+       0x19c4c9000 -        0x19c4ecf37  com.apple.applesauce (1.0 - 17.7) <689DCDD8-9ADA-32D5-8B47-09C856C25591> /System/Library/PrivateFrameworks/AppleSauce.framework/Versions/A/AppleSauce
+       0x19c4ed000 -        0x19c5054ab  libapple_nghttp2.dylib (37.120.3) <7986D4DF-40A8-3E55-8E35-AFFD3858D1EC> /usr/lib/libapple_nghttp2.dylib
+       0x19c506000 -        0x19c5af38f  libSparseBLAS.dylib (184.160.6) <C475DAA2-984C-31FD-A5A5-6C6ECF130FAB> /System/Library/Frameworks/Accelerate.framework/Versions/A/Frameworks/vecLib.framework/Versions/A/libSparseBLAS.dylib
+       0x19c5b0000 -        0x19c5b163f  com.apple.MetalPerformanceShaders.MetalPerformanceShaders (1.0 - 1) <4B0A0B80-50E5-3439-857C-8AC71D4618F0> /System/Library/Frameworks/MetalPerformanceShaders.framework/Versions/A/MetalPerformanceShaders
+       0x19c5b2000 -        0x19c5b7ff7  libpam.2.dylib (35) <DA6E9266-F987-3C05-8EAE-F9444E0E6901> /usr/lib/libpam.2.dylib
+       0x19c5b8000 -        0x19c68c82f  libcompression.dylib (193.120.2.700.2) <66D82112-5563-3FBE-9E34-CB610A81D305> /usr/lib/libcompression.dylib
+       0x19c68d000 -        0x19c691267  libQuadrature.dylib (8) <F2129A93-0612-3BF3-8DDE-FD3A93F26AB5> /System/Library/Frameworks/Accelerate.framework/Versions/A/Frameworks/vecLib.framework/Versions/A/libQuadrature.dylib
+       0x19c692000 -        0x19d86294f  libLAPACK.dylib (1551.160.2) <65559823-102D-3789-97AD-F46732A1B00E> /System/Library/Frameworks/Accelerate.framework/Versions/A/Frameworks/vecLib.framework/Versions/A/libLAPACK.dylib
+       0x19d863000 -        0x19d8b94ff  com.apple.DictionaryServices (1.2 - 382.0.1) <14B5E968-3418-35DA-9CDA-49DD1EB4737B> /System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/DictionaryServices.framework/Versions/A/DictionaryServices
+       0x19d8ba000 -        0x19d8d84f7  liblzma.5.dylib (21) <8B8E47AF-35D6-3E91-BA69-765230030893> /usr/lib/liblzma.5.dylib
+       0x19d8d9000 -        0x19d8da85f  libcoretls_cfhelpers.dylib (187.100.3) <F8CE3531-6E83-3DA4-BD8F-023BBFBE423D> /usr/lib/libcoretls_cfhelpers.dylib
+       0x19d8db000 -        0x19d94eadb  com.apple.APFS (2811.160.7 - 2811.160.7) <EAD5D5C9-E719-3826-9466-BBC16CC7DBCA> /System/Library/PrivateFrameworks/APFS.framework/Versions/A/APFS
+       0x19d94f000 -        0x19d95d77b  libxar.1.dylib (503.160.5.701.1) <81DADB5B-B121-3CFE-8314-C97638C39E20> /usr/lib/libxar.1.dylib
+       0x19d95e000 -        0x19d96179b  libutil.dylib (73) <B7826A4E-1B1C-3167-9C9B-CD93F185C4F2> /usr/lib/libutil.dylib
+       0x19d962000 -        0x19d98ccbf  libxslt.1.dylib (21.13.2) <A5E22D48-7A90-34EC-9AF4-08829F5B9B7C> /usr/lib/libxslt.1.dylib
+       0x19d995000 -        0x19da0e587  libvMisc.dylib (1126.160.2) <8F315B9E-0F99-322E-BDD1-633F97D50765> /System/Library/Frameworks/Accelerate.framework/Versions/A/Frameworks/vecLib.framework/Versions/A/libvMisc.dylib
+       0x19da0f000 -        0x19da9e5df  libate.dylib (3.0.12) <D9C967CD-87BE-326F-8A5E-6120F8FB121F> /usr/lib/libate.dylib
+       0x19daa8000 -        0x19dabb1bf  com.apple.CrashReporterSupport (10.13 - 15140) <6882C822-26AB-356F-9FB4-6238D6721670> /System/Library/PrivateFrameworks/CrashReporterSupport.framework/Versions/A/CrashReporterSupport
+       0x19dbff000 -        0x19dc3ff9f  com.apple.pluginkit.framework (1.0 - 1) <1636583E-0813-3704-8CDB-D72DDFBD7A34> /System/Library/PrivateFrameworks/PlugInKit.framework/Versions/A/PlugInKit
+       0x19dcb6000 -        0x19dcfe9ff  com.apple.AppleVAFramework (6.2.10 - 6.2.10) <A06EFA71-AD2D-3345-AD5B-889856B77EBF> /System/Library/PrivateFrameworks/AppleVA.framework/Versions/A/AppleVA
+       0x19dcff000 -        0x19dd19ccf  libexpat.1.dylib (47) <560A4B50-E30A-3B07-B38A-C04C5266E391> /usr/lib/libexpat.1.dylib
+       0x19dd1a000 -        0x19dd23bfb  libheimdal-asn1.dylib (710.160.4.702.2) <04BD4F63-811C-3862-9426-55F0DB55891C> /usr/lib/libheimdal-asn1.dylib
+       0x19de44000 -        0x19df05edf  com.apple.MediaExperience (1.0 - 1) <3C524832-15E3-3CC6-9810-94EA517166C0> /System/Library/PrivateFrameworks/MediaExperience.framework/Versions/A/MediaExperience
+       0x19df33000 -        0x19df427ff  com.apple.GraphVisualizer (1.0 - 307) <DFBC6755-3B0A-3E34-822C-C715556ACB20> /System/Library/PrivateFrameworks/GraphVisualizer.framework/Versions/A/GraphVisualizer
+       0x19df43000 -        0x19df826df  com.apple.OTSVG (1.0 - 877.20.0.2) <45DF210E-4A98-3DBA-84AC-8092F18B3F18> /System/Library/PrivateFrameworks/OTSVG.framework/Versions/A/OTSVG
+       0x19df83000 -        0x19df8fc7f  com.apple.xpc.AppServerSupport (1.0 - 3102.160.5.700.1) <7BD45B10-403A-3397-B27D-F256D8B76DE8> /System/Library/PrivateFrameworks/AppServerSupport.framework/Versions/A/AppServerSupport
+       0x19df90000 -        0x19df96abf  libspindump.dylib (419.11) <17AFEFB5-0333-3593-B366-8F2AD7431C17> /usr/lib/libspindump.dylib
+       0x19df97000 -        0x19e057ebf  com.apple.Heimdal (4.0 - 2.0) <77B7D169-4425-3864-8373-661F5687FBF9> /System/Library/PrivateFrameworks/Heimdal.framework/Versions/A/Heimdal
+       0x19e326000 -        0x19e36a6ef  com.apple.AppleJPEG (1.0 - 1) <930E052C-E433-37C2-B4DF-2331642332D6> /System/Library/PrivateFrameworks/AppleJPEG.framework/Versions/A/AppleJPEG
+       0x19e36b000 -        0x19e52b92f  libJP2.dylib (2784.102.3) <46C50C98-169E-38A0-95EA-061FB4672954> /System/Library/Frameworks/ImageIO.framework/Versions/A/Resources/libJP2.dylib
+       0x19e52c000 -        0x19e52de1f  com.apple.WatchdogClient.framework (1.0 - 333) <7D66C07A-4E1F-3516-B662-FA18CC4128A5> /System/Library/PrivateFrameworks/WatchdogClient.framework/Versions/A/WatchdogClient
+       0x19e52e000 -        0x19e573d7f  com.apple.MultitouchSupport.framework (9461.1 - 9461.1) <563F8281-01E1-38FF-AB6E-0D405EDF74D5> /System/Library/PrivateFrameworks/MultitouchSupport.framework/Versions/A/MultitouchSupport
+       0x19e574000 -        0x19eaca37f  com.apple.VideoToolbox (1.0 - 3330.13.105.4) <7BA61627-5C74-3F04-A3D8-0F4ED6F22EA7> /System/Library/Frameworks/VideoToolbox.framework/Versions/A/VideoToolbox
+       0x19eacb000 -        0x19eaf029f  libAudioToolboxUtility.dylib (1556.709.4) <4AE80EF7-CD8C-3404-8D8F-D4E166C61628> /usr/lib/libAudioToolboxUtility.dylib
+       0x19eaf1000 -        0x19eb1b04f  libPng.dylib (2784.102.3) <37DE13DF-D366-30F3-ADAF-764E676C4728> /System/Library/Frameworks/ImageIO.framework/Versions/A/Resources/libPng.dylib
+       0x19eb1c000 -        0x19eb7cc9b  libTIFF.dylib (2784.102.3) <CFC01127-4E37-309B-8950-2B26E22752B1> /System/Library/Frameworks/ImageIO.framework/Versions/A/Resources/libTIFF.dylib
+       0x19eb7d000 -        0x19eb9c257  com.apple.IOPresentment (67 - 67) <C170BD80-9D90-3F2A-A7EC-6B3B9C9A2434> /System/Library/PrivateFrameworks/IOPresentment.framework/Versions/A/IOPresentment
+       0x19eb9d000 -        0x19eba17d3  com.apple.GPUWrangler (8.1.12 - 8.1.12) <6C088EE9-4EE0-35A1-860C-BE519A252A46> /System/Library/PrivateFrameworks/GPUWrangler.framework/Versions/A/GPUWrangler
+       0x19eba2000 -        0x19eba4913  libRadiance.dylib (2784.102.3) <39844361-FB45-3707-B48E-5738A6ED7E08> /System/Library/Frameworks/ImageIO.framework/Versions/A/Resources/libRadiance.dylib
+       0x19eba5000 -        0x19ebaa2f3  com.apple.DSExternalDisplay (3.1 - 380) <69013A6F-157A-3826-9EE4-4A2B5589973E> /System/Library/PrivateFrameworks/DSExternalDisplay.framework/Versions/A/DSExternalDisplay
+       0x19ebab000 -        0x19ebd5baf  libJPEG.dylib (2784.102.3) <72551E6D-474D-3BC1-A67F-45149E1FE465> /System/Library/Frameworks/ImageIO.framework/Versions/A/Resources/libJPEG.dylib
+       0x19ec04000 -        0x19ec099fb  libGIF.dylib (2784.102.3) <4F6FB712-9EA7-3E5A-9016-D93ABF086CCB> /System/Library/Frameworks/ImageIO.framework/Versions/A/Resources/libGIF.dylib
+       0x19ec0a000 -        0x19ec1a19f  com.apple.CMCaptureCore (1.0 - 665.140.9) <ECDF0F57-8983-3F93-AED0-E7FCE512C08F> /System/Library/PrivateFrameworks/CMCaptureCore.framework/Versions/A/CMCaptureCore
+       0x19fb93000 -        0x19fc0186f  libusrtcp.dylib (5812.160.9) <82E3C23F-FD09-34F8-8BE4-41C8C71D35DE> /usr/lib/libusrtcp.dylib
+       0x19fc02000 -        0x1a01a47ff  libswiftCore.dylib (6.3.2 - 6.3.2.1.11) <5DAB65A5-E059-3E19-83C4-0418D7D3F481> /usr/lib/swift/libswiftCore.dylib
+       0x1a0258000 -        0x1a02ad31f  libSessionUtility.dylib (398.701) <691E27F9-52DF-3594-A44F-016CF843D2EE> /System/Library/PrivateFrameworks/AudioSession.framework/libSessionUtility.dylib
+       0x1a02ae000 -        0x1a048377f  com.apple.audio.toolbox.AudioToolbox (1.14 - 1.14) <EEFCF655-CD7A-3BFD-BE7F-C1AB8F01213A> /System/Library/Frameworks/AudioToolbox.framework/Versions/A/AudioToolbox
+       0x1a0484000 -        0x1a0504b7f  com.apple.audio.AudioSession (1.0 - 398.701) <BC467BF8-DC0C-323A-A8EF-F9E33EC6806B> /System/Library/PrivateFrameworks/AudioSession.framework/Versions/A/AudioSession
+       0x1a0505000 -        0x1a051e39f  libAudioStatistics.dylib (262.601) <36583214-C4B2-3756-A49A-60F56DEA0F37> /usr/lib/libAudioStatistics.dylib
+       0x1a059b000 -        0x1a05b719b  libresolv.9.dylib (96) <81595019-7BEE-3D58-8D47-47151DAC7599> /usr/lib/libresolv.9.dylib
+       0x1a05b8000 -        0x1a05ca7e7  libsasl2.2.dylib (215) <81DD44C8-87DC-3241-8F65-4A1D50ABEA99> /usr/lib/libsasl2.2.dylib
+       0x1a07b3000 -        0x1a0893337  libSMC.dylib (38) <08CA6AFB-5033-3C4E-9A98-53E23FBFB0F3> /usr/lib/libSMC.dylib
+       0x1a08f3000 -        0x1a0900257  com.apple.NetAuth (6.2 - 6.2) <AE37F4A4-F0E5-382E-BE4C-B307379428F6> /System/Library/PrivateFrameworks/NetAuth.framework/Versions/A/NetAuth
+       0x1a090f000 -        0x1a091cb1f  com.apple.perfdata (1.0 - 130) <FE9A3C45-31DA-37A5-889F-848D0EE36AE8> /System/Library/PrivateFrameworks/perfdata.framework/Versions/A/perfdata
+       0x1a091d000 -        0x1a092ac9f  libperfcheck.dylib (46) <392D0B12-8018-3C48-8FA8-A33006303D0C> /usr/lib/libperfcheck.dylib
+       0x1a092b000 -        0x1a093c187  com.apple.Kerberos (3.0 - 1) <D2880EC9-5514-3CCC-8F31-7D668A32ACBC> /System/Library/Frameworks/Kerberos.framework/Versions/A/Kerberos
+       0x1a093d000 -        0x1a098eb0f  com.apple.GSS (4.0 - 2.0) <FE6C3724-3DFF-35DF-859C-47FFCE66EFF8> /System/Library/Frameworks/GSS.framework/Versions/A/GSS
+       0x1a098f000 -        0x1a099fd77  com.apple.CommonAuth (4.0 - 2.0) <1F8FD8D4-F29D-3C46-9C47-E0231FC43DD5> /System/Library/PrivateFrameworks/CommonAuth.framework/Versions/A/CommonAuth
+       0x1a09a0000 -        0x1a0a8405f  com.apple.MobileAssets (1.0 - 1837.160.15.698.1) <6AC15E38-68C0-35F4-89FC-F568CA984731> /System/Library/PrivateFrameworks/MobileAsset.framework/Versions/A/MobileAsset
+       0x1a0b17000 -        0x1a0b26160  com.apple.CorePhoneNumbers (1.0 - 1) <290C5E70-AE23-354B-9862-2AE245F0C726> /System/Library/PrivateFrameworks/CorePhoneNumbers.framework/Versions/A/CorePhoneNumbers
+       0x1a2705000 -        0x1a27f8a36  com.apple.combine (1.0 - 3023) <E75E2493-D928-3E42-9A84-088CEDC6CAC2> /System/Library/Frameworks/Combine.framework/Versions/A/Combine
+       0x1a4a6e000 -        0x1a4a6e86f  com.apple.Accelerate.vecLib (3.11 - vecLib 3.11) <F1350C5C-B09C-3EF6-9FCF-E847AB817D03> /System/Library/Frameworks/Accelerate.framework/Versions/A/Frameworks/vecLib.framework/Versions/A/vecLib
+       0x1a4a93000 -        0x1a4a9398f  com.apple.CoreServices (1226 - 1226) <E2968C5C-2C49-3845-9146-E662B29C4B22> /System/Library/Frameworks/CoreServices.framework/Versions/A/CoreServices
+       0x1a4d12000 -        0x1a4d12417  com.apple.Accelerate (1.11 - Accelerate 1.11) <82B20638-E09A-3E9D-B8E3-E23242AB7ED0> /System/Library/Frameworks/Accelerate.framework/Versions/A/Accelerate
+       0x1a5c19000 -        0x1a5c285df  com.apple.SymptomDiagnosticReporter (1.0 - 411.160.2) <85307EE1-4EE4-3AA7-B75A-F1EA29AAF863> /System/Library/PrivateFrameworks/SymptomDiagnosticReporter.framework/Versions/A/SymptomDiagnosticReporter
+       0x1a5c29000 -        0x1a5c5725f  com.apple.PowerLog (1.0 - 1) <12C75BDD-98FC-369C-BD41-AAEE9D71D85E> /System/Library/PrivateFrameworks/PowerLog.framework/Versions/A/PowerLog
+       0x1a5c65000 -        0x1a5d166df  com.apple.DiscRecording (9.0.3 - 9030.4.5) <06D03A94-3021-343E-8DEC-8B9BA4CBDA10> /System/Library/Frameworks/DiscRecording.framework/Versions/A/DiscRecording
+       0x1a5d17000 -        0x1a5d48137  com.apple.MediaKit (16 - 938) <42BDEE88-2D74-3BFF-857F-2DBAE580AD65> /System/Library/PrivateFrameworks/MediaKit.framework/Versions/A/MediaKit
+       0x1a680b000 -        0x1a6821950  libswiftDispatch.dylib (1542.160.2) <196D36E9-3D7B-3685-8287-0C906B6404B3> /usr/lib/swift/libswiftDispatch.dylib
+       0x1a6b6c000 -        0x1a6bf8c3f  com.apple.BoardServices (1.0 - 732.1.1) <1D7AC93D-0063-3B22-9237-1AC1181F57CC> /System/Library/PrivateFrameworks/BoardServices.framework/Versions/A/BoardServices
+       0x1a6c39000 -        0x1a6c4653f  com.apple.GraphicsServices (1.0 - 1.0) <691C6DEA-086E-3A7B-9399-B76F61EA55D1> /System/Library/PrivateFrameworks/GraphicsServices.framework/Versions/A/GraphicsServices
+       0x1a6f63000 -        0x1a6f84e9f  com.apple.DebugSymbols (216 - 217) <0934C19B-C589-308C-9861-642235748590> /System/Library/PrivateFrameworks/DebugSymbols.framework/Versions/A/DebugSymbols
+       0x1a6f85000 -        0x1a70e539f  com.apple.CoreSymbolication (16.0 - 64575.57.1) <B6CB7483-3650-391B-B477-A983AFBCBB27> /System/Library/PrivateFrameworks/CoreSymbolication.framework/Versions/A/CoreSymbolication
+       0x1a70e6000 -        0x1a70f009f  com.apple.CoreTime (334.0.16.3 - 334.0.16.3) <C1014F42-C4F4-39A8-B696-C2802C9E82E1> /System/Library/PrivateFrameworks/CoreTime.framework/Versions/A/CoreTime
+       0x1a8a7e000 -        0x1a8af07ff  com.apple.BackBoardServices (1.0 - 1.0) <CCC0195D-560B-3180-87E1-B66895B2EF9A> /System/Library/PrivateFrameworks/BackBoardServices.framework/Versions/A/BackBoardServices
+       0x1a8af1000 -        0x1a8b2c4ef  com.apple.LDAPFramework (2.4.28 - 194.5) <7779E368-1EF2-38C0-893B-FAB57B3AFB6B> /System/Library/Frameworks/LDAP.framework/Versions/A/LDAP
+       0x1a8b2d000 -        0x1a8b2e7b7  com.apple.TrustEvaluationAgent (2.0 - 38) <896C9C2E-F4D5-3ED5-A1D7-34FFD4183DCE> /System/Library/PrivateFrameworks/TrustEvaluationAgent.framework/Versions/A/TrustEvaluationAgent
+       0x1a8c5c000 -        0x1a8d1561f  com.apple.DiskImagesFramework (683.160.3.702.1 - 683.160.3.702.1) <B1379827-9EE4-320C-B8D7-EEE6AF3FD8D8> /System/Library/PrivateFrameworks/DiskImages.framework/Versions/A/DiskImages
+       0x1a8d56000 -        0x1a8d6c59f  com.apple.RemoteServiceDiscovery (1.0 - 219.160.4) <A822CC29-54E3-3370-AA04-A3A8137293F7> /System/Library/PrivateFrameworks/RemoteServiceDiscovery.framework/Versions/A/RemoteServiceDiscovery
+       0x1a8d6d000 -        0x1a8d82c3f  com.apple.xpc.RemoteXPC (1.0 - 3102.160.5.700.1) <C998AAB1-7EF1-348A-95A2-C6C78BD92B2E> /System/Library/PrivateFrameworks/RemoteXPC.framework/Versions/A/RemoteXPC
+       0x1a8e17000 -        0x1a8e97f5b  libcurl.4.dylib (168.0.0.700.1) <E818B124-DAF1-3391-B424-29696797C1F3> /usr/lib/libcurl.4.dylib
+       0x1a8e9e000 -        0x1a8ee141f  com.apple.AppSupport (1.0.0 - 29) <F48CECF4-9200-3BD0-8627-EEE552D95098> /System/Library/PrivateFrameworks/AppSupport.framework/Versions/A/AppSupport
+       0x1a91b2000 -        0x1a91b4f3f  com.apple.InternationalTextSearch (1.0 - 1) <05D28316-6C43-3D9B-ACE4-83CC8C924207> /System/Library/PrivateFrameworks/InternationalTextSearch.framework/Versions/A/InternationalTextSearch
+       0x1a9785000 -        0x1a97853f7  libHeimdalProxy.dylib (88) <B186FAD4-12C7-3102-BD68-38B17DB64B69> /System/Library/Frameworks/Kerberos.framework/Versions/A/Libraries/libHeimdalProxy.dylib
+       0x1a97b0000 -        0x1a97ceb9f  com.apple.StreamingZip (1.0 - 1) <E5C0A888-8684-36A3-9873-7555C41AC4E6> /System/Library/PrivateFrameworks/StreamingZip.framework/Versions/A/StreamingZip
+       0x1a9828000 -        0x1a982b6bf  libswiftObjectiveC.dylib (951.7) <7141DB04-BEA7-3EB1-8C48-9832067B2146> /usr/lib/swift/libswiftObjectiveC.dylib
+       0x1a982c000 -        0x1a98496ff  libswiftos.dylib (1082) <DAF463DD-7C2F-348D-855F-B808D8B1357A> /usr/lib/swift/libswiftos.dylib
+       0x1aa793000 -        0x1aa82185f  com.apple.proactive.support.ProactiveSupport (1.0 - 418.1) <FB918BF3-DD01-3D01-A85B-4F33E62A29C4> /System/Library/PrivateFrameworks/ProactiveSupport.framework/Versions/A/ProactiveSupport
+       0x1aa920000 -        0x1aa94429f  com.apple.ASEProcessing (1.55.0 - 1.55.0) <76EEF3D6-8C96-3739-9FF8-18A165BF85A1> /System/Library/PrivateFrameworks/ASEProcessing.framework/Versions/A/ASEProcessing
+       0x1abba5000 -        0x1abc7647f  com.apple.audio.midi.CoreMIDI (2.0 - 88) <ADC218C2-A737-39F2-A92D-CE4C2B54011C> /System/Library/Frameworks/CoreMIDI.framework/Versions/A/CoreMIDI
+       0x1ac8b9000 -        0x1ac8bd75f  com.apple.IOSurfaceAccelerator (1.0.0 - 1.0.0) <534EDB2F-6546-320E-A56C-3642BC3F93E9> /System/Library/PrivateFrameworks/IOSurfaceAccelerator.framework/Versions/A/IOSurfaceAccelerator
+       0x1b1b89000 -        0x1b1b9c9ff  com.apple.HID (1.0 - 1) <D50AA033-EC02-3CF3-8268-FC16D2E50F0F> /System/Library/PrivateFrameworks/HID.framework/Versions/A/HID
+       0x1b677e000 -        0x1b678d29f  com.apple.NetFS (6.0 - 4.0) <9B589A9D-3944-382A-AE50-3B414DE2A11E> /System/Library/Frameworks/NetFS.framework/Versions/A/NetFS
+       0x1b6cda000 -        0x1b6cdc707  libswiftDarwin.dylib (377.160.5) <ACB7B7D9-D342-3D13-811C-6D9DBF43CF4B> /usr/lib/swift/libswiftDarwin.dylib
+       0x1b8dfd000 -        0x1b8ee64df  libquic.dylib (5812.160.9) <7AB66E2C-0752-338B-B86F-D285B4C09243> /usr/lib/libquic.dylib
+       0x1b8ef2000 -        0x1b8f1b5bf  com.apple.private.SystemPolicy (1.0 - 1) <FB7D9D72-4434-3357-963E-673C0FF5B2B3> /System/Library/PrivateFrameworks/SystemPolicy.framework/Versions/A/SystemPolicy
+       0x1b9dd8000 -        0x1b9e66c1f  com.apple.LoggingSupport (1.0 - 1861.160.4.700.1) <B67E6479-ED9A-391F-9E53-9BF4A9B4A613> /System/Library/PrivateFrameworks/LoggingSupport.framework/Versions/A/LoggingSupport
+       0x1b9e67000 -        0x1b9e73acb  com.apple.MallocStackLogging (1.0 - 65000) <4A6B2663-20AB-3977-BC7B-D2E00AE2081A> /System/Library/PrivateFrameworks/MallocStackLogging.framework/Versions/A/MallocStackLogging
+       0x1b9e99000 -        0x1b9ef3d9f  libmis.dylib (463.160.2) <419770CF-2387-32FF-8B40-C1104BA6884B> /usr/lib/libmis.dylib
+       0x1b9ef4000 -        0x1b9ef7c5f  com.apple.gpusw.GPURawCounter (34 - 34) <DB0AF0F6-7E3C-3DA6-9FFB-A690FC5EF79B> /System/Library/PrivateFrameworks/GPURawCounter.framework/Versions/A/GPURawCounter
+       0x1b9ef8000 -        0x1b9f1787f  libswiftCoreAudio.dylib (411.701.3) <66636572-FC13-3B03-9913-C93F49A5DAEC> /usr/lib/swift/libswiftCoreAudio.dylib
+       0x1b9f18000 -        0x1b9f1e327  libswiftCoreFoundation.dylib (2411) <3B397CB0-2C97-36BF-BFD6-55B9E3A1DBDF> /usr/lib/swift/libswiftCoreFoundation.dylib
+       0x1b9f2b000 -        0x1b9f77843  libswiftXPC.dylib (128.120.2) <B91BB045-8988-3133-9B81-939409331DDC> /usr/lib/swift/libswiftXPC.dylib
+       0x1b9f79000 -        0x1b9f798a3  libswiftIOKit.dylib (1) <C2316895-0A8D-3BE6-8F1D-B3A4A197A41B> /usr/lib/swift/libswiftIOKit.dylib
+       0x1bbfab000 -        0x1bbfe42c7  libbootpolicy.dylib (289.160.2) <DF315D59-8662-3137-A1EB-2EDE5E4987F6> /usr/lib/libbootpolicy.dylib
+       0x1bda74000 -        0x1bda8b88b  libswiftsimd.dylib (23) <DE69EF83-68A9-3267-B088-5AED9B1D0BA5> /usr/lib/swift/libswiftsimd.dylib
+       0x1bf19d000 -        0x1bf1a637f  com.apple.IOAccelMemoryInfo (1.0 - 1) <5794E11C-1FEF-37B9-B347-3315736D625F> /System/Library/PrivateFrameworks/IOAccelMemoryInfo.framework/Versions/A/IOAccelMemoryInfo
+       0x1c086d000 -        0x1c08760be  libswiftCoreMIDI.dylib (6) <3604FA87-191C-3382-9ED7-10C4C2240196> /usr/lib/swift/libswiftCoreMIDI.dylib
+       0x1c105e000 -        0x1c1064bbf  com.apple.MSUDataAccessor (1.0 - 1) <E22442FB-4598-3EF3-9235-B14174F3EF06> /System/Library/PrivateFrameworks/MSUDataAccessor.framework/Versions/A/MSUDataAccessor
+       0x1c1487000 -        0x1c14e9ddf  com.apple.SoftwareUpdateCoreSupport (1.0 - 1) <475F02C7-6B5F-3FD6-B3E9-B6DF99927A7F> /System/Library/PrivateFrameworks/SoftwareUpdateCoreSupport.framework/Versions/A/SoftwareUpdateCoreSupport
+       0x1c4fb5000 -        0x1c500c25f  com.apple.biome.BiomeFoundation (1.0 - 209.22) <56CF0DE2-487C-316C-AE34-16FED51FFE64> /System/Library/PrivateFrameworks/BiomeFoundation.framework/Versions/A/BiomeFoundation
+       0x1c7ef3000 -        0x1c7f00a1f  libswiftMetal.dylib (373.7.1) <48F9AFD3-F894-38A3-90D6-E5D441B7AE62> /usr/lib/swift/libswiftMetal.dylib
+       0x1c7f01000 -        0x1c7f07e05  libswiftCompression.dylib (11) <EAE14258-3386-3410-B1D8-64736B0967E0> /usr/lib/swift/libswiftCompression.dylib
+       0x1c8e3b000 -        0x1c8ee5d7f  libFDR.dylib (1499.160.2) <4C334A1E-83F5-35CA-A1D5-5185E29C81E5> /usr/lib/libFDR.dylib
+       0x1c8f67000 -        0x1c953233f  com.apple.biome.BiomeStreams (1.0 - 209.22) <11C87F1E-CC13-35F3-8F10-10C6EE7CFE5B> /System/Library/PrivateFrameworks/BiomeStreams.framework/Versions/A/BiomeStreams
+       0x1c9a06000 -        0x1c9a1a8ff  com.apple.SoftwareUpdateCoreConnect (1.0 - 1) <4282E980-73AA-3AFB-A86D-B890298A4CE0> /System/Library/PrivateFrameworks/SoftwareUpdateCoreConnect.framework/Versions/A/SoftwareUpdateCoreConnect
+       0x1cbe5e000 -        0x1cbec8c1f  com.apple.osanalytics.OSAnalytics (1.0 - 1) <F87D0962-0DCC-3263-8923-2A148D4037AA> /System/Library/PrivateFrameworks/OSAnalytics.framework/Versions/A/OSAnalytics
+       0x1cd31b000 -        0x1cd31cf9f  libswiftQuartzCore.dylib (5) <70766F0E-4DCF-37D4-A24E-565526212D14> /usr/lib/swift/libswiftQuartzCore.dylib
+       0x1cd70e000 -        0x1cd7138e7  com.apple.kperf (1.0 - 1) <EE4CFA78-29BC-3E25-8B31-3ABA2E5086EF> /System/Library/PrivateFrameworks/kperf.framework/Versions/A/kperf
+       0x1cd825000 -        0x1cd82a63f  com.apple.MobileSystemServices (1.0 - 1) <C7F00204-AD01-3660-9DFA-72FB9F925C97> /System/Library/PrivateFrameworks/MobileSystemServices.framework/Versions/A/MobileSystemServices
+       0x1cee17000 -        0x1cee3929f  libamsupport.dylib (434.160.4) <ED360406-AA45-334A-96DA-AFE2F9C46256> /usr/lib/libamsupport.dylib
+       0x1cf215000 -        0x1cf2750ff  com.apple.biome.BiomePubSub (1.0 - 209.22) <EFC3D56B-2935-3470-9D0F-D4078AF67CB4> /System/Library/PrivateFrameworks/BiomePubSub.framework/Versions/A/BiomePubSub
+       0x1cf276000 -        0x1cf2b919f  com.apple.biome.BiomeStorage (1.0 - 209.22) <027C338C-2145-3062-88B3-6EE24A906260> /System/Library/PrivateFrameworks/BiomeStorage.framework/Versions/A/BiomeStorage
+       0x1d1db4000 -        0x1d1dc313f  libswiftUniformTypeIdentifiers.dylib (877.5.2) <46D4134D-32BB-3D9B-96B2-61FBFEA405B6> /usr/lib/swift/libswiftUniformTypeIdentifiers.dylib
+       0x1d1dc4000 -        0x1d1e89a9b  libswiftAccelerate.dylib (77.100.2) <B8087448-23F0-366A-8A4E-F5F35F891AAC> /usr/lib/swift/libswiftAccelerate.dylib
+       0x1d1fe3000 -        0x1d1ff411f  libpartition2_dynamic.dylib (3476.160.2) <251FA6C1-E9D3-398B-9437-DC8B18DB48A1> /usr/lib/libpartition2_dynamic.dylib
+       0x1d2552000 -        0x1d255cfdf  com.apple.AFKUser (1.0 - 1) <CFE481F7-2569-3099-8547-4F09B8F2943F> /System/Library/PrivateFrameworks/AFKUser.framework/Versions/A/AFKUser
+       0x1d5f59000 -        0x1d5fba75f  libswiftCoreMedia.dylib (3330.13.105.4) <4F4F9615-BE1E-3206-9510-4078B0A3B596> /usr/lib/swift/libswiftCoreMedia.dylib
+       0x1d770c000 -        0x1d770dbbf  libswiftOSLog.dylib (10) <FC467420-250D-3856-B5B8-6F773AF23BEC> /usr/lib/swift/libswiftOSLog.dylib
+       0x1db825000 -        0x1db931d5f  com.apple.Symbolication (16.0 - 64575.70.1) <A8A4A15D-C3A7-3F3A-BCAE-F3ED6307DA94> /System/Library/PrivateFrameworks/Symbolication.framework/Versions/A/Symbolication
+       0x1dfeb9000 -        0x1dfec93ff  com.apple.OSLog (1.0 - 1861.160.4.700.1) <3FFE61BB-2BBC-3722-8B11-42813B6330C5> /System/Library/Frameworks/OSLog.framework/Versions/A/OSLog
+       0x1e01cd000 -        0x1e02de75f  com.apple.InternalSwiftProtobuf (1.0 - 1.26.0) <9CF0E34A-8FEE-3A92-A454-24FF335AE0F4> /System/Library/PrivateFrameworks/InternalSwiftProtobuf.framework/Versions/A/InternalSwiftProtobuf
+       0x1e03a4000 -        0x1e03af0bf  com.apple.HIDDisplay (1.0 - 1) <BD2C7B06-0452-3385-A739-8F07AE54F8C1> /System/Library/PrivateFrameworks/HIDDisplay.framework/Versions/A/HIDDisplay
+       0x1e83d9000 -        0x1e83d9af3  com.apple.FeatureFlags (1.0 - 103) <F8CACA60-18BC-30E1-8E18-93C80186800D> /System/Library/PrivateFrameworks/FeatureFlags.framework/Versions/A/FeatureFlags
+       0x1f1b2d000 -        0x1f1b2f5bf  com.apple.ConfigProfileHelper (18.0 - 1800) <5B5620ED-6CB6-3C7C-AD34-1B073387F9D5> /System/Library/PrivateFrameworks/ConfigProfileHelper.framework/Versions/A/ConfigProfileHelper
+       0x232200000 -        0x232207657  libCoreFSCache.dylib (352.4) <46A96137-3BE4-38CD-AE4E-BE51074D6DDB> /System/Library/Frameworks/OpenGL.framework/Versions/A/Libraries/libCoreFSCache.dylib
+       0x232208000 -        0x23220d67f  libCoreVMClient.dylib (352.4) <3C75005C-022E-39AB-BFFE-D4AB3869EDDC> /System/Library/Frameworks/OpenGL.framework/Versions/A/Libraries/libCoreVMClient.dylib
+       0x23220e000 -        0x23221e2b7  com.apple.opengl (23.1.1 - 23.1.1) <C1318FC7-8577-3EFC-81BB-EF4B91ADCBB9> /System/Library/Frameworks/OpenGL.framework/Versions/A/OpenGL
+       0x23221f000 -        0x2322217bf  libCVMSPluginSupport.dylib (23.1.1) <DF6AE818-D6FC-3AF2-BD5E-0AA9FD0BA91C> /System/Library/Frameworks/OpenGL.framework/Versions/A/Libraries/libCVMSPluginSupport.dylib
+       0x232222000 -        0x23222a4ff  libGFXShared.dylib (23.1.1) <9F9EBBEC-B6DA-38AD-AD0F-D924EBF6820F> /System/Library/Frameworks/OpenGL.framework/Versions/A/Libraries/libGFXShared.dylib
+       0x23222b000 -        0x23225e54b  libGLImage.dylib (23.1.1) <09E61A14-CD45-3E85-AF27-EE10BDD9A46D> /System/Library/Frameworks/OpenGL.framework/Versions/A/Libraries/libGLImage.dylib
+       0x23225f000 -        0x2322985bf  libGLU.dylib (23.1.1) <E131F9DA-7CE4-3B77-B2EA-A2F5B5A9B3B7> /System/Library/Frameworks/OpenGL.framework/Versions/A/Libraries/libGLU.dylib
+       0x2323ef000 -        0x2323f8bc7  libGL.dylib (23.1.1) <2B0F2036-D9E5-3609-AEB1-2DFA12F45594> /System/Library/Frameworks/OpenGL.framework/Versions/A/Libraries/libGL.dylib
+       0x23428b000 -        0x2343fef1f  com.apple.ExtensionFoundation (97 - 97) <AB0D2100-2C64-3C3F-B32A-434BA8ADDA97> /System/Library/Frameworks/ExtensionFoundation.framework/Versions/A/ExtensionFoundation
+       0x235672000 -        0x2356b4a1f  com.apple.LightweightCodeRequirements (1.0 - 1) <8C5FB0B0-74F3-3DEE-8D82-3800A5231447> /System/Library/Frameworks/LightweightCodeRequirements.framework/Versions/A/LightweightCodeRequirements
+       0x2364d8000 -        0x2364f61ff  com.apple.MPSBenchmarkLoop (1.0 - 1) <49877A92-986C-31B1-8C74-67A2EF5C56E8> /System/Library/Frameworks/MetalPerformanceShaders.framework/Versions/A/Frameworks/MPSBenchmarkLoop.framework/Versions/A/MPSBenchmarkLoop
+       0x2364f7000 -        0x23650ae7f  com.apple.MPSFunctions (1.0 - 1) <CEFC6932-0769-3D08-9D41-E466C6778729> /System/Library/Frameworks/MetalPerformanceShaders.framework/Versions/A/Frameworks/MPSFunctions.framework/Versions/A/MPSFunctions
+       0x23650b000 -        0x23651053f  com.apple.MPSHost (1.0 - 1) <DC1000EF-B106-3D3C-AD53-CB30B980EC37> /System/Library/Frameworks/MetalPerformanceShaders.framework/Versions/A/Frameworks/MPSHost.framework/Versions/A/MPSHost
+       0x2397bb000 -        0x2399274bf  com.apple.SwiftData (1.0 - 135) <7C841237-6A7B-3D5A-BC78-C7C281304462> /System/Library/Frameworks/SwiftData.framework/Versions/A/SwiftData
+       0x240480000 -        0x240494abf  com.apple.AppleDeviceQuerySupport (1.0 - 408.120.3) <C06A95BC-E271-3CAC-9B72-D52562867520> /System/Library/PrivateFrameworks/AppleDeviceQuerySupport.framework/Versions/A/AppleDeviceQuerySupport
+       0x240c12000 -        0x240c8db46  com.apple.AppleKeyStore (1.0 - 1.0) <5A427A96-52AA-3C53-AEAC-511636EFE836> /System/Library/PrivateFrameworks/AppleKeyStore.framework/Versions/A/AppleKeyStore
+       0x2415ba000 -        0x2415d29df  com.apple.private.AppleMobileFileIntegrity-fmk (1.0 - 1) <2846B1E6-5082-3DEE-9584-89F35463A694> /System/Library/PrivateFrameworks/AppleMobileFileIntegrity.framework/Versions/A/AppleMobileFileIntegrity
+       0x241acc000 -        0x241ade799  com.apple.AtomicsInternal (1.1.0 - 5026.6.1) <5E19FB03-4B93-3D08-80A2-B685DAD5140E> /System/Library/PrivateFrameworks/AtomicsInternal.framework/Versions/A/AtomicsInternal
+       0x241b9b000 -        0x241bbddff  com.apple.imgaudio.AudioAnalytics (1.0 - 1) <62172E64-2743-3E62-8D77-2A45FCDE7BA2> /System/Library/PrivateFrameworks/AudioAnalytics.framework/Versions/A/AudioAnalytics
+       0x242201000 -        0x24224985f  com.apple.BackBoardHIDEventFoundation (1.0 - 1) <22FA7C33-F2BD-3BA4-897C-B78A00B087CD> /System/Library/PrivateFrameworks/BackBoardHIDEventFoundation.framework/Versions/A/BackBoardHIDEventFoundation
+       0x2422e2000 -        0x2422fb77f  com.apple.biome.BiomeDSL (1.0 - 209.22) <A22778D7-6CE9-3BED-8A73-1EE2D41FF723> /System/Library/PrivateFrameworks/BiomeDSL.framework/Versions/A/BiomeDSL
+       0x2422fc000 -        0x242bb6f7f  com.apple.BiomeLibrary (274.60) <F2E38A7D-D2B5-3E0B-B33D-1926D0E6ACA8> /System/Library/PrivateFrameworks/BiomeLibrary.framework/Versions/A/BiomeLibrary
+       0x242bb7000 -        0x242bbcb5f  com.apple.biome.BiomeSync (1.0 - 209.22) <F54B18FA-2747-38F9-B8F7-FB0AA86FBBC5> /System/Library/PrivateFrameworks/BiomeSync.framework/Versions/A/BiomeSync
+       0x2441ed000 -        0x2442858bf  com.apple.biome.CascadeSets (1.0 - 209.22) <6B9621E7-9D2F-3F62-B959-F522A95019C9> /System/Library/PrivateFrameworks/CascadeSets.framework/Versions/A/CascadeSets
+       0x245640000 -        0x24577e4ee  com.apple.CollectionsInternal (1.2.0 - 5026.6.1) <D805F1A8-DB8F-3EBB-A846-80D78CCB5BA2> /System/Library/PrivateFrameworks/CollectionsInternal.framework/Versions/A/CollectionsInternal
+       0x24cd52000 -        0x24cd6549f  com.apple.DeviceRecovery (1.0 - 1) <EBDCFE5F-0DEE-3A7E-B228-7CBC2A59556C> /System/Library/PrivateFrameworks/DeviceRecovery.framework/Versions/A/DeviceRecovery
+       0x24eff7000 -        0x24effa2ff  com.apple.FontServices (1.0 - 1) <933F7125-1A40-3CF3-ACAB-D0FCE69F25E4> /System/Library/PrivateFrameworks/FontServices.framework/Versions/A/FontServices
+       0x24effb000 -        0x24f0eae2f  libXTFontStaticRegistryData.dylib (335.4.0.6) <EA5AB5E8-6DC7-33E8-BBDE-F3E257C548CE> /System/Library/PrivateFrameworks/FontServices.framework/libXTFontStaticRegistryData.dylib
+       0x24f0ec000 -        0x24f0f8c9f  com.apple.FramePacing (1.0 - 1) <A9E12708-88EA-3F19-84D4-0D5200175473> /System/Library/PrivateFrameworks/FramePacing.framework/Versions/A/FramePacing
+       0x25021a000 -        0x25021ff07  libGPUCompilerUtils.dylib (32023.886.1) <A5FEB958-CFD6-3943-829E-834FB54E63F7> /System/Library/PrivateFrameworks/GPUCompiler.framework/Versions/32023/Libraries/libGPUCompilerUtils.dylib
+       0x25468d000 -        0x2546cc797  libllvm-flatbuffers.dylib (32023.886.1) <E05C1C3B-7EA5-381B-A8D0-20AD5B112233> /System/Library/PrivateFrameworks/GPUCompiler.framework/Versions/32023/Libraries/libllvm-flatbuffers.dylib
+       0x25c010000 -        0x25c1192bf  com.apple.InstalledContentLibrary (1.0 - 1.0) <77C95DA5-08F2-3199-992A-355B886C6CC4> /System/Library/PrivateFrameworks/InstalledContentLibrary.framework/Versions/A/InstalledContentLibrary
+       0x25ea3b000 -        0x25f209d3f  com.apple.IntelligencePlatformLibrary (274.60) <E71CD239-DDDD-3993-8BF2-C91E10043049> /System/Library/PrivateFrameworks/IntelligencePlatformLibrary.framework/Versions/A/IntelligencePlatformLibrary
+       0x260aeb000 -        0x261181923  com.apple.MIL (3520.4 - 3520.4.1) <30A1356F-9686-3F1C-80A6-A9E68CA7B6EA> /System/Library/PrivateFrameworks/MIL.framework/Versions/A/MIL
+       0x265d4e000 -        0x265dafabf  com.apple.MessageSecurity (1.0 - 195.160.36) <98A7DD2A-91DF-3F9D-8775-E88D498ABECC> /System/Library/PrivateFrameworks/MessageSecurity.framework/Versions/A/MessageSecurity
+       0x26adc4000 -        0x26adee1bf  com.apple.OSEligibility (319.160.17) <74AF9F5D-6DC1-3957-B7DC-1D654535D92C> /System/Library/PrivateFrameworks/OSEligibility.framework/Versions/A/OSEligibility
+       0x26ba51000 -        0x26bb6985f  com.apple.ParsingInternal (0.0.1 - 5026.6.1) <7E4B597D-6194-38C2-B16B-00C5D6F26CF9> /System/Library/PrivateFrameworks/ParsingInternal.framework/Versions/A/ParsingInternal
+       0x26ef02000 -        0x26ef23e1f  com.apple.accessibility.PhotosensitivityProcessing (1.0 - 1) <EF22D37F-C900-3620-8DAC-BC9DAF86B2C2> /System/Library/PrivateFrameworks/PhotosensitivityProcessing.framework/Versions/A/PhotosensitivityProcessing
+       0x26f317000 -        0x26f353a3c  com.apple.PoirotSQLite (1.0 - 1) <9EE0827D-E0C1-3E5F-A6CE-2DE87D7E7843> /System/Library/PrivateFrameworks/PoirotSQLite.framework/Versions/A/PoirotSQLite
+       0x26f354000 -        0x26f3c125f  com.apple.PoirotSchematizer (1.0 - 1) <C7D9468F-DE65-39CD-B335-C63E10F4B45E> /System/Library/PrivateFrameworks/PoirotSchematizer.framework/Versions/A/PoirotSchematizer
+       0x26f3c2000 -        0x26f3f7bff  com.apple.PoirotUDFs (1.0 - 1) <8E062647-E2A6-3EE8-B4BF-A16A453FE0BD> /System/Library/PrivateFrameworks/PoirotUDFs.framework/Versions/A/PoirotUDFs
+       0x270590000 -        0x2706cbddf  com.apple.ProDisplayLibrary (10.6.1 - 10.6.1) <BC80CDB8-2133-3F2F-9335-311CDA84A85B> /System/Library/PrivateFrameworks/ProDisplayLibrary.framework/Versions/A/ProDisplayLibrary
+       0x271686000 -        0x27168e4df  com.apple.ReflectionInternal (1.0.0 - 5026.6.1) <608D10EF-1B34-3CA6-8A67-6F6163055D25> /System/Library/PrivateFrameworks/ReflectionInternal.framework/Versions/A/ReflectionInternal
+       0x2725da000 -        0x2725ed9d7  com.apple.RuntimeInternal (1.0.0 - 5026.6.1) <CE29C4DD-459F-3FAD-A27B-E8B89E553A66> /System/Library/PrivateFrameworks/RuntimeInternal.framework/Versions/A/RuntimeInternal
+       0x272845000 -        0x2728b2abf  com.apple.SILManager (53.19 - 53.19) <34E373AD-4FFD-3422-9645-1F8F6C7E4A28> /System/Library/PrivateFrameworks/SILManager.framework/Versions/A/SILManager
+       0x27dd66000 -        0x27dd924a1  com.apple.security.SwiftASN1Internal (1.0 - 1) <799CAA5F-6D83-32E7-B6F5-66806D01B9DB> /System/Library/PrivateFrameworks/SwiftASN1Internal.framework/Versions/A/SwiftASN1Internal
+       0x2811c6000 -        0x2812021df  com.apple.tightbeam (1.0 - 483.100.88) <006191A6-65EA-3BF9-BA6B-5E90EA575BDB> /System/Library/PrivateFrameworks/Tightbeam.framework/Versions/A/Tightbeam
+       0x28593e000 -        0x28593f2cf  com.apple.VideoToolboxParavirtualizationSupport (64.5 - 64.5) <13718053-13FB-31F2-A6AB-EF77A1108130> /System/Library/PrivateFrameworks/VideoToolboxParavirtualizationSupport.framework/Versions/A/VideoToolboxParavirtualizationSupport
+       0x28fbb3000 -        0x28fc4d71f  libAppleArchive.dylib (450.160.2) <7E93D261-69D8-364C-AE92-DF8040C2AEA2> /usr/lib/libAppleArchive.dylib
+       0x28fd08000 -        0x28fd1245f  libCoreEntitlements.dylib (80.100.6) <08357E55-E9EA-3943-A7B4-67D019A4AAB5> /usr/lib/libCoreEntitlements.dylib
+       0x28fffe000 -        0x29000587f  libReverseProxyDevice.dylib (104.120.2) <32F462F3-484F-38B5-9B52-81DB78B01E7A> /usr/lib/libReverseProxyDevice.dylib
+       0x290006000 -        0x29000d349  libRosetta.dylib (367.9) <81C8280C-CB3A-3F3D-82C9-38C2C1E176FB> /usr/lib/libRosetta.dylib
+       0x290076000 -        0x29007f3ff  libTLE.dylib (80.100.6) <CCB7AE45-65C1-318B-BA53-5C8033A3A8F0> /usr/lib/libTLE.dylib
+       0x29088c000 -        0x29099dc37  libcrypto.46.dylib (109.100.2.699.3) <7581D28E-949E-3D32-B9D2-64312849FFDD> /usr/lib/libcrypto.46.dylib
+       0x290ad8000 -        0x290af4762  libhvf.dylib (11) <44583947-0EE5-3FDF-B0E6-D4D1B107546E> /usr/lib/libhvf.dylib
+       0x291411000 -        0x291449527  libssl.48.dylib (109.100.2.699.3) <FEA5B0D7-C8E9-34DF-A7D9-D5EBF1E88FE6> /usr/lib/libssl.48.dylib
+       0x291484000 -        0x2914b22ef  libswiftPrespecialized.dylib (0) <884C1BA8-4BD4-3197-9868-B036DA0F4634> /usr/lib/libswiftPrespecialized.dylib
+       0x29174e000 -        0x291760043  libswiftDistributed.dylib (6.3.2 - 6.3.2.1.11) <42B2B8D4-ED11-3DE5-B50D-7212459929E8> /usr/lib/swift/libswiftDistributed.dylib
+       0x291777000 -        0x291786ebc  libswiftObservation.dylib (6.3.2 - 6.3.2.1.11) <D83D9EAB-224A-382C-B281-A3373E218A46> /usr/lib/swift/libswiftObservation.dylib
+       0x2918b3000 -        0x2918c68ef  libswiftSynchronization.dylib (6.3.2 - 6.3.2.1.11) <1ACBFCE7-909F-377A-9621-83A652AB5018> /usr/lib/swift/libswiftSynchronization.dylib
+       0x2918c7000 -        0x2918dfe60  libswiftSystem.dylib (75) <73161BFD-1E24-36DA-9AE4-0C854C119572> /usr/lib/swift/libswiftSystem.dylib
+       0x2918e1000 -        0x2918f779f  libswiftVideoToolbox.dylib (3330.13.105.4) <4ECB3632-0AD8-35F1-85A8-F8DA6F6B0CEE> /usr/lib/swift/libswiftVideoToolbox.dylib
+       0x2918f9000 -        0x2918f9669  libswift_Builtin_float.dylib (6.3.2.1.11) <9DD9D39A-B799-38A0-81CD-CB4A1E7464C2> /usr/lib/swift/libswift_Builtin_float.dylib
+       0x2918fa000 -        0x291985095  libswift_Concurrency.dylib (6.3.2 - 6.3.2.1.11) <D8508E43-6809-32B4-9640-2F41A4C34C3B> /usr/lib/swift/libswift_Concurrency.dylib
+       0x291986000 -        0x291988f83  libswift_DarwinFoundation1.dylib (377.160.5) <10C2BEC4-9ECE-3527-AC0B-2CA9EAE10C62> /usr/lib/swift/libswift_DarwinFoundation1.dylib
+       0x291989000 -        0x291989eeb  libswift_DarwinFoundation2.dylib (377.160.5) <0E4BC0D5-5940-35AC-B869-27205DE63778> /usr/lib/swift/libswift_DarwinFoundation2.dylib
+       0x29198a000 -        0x29198a7a7  libswift_DarwinFoundation3.dylib (377.160.5) <5F778523-2170-3787-B0AA-BE7238DA5AE6> /usr/lib/swift/libswift_DarwinFoundation3.dylib
+       0x29198b000 -        0x291a2949f  libswift_RegexParser.dylib (6.3.2 - 6.3.2.1.11) <D6087583-79C3-3694-A8C6-819FC2386BA0> /usr/lib/swift/libswift_RegexParser.dylib
+       0x291a2a000 -        0x291ab60cd  libswift_StringProcessing.dylib (6.3.2 - 6.3.2.1.11) <CAEAA58F-B84E-34D6-AA19-A59DB70A4FE5> /usr/lib/swift/libswift_StringProcessing.dylib
+       0x291c1b000 -        0x291c1ea4b  libsystem_darwindirectory.dylib (122) <27786CEA-2A9E-38F0-8949-D3CB8CCF1DE1> /usr/lib/system/libsystem_darwindirectory.dylib
+       0x291c1f000 -        0x291c2939b  libsystem_eligibility.dylib (319.160.17) <B0F822FD-F94D-3C30-BCDE-FDA9C93DB5F1> /usr/lib/system/libsystem_eligibility.dylib
+       0x291c2a000 -        0x291c3188b  libsystem_sanitizers.dylib (26.1) <35C9CE3E-7ABA-3872-AF41-429F4CA3B51D> /usr/lib/system/libsystem_sanitizers.dylib
+       0x291c32000 -        0x291c32bbf  libsystem_trial.dylib (474.2.18.2.1) <698A199E-73E6-3D12-AB87-C8E100BEA52E> /usr/lib/system/libsystem_trial.dylib

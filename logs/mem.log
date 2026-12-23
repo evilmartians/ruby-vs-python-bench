@@ -1,0 +1,56 @@
+JsonApi          ruby threads (GVL)               peak MB @[1, 4, 10]:     29.5     32.3     35.8
+JsonApi          ruby ractors                     peak MB @[1, 4, 10]:     18.0     24.3     34.3
+JsonApi          ruby processes                   peak MB @[1, 4, 10]:     41.3    118.6    300.7
+JsonApi          python threads (GIL)             peak MB @[1, 4, 10]:     12.8     17.9     27.4
+JsonApi          python threads (free-threaded)   peak MB @[1, 4, 10]:     16.6     31.6    121.2
+JsonApi          python subinterpreters           peak MB @[1, 4, 10]:     23.3     54.9    114.7
+JsonApi          python processes                 peak MB @[1, 4, 10]:     22.4     52.3    113.9
+HtmlRender       ruby threads (GVL)               peak MB @[1, 4, 10]:     24.3     27.7     32.8
+HtmlRender       ruby ractors                     peak MB @[1, 4, 10]:     68.4    175.2    263.8
+HtmlRender       ruby processes                   peak MB @[1, 4, 10]:     36.7    104.0    247.2
+HtmlRender       python threads (GIL)             peak MB @[1, 4, 10]:     11.5     12.3     13.8
+HtmlRender       python threads (free-threaded)   peak MB @[1, 4, 10]:     13.9     18.9     38.2
+HtmlRender       python subinterpreters           peak MB @[1, 4, 10]:     21.9     49.3    102.5
+HtmlRender       python processes                 peak MB @[1, 4, 10]:     20.9     46.6     97.5
+Router           ruby threads (GVL)               peak MB @[1, 4, 10]:     22.5     22.5     23.6
+Router           ruby ractors                     peak MB @[1, 4, 10]:     16.4     18.5     22.0
+Router           ruby processes                   peak MB @[1, 4, 10]:     32.9     86.0    191.5
+Router           python threads (GIL)             peak MB @[1, 4, 10]:     11.4     11.5     12.0
+Router           python threads (free-threaded)   peak MB @[1, 4, 10]:     14.0     17.3     24.6
+Router           python subinterpreters           peak MB @[1, 4, 10]:     21.8     48.9    100.4
+Router           python processes                 peak MB @[1, 4, 10]:     21.2     47.4    100.0
+RequestParse     ruby threads (GVL)               peak MB @[1, 4, 10]:     22.1     23.1     25.8
+RequestParse     ruby ractors                     peak MB @[1, 4, 10]:     17.1     19.4     24.2
+RequestParse     ruby processes                   peak MB @[1, 4, 10]:     31.9     82.6    182.6
+RequestParse     python threads (GIL)             peak MB @[1, 4, 10]:     11.5     11.8     12.9
+RequestParse     python threads (free-threaded)   peak MB @[1, 4, 10]:     13.6     16.9     23.2
+RequestParse     python subinterpreters           peak MB @[1, 4, 10]:     22.2     49.2    102.0
+RequestParse     python processes                 peak MB @[1, 4, 10]:     21.1     46.4     95.9
+OrmHydrate       ruby threads (GVL)               peak MB @[1, 4, 10]:     23.5     24.2     29.3
+OrmHydrate       ruby ractors                     peak MB @[1, 4, 10]:     17.4     20.1     26.0
+OrmHydrate       ruby processes                   peak MB @[1, 4, 10]:     34.6     90.8    202.0
+OrmHydrate       python threads (GIL)             peak MB @[1, 4, 10]:     11.7     13.1     15.9
+OrmHydrate       python threads (free-threaded)   peak MB @[1, 4, 10]:     13.9     17.5     25.1
+OrmHydrate       python subinterpreters           peak MB @[1, 4, 10]:     22.2     50.0    104.4
+OrmHydrate       python processes                 peak MB @[1, 4, 10]:     21.1     46.9     99.0
+ReportAggregate  ruby threads (GVL)               peak MB @[1, 4, 10]:     31.5     64.4     70.7
+ReportAggregate  ruby ractors                     peak MB @[1, 4, 10]:     17.2     22.0     29.4
+ReportAggregate  ruby processes                   peak MB @[1, 4, 10]:     42.7    123.4    286.2
+ReportAggregate  python threads (GIL)             peak MB @[1, 4, 10]:     12.4     15.7     22.3
+ReportAggregate  python threads (free-threaded)   peak MB @[1, 4, 10]:     15.1     22.0     35.2
+ReportAggregate  python subinterpreters           peak MB @[1, 4, 10]:     22.9     53.6    111.7
+ReportAggregate  python processes                 peak MB @[1, 4, 10]:     21.9     50.4    106.9
+TextProcessing   ruby threads (GVL)               peak MB @[1, 4, 10]:     23.5     25.5     29.1
+TextProcessing   ruby ractors                     peak MB @[1, 4, 10]:     17.2     20.9     27.5
+TextProcessing   ruby processes                   peak MB @[1, 4, 10]:     34.4     90.7    204.2
+TextProcessing   python threads (GIL)             peak MB @[1, 4, 10]:     11.6     12.4     14.3
+TextProcessing   python threads (free-threaded)   peak MB @[1, 4, 10]:     14.0     17.3     24.5
+TextProcessing   python subinterpreters           peak MB @[1, 4, 10]:     22.4     49.7    103.3
+TextProcessing   python processes                 peak MB @[1, 4, 10]:     21.2     47.2     99.6
+SessionSign      ruby threads (GVL)               peak MB @[1, 4, 10]:     43.8     44.8     39.1
+SessionSign      ruby ractors                     peak MB @[1, 4, 10]:     17.2     19.8     25.3
+SessionSign      ruby processes                   peak MB @[1, 4, 10]:     55.2    174.1    412.5
+SessionSign      python threads (GIL)             peak MB @[1, 4, 10]:     11.6     12.5     14.6
+SessionSign      python threads (free-threaded)   peak MB @[1, 4, 10]:     13.7     17.4     24.6
+SessionSign      python subinterpreters           peak MB @[1, 4, 10]:     22.1     50.0    103.1
+SessionSign      python processes                 peak MB @[1, 4, 10]:     21.5     48.6    104.1

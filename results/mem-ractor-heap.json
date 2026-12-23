@@ -1,0 +1,1463 @@
+{
+ "meta": {
+  "scale": 15,
+  "reps": 3,
+  "workers": [
+   1,
+   4,
+   10
+  ],
+  "per": {
+   "JsonApi": 2250,
+   "HtmlRender": 9000,
+   "Router": 900,
+   "RequestParse": 600,
+   "OrmHydrate": 1500,
+   "ReportAggregate": 4500,
+   "TextProcessing": 300,
+   "SessionSign": 600
+  }
+ },
+ "runs": {
+  "JsonApi": {
+   "ruby ractors": {
+    "1": [
+     {
+      "peak_mb": 33.3,
+      "procs": 1,
+      "per_proc_mb": [
+       33.3
+      ],
+      "wall": 1.1852,
+      "ok": true
+     },
+     {
+      "peak_mb": 33.4,
+      "procs": 1,
+      "per_proc_mb": [
+       33.4
+      ],
+      "wall": 1.2173,
+      "ok": true
+     },
+     {
+      "peak_mb": 33.2,
+      "procs": 1,
+      "per_proc_mb": [
+       33.2
+      ],
+      "wall": 1.2137,
+      "ok": true
+     }
+    ],
+    "4": [
+     {
+      "peak_mb": 76.8,
+      "procs": 1,
+      "per_proc_mb": [
+       76.8
+      ],
+      "wall": 1.2407,
+      "ok": true
+     },
+     {
+      "peak_mb": 76.9,
+      "procs": 1,
+      "per_proc_mb": [
+       76.9
+      ],
+      "wall": 1.2414,
+      "ok": true
+     },
+     {
+      "peak_mb": 72.8,
+      "procs": 1,
+      "per_proc_mb": [
+       72.8
+      ],
+      "wall": 1.2643,
+      "ok": true
+     }
+    ],
+    "10": [
+     {
+      "peak_mb": 152.8,
+      "procs": 1,
+      "per_proc_mb": [
+       152.8
+      ],
+      "wall": 2.0504,
+      "ok": true
+     },
+     {
+      "peak_mb": 149.1,
+      "procs": 1,
+      "per_proc_mb": [
+       149.1
+      ],
+      "wall": 1.9934,
+      "ok": true
+     },
+     {
+      "peak_mb": 150.2,
+      "procs": 1,
+      "per_proc_mb": [
+       150.2
+      ],
+      "wall": 1.8829,
+      "ok": true
+     }
+    ]
+   },
+   "ruby threads (GVL)": {
+    "1": [
+     {
+      "peak_mb": 29.0,
+      "procs": 1,
+      "per_proc_mb": [
+       29.0
+      ],
+      "wall": 1.1819,
+      "ok": true
+     },
+     {
+      "peak_mb": 32.4,
+      "procs": 1,
+      "per_proc_mb": [
+       32.4
+      ],
+      "wall": 1.1955,
+      "ok": true
+     },
+     {
+      "peak_mb": 29.6,
+      "procs": 1,
+      "per_proc_mb": [
+       29.6
+      ],
+      "wall": 1.1912,
+      "ok": true
+     }
+    ],
+    "4": [
+     {
+      "peak_mb": 32.0,
+      "procs": 1,
+      "per_proc_mb": [
+       32.0
+      ],
+      "wall": 4.8918,
+      "ok": true
+     },
+     {
+      "peak_mb": 30.7,
+      "procs": 1,
+      "per_proc_mb": [
+       30.7
+      ],
+      "wall": 4.8593,
+      "ok": true
+     },
+     {
+      "peak_mb": 31.7,
+      "procs": 1,
+      "per_proc_mb": [
+       31.7
+      ],
+      "wall": 5.0179,
+      "ok": true
+     }
+    ],
+    "10": [
+     {
+      "peak_mb": 35.0,
+      "procs": 1,
+      "per_proc_mb": [
+       35.0
+      ],
+      "wall": 12.303,
+      "ok": true
+     },
+     {
+      "peak_mb": 35.3,
+      "procs": 1,
+      "per_proc_mb": [
+       35.3
+      ],
+      "wall": 12.2309,
+      "ok": true
+     },
+     {
+      "peak_mb": 36.3,
+      "procs": 1,
+      "per_proc_mb": [
+       36.3
+      ],
+      "wall": 12.4432,
+      "ok": true
+     }
+    ]
+   }
+  },
+  "HtmlRender": {
+   "ruby ractors": {
+    "1": [
+     {
+      "peak_mb": 28.3,
+      "procs": 1,
+      "per_proc_mb": [
+       28.3
+      ],
+      "wall": 2.8712,
+      "ok": true
+     },
+     {
+      "peak_mb": 28.6,
+      "procs": 1,
+      "per_proc_mb": [
+       28.6
+      ],
+      "wall": 1.7828,
+      "ok": true
+     },
+     {
+      "peak_mb": 27.9,
+      "procs": 1,
+      "per_proc_mb": [
+       27.9
+      ],
+      "wall": 1.7227,
+      "ok": true
+     }
+    ],
+    "4": [
+     {
+      "peak_mb": 63.7,
+      "procs": 1,
+      "per_proc_mb": [
+       63.7
+      ],
+      "wall": 3.2149,
+      "ok": true
+     },
+     {
+      "peak_mb": 61.9,
+      "procs": 1,
+      "per_proc_mb": [
+       61.9
+      ],
+      "wall": 3.5402,
+      "ok": true
+     },
+     {
+      "peak_mb": 63.3,
+      "procs": 1,
+      "per_proc_mb": [
+       63.3
+      ],
+      "wall": 2.9873,
+      "ok": true
+     }
+    ],
+    "10": [
+     {
+      "peak_mb": 117.2,
+      "procs": 1,
+      "per_proc_mb": [
+       117.2
+      ],
+      "wall": 4.381,
+      "ok": true
+     },
+     {
+      "peak_mb": 110.6,
+      "procs": 1,
+      "per_proc_mb": [
+       110.6
+      ],
+      "wall": 2.346,
+      "ok": true
+     },
+     {
+      "peak_mb": 116.8,
+      "procs": 1,
+      "per_proc_mb": [
+       116.8
+      ],
+      "wall": 3.6028,
+      "ok": true
+     }
+    ]
+   },
+   "ruby threads (GVL)": {
+    "1": [
+     {
+      "peak_mb": 27.0,
+      "procs": 1,
+      "per_proc_mb": [
+       27.0
+      ],
+      "wall": 2.0661,
+      "ok": true
+     },
+     {
+      "peak_mb": 25.0,
+      "procs": 1,
+      "per_proc_mb": [
+       25.0
+      ],
+      "wall": 1.358,
+      "ok": true
+     },
+     {
+      "peak_mb": 24.4,
+      "procs": 1,
+      "per_proc_mb": [
+       24.4
+      ],
+      "wall": 1.3774,
+      "ok": true
+     }
+    ],
+    "4": [
+     {
+      "peak_mb": 30.6,
+      "procs": 1,
+      "per_proc_mb": [
+       30.6
+      ],
+      "wall": 6.3698,
+      "ok": true
+     },
+     {
+      "peak_mb": 30.2,
+      "procs": 1,
+      "per_proc_mb": [
+       30.2
+      ],
+      "wall": 7.2855,
+      "ok": true
+     },
+     {
+      "peak_mb": 30.0,
+      "procs": 1,
+      "per_proc_mb": [
+       30.0
+      ],
+      "wall": 6.7103,
+      "ok": true
+     }
+    ],
+    "10": [
+     {
+      "peak_mb": 36.6,
+      "procs": 1,
+      "per_proc_mb": [
+       36.6
+      ],
+      "wall": 15.586,
+      "ok": true
+     },
+     {
+      "peak_mb": 33.2,
+      "procs": 1,
+      "per_proc_mb": [
+       33.2
+      ],
+      "wall": 13.2848,
+      "ok": true
+     },
+     {
+      "peak_mb": 32.6,
+      "procs": 1,
+      "per_proc_mb": [
+       32.6
+      ],
+      "wall": 13.2849,
+      "ok": true
+     }
+    ]
+   }
+  },
+  "Router": {
+   "ruby ractors": {
+    "1": [
+     {
+      "peak_mb": 23.8,
+      "procs": 1,
+      "per_proc_mb": [
+       23.8
+      ],
+      "wall": 2.2695,
+      "ok": true
+     },
+     {
+      "peak_mb": 23.5,
+      "procs": 1,
+      "per_proc_mb": [
+       23.5
+      ],
+      "wall": 2.2425,
+      "ok": true
+     },
+     {
+      "peak_mb": 24.0,
+      "procs": 1,
+      "per_proc_mb": [
+       24.0
+      ],
+      "wall": 2.3003,
+      "ok": true
+     }
+    ],
+    "4": [
+     {
+      "peak_mb": 47.5,
+      "procs": 1,
+      "per_proc_mb": [
+       47.5
+      ],
+      "wall": 2.3583,
+      "ok": true
+     },
+     {
+      "peak_mb": 47.5,
+      "procs": 1,
+      "per_proc_mb": [
+       47.5
+      ],
+      "wall": 2.3892,
+      "ok": true
+     },
+     {
+      "peak_mb": 47.5,
+      "procs": 1,
+      "per_proc_mb": [
+       47.5
+      ],
+      "wall": 2.3676,
+      "ok": true
+     }
+    ],
+    "10": [
+     {
+      "peak_mb": 94.6,
+      "procs": 1,
+      "per_proc_mb": [
+       94.6
+      ],
+      "wall": 3.6731,
+      "ok": true
+     },
+     {
+      "peak_mb": 95.1,
+      "procs": 1,
+      "per_proc_mb": [
+       95.1
+      ],
+      "wall": 3.942,
+      "ok": true
+     },
+     {
+      "peak_mb": 94.4,
+      "procs": 1,
+      "per_proc_mb": [
+       94.4
+      ],
+      "wall": 4.4915,
+      "ok": true
+     }
+    ]
+   },
+   "ruby threads (GVL)": {
+    "1": [
+     {
+      "peak_mb": 22.5,
+      "procs": 1,
+      "per_proc_mb": [
+       22.5
+      ],
+      "wall": 2.3533,
+      "ok": true
+     },
+     {
+      "peak_mb": 22.6,
+      "procs": 1,
+      "per_proc_mb": [
+       22.6
+      ],
+      "wall": 2.4344,
+      "ok": true
+     },
+     {
+      "peak_mb": 22.9,
+      "procs": 1,
+      "per_proc_mb": [
+       22.9
+      ],
+      "wall": 2.2747,
+      "ok": true
+     }
+    ],
+    "4": [
+     {
+      "peak_mb": 22.5,
+      "procs": 1,
+      "per_proc_mb": [
+       22.5
+      ],
+      "wall": 9.3727,
+      "ok": true
+     },
+     {
+      "peak_mb": 23.0,
+      "procs": 1,
+      "per_proc_mb": [
+       23.0
+      ],
+      "wall": 9.1653,
+      "ok": true
+     },
+     {
+      "peak_mb": 22.6,
+      "procs": 1,
+      "per_proc_mb": [
+       22.6
+      ],
+      "wall": 9.0125,
+      "ok": true
+     }
+    ],
+    "10": [
+     {
+      "peak_mb": 23.6,
+      "procs": 1,
+      "per_proc_mb": [
+       23.6
+      ],
+      "wall": 22.8735,
+      "ok": true
+     },
+     {
+      "peak_mb": 23.5,
+      "procs": 1,
+      "per_proc_mb": [
+       23.5
+      ],
+      "wall": 23.1629,
+      "ok": true
+     },
+     {
+      "peak_mb": 23.6,
+      "procs": 1,
+      "per_proc_mb": [
+       23.6
+      ],
+      "wall": 23.0165,
+      "ok": true
+     }
+    ]
+   }
+  },
+  "RequestParse": {
+   "ruby ractors": {
+    "1": [
+     {
+      "peak_mb": 23.0,
+      "procs": 1,
+      "per_proc_mb": [
+       23.0
+      ],
+      "wall": 1.9013,
+      "ok": true
+     },
+     {
+      "peak_mb": 22.9,
+      "procs": 1,
+      "per_proc_mb": [
+       22.9
+      ],
+      "wall": 1.9491,
+      "ok": true
+     },
+     {
+      "peak_mb": 23.0,
+      "procs": 1,
+      "per_proc_mb": [
+       23.0
+      ],
+      "wall": 1.9145,
+      "ok": true
+     }
+    ],
+    "4": [
+     {
+      "peak_mb": 43.5,
+      "procs": 1,
+      "per_proc_mb": [
+       43.5
+      ],
+      "wall": 2.0499,
+      "ok": true
+     },
+     {
+      "peak_mb": 43.4,
+      "procs": 1,
+      "per_proc_mb": [
+       43.4
+      ],
+      "wall": 1.9631,
+      "ok": true
+     },
+     {
+      "peak_mb": 43.2,
+      "procs": 1,
+      "per_proc_mb": [
+       43.2
+      ],
+      "wall": 1.9414,
+      "ok": true
+     }
+    ],
+    "10": [
+     {
+      "peak_mb": 83.4,
+      "procs": 1,
+      "per_proc_mb": [
+       83.4
+      ],
+      "wall": 3.0696,
+      "ok": true
+     },
+     {
+      "peak_mb": 83.4,
+      "procs": 1,
+      "per_proc_mb": [
+       83.4
+      ],
+      "wall": 2.9188,
+      "ok": true
+     },
+     {
+      "peak_mb": 83.2,
+      "procs": 1,
+      "per_proc_mb": [
+       83.2
+      ],
+      "wall": 2.9775,
+      "ok": true
+     }
+    ]
+   },
+   "ruby threads (GVL)": {
+    "1": [
+     {
+      "peak_mb": 22.2,
+      "procs": 1,
+      "per_proc_mb": [
+       22.2
+      ],
+      "wall": 1.8574,
+      "ok": true
+     },
+     {
+      "peak_mb": 21.8,
+      "procs": 1,
+      "per_proc_mb": [
+       21.8
+      ],
+      "wall": 1.9256,
+      "ok": true
+     },
+     {
+      "peak_mb": 21.9,
+      "procs": 1,
+      "per_proc_mb": [
+       21.9
+      ],
+      "wall": 1.8949,
+      "ok": true
+     }
+    ],
+    "4": [
+     {
+      "peak_mb": 23.4,
+      "procs": 1,
+      "per_proc_mb": [
+       23.4
+      ],
+      "wall": 7.4853,
+      "ok": true
+     },
+     {
+      "peak_mb": 23.2,
+      "procs": 1,
+      "per_proc_mb": [
+       23.2
+      ],
+      "wall": 7.5897,
+      "ok": true
+     },
+     {
+      "peak_mb": 22.9,
+      "procs": 1,
+      "per_proc_mb": [
+       22.9
+      ],
+      "wall": 7.6996,
+      "ok": true
+     }
+    ],
+    "10": [
+     {
+      "peak_mb": 26.9,
+      "procs": 1,
+      "per_proc_mb": [
+       26.9
+      ],
+      "wall": 18.8873,
+      "ok": true
+     },
+     {
+      "peak_mb": 25.5,
+      "procs": 1,
+      "per_proc_mb": [
+       25.5
+      ],
+      "wall": 19.1395,
+      "ok": true
+     },
+     {
+      "peak_mb": 28.0,
+      "procs": 1,
+      "per_proc_mb": [
+       28.0
+      ],
+      "wall": 19.3926,
+      "ok": true
+     }
+    ]
+   }
+  },
+  "OrmHydrate": {
+   "ruby ractors": {
+    "1": [
+     {
+      "peak_mb": 24.9,
+      "procs": 1,
+      "per_proc_mb": [
+       24.9
+      ],
+      "wall": 1.0704,
+      "ok": true
+     },
+     {
+      "peak_mb": 24.9,
+      "procs": 1,
+      "per_proc_mb": [
+       24.9
+      ],
+      "wall": 1.057,
+      "ok": true
+     },
+     {
+      "peak_mb": 24.6,
+      "procs": 1,
+      "per_proc_mb": [
+       24.6
+      ],
+      "wall": 0.9925,
+      "ok": true
+     }
+    ],
+    "4": [
+     {
+      "peak_mb": 50.9,
+      "procs": 1,
+      "per_proc_mb": [
+       50.9
+      ],
+      "wall": 1.0061,
+      "ok": true
+     },
+     {
+      "peak_mb": 50.9,
+      "procs": 1,
+      "per_proc_mb": [
+       50.9
+      ],
+      "wall": 1.0281,
+      "ok": true
+     },
+     {
+      "peak_mb": 51.8,
+      "procs": 1,
+      "per_proc_mb": [
+       51.8
+      ],
+      "wall": 1.0036,
+      "ok": true
+     }
+    ],
+    "10": [
+     {
+      "peak_mb": 104.9,
+      "procs": 1,
+      "per_proc_mb": [
+       104.9
+      ],
+      "wall": 1.4843,
+      "ok": true
+     },
+     {
+      "peak_mb": 105.8,
+      "procs": 1,
+      "per_proc_mb": [
+       105.8
+      ],
+      "wall": 1.6885,
+      "ok": true
+     },
+     {
+      "peak_mb": 104.6,
+      "procs": 1,
+      "per_proc_mb": [
+       104.6
+      ],
+      "wall": 1.5432,
+      "ok": true
+     }
+    ]
+   },
+   "ruby threads (GVL)": {
+    "1": [
+     {
+      "peak_mb": 23.4,
+      "procs": 1,
+      "per_proc_mb": [
+       23.4
+      ],
+      "wall": 0.947,
+      "ok": true
+     },
+     {
+      "peak_mb": 23.5,
+      "procs": 1,
+      "per_proc_mb": [
+       23.5
+      ],
+      "wall": 1.0262,
+      "ok": true
+     },
+     {
+      "peak_mb": 23.7,
+      "procs": 1,
+      "per_proc_mb": [
+       23.7
+      ],
+      "wall": 0.9506,
+      "ok": true
+     }
+    ],
+    "4": [
+     {
+      "peak_mb": 23.9,
+      "procs": 1,
+      "per_proc_mb": [
+       23.9
+      ],
+      "wall": 3.8856,
+      "ok": true
+     },
+     {
+      "peak_mb": 25.2,
+      "procs": 1,
+      "per_proc_mb": [
+       25.2
+      ],
+      "wall": 3.8704,
+      "ok": true
+     },
+     {
+      "peak_mb": 24.3,
+      "procs": 1,
+      "per_proc_mb": [
+       24.3
+      ],
+      "wall": 3.8772,
+      "ok": true
+     }
+    ],
+    "10": [
+     {
+      "peak_mb": 29.2,
+      "procs": 1,
+      "per_proc_mb": [
+       29.2
+      ],
+      "wall": 9.6646,
+      "ok": true
+     },
+     {
+      "peak_mb": 29.9,
+      "procs": 1,
+      "per_proc_mb": [
+       29.9
+      ],
+      "wall": 9.9051,
+      "ok": true
+     },
+     {
+      "peak_mb": 29.2,
+      "procs": 1,
+      "per_proc_mb": [
+       29.2
+      ],
+      "wall": 9.6054,
+      "ok": true
+     }
+    ]
+   }
+  },
+  "ReportAggregate": {
+   "ruby ractors": {
+    "1": [
+     {
+      "peak_mb": 32.5,
+      "procs": 1,
+      "per_proc_mb": [
+       32.5
+      ],
+      "wall": 2.6719,
+      "ok": true
+     },
+     {
+      "peak_mb": 32.5,
+      "procs": 1,
+      "per_proc_mb": [
+       32.5
+      ],
+      "wall": 2.6936,
+      "ok": true
+     },
+     {
+      "peak_mb": 32.6,
+      "procs": 1,
+      "per_proc_mb": [
+       32.6
+      ],
+      "wall": 2.6903,
+      "ok": true
+     }
+    ],
+    "4": [
+     {
+      "peak_mb": 72.5,
+      "procs": 1,
+      "per_proc_mb": [
+       72.5
+      ],
+      "wall": 2.93,
+      "ok": true
+     },
+     {
+      "peak_mb": 72.1,
+      "procs": 1,
+      "per_proc_mb": [
+       72.1
+      ],
+      "wall": 2.8204,
+      "ok": true
+     },
+     {
+      "peak_mb": 72.8,
+      "procs": 1,
+      "per_proc_mb": [
+       72.8
+      ],
+      "wall": 2.7848,
+      "ok": true
+     }
+    ],
+    "10": [
+     {
+      "peak_mb": 149.8,
+      "procs": 1,
+      "per_proc_mb": [
+       149.8
+      ],
+      "wall": 4.5285,
+      "ok": true
+     },
+     {
+      "peak_mb": 137.0,
+      "procs": 1,
+      "per_proc_mb": [
+       137.0
+      ],
+      "wall": 4.0586,
+      "ok": true
+     },
+     {
+      "peak_mb": 133.1,
+      "procs": 1,
+      "per_proc_mb": [
+       133.1
+      ],
+      "wall": 4.0189,
+      "ok": true
+     }
+    ]
+   },
+   "ruby threads (GVL)": {
+    "1": [
+     {
+      "peak_mb": 31.7,
+      "procs": 1,
+      "per_proc_mb": [
+       31.7
+      ],
+      "wall": 2.5573,
+      "ok": true
+     },
+     {
+      "peak_mb": 31.8,
+      "procs": 1,
+      "per_proc_mb": [
+       31.8
+      ],
+      "wall": 2.569,
+      "ok": true
+     },
+     {
+      "peak_mb": 31.5,
+      "procs": 1,
+      "per_proc_mb": [
+       31.5
+      ],
+      "wall": 2.508,
+      "ok": true
+     }
+    ],
+    "4": [
+     {
+      "peak_mb": 39.6,
+      "procs": 1,
+      "per_proc_mb": [
+       39.6
+      ],
+      "wall": 10.2323,
+      "ok": true
+     },
+     {
+      "peak_mb": 39.1,
+      "procs": 1,
+      "per_proc_mb": [
+       39.1
+      ],
+      "wall": 10.3915,
+      "ok": true
+     },
+     {
+      "peak_mb": 39.6,
+      "procs": 1,
+      "per_proc_mb": [
+       39.6
+      ],
+      "wall": 10.4941,
+      "ok": true
+     }
+    ],
+    "10": [
+     {
+      "peak_mb": 72.7,
+      "procs": 1,
+      "per_proc_mb": [
+       72.7
+      ],
+      "wall": 25.9098,
+      "ok": true
+     },
+     {
+      "peak_mb": 73.0,
+      "procs": 1,
+      "per_proc_mb": [
+       73.0
+      ],
+      "wall": 25.8,
+      "ok": true
+     },
+     {
+      "peak_mb": 70.5,
+      "procs": 1,
+      "per_proc_mb": [
+       70.5
+      ],
+      "wall": 25.7341,
+      "ok": true
+     }
+    ]
+   }
+  },
+  "TextProcessing": {
+   "ruby ractors": {
+    "1": [
+     {
+      "peak_mb": 23.8,
+      "procs": 1,
+      "per_proc_mb": [
+       23.8
+      ],
+      "wall": 2.1057,
+      "ok": true
+     },
+     {
+      "peak_mb": 24.3,
+      "procs": 1,
+      "per_proc_mb": [
+       24.3
+      ],
+      "wall": 2.3672,
+      "ok": true
+     },
+     {
+      "peak_mb": 24.1,
+      "procs": 1,
+      "per_proc_mb": [
+       24.1
+      ],
+      "wall": 2.2796,
+      "ok": true
+     }
+    ],
+    "4": [
+     {
+      "peak_mb": 46.9,
+      "procs": 1,
+      "per_proc_mb": [
+       46.9
+      ],
+      "wall": 2.2429,
+      "ok": true
+     },
+     {
+      "peak_mb": 46.8,
+      "procs": 1,
+      "per_proc_mb": [
+       46.8
+      ],
+      "wall": 2.1641,
+      "ok": true
+     },
+     {
+      "peak_mb": 46.9,
+      "procs": 1,
+      "per_proc_mb": [
+       46.9
+      ],
+      "wall": 2.2805,
+      "ok": true
+     }
+    ],
+    "10": [
+     {
+      "peak_mb": 98.6,
+      "procs": 1,
+      "per_proc_mb": [
+       98.6
+      ],
+      "wall": 3.2744,
+      "ok": true
+     },
+     {
+      "peak_mb": 93.2,
+      "procs": 1,
+      "per_proc_mb": [
+       93.2
+      ],
+      "wall": 3.133,
+      "ok": true
+     },
+     {
+      "peak_mb": 97.7,
+      "procs": 1,
+      "per_proc_mb": [
+       97.7
+      ],
+      "wall": 3.3059,
+      "ok": true
+     }
+    ]
+   },
+   "ruby threads (GVL)": {
+    "1": [
+     {
+      "peak_mb": 23.6,
+      "procs": 1,
+      "per_proc_mb": [
+       23.6
+      ],
+      "wall": 2.052,
+      "ok": true
+     },
+     {
+      "peak_mb": 23.7,
+      "procs": 1,
+      "per_proc_mb": [
+       23.7
+      ],
+      "wall": 2.1422,
+      "ok": true
+     },
+     {
+      "peak_mb": 23.4,
+      "procs": 1,
+      "per_proc_mb": [
+       23.4
+      ],
+      "wall": 2.1659,
+      "ok": true
+     }
+    ],
+    "4": [
+     {
+      "peak_mb": 25.3,
+      "procs": 1,
+      "per_proc_mb": [
+       25.3
+      ],
+      "wall": 8.5499,
+      "ok": true
+     },
+     {
+      "peak_mb": 25.4,
+      "procs": 1,
+      "per_proc_mb": [
+       25.4
+      ],
+      "wall": 8.1179,
+      "ok": true
+     },
+     {
+      "peak_mb": 24.9,
+      "procs": 1,
+      "per_proc_mb": [
+       24.9
+      ],
+      "wall": 7.9538,
+      "ok": true
+     }
+    ],
+    "10": [
+     {
+      "peak_mb": 29.0,
+      "procs": 1,
+      "per_proc_mb": [
+       29.0
+      ],
+      "wall": 19.8148,
+      "ok": true
+     },
+     {
+      "peak_mb": 29.1,
+      "procs": 1,
+      "per_proc_mb": [
+       29.1
+      ],
+      "wall": 19.8759,
+      "ok": true
+     },
+     {
+      "peak_mb": 35.9,
+      "procs": 1,
+      "per_proc_mb": [
+       35.9
+      ],
+      "wall": 19.7194,
+      "ok": true
+     }
+    ]
+   }
+  },
+  "SessionSign": {
+   "ruby ractors": {
+    "1": [
+     {
+      "peak_mb": 39.4,
+      "procs": 1,
+      "per_proc_mb": [
+       39.4
+      ],
+      "wall": 2.362,
+      "ok": true
+     },
+     {
+      "peak_mb": 39.5,
+      "procs": 1,
+      "per_proc_mb": [
+       39.5
+      ],
+      "wall": 2.377,
+      "ok": true
+     },
+     {
+      "peak_mb": 39.4,
+      "procs": 1,
+      "per_proc_mb": [
+       39.4
+      ],
+      "wall": 2.3685,
+      "ok": true
+     }
+    ],
+    "4": [
+     {
+      "peak_mb": 96.9,
+      "procs": 1,
+      "per_proc_mb": [
+       96.9
+      ],
+      "wall": 4.6899,
+      "ok": true
+     },
+     {
+      "peak_mb": 96.9,
+      "procs": 1,
+      "per_proc_mb": [
+       96.9
+      ],
+      "wall": 4.6463,
+      "ok": true
+     },
+     {
+      "peak_mb": 96.8,
+      "procs": 1,
+      "per_proc_mb": [
+       96.8
+      ],
+      "wall": 4.6782,
+      "ok": true
+     }
+    ],
+    "10": [
+     {
+      "peak_mb": 209.6,
+      "procs": 1,
+      "per_proc_mb": [
+       209.6
+      ],
+      "wall": 11.3824,
+      "ok": true
+     },
+     {
+      "peak_mb": 204.9,
+      "procs": 1,
+      "per_proc_mb": [
+       204.9
+      ],
+      "wall": 11.557,
+      "ok": true
+     },
+     {
+      "peak_mb": 204.1,
+      "procs": 1,
+      "per_proc_mb": [
+       204.1
+      ],
+      "wall": 11.4466,
+      "ok": true
+     }
+    ]
+   },
+   "ruby threads (GVL)": {
+    "1": [
+     {
+      "peak_mb": 44.0,
+      "procs": 1,
+      "per_proc_mb": [
+       44.0
+      ],
+      "wall": 2.3844,
+      "ok": true
+     },
+     {
+      "peak_mb": 44.0,
+      "procs": 1,
+      "per_proc_mb": [
+       44.0
+      ],
+      "wall": 2.3878,
+      "ok": true
+     },
+     {
+      "peak_mb": 44.3,
+      "procs": 1,
+      "per_proc_mb": [
+       44.3
+      ],
+      "wall": 2.398,
+      "ok": true
+     }
+    ],
+    "4": [
+     {
+      "peak_mb": 44.3,
+      "procs": 1,
+      "per_proc_mb": [
+       44.3
+      ],
+      "wall": 10.1072,
+      "ok": true
+     },
+     {
+      "peak_mb": 44.1,
+      "procs": 1,
+      "per_proc_mb": [
+       44.1
+      ],
+      "wall": 10.0548,
+      "ok": true
+     },
+     {
+      "peak_mb": 44.5,
+      "procs": 1,
+      "per_proc_mb": [
+       44.5
+      ],
+      "wall": 10.0385,
+      "ok": true
+     }
+    ],
+    "10": [
+     {
+      "peak_mb": 39.1,
+      "procs": 1,
+      "per_proc_mb": [
+       39.1
+      ],
+      "wall": 24.6923,
+      "ok": true
+     },
+     {
+      "peak_mb": 39.1,
+      "procs": 1,
+      "per_proc_mb": [
+       39.1
+      ],
+      "wall": 24.6268,
+      "ok": true
+     },
+     {
+      "peak_mb": 39.2,
+      "procs": 1,
+      "per_proc_mb": [
+       39.2
+      ],
+      "wall": 24.495,
+      "ok": true
+     }
+    ]
+   }
+  }
+ }
+}

@@ -1,0 +1,63 @@
+/opt/homebrew/opt/ruby/bin/ruby --disable=gems "/Users/irinanazarova/Projects/ruby-vs-python-bench/src/ruby-zjit-receiver-type/tool/mkdepend.rb" --root="/Users/irinanazarova/Projects/ruby-vs-python-bench/src/ruby-zjit-receiver-type" \
+	     --scope=core --output=.deps
+building YJIT and ZJIT (dev mode)
+touch /Users/irinanazarova/Projects/ruby-vs-python-bench/src/ruby-zjit-receiver-type-build-dev/target/debug/libruby.a
+partial linking /Users/irinanazarova/Projects/ruby-vs-python-bench/src/ruby-zjit-receiver-type-build-dev/target/debug/libruby.a into /Users/irinanazarova/Projects/ruby-vs-python-bench/src/ruby-zjit-receiver-type-build-dev/target/debug/libruby.o
+linking miniruby
+linking static-library libminiruby.a
+   Compiling zjit v0.0.1 (/Users/irinanazarova/Projects/ruby-vs-python-bench/src/ruby-zjit-receiver-type/zjit)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 6m 13s
+────────────
+ Nextest run ID 40cf8087-be29-474e-9ed2-c71cc2065ce1 with nextest profile: default
+    Starting 2 tests across 1 binary (2463 tests skipped)
+        PASS [   0.780s] (1/2) zjit hir::opt_tests::hir_opt_tests::opt_neq_object_with_polymorphic_eq_profile
+        FAIL [   0.998s] (2/2) zjit hir::opt_tests::hir_opt_tests::opt_neq_object_with_skewed_megamorphic_eq_profile
+  stdout ───
+
+    running 1 test
+    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Snapshot Summary ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    Snapshot: opt_neq_object_with_skewed_megamorphic_eq_profile
+    Source: zjit/src/hir/opt_tests.rs:22047
+    ────────────────────────────────────────────────────────────────────────────────
+    Expression: hir_string("test")
+    ────────────────────────────────────────────────────────────────────────────────
+    -old snapshot
+    +new results
+    ────────────┬───────────────────────────────────────────────────────────────────
+       17    17 │   PatchPoint NoEPEscape(test)
+       18    18 │   PatchPoint NoSingletonClass(Object@0x1018)
+       19    19 │   PatchPoint MethodRedefined(Object@0x1018, !=@0x1020, cme:0x1028)
+       20    20 │   PushInlineFrame :!=, v16 (0x1050), num_args=1
+       21       │-  PatchPoint MethodRedefined(Object@0x1018, ==@0x1070, cme:0x1078)
+       22       │-  v56:CBool = IsBitEqual v16, v10
+       23       │-  v57:BoolExact = BoxBool v56
+       24       │-  v43:BoolExact = BoolNegate v57
+             21 │+  v41:BasicObject = Send v16, :==, v10 # SendFallbackReason: Send: megamorphic call site
+             22 │+  v43:BoolExact = BoolNegate v41
+       25    23 │   PatchPoint NoEPEscape(!=)
+       26    24 │   PopInlineFrame
+       27    25 │   CheckInterrupts
+       28    26 │   Return v43
+    ────────────┴───────────────────────────────────────────────────────────────────
+    To update snapshots run `cargo insta review`
+    Stopped on the first failure. Run `cargo insta test` to run all snapshots.
+    test hir::opt_tests::hir_opt_tests::opt_neq_object_with_skewed_megamorphic_eq_profile ... FAILED
+
+    failures:
+
+    failures:
+        hir::opt_tests::hir_opt_tests::opt_neq_object_with_skewed_megamorphic_eq_profile
+
+    test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 2464 filtered out; finished in 0.83s
+
+  stderr ───
+
+    thread 'hir::opt_tests::hir_opt_tests::opt_neq_object_with_skewed_megamorphic_eq_profile' (45069150) panicked at /Users/irinanazarova/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/insta-1.47.2/src/runtime.rs:719:13:
+    snapshot assertion for 'opt_neq_object_with_skewed_megamorphic_eq_profile' failed in line 22047
+    note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+────────────
+     Summary [   1.009s] 2 tests run: 1 passed, 1 failed, 2463 skipped
+        FAIL [   0.998s] (2/2) zjit hir::opt_tests::hir_opt_tests::opt_neq_object_with_skewed_megamorphic_eq_profile
+error: test run failed
+make: *** [zjit-test] Error 100

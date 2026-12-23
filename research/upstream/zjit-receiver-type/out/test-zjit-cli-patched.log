@@ -1,0 +1,14 @@
+Run options: 
+  --seed=2805
+  "--ruby=./miniruby -I/Users/irinanazarova/Projects/ruby-vs-python-bench/src/ruby-zjit-receiver-type/lib -I. -I.ext/common /Users/irinanazarova/Projects/ruby-vs-python-bench/src/ruby-zjit-receiver-type/tool/runruby.rb --extout=.ext -- --disable-gems"
+  --excludes-dir=/Users/irinanazarova/Projects/ruby-vs-python-bench/src/ruby-zjit-receiver-type/test/.excludes
+  --name=!/memory_leak/
+  -j4
+
+# Running tests:
+
+[1/1] 25910=ruby/test_zjit_cli
+Finished tests in 48.114006s, 0.7274 tests/s, 164.1310 assertions/s.
+35 tests, 7897 assertions, 0 failures, 0 errors, 0 skips
+
+ruby -v: ruby 4.1.0dev (2026-12-22T12:30:50Z zjit-skewed-megamo.. 8c579c076a) +PRISM [arm64-darwin25]

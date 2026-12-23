@@ -1,0 +1,30 @@
+# Interpreter sources and installed builds (rebuild from the scripts and patches)
+/opt/
+/src/
+# Generated Benchmarks Game inputs (benchmarksgame/make_inputs.sh)
+/benchmarksgame/input/
+# Research build trees, caches and third-party checkouts
+research/**/build*/
+research/**/cargo-home/
+research/**/ltocache*/
+research/**/zjit-test-target*/
+research/**/deps/
+research/**/src/
+research/**/openssl-gem/
+research/**/openssl-gem-master/
+research/**/upstream-prs/
+# Build products and local clutter
+*.dSYM/
+*.o
+*.a
+*.so
+*.bundle
+*.dylib
+**/__pycache__/
+**/.venv/
+.DS_Store
+# Regenerable large outputs
+*.profdata
+*.profraw
+research/**/out/diff-*.txt
+logs/*-install.log

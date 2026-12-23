@@ -1,0 +1,14 @@
+awfy/Bounce ruby-4.1dev=152.4ms ruby-4.1dev-yjit=27.8ms ruby-4.1dev-zjit=18.2ms python-3.16a=145.0ms python-3.16a-jit=122.6ms python-3.16a-ft=159.0ms ruby-4.0.5-yjit=35.5ms python-3.14.5=283.5ms
+awfy/CD ruby-4.1dev=41.9ms ruby-4.1dev-yjit=13.0ms ruby-4.1dev-zjit=10.1ms python-3.16a=37.0ms python-3.16a-jit=45.5ms python-3.16a-ft=41.5ms ruby-4.0.5-yjit=16.4ms python-3.14.5=56.6ms
+awfy/DeltaBlue ruby-4.1dev=24.9ms ruby-4.1dev-yjit=8.5ms ruby-4.1dev-zjit=9.3ms python-3.16a=23.4ms python-3.16a-jit=23.3ms python-3.16a-ft=26.5ms ruby-4.0.5-yjit=11.5ms python-3.14.5=36.4ms
+awfy/Havlak ruby-4.1dev=1459.9ms ruby-4.1dev-yjit=546.8ms ruby-4.1dev-zjit=326.6ms python-3.16a=1684.3ms python-3.16a-jit=1882.6ms python-3.16a-ft=1738.7ms ruby-4.0.5-yjit=786.5ms python-3.14.5=2499.1ms
+awfy/Json ruby-4.1dev=230.4ms ruby-4.1dev-yjit=113.1ms ruby-4.1dev-zjit=95.9ms python-3.16a=196.2ms python-3.16a-jit=221.4ms python-3.16a-ft=218.6ms ruby-4.0.5-yjit=148.3ms python-3.14.5=304.6ms
+awfy/List ruby-4.1dev=259.7ms ruby-4.1dev-yjit=26.8ms ruby-4.1dev-zjit=19.7ms python-3.16a=180.3ms python-3.16a-jit=125.2ms python-3.16a-ft=202.4ms ruby-4.0.5-yjit=44.6ms python-3.14.5=288.2ms
+awfy/Mandelbrot ruby-4.1dev=170.5ms ruby-4.1dev-yjit=169.9ms ruby-4.1dev-zjit=169.5ms python-3.16a=93.6ms python-3.16a-jit=95.6ms python-3.16a-ft=105.4ms ruby-4.0.5-yjit=164.0ms python-3.14.5=191.0ms
+awfy/NBody ruby-4.1dev=214.6ms ruby-4.1dev-yjit=78.2ms ruby-4.1dev-zjit=72.7ms python-3.16a=119.8ms python-3.16a-jit=121.7ms python-3.16a-ft=143.2ms ruby-4.0.5-yjit=98.5ms python-3.14.5=211.0ms
+awfy/Permute ruby-4.1dev=177.8ms ruby-4.1dev-yjit=40.5ms ruby-4.1dev-zjit=22.0ms python-3.16a=163.7ms python-3.16a-jit=152.4ms python-3.16a-ft=190.0ms ruby-4.0.5-yjit=49.8ms python-3.14.5=275.4ms
+awfy/Queens ruby-4.1dev=164.7ms ruby-4.1dev-yjit=33.9ms ruby-4.1dev-zjit=20.6ms python-3.16a=114.9ms python-3.16a-jit=91.8ms python-3.16a-ft=127.1ms ruby-4.0.5-yjit=43.1ms python-3.14.5=167.9ms
+awfy/Richards ruby-4.1dev=202.7ms ruby-4.1dev-yjit=50.4ms ruby-4.1dev-zjit=26.6ms python-3.16a=186.5ms python-3.16a-jit=182.2ms python-3.16a-ft=212.7ms ruby-4.0.5-yjit=66.5ms python-3.14.5=279.5ms
+awfy/Sieve ruby-4.1dev=299.6ms ruby-4.1dev-yjit=103.8ms ruby-4.1dev-zjit=76.1ms python-3.16a=174.7ms python-3.16a-jit=180.1ms python-3.16a-ft=203.3ms ruby-4.0.5-yjit=140.3ms python-3.14.5=330.3ms
+awfy/Storage ruby-4.1dev=180.5ms ruby-4.1dev-yjit=99.6ms ruby-4.1dev-zjit=99.2ms python-3.16a=205.7ms python-3.16a-jit=203.6ms python-3.16a-ft=237.6ms ruby-4.0.5-yjit=121.9ms python-3.14.5=304.0ms
+awfy/Towers ruby-4.1dev=233.9ms ruby-4.1dev-yjit=48.8ms ruby-4.1dev-zjit=25.1ms python-3.16a=195.8ms python-3.16a-jit=144.9ms python-3.16a-ft=219.5ms ruby-4.0.5-yjit=66.4ms python-3.14.5=294.9ms

@@ -1,0 +1,9 @@
+Tue Dec 22 12:06:00 PST 2026 battery: 16%; discharging
+Tue Dec 22 12:14:08 PST 2026 battery: 12%; discharging
+Tue Dec 22 12:20:34 PST 2026 battery: 9%; discharging
+Tue Dec 22 12:29:14 PST 2026 battery: 5%; discharging
+Round web-builds-flags (12:00-12:20) ran with the Mac on battery and Low Power Mode on (pmset lowpowermode 1),
+battery 16% -> 5%. Absolute times are about 1.35-1.4x results/web.json for both languages; Ruby/Python
+ratios match the published ones (JsonApi 0.48 vs 0.49, HtmlRender 0.74 vs 0.75). Remaining rounds
+(web variants and combos, AWFY, web alt-impls, Benchmarks Game) were not started, to avoid a
+shutdown mid-run. Rerun on mains power.

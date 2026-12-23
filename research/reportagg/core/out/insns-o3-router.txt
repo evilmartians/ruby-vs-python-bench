@@ -1,0 +1,4 @@
+ruby-master-fresh--zjit Router insns/iter=44300033 (N1=5:998004237 N2=45:2770005582)
+ruby-master-fresh--yjit Router insns/iter=45044062 (N1=5:890192423 N2=45:2691954930)
+ruby-master-proposed-core--zjit Router insns/iter=44638163 (N1=5:984328553 N2=45:2769855111)
+ruby-master-proposed-core--yjit Router insns/iter=44029117 (N1=5:902976425 N2=45:2664141110)

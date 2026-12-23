@@ -1,0 +1,29 @@
+load at start: { 18.54 17.49 14.56 }
+round 1 [interp] 13.64 s
+round 1 [--yjit] 10.94 s
+round 1 [--yjit --yjit-call-threshold=1] 9.04 s
+round 1 [--zjit] 11.01 s
+round 1 [--zjit --zjit-call-threshold=1] 10.81 s
+round 2 [interp] 14.11 s
+round 2 [--yjit] 10.95 s
+round 2 [--yjit --yjit-call-threshold=1] 9.82 s
+round 2 [--zjit] 10.78 s
+round 2 [--zjit --zjit-call-threshold=1] 11.62 s
+round 3 [interp] 14.68 s
+round 3 [--yjit] 11.66 s
+round 3 [--yjit --yjit-call-threshold=1] 9.96 s
+round 3 [--zjit] 11.81 s
+round 3 [--zjit --zjit-call-threshold=1] 12.20 s
+round 4 [interp] 14.59 s
+round 4 [--yjit] 12.10 s
+round 4 [--yjit --yjit-call-threshold=1] 10.22 s
+round 4 [--zjit] 11.66 s
+round 4 [--zjit --zjit-call-threshold=1] 11.65 s
+round 5 [interp] 14.72 s
+round 5 [--yjit] 11.43 s
+round 5 [--yjit --yjit-call-threshold=1] 10.97 s
+round 5 [--zjit] 11.68 s
+round 5 [--zjit --zjit-call-threshold=1] 12.56 s
+load at end: { 29.00 23.52 18.05 }
+
+[exited with code 0]

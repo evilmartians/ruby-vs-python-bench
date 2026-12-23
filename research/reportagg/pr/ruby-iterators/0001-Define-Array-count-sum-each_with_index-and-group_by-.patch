@@ -1,0 +1,306 @@
+From c3b4159482d03a67494397902b4952265b932f31 Mon Sep 17 00:00:00 2001
+From: Irina Nazarova <inazarova@evilmartians.com>
+Date: Tue, 22 Dec 2026 14:13:00 -0800
+Subject: [PATCH 1/2] Define Array#count, #sum, #each_with_index and #group_by
+ in Ruby for the JITs
+
+array.rb already replaces Array#each, #map, #select and #find with Ruby
+definitions when YJIT or ZJIT is enabled, so the JIT can call or inline
+the block directly instead of going C -> VM -> JIT for every element.
+Do the same for four more block-taking methods.
+
+Each Ruby definition only runs the plain block form and hands everything
+else to the C implementation: count(obj) and blockless calls, sum once a
+block value is not a Fixnum (rb_ary_sum resumes from that element, so
+Float compensation, Rational and Bignum handling are unchanged), and
+each_with_index / group_by with arguments, without a block, or when #each
+is not Array#each (super, which is the Enumerable method).
+---
+ array.c  | 121 ++++++++++++++++++++++++++++++++++++++++++++++++++-----
+ array.rb |  88 ++++++++++++++++++++++++++++++++++++++++
+ 2 files changed, 198 insertions(+), 11 deletions(-)
+
+diff --git a/array.c b/array.c
+index d194105..4c313f8 100644
+--- a/array.c
++++ b/array.c
+@@ -6731,6 +6731,17 @@ rb_ary_compact(VALUE ary)
+  *  Related: see {Methods for Querying}[rdoc-ref:Array@Methods+for+Querying].
+  */
+ 
++static VALUE
++ary_count_equal(VALUE ary, VALUE obj)
++{
++    rb_len_t i, n = 0;
++
++    for (i = 0; i < RARRAY_LEN(ary); i++) {
++        if (rb_equal(RARRAY_AREF(ary, i), obj)) n++;
++    }
++    return LEN2NUM(n);
++}
++
+ static VALUE
+ rb_ary_count(int argc, VALUE *argv, VALUE ary)
+ {
+@@ -6748,14 +6759,10 @@ rb_ary_count(int argc, VALUE *argv, VALUE ary)
+         }
+     }
+     else {
+-        VALUE obj = argv[0];
+-
+         if (rb_block_given_p()) {
+             rb_warn("given block not used");
+         }
+-        for (i = 0; i < RARRAY_LEN(ary); i++) {
+-            if (rb_equal(RARRAY_AREF(ary, i), obj)) n++;
+-        }
++        return ary_count_equal(ary, argv[0]);
+     }
+ 
+     return LEN2NUM(n);
+@@ -8428,19 +8435,26 @@ finish_exact_sum(long n, VALUE r, VALUE v, int z)
+  *
+  */
+ 
++/*
++ * The body of Array#sum. Starts at index +start+. If +pending+ is not Qundef,
++ * it is the value already taken for index +start+ (the block's result, when a
++ * block is given), and argv[0] is an Integer running total of the elements
++ * before it. That is how the Ruby definition of Array#sum hands over to this
++ * function at the first value it does not sum itself.
++ */
+ static VALUE
+-rb_ary_sum(int argc, VALUE *argv, VALUE ary)
++ary_sum_from(int argc, VALUE *argv, VALUE ary, rb_len_t start, VALUE pending)
+ {
+     VALUE e, v, r;
+-    rb_len_t i;
++    rb_len_t i = start;
+     long n;
+     int block_given;
+ 
+-    v = (rb_check_arity(argc, 0, 1) ? argv[0] : LONG2FIX(0));
++    v = argc ? argv[0] : LONG2FIX(0);
+ 
+     block_given = rb_block_given_p();
+ 
+-    if (RARRAY_LEN(ary) == 0)
++    if (UNDEF_P(pending) && RARRAY_LEN(ary) == 0)
+         return v;
+ 
+     n = 0;
+@@ -8451,14 +8465,18 @@ rb_ary_sum(int argc, VALUE *argv, VALUE ary)
+         v = LONG2FIX(0);
+     }
+     else if (!RB_INTEGER_TYPE_P(v) && !RB_TYPE_P(v, T_RATIONAL)) {
+-        i = 0;
+         goto init_is_a_value;
+     }
+ 
+-    for (i = 0; i < RARRAY_LEN(ary); i++) {
++    if (!UNDEF_P(pending)) {
++        e = pending;
++        goto exact_value;
++    }
++    for (; i < RARRAY_LEN(ary); i++) {
+         e = RARRAY_AREF(ary, i);
+         if (block_given)
+             e = rb_yield(e);
++      exact_value:
+         if (FIXNUM_P(e)) {
+             n += FIX2LONG(e); /* should not overflow long type */
+             if (!FIXABLE(n)) {
+@@ -8561,6 +8579,13 @@ rb_ary_sum(int argc, VALUE *argv, VALUE ary)
+     return v;
+ }
+ 
++static VALUE
++rb_ary_sum(int argc, VALUE *argv, VALUE ary)
++{
++    rb_check_arity(argc, 0, 1);
++    return ary_sum_from(argc, argv, ary, 0, Qundef);
++}
++
+ /* :nodoc: */
+ static VALUE
+ rb_ary_deconstruct(VALUE ary)
+@@ -9206,4 +9231,78 @@ Init_Array(void)
+     rb_vm_register_global_object(rb_cArray_empty_frozen);
+ }
+ 
++/*
++ * Primitives for the Ruby definitions of Array#sum, #count, #each_with_index
++ * and #group_by in array.rb, which replace the C ones when a JIT is enabled.
++ * They keep the Ruby versions to the same results and the same method calls
++ * as the C implementations they replace.
++ */
++
++VALUE rb_ec_backtrace_location_ary(const rb_execution_context_t *ec, long lev, long n, bool skip_internal);
++
++// Array#count(obj). Same as rb_ary_count, but the "given block not used"
++// warning names the caller's line, not the Ruby definition's.
++static VALUE
++ary_count_obj(rb_execution_context_t *ec, VALUE self, VALUE obj)
++{
++    if (rb_block_given_p() && !NIL_P(ruby_verbose)) {
++        VALUE locs = rb_ec_backtrace_location_ary(ec, 0, 1, true);
++        if (RARRAY_LEN(locs) > 0) {
++            VALUE loc = RARRAY_AREF(locs, 0);
++            VALUE path = rb_funcall(loc, rb_intern("path"), 0);
++            int line = NUM2INT(rb_funcall(loc, rb_intern("lineno"), 0));
++            rb_compile_warn(StringValueCStr(path), line, "given block not used");
++        }
++        else {
++            rb_warn("given block not used");
++        }
++    }
++    return ary_count_equal(self, obj);
++}
++
++// Array#sum: add a Fixnum block value to a Fixnum running total, as
++// rb_ary_sum does. Returns false if the value is not a Fixnum or the total
++// would leave Fixnum range; the caller then calls ary_sum_resume.
++static VALUE
++ary_sum_fixnum_add(rb_execution_context_t *ec, VALUE self, VALUE total, VALUE e)
++{
++    if (FIXNUM_P(e)) {
++        long n = FIX2LONG(total) + FIX2LONG(e);
++        if (FIXABLE(n)) return LONG2FIX(n);
++    }
++    return Qfalse;
++}
++
++// Array#sum: finish in C from index +index+, whose block value +e+ has
++// already been computed, with +total+ the sum so far.
++static VALUE
++ary_sum_resume(rb_execution_context_t *ec, VALUE self, VALUE index, VALUE total, VALUE e)
++{
++    return ary_sum_from(1, &total, self, FIX2LEN(index), e);
++}
++
++// Enumerable#each_with_index and #group_by iterate with #each, which a
++// subclass or a monkeypatch may replace. The Ruby definitions on Array only
++// run when #each is still Array#each.
++static VALUE
++ary_each_basic_p(rb_execution_context_t *ec, VALUE self)
++{
++    return RBOOL(rb_method_basic_definition_p(CLASS_OF(self), idEach));
++}
++
++// Array#group_by: the body of group_by_i in enum.c.
++static VALUE
++ary_group_by_add(rb_execution_context_t *ec, VALUE self, VALUE hash, VALUE group, VALUE value)
++{
++    VALUE values = rb_hash_aref(hash, group);
++    if (!RB_TYPE_P(values, T_ARRAY)) {
++        values = rb_ary_new3(1, value);
++        rb_hash_aset(hash, group, values);
++    }
++    else {
++        rb_ary_push(values, value);
++    }
++    return Qnil;
++}
++
+ #include "array.rbinc"
+diff --git a/array.rb b/array.rb
+index 975257b..98a0b03 100644
+--- a/array.rb
++++ b/array.rb
+@@ -356,5 +356,93 @@ def find(if_none_proc = (if_none_proc_omitted = true; nil)) # :nodoc:
+         alias detect find
+       end
+     end
++
++    if Primitive.rb_builtin_basic_definition_p(:count)
++      undef :count
++
++      def count(obj = (obj_omitted = true; nil)) # :nodoc:
++        Primitive.attr! :inline_block, :always_inline, :c_trace, :without_interrupts
++
++        return Primitive.ary_count_obj(obj) unless obj_omitted
++        return Primitive.cexpr!('LEN2NUM(RARRAY_LEN(self))') unless defined?(yield)
++        n = 0
++        i = 0
++        until Primitive.rb_builtin_ary_at_end(i)
++          if yield(Primitive.rb_builtin_ary_at(i))
++            n = Primitive.rb_builtin_fixnum_inc(n)
++          end
++          i = Primitive.rb_builtin_fixnum_inc(i)
++        end
++        n
++      end
++    end
++
++    if Primitive.rb_builtin_basic_definition_p(:sum)
++      undef :sum
++
++      def sum(init = (init_omitted = true; 0)) # :nodoc:
++        Primitive.attr! :inline_block, :always_inline, :c_trace, :without_interrupts
++
++        # Only Fixnum block values added to a Fixnum init are summed here. At the
++        # first other value (or a total past Fixnum range) the C implementation
++        # takes over from that element, so Floats still get compensated summation
++        # and Rationals, Bignums and other types behave exactly as in C.
++        unless defined?(yield) && Primitive.cexpr!('RBOOL(FIXNUM_P(init))')
++          if init_omitted
++            return Primitive.cexpr! 'rb_ary_sum(0, 0, self)'
++          else
++            return Primitive.cstmt! %{ VALUE argv = init; return rb_ary_sum(1, &argv, self); }
++          end
++        end
++        total = init
++        i = 0
++        until Primitive.rb_builtin_ary_at_end(i)
++          value = yield(Primitive.rb_builtin_ary_at(i))
++          unless (next_total = Primitive.ary_sum_fixnum_add(total, value))
++            return Primitive.ary_sum_resume(i, total, value)
++          end
++          total = next_total
++          i = Primitive.rb_builtin_fixnum_inc(i)
++        end
++        total
++      end
++    end
++
++    # each_with_index and group_by come from Enumerable, which calls #each.
++    # Anything but the plain block form on an Array whose #each is Array#each
++    # goes to the Enumerable method through super.
++    if Primitive.rb_builtin_basic_definition_p(:each_with_index)
++      def each_with_index(*args) # :nodoc:
++        Primitive.attr! :inline_block, :always_inline, :c_trace, :without_interrupts
++
++        unless defined?(yield) && args.empty? && Primitive.ary_each_basic_p
++          return super
++        end
++        i = 0
++        until Primitive.rb_builtin_ary_at_end(i)
++          yield Primitive.rb_builtin_ary_at(i), i
++          i = Primitive.rb_builtin_fixnum_inc(i)
++        end
++        self
++      end
++    end
++
++    if Primitive.rb_builtin_basic_definition_p(:group_by)
++      def group_by # :nodoc:
++        Primitive.attr! :inline_block, :always_inline, :c_trace, :without_interrupts
++
++        unless defined?(yield) && Primitive.ary_each_basic_p
++          return super
++        end
++        hash = {}
++        i = 0
++        until Primitive.rb_builtin_ary_at_end(i)
++          value = Primitive.rb_builtin_ary_at(i)
++          Primitive.ary_group_by_add(hash, yield(value), value)
++          i = Primitive.rb_builtin_fixnum_inc(i)
++        end
++        hash
++      end
++    end
+   end
+ end
+-- 
+2.50.1 (Apple Git-155)
+

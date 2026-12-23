@@ -1,0 +1,31 @@
+diff --git a/benchmark/string_gsub.yml b/benchmark/string_gsub.yml
+index c26e1a6..e08faa8 100644
+--- a/benchmark/string_gsub.yml
++++ b/benchmark/string_gsub.yml
+@@ -22,6 +22,10 @@ prelude: |
+ 
+   NO_MATCH_SHARED_STRING = ("a" * 100_000).freeze
+ 
++  # Short lines with one match each, as in a Markdown-subset renderer
++  LINES = Array.new(100) { |i| "Some words before **bold #{i}** with `code` and [a link](https://example.com/#{i}) after" }.freeze
++  HTML = LINES.map { |l| "<p>#{l.gsub(/\*\*(.+?)\*\*/, '<strong>\1</strong>')}</p>" }.join("\n").freeze
++
+ benchmark:
+   gsub_no_match_shared: |
+     str = NO_MATCH_SHARED_STRING.dup
+@@ -52,3 +56,15 @@ benchmark:
+     str = STR_UNICODE.b
+     str.gsub!(BINARY_PATTERN, ESCAPED_CHARS_BINARY)
+     str.force_encoding(Encoding::UTF_8)
++
++  template_backref_short_lines: |
++    LINES.each { |l| l.gsub(/\*\*(.+?)\*\*/, '<strong>\1</strong>') }
++
++  template_two_backrefs_short_lines: |
++    LINES.each { |l| l.gsub(/\[([^\]]+)\]\(([^)]+)\)/, '<a href="\2">\1</a>') }
++
++  static_replacement_short_lines: |
++    LINES.each { |l| l.gsub(/`[^`]+`/, "<code></code>") }
++
++  strip_tags: |
++    HTML.gsub(/<[^>]+>/, "")

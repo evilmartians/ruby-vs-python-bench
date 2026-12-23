@@ -1,0 +1,8 @@
+proposed-zjit ReportAggregate insns/iter=7146595 (N1=20:977771789 N2=220:2407090916)
+proposed-zjit-inl200 ReportAggregate insns/iter=7344226 (N1=20:993915697 N2=220:2462761002)
+proposed-zjit-inl200-nobudget ReportAggregate insns/iter=7223846 (N1=20:1029914697 N2=220:2474683898)
+proposed-zjit-nobudget ReportAggregate insns/iter=7013695 (N1=20:981597002 N2=220:2384336065)
+proposed-yjit ReportAggregate insns/iter=7877196 (N1=20:922229071 N2=220:2497668273)
+proposed-interp ReportAggregate insns/iter=13175774 (N1=20:859757550 N2=220:3494912377)
+fresh-yjit-cbuiltin ReportAggregate insns/iter=14189657 (N1=20:985837014 N2=220:3823768519)
+proposed-yjit-cbuiltin ReportAggregate insns/iter=11017368 (N1=20:953230643 N2=220:3156704307)

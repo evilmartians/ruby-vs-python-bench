@@ -1,0 +1,15 @@
+lines 1800, with a bold 1104, matches of TAG 10224
+bold match? all             3569273
+bold =~ all                 6695065
+bold gsub static all       13106286
+bold gsub tmpl all         15089359
+bold gsub block all        15207763
+bold sub tmpl all           9744027
+bold gsub tmpl miss         1154186
+bold dup miss                503844
+bold gsub tmpl hit         14030296
+tag match? count           57161052
+tag gsub ''                25721039
+tag gsub! dup              26156128
+tag scan                   30410287
+tag split                  31864607

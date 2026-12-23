@@ -1,0 +1,60 @@
+{
+ "meta": {
+  "reps": 1,
+  "small": true,
+  "started": "Mon Dec 21 14:04:55 2026",
+  "configs": [
+   "ruby-4.1dev-yjit",
+   "python-3.16a",
+   "python-3.16a-ft"
+  ]
+ },
+ "runs": {
+  "pidigits": {
+   "ruby-4.1dev-yjit": [
+    {
+     "elapsed": 0.154,
+     "cpu": 0.142,
+     "md5": "d68ffe833fdc0ed6ed4b47b7090e6340"
+    }
+   ],
+   "python-3.16a": [
+    {
+     "elapsed": 0.065,
+     "cpu": 0.05,
+     "md5": "d68ffe833fdc0ed6ed4b47b7090e6340"
+    }
+   ],
+   "python-3.16a-ft": [
+    {
+     "elapsed": 0.072,
+     "cpu": 0.052,
+     "md5": "d68ffe833fdc0ed6ed4b47b7090e6340"
+    }
+   ]
+  },
+  "regex-redux": {
+   "ruby-4.1dev-yjit": [
+    {
+     "elapsed": 4.076,
+     "cpu": 11.647,
+     "md5": "8fc8018a2c9d742ec732437feef4ef39"
+    }
+   ],
+   "python-3.16a": [
+    {
+     "elapsed": 0.865,
+     "cpu": 2.936,
+     "md5": "8fc8018a2c9d742ec732437feef4ef39"
+    }
+   ],
+   "python-3.16a-ft": [
+    {
+     "elapsed": 0.927,
+     "cpu": 2.996,
+     "md5": "8fc8018a2c9d742ec732437feef4ef39"
+    }
+   ]
+  }
+ }
+}

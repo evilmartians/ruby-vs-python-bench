@@ -1,0 +1,430 @@
+/opt/homebrew/opt/ruby/bin/ruby --disable=gems "../src/tool/mkdepend.rb" --root="../src" \
+	     --scope=core --output=.deps
+generating arm64-darwin25-fake.rb
+arm64-darwin25-fake.rb updated
+	BASERUBY = /opt/homebrew/opt/ruby/bin/ruby --disable=gems
+	CC = clang -std=gnu23
+	LD = ld
+	LDSHARED = clang -std=gnu23 -dynamiclib
+	CFLAGS = -fstack-protector-strong -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=2 -fdeclspec  -O3 -fno-fast-math -fprofile-instr-generate -ggdb3 -Wall -Wextra -Wextra-tokens -Wdeprecated-declarations -Wdivision-by-zero -Wdiv-by-zero -Wimplicit-function-declaration -Wimplicit-int -Wpointer-arith -Wwrite-strings -Wold-style-definition -Wmissing-noreturn -Wno-cast-function-type -Wno-long-long -Wno-missing-field-initializers -Wno-overlength-strings -Wno-tautological-compare -Wno-unused-parameter -Wno-unused-value -Wunused-variable -Wno-constant-logical-operand -Wno-parentheses-equality -Wno-self-assign -Wmisleading-indentation -Wshorten-64-to-32 -Wundef  -pipe -arch arm64
+	XCFLAGS = -fno-strict-overflow -fvisibility=hidden -fexcess-precision=standard -DRUBY_EXPORT -fPIE -DPRISM_XALLOCATOR -I. -I.ext/include/arm64-darwin25 -I.ext/include -I../src/include -I../src -I../src/prism -I../src/enc/unicode/18.0.0 -I/opt/homebrew/Cellar/openssl@3/3.6.5/include -I/opt/homebrew/Cellar/libyaml/0.2.5/include -I/opt/homebrew/Cellar/libffi/3.8.3/include -I/opt/homebrew/Cellar/readline/8.3.6/include -I/opt/homebrew/Cellar/gmp/6.3.0/include  -Dmodular_gc_dir=
+	CPPFLAGS = -D_XOPEN_SOURCE -D_DARWIN_C_SOURCE -D_DARWIN_UNLIMITED_SELECT -D_REENTRANT   
+	DLDFLAGS = -fprofile-instr-generate -L/opt/homebrew/Cellar/openssl@3/3.6.5/lib -L/opt/homebrew/Cellar/libyaml/0.2.5/lib -L/opt/homebrew/Cellar/libffi/3.8.3/lib -L/opt/homebrew/Cellar/readline/8.3.6/lib -L/opt/homebrew/Cellar/gmp/6.3.0/lib -Wl,-undefined,dynamic_lookup -fstack-protector-strong -Wl,-pie -framework CoreFoundation  -arch arm64
+	SOLIBS = -lgmp -ldl -lobjc -lpthread 
+	LANG = C.UTF-8
+	LC_ALL = 
+	LC_CTYPE = 
+	MFLAGS = 
+	RUSTC = rustc
+	YJIT_RUSTC_ARGS = --crate-name=yjit --crate-type=rlib -g -C lto=thin -C opt-level=3 -C overflow-checks=on --edition=2021 '--out-dir=/Users/irinanazarova/Projects/ruby-vs-python-bench/research/reportagg/build-pgo-gen/target/release/' '../src/yjit/src/lib.rs'
+	ZJIT_RUSTC_ARGS = --crate-name=zjit --crate-type=rlib -g -C lto=thin -C opt-level=3 -C overflow-checks=on --edition=2024 '--out-dir=/Users/irinanazarova/Projects/ruby-vs-python-bench/research/reportagg/build-pgo-gen/target/release/' '../src/zjit/src/lib.rs'
+Apple clang version 21.0.0 (clang-2100.1.1.101)
+Target: arm64-apple-darwin25.6.0
+Thread model: posix
+InstalledDir: /Library/Developer/CommandLineTools/usr/bin
+generating enc.mk
+making enc
+make[1]: Nothing to be done for `enc'.
+making srcs under enc
+make[1]: Nothing to be done for `srcs'.
+generating transdb.h
+transdb.h unchanged
+making trans
+make[1]: Nothing to be done for `trans'.
+making encs
+make[1]: Nothing to be done for `encs'.
+rm -rf .bundle/gems/win32ole-1.9.3/
+Update prism to 7ff20e7095fc78a5aaec89b007885295c77c1f7e
+echo 7ff20e7095fc78a5aaec89b007885295c77c1f7e | /bin/sh ../src/tool/ifchange ../src/.bundle/.timestamp/prism.revision -
+../src/.bundle/.timestamp/prism.revision unchanged
+generating makefiles ext/configure-ext.mk
+ext/configure-ext.mk updated
+generating makefile exts.mk
+exts.mk unchanged
+/opt/homebrew/opt/ruby/bin/ruby --disable=gems "../src/tool/mkdepend.rb" --root="../src" \
+	     --scope=core --output=.deps
+make[2]: `ruby' is up to date.
+make[1]: Nothing to be done for `note'.
+Run options: 
+  --seed=56344
+  "--ruby=./miniruby -I../src/lib -I. -I.ext/common  ../src/tool/runruby.rb --extout=.ext  -- --disable-gems"
+  --excludes-dir=../src/test/.excludes
+  --name=!/memory_leak/
+  -j4
+
+# Running tests:
+
+[ 1/62] 98494=date/test_switch_hitter
+[ 2/62] 98493=json/json_ext_parser_test
+[ 3/62] 98511=ruby/test_complex
+[ 4/62] 98512=stringio/test_ractor
+[ 5/62] 98494=json/json_coder_test
+[ 6/62] 98512=ruby/test_lazy_enumerator
+[ 7/62] 98493=ruby/test_data
+[ 8/62] 98494=date/test_date_compat
+[ 9/62] 98494=json/test_helper
+[10/62] 98494=ruby/test_enumerator
+[11/62] 98493=ruby/test_pack
+[12/62] 98511=ruby/test_regexp
+[13/62] 98512=date/test_date_attr
+[14/62] 98512=test_pp
+[15/62] 98512=json/json_float_parser_fallback_test
+[16/62] 98493=date/test_date
+[17/62] 98493=ruby/test_sprintf
+[18/62] 98512=json/json_parser_test
+[19/62] 98512=ruby/test_time
+[20/62] 98512=zlib/test_zlib
+[21/62] 98493=date/test_date_parse
+[22/62] 98493=ruby/test_proc
+[23/62] 98494=json/json_minefield_parser_test
+[24/62] 98494=json/ractor_test
+[25/62] 98494=ruby/test_bignum
+[26/62] 98494=ruby/test_rational
+[27/62] 98494=date/test_date_conv
+[28/62] 98494=openssl/test_hmac
+[29/62] 98494=ruby/test_math
+[30/62] 98494=ruby/test_struct
+[31/62] 98494=ruby/test_hash
+[32/62] 98493=date/test_date_ractor
+[33/62] 98493=ruby/test_m17n
+[34/62] 98512=json/json_fixtures_test
+[35/62] 98512=json/json_generator_test
+[36/62] 98512=date/test_date_strftime
+[37/62] 98493=digest/test_digest_extend
+[38/62] 98493=ruby/test_time_tz
+[39/62] 98493=strscan/test_ractor
+[40/62] 98493=ruby/test_method
+[41/62] 98512=ruby/test_integer
+[42/62] 98494=json/json_common_interface_test
+[43/62] 98494=ruby/test_marshal
+[44/62] 98494=digest/test_ractor
+[45/62] 98494=digest/test_digest
+[46/62] 98494=date/test_date_marshal
+[47/62] 98494=json/json_encoding_test
+[48/62] 98494=ruby/test_transcode
+[49/62] 98493=json/resumable_parser_test
+[50/62] 98493=strscan/test_stringscanner
+[51/62] 98511=ruby/test_pattern_matching
+[52/62] 98493=date/test_date_new
+[53/62] 98493=date/test_date_strptime
+[54/62] 98511=openssl/test_digest
+[55/62] 98511=ruby/test_set
+[56/62] 98494=ruby/test_float
+[57/62] 98493=date/test_date_arith
+[58/62] 98493=ruby/test_fiber
+[59/62] 98512=ruby/test_enum
+[60/62] 98511=ruby/test_string
+[61/62] 98494=/Users/irinanazarova/Projects/ruby-vs-python-bench/research/reportagg/train-tests/test_array
+[62/62] 98512=stringio/test_stringio
+
+  1) Error:
+TestLazyEnumerator#test_map_zip:
+Test::Unit::ProxyError: execution of Test::Unit::CoreAssertions#assert_ruby_status expired timeout (10 sec)
+pid 98682 killed by SIGTERM (signal 15)
+| 
+
+    /Users/irinanazarova/Projects/ruby-vs-python-bench/src/ruby-proposed/test/ruby/test_lazy_enumerator.rb:658:in 'TestLazyEnumerator#test_map_zip'
+
+  2) Error:
+TestDateParse#test__parse_too_long_year:
+Test::Unit::ProxyError: execution expired
+    /Users/irinanazarova/Projects/ruby-vs-python-bench/src/ruby-proposed/lib/timeout.rb:40:in 'Timeout::Error.handle_timeout'
+    /Users/irinanazarova/Projects/ruby-vs-python-bench/src/ruby-proposed/lib/timeout.rb:306:in 'Timeout.timeout'
+    /Users/irinanazarova/Projects/ruby-vs-python-bench/src/ruby-proposed/tool/lib/envutil.rb:102:in 'EnvUtil.timeout'
+    /Users/irinanazarova/Projects/ruby-vs-python-bench/src/ruby-proposed/test/date/test_date_parse.rb:693:in 'TestDateParse#test__parse_too_long_year'
+
+  3) Error:
+TestProc#test_dup_ifunc_proc_bug_20950:
+Test::Unit::ProxyError: execution of Test::Unit::CoreAssertions#assert_normal_exit expired timeout (10 sec)
+pid 2274 killed by SIGTERM (signal 15)
+| 
+
+    /Users/irinanazarova/Projects/ruby-vs-python-bench/src/ruby-proposed/test/ruby/test_proc.rb:523:in 'TestProc#test_dup_ifunc_proc_bug_20950'
+
+  4) Error:
+TestProc#test_proc_curry_keeps_args_alive:
+Test::Unit::ProxyError: execution of Test::Unit::CoreAssertions#assert_separately expired timeout (60 sec)
+pid 11419 killed by SIGTERM (signal 15)
+| 
+
+    /Users/irinanazarova/Projects/ruby-vs-python-bench/src/ruby-proposed/test/ruby/test_proc.rb:370:in 'TestProc#test_proc_curry_keeps_args_alive'
+
+  5) Error:
+TestRegexp#test_match_cache_exponential:
+Test::Unit::ProxyError: execution of Test::Unit::CoreAssertions#assert_separately expired timeout (10 sec)
+pid 99434 killed by SIGTERM (signal 15)
+| 
+
+    /Users/irinanazarova/Projects/ruby-vs-python-bench/src/ruby-proposed/test/ruby/test_regexp.rb:2933:in 'TestRegexp#test_match_cache_exponential'
+
+  6) Error:
+TestEnumerable#test_reverse_each_memory_corruption:
+Test::Unit::ProxyError: execution of Test::Unit::CoreAssertions#assert_normal_exit expired timeout (10 sec)
+pid 27759 killed by SIGTERM (signal 15)
+| 
+
+    /Users/irinanazarova/Projects/ruby-vs-python-bench/src/ruby-proposed/test/ruby/test_enum.rb:1023:in 'TestEnumerable#test_reverse_each_memory_corruption'
+
+  7) Error:
+TestFiber#test_mark_fiber:
+Test::Unit::ProxyError: execution of Test::Unit::CoreAssertions#assert_normal_exit expired timeout (10 sec)
+pid 23946 killed by SIGABRT (signal 6)
+| <internal:numeric>:357: [BUG] Aborted at 0x00000001028f8b50 (sent by pid 98493)
+| ruby 4.1.0dev (2026-12-22T14:12:06Z proposed 39b31670bd) +PRISM [arm64-darwin25]
+| 
+| -- Crash Report log information --------------------------------------------
+|    See Crash Report log file in one of the following locations:
+|      * ~/Library/Logs/DiagnosticReports
+|      * /Library/Logs/DiagnosticReports
+|    for more details.
+| Don't forget to include the above Crash Report log file in bug reports.
+| 
+| -- Control frame information -----------------------------------------------
+| c:0005 p:0026 s:0024 e:000022 l:y b:0001 r:0x0 METHOD <internal:numeric>:357 [FINISH]
+| c:0004 p:---- s:0016 e:000015 l:y b:0001 r:0x0 CFUNC  :each
+| c:0003 p:---- s:0013 e:000012 l:y b:0001 r:0x0 CFUNC  :zip
+| c:0002 p:0028 s:0008 E:000190 l:n b:---- r:0x0 EVAL   -:5 [FINISH]
+| c:0001 p:0000 s:0003 E:0001c0 l:y b:---- r:0x0 DUMMY  [FINISH]
+| 
+| -- Ruby level backtrace information ----------------------------------------
+| -:5:in '<main>'
+| -:5:in 'zip'
+| -:5:in 'each'
+| <internal:numeric>:357:in 'upto'
+| 
+| -- Threading information ---------------------------------------------------
+| Total ractor count: 1
+| Ruby thread count for this ractor: 1
+| 
+| -- Machine register context ------------------------------------------------
+|   x0: 0x0000000c93246560  x1: 0x0000000118ffc260  x2: 0x0000000118ffec40
+|   x3: 0x0000000103192000  x4: 0x0000000c92c117b8  x5: 0x0000000000000000
+|   x6: 0x0000000103192000  x7: 0x0000000000000000 x18: 0x0000000000000000
+|  x19: 0x000000000000007f x20: 0x00000000000000a0 x21: 0x0000000103193000
+|  x22: 0x0000000118ffec40 x23: 0x0000000000000039 x24: 0x000000000000007f
+|  x25: 0x0000000103193000 x26: 0x000000010318f000 x27: 0x0000000103193000
+|  x28: 0x0000000103193000  lr: 0x00000001028f98f4  fp: 0x000000016d6dc1e0
+|   sp: 0x000000016d6dc0e0
+| 
+| -- C level backtrace information -------------------------------------------
+| /Users/irinanazarova/Projects/ruby-vs-python-bench/research/reportagg/build-pgo-gen/ruby(rb_vm_bugreport+0x14f4) [0x102cb7d10] /Users/irinanazarova/Projects/ruby-vs-python-bench/research/reportagg/build-pgo-gen/../src/vm_dump.c:1474
+| /Users/irinanazarova/Projects/ruby-vs-python-bench/research/reportagg/build-pgo-gen/ruby(rb_vm_bugreport) (null):0
+| /Users/irinanazarova/Projects/ruby-vs-python-bench/research/reportagg/build-pgo-gen/ruby(rb_bug_for_fatal_signal+0x1d8) [0x102895188] /Users/irinanazarova/Projects/ruby-vs-python-bench/research/reportagg/build-pgo-gen/../src/error.c:1167
+| /Users/irinanazarova/Projects/ruby-vs-python-bench/research/reportagg/build-pgo-gen/ruby(sig_do_nothing+0x0) [0x102b3f5ec] /Users/irinanazarova/Projects/ruby-vs-python-bench/research/reportagg/build-pgo-gen/../src/signal.c:1004
+| /Users/irinanazarova/Projects/ruby-vs-python-bench/research/reportagg/build-pgo-gen/ruby(sigabrt) (null):0
+| /usr/lib/system/libsystem_platform.dylib(_sigtramp+0x38) [0x18c4aa744]
+| /Users/irinanazarova/Projects/ruby-vs-python-bench/research/reportagg/build-pgo-gen/ruby(gc_sweep_page+0x8) [0x1028f98f4]
+| /Users/irinanazarova/Projects/ruby-vs-python-bench/research/reportagg/build-pgo-gen/ruby(gc_sweep_page) ../src/gc/default/default.c:5306
+| /Users/irinanazarova/Projects/ruby-vs-python-bench/research/reportagg/build-pgo-gen/ruby(gc_sweep_step+0x2bc) [0x1028f4100] ../src/gc/default/default.c:5940
+| /Users/irinanazarova/Projects/ruby-vs-python-bench/research/reportagg/build-pgo-gen/ruby(gc_sweep+0x490) [0x1028eeacc] ../src/gc/default/default.c:6006
+| /Users/irinanazarova/Projects/ruby-vs-python-bench/research/reportagg/build-pgo-gen/ruby(gc_start+0x129c) [0x102903700] ../src/gc/default/default.c:9184
+| /Users/irinanazarova/Projects/ruby-vs-python-bench/research/reportagg/build-pgo-gen/ruby(garbage_collect+0x24) [0x10290ea60] ../src/gc/default/default.c:9053
+| /Users/irinanazarova/Projects/ruby-vs-python-bench/research/reportagg/build-pgo-gen/ruby(garbage_collect_with_gvl) ../src/gc/default/default.c:9653
+| /Users/irinanazarova/Projects/ruby-vs-python-bench/research/reportagg/build-pgo-gen/ruby(rb_gc_impl_malloc+0x68) [0x10290e4f0] ../src/gc/default/default.c:12096
+| /Users/irinanazarova/Projects/ruby-vs-python-bench/research/reportagg/build-pgo-gen/ruby(ruby_xmalloc+0x74) [0x1028e2c24] /Users/irinanazarova/Projects/ruby-vs-python-bench/research/reportagg/build-pgo-gen/../src/gc.c:6742
+| /Users/irinanazarova/Projects/ruby-vs-python-bench/research/reportagg/build-pgo-gen/ruby(vm_ccs_create+0x50) [0x102c7e454] ../src/vm_insnhelper.c:2054
+| /Users/irinanazarova/Projects/ruby-vs-python-bench/research/reportagg/build-pgo-gen/ruby(callable_method_entry_or_negative+0x9b4) [0x102c5c8ec] ../src/vm_method.c:2207
+| /Users/irinanazarova/Projects/ruby-vs-python-bench/research/reportagg/build-pgo-gen/ruby(rb_search_method_entry+0xe4) [0x102c65a2c] ../src/vm_method.c:2305
+| /Users/irinanazarova/Projects/ruby-vs-python-bench/research/reportagg/build-pgo-gen/ruby(rb_check_funcall_default_kw+0x22c) [0x102c652f4] ../src/vm_eval.c:789
+| /Users/irinanazarova/Projects/ruby-vs-python-bench/research/reportagg/build-pgo-gen/ruby(RB_UNDEF_P+0x0) [0x1028ae248] /Users/irinanazarova/Projects/ruby-vs-python-bench/research/reportagg/build-pgo-gen/../src/eval.c:990
+| /Users/irinanazarova/Projects/ruby-vs-python-bench/research/reportagg/build-pgo-gen/ruby(make_exception) /Users/irinanazarova/Projects/ruby-vs-python-bench/research/reportagg/build-pgo-gen/../src/eval.c:992
+| /Users/irinanazarova/Projects/ruby-vs-python-bench/research/reportagg/build-pgo-gen/ruby(rb_exc_exception+0x64) [0x1028ad444] /Users/irinanazarova/Projects/ruby-vs-python-bench/research/reportagg/build-pgo-gen/../src/eval.c:666
+| /Users/irinanazarova/Projects/ruby-vs-python-bench/research/reportagg/build-pgo-gen/ruby(rb_exc_exception+0x0) [0x1028ad3e0] /Users/irinanazarova/Projects/ruby-vs-python-bench/research/reportagg/build-pgo-gen/../src/eval.c:681
+| /Users/irinanazarova/Projects/ruby-vs-python-bench/research/reportagg/build-pgo-gen/ruby(rb_exc_raise) (null):0
+| /Users/irinanazarova/Projects/ruby-vs-python-bench/research/reportagg/build-pgo-gen/ruby(rb_threadptr_to_kill+0x0) [0x102bd01e8] /Users/irinanazarova/Projects/ruby-vs-python-bench/research/reportagg/build-pgo-gen/../src/thread.c:2963
+| /Users/irinanazarova/Projects/ruby-vs-python-bench/research/reportagg/build-pgo-gen/ruby(rb_threadptr_execute_interrupts) (null):0
+| /Users/irinanazarova/Projects/ruby-vs-python-bench/research/reportagg/build-pgo-gen/ruby(vm_exec_core.cold.15+0xc) [0x102fd7440]
+| /Users/irinanazarova/Projects/ruby-vs-python-bench/research/reportagg/build-pgo-gen/ruby(vm_exec_core+0x48) [0x102c461a0]
+| /Users/irinanazarova/Projects/ruby-vs-python-bench/research/reportagg/build-pgo-gen/ruby(vm_exec_core) ../../../src/ruby-proposed/insns.def:1298
+| /Users/irinanazarova/Projects/ruby-vs-python-bench/research/reportagg/build-pgo-gen/ruby(vm_exec_loop+0x0) [0x102c40e7c] /Users/irinanazarova/Projects/ruby-vs-python-bench/research/reportagg/build-pgo-gen/../src/vm.c:3140
+| /Users/irinanazarova/Projects/ruby-vs-python-bench/research/reportagg/build-pgo-gen/ruby(rb_vm_exec) /Users/irinanazarova/Projects/ruby-vs-python-bench/research/reportagg/build-pgo-gen/../src/vm.c:3143
+| /Users/irinanazarova/Projects/ruby-vs-python-bench/research/reportagg/build-pgo-gen/ruby(vm_call0_cc+0x1b8) [0x102c64a30] ../src/vm_eval.c:103
+| /Users/irinanazarova/Projects/ruby-vs-python-bench/research/reportagg/build-pgo-gen/ruby(rb_call0+0x474) [0x102ca09dc] ../src/vm_eval.c:658
+| /Users/irinanazarova/Projects/ruby-vs-python-bench/research/reportagg/build-pgo-gen/ruby(rb_iterate0+0x24c) [0x102c68ddc] ../src/vm_eval.c:1579
+| /Users/irinanazarova/Projects/ruby-vs-python-bench/research/reportagg/build-pgo-gen/ruby(rb_iterate_internal+0x84) [0x102c689c8] ../src/vm_eval.c:1611
+| /Users/irinanazarova/Projects/ruby-vs-python-bench/research/reportagg/build-pgo-gen/ruby(rb_block_call_kw) ../src/vm_eval.c:1653
+| /Users/irinanazarova/Projects/ruby-vs-python-bench/research/reportagg/build-pgo-gen/ruby(enumerator_block_call+0x1a8) [0x10288b124] /Users/irinanazarova/Projects/ruby-vs-python-bench/research/reportagg/build-pgo-gen/../src/enumerator.c:579
+| /Users/irinanazarova/Projects/ruby-vs-python-bench/research/reportagg/build-pgo-gen/ruby(vm_call0_body+0x728) [0x102c9e860] ../src/vm_eval.c:200
+| /Users/irinanazarova/Projects/ruby-vs-python-bench/research/reportagg/build-pgo-gen/ruby(vm_call0_cc+0x1b8) [0x102c64a30] ../src/vm_eval.c:103
+| /Users/irinanazarova/Projects/ruby-vs-python-bench/research/reportagg/build-pgo-gen/ruby(rb_call0+0x474) [0x102ca09dc] ../src/vm_eval.c:658
+| /Users/irinanazarova/Projects/ruby-vs-python-bench/research/reportagg/build-pgo-gen/ruby(rb_iterate0+0x24c) [0x102c68ddc] ../src/vm_eval.c:1579
+| /Users/irinanazarova/Projects/ruby-vs-python-bench/research/reportagg/build-pgo-gen/ruby(rb_iterate_internal+0x84) [0x102c688d8] ../src/vm_eval.c:1611
+| /Users/irinanazarova/Projects/ruby-vs-python-bench/research/reportagg/build-pgo-gen/ruby(rb_block_call_kw) ../src/vm_eval.c:1653
+| /Users/irinanazarova/Projects/ruby-vs-python-bench/research/reportagg/build-pgo-gen/ruby(rb_block_call) ../src/vm_eval.c:1639
+| /Users/irinanazarova/Projects/ruby-vs-python-bench/research/reportagg/build-pgo-gen/ruby(enum_zip+0x2cc) [0x10286f680] /Users/irinanazarova/Projects/ruby-vs-python-bench/research/reportagg/build-pgo-gen/../src/enum.c:3583
+| /Users/irinanazarova/Projects/ruby-vs-python-bench/research/reportagg/build-pgo-gen/ruby(vm_call_cfunc_with_frame_+0x1bc) [0x102c8ec44] ../src/vm_insnhelper.c:4048
+| /Users/irinanazarova/Projects/ruby-vs-python-bench/research/reportagg/build-pgo-gen/ruby(vm_exec_core+0x25c8) [0x102c479a4] ../src/vm_insnhelper.c:6633
+| /Users/irinanazarova/Projects/ruby-vs-python-bench/research/reportagg/build-pgo-gen/ruby(vm_exec_loop+0x0) [0x102c40e7c] /Users/irinanazarova/Projects/ruby-vs-python-bench/research/reportagg/build-pgo-gen/../src/vm.c:3140
+| /Users/irinanazarova/Projects/ruby-vs-python-bench/research/reportagg/build-pgo-gen/ruby(rb_vm_exec) /Users/irinanazarova/Projects/ruby-vs-python-bench/research/reportagg/build-pgo-gen/../src/vm.c:3143
+| /Users/irinanazarova/Projects/ruby-vs-python-bench/research/reportagg/build-pgo-gen/ruby(rb_ec_exec_node+0x1bc) [0x1028ac9c8] /Users/irinanazarova/Projects/ruby-vs-python-bench/research/reportagg/build-pgo-gen/../src/eval.c:301
+| /Users/irinanazarova/Projects/ruby-vs-python-bench/research/reportagg/build-pgo-gen/ruby(ruby_run_node+0xcc) [0x1028ac750] /Users/irinanazarova/Projects/ruby-vs-python-bench/research/reportagg/build-pgo-gen/../src/eval.c:339
+| /Users/irinanazarova/Projects/ruby-vs-python-bench/research/reportagg/build-pgo-gen/ruby(rb_main+0x2c) [0x102720c78] /Users/irinanazarova/Projects/ruby-vs-python-bench/research/reportagg/build-pgo-gen/../src/main.c:42
+| /Users/irinanazarova/Projects/ruby-vs-python-bench/research/reportagg/build-pgo-gen/ruby(main) /Users/irinanazarova/Projects/ruby-vs-python-bench/research/reportagg/build-pgo-gen/../src/main.c:62
+| 
+| -- Other runtime information -----------------------------------------------
+| 
+| * Process memory map:
+| 
+| 102720000-10313c000 r-x /Users/irinanazarova/Projects/ruby-vs-python-bench/research/reportagg/build-pgo-gen/ruby
+| 10313c000-103160000 r-- /Users/irinanazarova/Projects/ruby-vs-python-bench/research/reportagg/build-pgo-gen/ruby
+| 103160000-1033b0000 rw- /Users/irinanazarova/Projects/ruby-vs-python-bench/research/reportagg/build-pgo-gen/ruby
+| 1033b0000-1033b4000 rw- /Users/irinanazarova/Projects/ruby-vs-python-bench/research/reportagg/build-pgo-gen/ruby
+| 1033b4000-1033d0000 rw- /Users/irinanazarova/Projects/ruby-vs-python-bench/research/reportagg/build-pgo-gen/ruby
+| 1033d0000-10363c000 r-- /Users/irinanazarova/Projects/ruby-vs-python-bench/research/reportagg/build-pgo-gen/ruby
+| 10363c000-103644000 rw- /Users/irinanazarova/Projects/ruby-vs-python-bench/research/reportagg/build-pgo-gen/.ext/arm64-darwin25/enc/encdb.bundle
+| 103644000-10364c000 r-- /Users/irinanazarova/Projects/ruby-vs-python-bench/research/reportagg/build-pgo-gen/.ext/arm64-darwin25/enc/encdb.bundle
+| 10364c000-103650000 rw- /Users/irinanazarova/Projects/ruby-vs-python-bench/research/reportagg/build-pgo-gen/.ext/arm64-darwin25/enc/encdb.bundle
+| 103650000-103654000 r-- /Users/irinanazarova/Projects/ruby-vs-python-bench/research/reportagg/build-pgo-gen/.ext/arm64-darwin25/enc/encdb.bundle
+| 10367c000-103688000 r-x /Users/irinanazarova/Projects/ruby-vs-python-bench/research/reportagg/build-pgo-gen/.ext/arm64-darwin25/enc/encdb.bundle
+| 103688000-10368c000 r-- /Users/irinanazarova/Projects/ruby-vs-python-bench/research/reportagg/build-pgo-gen/.ext/arm64-darwin25/enc/encdb.bundle
+| 10368c000-10369c000 rw- /Users/irinanazarova/Projects/ruby-vs-python-bench/research/reportagg/build-pgo-gen/.ext/arm64-darwin25/enc/encdb.bundle
+| 10369c000-1036a0000 rw- /Users/irinanazarova/Projects/ruby-vs-python-bench/research/reportagg/build-pgo-gen/.ext/arm64-darwin25/enc/encdb.bundle
+| 1036a0000-1036a8000 r-- /Users/irinanazarova/Projects/ruby-vs-python-bench/research/reportagg/build-pgo-gen/.ext/arm64-darwin25/enc/encdb.bundle
+| 1036b0000-103708000 r-x /opt/homebrew/Cellar/gmp/6.3.0/lib/libgmp.10.dylib
+| 103708000-10370c000 r-- /opt/homebrew/Cellar/gmp/6.3.0/lib/libgmp.10.dylib
+| 10370c000-103710000 rw- /opt/homebrew/Cellar/gmp/6.3.0/lib/libgmp.10.dylib
+| 103710000-103720000 r-- /opt/homebrew/Cellar/gmp/6.3.0/lib/libgmp.10.dylib
+| 103720000-10372c000 r-x /Users/irinanazarova/Projects/ruby-vs-python-bench/research/reportagg/build-pgo-gen/.ext/arm64-darwin25/enc/trans/transdb.bundle
+| 10372c000-103730000 r-- /Users/irinanazarova/Projects/ruby-vs-python-bench/research/reportagg/build-pgo-gen/.ext/arm64-darwin25/enc/trans/transdb.bundle
+| 103730000-103740000 rw- /Users/irinanazarova/Projects/ruby-vs-python-bench/research/reportagg/build-pgo-gen/.ext/arm64-darwin25/enc/trans/transdb.bundle
+| 103740000-103744000 rw- /Users/irinanazarova/Projects/ruby-vs-python-bench/research/reportagg/build-pgo-gen/.ext/arm64-darwin25/enc/trans/transdb.bundle
+| 103744000-10374c000 r-- /Users/irinanazarova/Projects/ruby-vs-python-bench/research/reportagg/build-pgo-gen/.ext/arm64-darwin25/enc/trans/transdb.bundle
+| 1038b8000-103924000 --- /usr/lib/dyld
+| 103924000-103a18000 --- /Users/irinanazarova/Projects/ruby-vs-python-bench/research/reportagg/build-pgo-gen/ruby.dSYM/Contents/Resources/DWARF/ruby
+| 103a18000-103a54000 rw- /Users/irinanazarova/Projects/ruby-vs-python-bench/research/reportagg/build-pgo-gen/ruby.dSYM/Contents/Resources/DWARF/ruby
+| 103a54000-103a58000 r-- /Users/irinanazarova/Projects/ruby-vs-python-bench/research/reportagg/build-pgo-gen/ruby.dSYM/Contents/Resources/DWARF/ruby
+| 103a58000-103a60000 rw- /Users/irinanazarova/Projects/ruby-vs-python-bench/research/reportagg/build-pgo-gen/ruby.dSYM/Contents/Resources/DWARF/ruby
+| 103a60000-103ae0000 rw- /Users/irinanazarova/Projects/ruby-vs-python-bench/research/reportagg/build-pgo-gen/ruby.dSYM/Contents/Resources/DWARF/ruby
+| 103b18000-103e04000 --- /Users/irinanazarova/Projects/ruby-vs-python-bench/research/reportagg/build-pgo-gen/ruby.dSYM/Contents/Resources/DWARF/ruby
+| 103e04000-103e08000 --- /Users/irinanazarova/Projects/ruby-vs-python-bench/research/reportagg/build-pgo-gen/ruby.dSYM/Contents/Resources/DWARF/ruby
+| 103e08000-104208000 rw- /Users/irinanazarova/Projects/ruby-vs-python-bench/research/reportagg/build-pgo-gen/ruby.dSYM/Contents/Resources/DWARF/ruby
+| 104208000-10420c000 --- /Users/irinanazarova/Projects/ruby-vs-python-bench/research/reportagg/build-pgo-gen/ruby.dSYM/Contents/Resources/DWARF/ruby
+| 10420c000-108210000 rw- /Users/irinanazarova/Projects/ruby-vs-python-bench/research/reportagg/build-pgo-gen/ruby.dSYM/Contents/Resources/DWARF/ruby
+| 108210000-108e10000 rw- /Users/irinanazarova/Projects/ruby-vs-python-bench/research/reportagg/build-pgo-gen/ruby.dSYM/Contents/Resources/DWARF/ruby
+| 108e10000-110e10000 rw- /Users/irinanazarova/Projects/ruby-vs-python-bench/research/reportagg/build-pgo-gen/ruby.dSYM/Contents/Resources/DWARF/ruby
+| 110e10000-118e10000 rw- /Users/irinanazarova/Projects/ruby-vs-python-bench/research/reportagg/build-pgo-gen/ruby.dSYM/Contents/Resources/DWARF/ruby
+| 118e20000-119020000 rw- /Users/irinanazarova/Projects/ruby-vs-python-bench/research/reportagg/build-pgo-gen/ruby.dSYM/Contents/Resources/DWARF/ruby
+| 119020000-119024000 --- /Users/irinanazarova/Projects/ruby-vs-python-bench/research/reportagg/build-pgo-gen/ruby.dSYM/Contents/Resources/DWARF/ruby
+| 119024000-119068000 rw- /Users/irinanazarova/Projects/ruby-vs-python-bench/research/reportagg/build-pgo-gen/ruby.dSYM/Contents/Resources/DWARF/ruby
+| 119068000-11906c000 --- /Users/irinanazarova/Projects/ruby-vs-python-bench/research/reportagg/build-pgo-gen/ruby.dSYM/Contents/Resources/DWARF/ruby
+| 11906c000-1190b0000 rw- /Users/irinanazarova/Projects/ruby-vs-python-bench/research/reportagg/build-pgo-gen/ruby.dSYM/Contents/Resources/DWARF/ruby
+| 1190b0000-1190b4000 --- /Users/irinanazarova/Projects/ruby-vs-python-bench/research/reportagg/build-pgo-gen/ruby.dSYM/Contents/Resources/DWARF/ruby
+| 1190b4000-1190f8000 rw- /Users/irinanazarova/Projects/ruby-vs-python-bench/research/reportagg/build-pgo-gen/ruby.dSYM/Contents/Resources/DWARF/ruby
+| 1190f8000-1190fc000 --- /Users/irinanazarova/Projects/ruby-vs-python-bench/research/reportagg/build-pgo-gen/ruby.dSYM/Contents/Resources/DWARF/ruby
+| 1190fc000-119140000 rw- /Users/irinanazarova/Projects/ruby-vs-python-bench/research/reportagg/build-pgo-gen/ruby.dSYM/Contents/Resources/DWARF/ruby
+| 119140000-119144000 --- /Users/irinanazarova/Projects/ruby-vs-python-bench/research/reportagg/build-pgo-gen/ruby.dSYM/Contents/Resources/DWARF/ruby
+| 119144000-119188000 rw- /Users/irinanazarova/Projects/ruby-vs-python-bench/research/reportagg/build-pgo-gen/ruby.dSYM/Contents/Resources/DWARF/ruby
+| 119188000-11918c000 --- /Users/irinanazarova/Projects/ruby-vs-python-bench/research/reportagg/build-pgo-gen/ruby.dSYM/Contents/Resources/DWARF/ruby
+| 11918c000-1191d0000 rw- /Users/irinanazarova/Projects/ruby-vs-python-bench/research/reportagg/build-pgo-gen/ruby.dSYM/Contents/Resources/DWARF/ruby
+| 1191d0000-1191d4000 --- /Users/irinanazarova/Projects/ruby-vs-python-bench/research/reportagg/build-pgo-gen/ruby.dSYM/Contents/Resources/DWARF/ruby
+| 1191d4000-119218000 rw- /Users/irinanazarova/Projects/ruby-vs-python-bench/research/reportagg/build-pgo-gen/ruby.dSYM/Contents/Resources/DWARF/ruby
+| 119218000-11921c000 --- /Users/irinanazarova/Projects/ruby-vs-python-bench/research/reportagg/build-pgo-gen/ruby.dSYM/Contents/Resources/DWARF/ruby
+| 11921c000-119260000 rw- /Users/irinanazarova/Projects/ruby-vs-python-bench/research/reportagg/build-pgo-gen/ruby.dSYM/Contents/Resources/DWARF/ruby
+| 119260000-119264000 --- /Users/irinanazarova/Projects/ruby-vs-python-bench/research/reportagg/build-pgo-gen/ruby.dSYM/Contents/Resources/DWARF/ruby
+| 119264000-1192a8000 rw- /Users/irinanazarova/Projects/ruby-vs-python-bench/research/reportagg/build-pgo-gen/ruby.dSYM/Contents/Resources/DWARF/ruby
+| 1192a8000-1192ac000 --- /Users/irinanazarova/Projects/ruby-vs-python-bench/research/reportagg/build-pgo-gen/ruby.dSYM/Contents/Resources/DWARF/ruby
+| 1192ac000-1192f0000 rw- /Users/irinanazarova/Projects/ruby-vs-python-bench/research/reportagg/build-pgo-gen/ruby.dSYM/Contents/Resources/DWARF/ruby
+| 1192f0000-1192f4000 --- /Users/irinanazarova/Projects/ruby-vs-python-bench/research/reportagg/build-pgo-gen/ruby.dSYM/Contents/Resources/DWARF/ruby
+| 1192f4000-119338000 rw- /Users/irinanazarova/Projects/ruby-vs-python-bench/research/reportagg/build-pgo-gen/ruby.dSYM/Contents/Resources/DWARF/ruby
+| 119338000-11933c000 --- /Users/irinanazarova/Projects/ruby-vs-python-bench/research/reportagg/build-pgo-gen/ruby.dSYM/Contents/Resources/DWARF/ruby
+| 11933c000-119380000 rw- /Users/irinanazarova/Projects/ruby-vs-python-bench/research/reportagg/build-pgo-gen/ruby.dSYM/Contents/Resources/DWARF/ruby
+| 119380000-119384000 --- /Users/irinanazarova/Projects/ruby-vs-python-bench/research/reportagg/build-pgo-gen/ruby.dSYM/Contents/Resources/DWARF/ruby
+| 119384000-1193c8000 rw- /Users/irinanazarova/Projects/ruby-vs-python-bench/research/reportagg/build-pgo-gen/ruby.dSYM/Contents/Resources/DWARF/ruby
+| 1193c8000-1193cc000 --- /Users/irinanazarova/Projects/ruby-vs-python-bench/research/reportagg/build-pgo-gen/ruby.dSYM/Contents/Resources/DWARF/ruby
+| 1193cc000-119410000 rw- /Users/irinanazarova/Projects/ruby-vs-python-bench/research/reportagg/build-pgo-gen/ruby.dSYM/Contents/Resources/DWARF/ruby
+| 119410000-119414000 --- /Users/irinanazarova/Projects/ruby-vs-python-bench/research/reportagg/build-pgo-gen/ruby.dSYM/Contents/Resources/DWARF/ruby
+| 119414000-119458000 rw- /Users/irinanazarova/Projects/ruby-vs-python-bench/research/reportagg/build-pgo-gen/ruby.dSYM/Contents/Resources/DWARF/ruby
+| 119458000-11945c000 --- /Users/irinanazarova/Projects/ruby-vs-python-bench/research/reportagg/build-pgo-gen/ruby.dSYM/Contents/Resources/DWARF/ruby
+| 11945c000-1194a0000 rw- /Users/irinanazarova/Projects/ruby-vs-python-bench/research/reportagg/build-pgo-gen/ruby.dSYM/Contents/Resources/DWARF/ruby
+| 1194a0000-1194a4000 --- /Users/irinanazarova/Projects/ruby-vs-python-bench/research/reportagg/build-pgo-gen/ruby.dSYM/Contents/Resources/DWARF/ruby
+| 1194a4000-1194e8000 rw- /Users/irinanazarova/Projects/ruby-vs-python-bench/research/reportagg/build-pgo-gen/ruby.dSYM/Contents/Resources/DWARF/ruby
+| 1194e8000-1194ec000 --- /Users/irinanazarova/Projects/ruby-vs-python-bench/research/reportagg/build-pgo-gen/ruby.dSYM/Contents/Resources/DWARF/ruby
+| 1194ec000-119530000 rw- /Users/irinanazarova/Projects/ruby-vs-python-bench/research/reportagg/build-pgo-gen/ruby.dSYM/Contents/Resources/DWARF/ruby
+| 119530000-119534000 --- /Users/irinanazarova/Projects/ruby-vs-python-bench/research/reportagg/build-pgo-gen/ruby.dSYM/Contents/Resources/DWARF/ruby
+| 119534000-119578000 rw- /Users/irinanazarova/Projects/ruby-vs-python-bench/research/reportagg/build-pgo-gen/ruby.dSYM/Contents/Resources/DWARF/ruby
+| 119578000-11957c000 --- /Users/irinanazarova/Projects/ruby-vs-python-bench/research/reportagg/build-pgo-gen/ruby.dSYM/Contents/Resources/DWARF/ruby
+| 11957c000-1195c0000 rw- /Users/irinanazarova/Projects/ruby-vs-python-bench/research/reportagg/build-pgo-gen/ruby.dSYM/Contents/Resources/DWARF/ruby
+| 1195c0000-1195c4000 --- /Users/irinanazarova/Projects/ruby-vs-python-bench/research/reportagg/build-pgo-gen/ruby.dSYM/Contents/Resources/DWARF/ruby
+| 1195c4000-119608000 rw- /Users/irinanazarova/Projects/ruby-vs-python-bench/research/reportagg/build-pgo-gen/ruby.dSYM/Contents/Resources/DWARF/ruby
+| 119608000-11960c000 --- /Users/irinanazarova/Projects/ruby-vs-python-bench/research/reportagg/build-pgo-gen/ruby.dSYM/Contents/Resources/DWARF/ruby
+| 11960c000-119650000 rw- /Users/irinanazarova/Projects/ruby-vs-python-bench/research/reportagg/build-pgo-gen/ruby.dSYM/Contents/Resources/DWARF/ruby
+| 119650000-119654000 --- /Users/irinanazarova/Projects/ruby-vs-python-bench/research/reportagg/build-pgo-gen/ruby.dSYM/Contents/Resources/DWARF/ruby
+| 119654000-119698000 rw- /Users/irinanazarova/Projects/ruby-vs-python-bench/research/reportagg/build-pgo-gen/ruby.dSYM/Contents/Resources/DWARF/ruby
+| 119698000-11969c000 --- /Users/irinanazarova/Projects/ruby-vs-python-bench/research/reportagg/build-pgo-gen/ruby.dSYM/Contents/Resources/DWARF/ruby
+| 11969c000-1196e0000 rw- /Users/irinanazarova/Projects/ruby-vs-python-bench/research/reportagg/build-pgo-gen/ruby.dSYM/Contents/Resources/DWARF/ruby
+| 1196e0000-1196e4000 --- /Users/irinanazarova/Projects/ruby-vs-python-bench/research/reportagg/build-pgo-gen/ruby.dSYM/Contents/Resources/DWARF/ruby
+| 1196e4000-119728000 rw- /Users/irinanazarova/Projects/ruby-vs-python-bench/research/reportagg/build-pgo-gen/ruby.dSYM/Contents/Resources/DWARF/ruby
+| 119728000-11972c000 --- /Users/irinanazarova/Projects/ruby-vs-python-bench/research/reportagg/build-pgo-gen/ruby.dSYM/Contents/Resources/DWARF/ruby
+| 11972c000-119770000 rw- /Users/irinanazarova/Projects/ruby-vs-python-bench/research/reportagg/build-pgo-gen/ruby.dSYM/Contents/Resources/DWARF/ruby
+| 119770000-119774000 --- /Users/irinanazarova/Projects/ruby-vs-python-bench/research/reportagg/build-pgo-gen/ruby.dSYM/Contents/Resources/DWARF/ruby
+| 119774000-1197b8000 rw- /Users/irinanazarova/Projects/ruby-vs-python-bench/research/reportagg/build-pgo-gen/ruby.dSYM/Contents/Resources/DWARF/ruby
+| 1197b8000-1197bc000 --- /Users/irinanazarova/Projects/ruby-vs-python-bench/research/reportagg/build-pgo-gen/ruby.dSYM/Contents/Resources/DWARF/ruby
+| 1197bc000-119800000 rw- /Users/irinanazarova/Projects/ruby-vs-python-bench/research/reportagg/build-pgo-gen/ruby.dSYM/Contents/Resources/DWARF/ruby
+| 119800000-119804000 --- /Users/irinanazarova/Projects/ruby-vs-python-bench/research/reportagg/build-pgo-gen/ruby.dSYM/Contents/Resources/DWARF/ruby
+| 119804000-119848000 rw- /Users/irinanazarova/Projects/ruby-vs-python-bench/research/reportagg/build-pgo-gen/ruby.dSYM/Contents/Resources/DWARF/ruby
+| 119848000-11984c000 --- /Users/irinanazarova/Projects/ruby-vs-python-bench/research/reportagg/build-pgo-gen/ruby.dSYM/Contents/Resources/DWARF/ruby
+| 11984c000-119890000 rw- /Users/irinanazarova/Projects/ruby-vs-python-bench/research/reportagg/build-pgo-gen/ruby.dSYM/Contents/Resources/DWARF/ruby
+| 119890000-119894000 --- /Users/irinanazarova/Projects/ruby-vs-python-bench/research/reportagg/build-pgo-gen/ruby.dSYM/Contents/Resources/DWARF/ruby
+| 119894000-1198d8000 rw- /Users/irinanazarova/Projects/ruby-vs-python-bench/research/reportagg/build-pgo-gen/ruby.dSYM/Contents/Resources/DWARF/ruby
+| 1198d8000-1198dc000 --- /Users/irinanazarova/Projects/ruby-vs-python-bench/research/reportagg/build-pgo-gen/ruby.dSYM/Contents/Resources/DWARF/ruby
+| 1198dc000-119920000 rw- /Users/irinanazarova/Projects/ruby-vs-python-bench/research/reportagg/build-pgo-gen/ruby.dSYM/Contents/Resources/DWARF/ruby
+| 119930000-119b30000 rw- /Users/irinanazarova/Projects/ruby-vs-python-bench/research/reportagg/build-pgo-gen/ruby.dSYM/Contents/Resources/DWARF/ruby
+| 119b30000-11cb2c000 r-- /Users/irinanazarova/Projects/ruby-vs-python-bench/research/reportagg/build-pgo-gen/ruby.dSYM/Contents/Resources/DWARF/ruby
+| 11cb2c000-11fb28000 r-- /Users/irinanazarova/Projects/ruby-vs-python-bench/research/reportagg/build-pgo-gen/ruby.dSYM/Contents/Resources/DWARF/ruby
+| 137600000-137604000 rw-
+| 1696e0000-1696e4000 ---
+| 1696e4000-16d6e0000 rw-
+| 16d6e0000-16d6e4000 ---
+| 16d6e4000-16d76c000 rw-
+| 180000000-1f2000000 r--
+| 1f2000000-1f20f0000 r--
+| 1f20f0000-1f4418000 r--
+| 1f4418000-1f6000000 r--
+| 1f6000000-1f6418000 r--
+| 1f6418000-1f8000000 rw-
+| 1f8000000-1f8c38000 r--
+| 1f8c38000-1f8c5c000 r--
+| 1f8c5c000-1fa47c000 rw-
+| 1fa47c000-202014000 r--
+| 202014000-204000000 r--
+| 204000000-29a000000 r--
+| 29a000000-29b6e4000 r--
+| 29b6e4000-29e314000 r--
+| 29e314000-2a0000000 r--
+| 2a0000000-2a4000000 r--
+| 2a4000000-2a4908000 r--
+| 2a4908000-2a61f0000 rw-
+| 2a61f0000-2ab860000 r--
+| 2ab860000-2ac000000 r--
+| 2ac000000-2dc000000 r--
+| 2dc000000-2dd5c4000 r--
+| 2dd5c4000-2dd86c000 r--
+| 2dd86c000-2de000000 r--
+| 2de000000-2dfd60000 r--
+| 2dfd60000-2e00d0000 rw-
+| 2e00d0000-2e0bd0000 r--
+| 2e0bd0000-2e2000000 r--
+| 2e2000000-300000000 r--
+| 42a000000-42a400000 rw-
+| 42a400000-42a800000 rw-
+| 992000000-c92800000 ---
+| c92800000-c92c00000 rw-
+| c92c00000-c93000000 rw-
+| c93000000-c93400000 rw-
+| c93400000-f92000000 ---
+| fc0000000-1000000000 ---
+| 1000000000-7000000000 ---
+| [IMPORTANT]
+| Don't forget to include the Crash Report log file under
+| DiagnosticReports directory in bug reports.
+| 
+| 
+
+    /Users/irinanazarova/Projects/ruby-vs-python-bench/src/ruby-proposed/test/ruby/test_fiber.rb:317:in 'TestFiber#test_mark_fiber'
+
+Finished tests in 497.338173s, 10.4818 tests/s, 2139.0938 assertions/s.
+5213 tests, 1063853 assertions, 0 failures, 7 errors, 7 skips
+
+ruby -v: ruby 4.1.0dev (2026-12-22T14:12:06Z proposed 39b31670bd) +PRISM [arm64-darwin25]
+make: *** [yes-test-all] Error 7
+test-all exit 2

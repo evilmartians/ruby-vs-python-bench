@@ -1,0 +1,67 @@
+diff --git a/test/ruby/test_string.rb b/test/ruby/test_string.rb
+index 6572cdd..4d0f5b1 100644
+--- a/test/ruby/test_string.rb
++++ b/test/ruby/test_string.rb
+@@ -2451,6 +2451,62 @@ def test_gsub
+     assert_raise(ArgumentError) { S("foo").gsub }
+   end
+ 
++  def test_gsub_last_match
++    s = S("a1b22c333")
++    assert_equal(S("aXbXcX"), s.gsub(/(\d+)/, S("X")))
++    assert_equal(["333", "333"], $~.to_a)
++    assert_equal("a1b22c", $~.pre_match)
++    assert_equal([6, 9], $~.offset(0))
++    assert_equal(s, $~.string)
++    assert_predicate($~.string, :frozen?)
++
++    assert_equal(S("a<1>b<22>c<333>"), s.gsub(/(\d+)/, S('<\1>')))
++    assert_equal("333", $1)
++    assert_equal(/(\d+)/, $~.regexp)
++
++    assert_equal(S("a1b22c333"), s.gsub(/z/, S("x")))
++    assert_nil($~)
++
++    assert_equal(S("<a>1<b>22<c>333"), s.gsub(/[a-z]/, "a" => "<a>", "b" => "<b>", "c" => "<c>"))
++    assert_equal("c", $~[0])
++
++    t = S("a1b2")
++    t.gsub!(/(\d)/, S('<\1>'))
++    assert_equal(S("a<1>b<2>"), t)
++    assert_equal("a1b2", $~.string)
++    assert_equal("2", $1)
++
++    "x9" =~ /(\d)/
++    m = $~
++    assert_equal(S("aXbX"), S("a1b2").gsub(/(\d)/, S("X")))
++    assert_equal("9", m[1], "a MatchData already handed out is not reused")
++    assert_equal("2", $1)
++  end
++
++  def test_gsub_template_pieces
++    assert_equal(S("a<a|b2c>b<a1b|c>c"), S("a1b2c").gsub(/\d/, S('<\`|\\\'>')))
++    assert_equal(S("a[1](a)b[2](a1b)c"), S("a1b2c").gsub(/\d/, S('[\0](\`)')))
++    assert_equal(S("a\\1b"), S("a1b").gsub(/(\d)/, S('\\\\\1')))
++    assert_equal(S("ax\u{e9}yb"), S("a1b").gsub(/(\d)/, S("x\u{e9}y")))
++    assert_equal(S("a<\u{e9}>b"), S("a\u{e9}b").gsub(/(\u{e9})/, S('<\1>')))
++    r = S("a1b").gsub(/(\d)/, S('<\1>').encode(Encoding::US_ASCII))
++    assert_equal(Encoding::UTF_8, r.encoding)
++    assert_predicate(r, :ascii_only?)
++    r = S("a1b").gsub(/(\d)/, S("<\u{e9}\\1>"))
++    assert_equal(S("a<\u{e9}1>b"), r)
++    assert_not_predicate(r, :ascii_only?)
++    assert_predicate(r, :valid_encoding?)
++    r = S("a1b".b).gsub(/(\d)/n, S("<\xff\\1>".b))
++    assert_equal(S("a<\xff1>b".b), r)
++    assert_equal(Encoding::BINARY, r.encoding)
++    assert_raise(Encoding::CompatibilityError) do
++      S("\u{e9}1").gsub(/(\d)/, S("<\xff\\1>".b))
++    end
++    assert_equal(S("a<1>b<2>"), S("a1b2").gsub(/(?<d>\d)/, S('<\k<d>>')))
++    assert_equal(S("ab"), S("a1b2").gsub(/\d/, S("")))
++    assert_predicate(S("a1b2").gsub(/\d/, S("")), :ascii_only?)
++  end
++
+   def test_gsub_gc_compact_stress
+     EnvUtil.under_gc_compact_stress { assert_equal(S("h<e>ll<o>"), S("hello").gsub(/([aeiou])/, S('<\1>'))) }
+   end

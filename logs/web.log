@@ -1,0 +1,8 @@
+web/JsonApi ruby-4.1dev=110.5ms ruby-4.1dev-yjit=104.1ms ruby-4.1dev-zjit=107.5ms python-3.16a=211.0ms python-3.16a-jit=211.5ms python-3.16a-ft=227.4ms ruby-4.0.5-yjit=126.1ms python-3.14.5=308.6ms
+web/HtmlRender ruby-4.1dev=172.0ms ruby-4.1dev-yjit=119.7ms ruby-4.1dev-zjit=121.8ms python-3.16a=161.9ms python-3.16a-jit=159.2ms python-3.16a-ft=168.3ms ruby-4.0.5-yjit=138.9ms python-3.14.5=261.2ms
+web/Router ruby-4.1dev=320.9ms ruby-4.1dev-yjit=251.8ms ruby-4.1dev-zjit=261.0ms python-3.16a=217.6ms python-3.16a-jit=210.8ms python-3.16a-ft=180.1ms ruby-4.0.5-yjit=369.0ms python-3.14.5=289.8ms
+web/RequestParse ruby-4.1dev=228.3ms ruby-4.1dev-yjit=188.1ms ruby-4.1dev-zjit=189.7ms python-3.16a=180.4ms python-3.16a-jit=184.5ms python-3.16a-ft=183.6ms ruby-4.0.5-yjit=266.7ms python-3.14.5=241.2ms
+web/OrmHydrate ruby-4.1dev=337.6ms ruby-4.1dev-yjit=258.5ms ruby-4.1dev-zjit=253.1ms python-3.16a=229.5ms python-3.16a-jit=173.8ms python-3.16a-ft=188.1ms ruby-4.0.5-yjit=364.9ms python-3.14.5=238.4ms
+web/ReportAggregate ruby-4.1dev=304.6ms ruby-4.1dev-yjit=230.5ms ruby-4.1dev-zjit=227.1ms python-3.16a=165.2ms python-3.16a-jit=168.1ms python-3.16a-ft=207.3ms ruby-4.0.5-yjit=269.1ms python-3.14.5=224.7ms
+web/TextProcessing ruby-4.1dev=214.5ms ruby-4.1dev-yjit=205.8ms ruby-4.1dev-zjit=209.2ms python-3.16a=135.4ms python-3.16a-jit=138.4ms python-3.16a-ft=125.2ms ruby-4.0.5-yjit=291.5ms python-3.14.5=157.7ms
+web/SessionSign ruby-4.1dev=329.2ms ruby-4.1dev-yjit=308.7ms ruby-4.1dev-zjit=307.7ms python-3.16a=210.9ms python-3.16a-jit=218.2ms python-3.16a-ft=199.9ms ruby-4.0.5-yjit=326.1ms python-3.14.5=245.9ms

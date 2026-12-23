@@ -1,0 +1,16 @@
+escape               968777
+split lines         3477054
+line dispatch       2786320
+gsub bold          15646068
+gsub code          15583480
+gsub link          20431384
+inline total       50108396
+markdown           58204931
+slug downcase        855131
+slug gsub           4184407
+slug trim            968866
+slugify             5988390
+word split         19367353
+tag strip          25710262
+excerpt            25931628
+run               108847378

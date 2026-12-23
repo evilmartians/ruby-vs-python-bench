@@ -1,0 +1,5 @@
+python-main TextProcessing: checksum=123286811 per_run_instructions=66348033
+python-main TextProcessing: checksum=123286811 per_run_instructions=67452235
+python-main TextProcessing: checksum=123286811 per_run_instructions=67360091
+python-main TextProcessing: checksum=123286811 per_run_instructions=67183459
+python-main TextProcessing: checksum=123286811 per_run_instructions=66157191

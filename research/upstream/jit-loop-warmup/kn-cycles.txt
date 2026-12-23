@@ -1,0 +1,6 @@
+[] insns 201.55B cycles 46.49B
+[--yjit] insns 178.09B cycles 38.39B
+[--yjit --yjit-call-threshold=1] insns 164.40B cycles 33.92B
+[--zjit] insns 173.27B cycles 37.24B
+[--zjit --zjit-call-threshold=1] insns 173.54B cycles 37.80B
+[--zjit --zjit-call-threshold=2 --zjit-num-profiles=1] insns 173.66B cycles 37.88B

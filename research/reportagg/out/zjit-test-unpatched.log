@@ -1,0 +1,48 @@
+
+running 1 test
+test hir::opt_tests::hir_opt_tests::test_inlined_skewed_megamorphic_receiver_uses_static_type ... FAILED
+
+failures:
+
+---- hir::opt_tests::hir_opt_tests::test_inlined_skewed_megamorphic_receiver_uses_static_type stdout ----
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Snapshot Summary ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+Snapshot: inlined_skewed_megamorphic_receiver_uses_static_type
+Source: zjit/src/hir/opt_tests.rs:25725
+────────────────────────────────────────────────────────────────────────────────
+Expression: hir_string("test")
+────────────────────────────────────────────────────────────────────────────────
+-old snapshot
++new results
+────────────┬───────────────────────────────────────────────────────────────────
+          1 │+fn test@<compiled>:3:
+          2 │+bb1():
+          3 │+  EntryPoint interpreter
+          4 │+  v1:BasicObject = LoadSelf
+          5 │+  Jump bb3(v1)
+          6 │+bb2():
+          7 │+  EntryPoint JIT(0)
+          8 │+  v4:BasicObject = LoadArg :self@0
+          9 │+  Jump bb3(v4)
+         10 │+bb3(v6:BasicObject):
+         11 │+  v11:ArrayExact[VALUE(0x1000)] = Const Value(VALUE(0x1000))
+         12 │+  v12:ArrayExact = ArrayDup v11
+         13 │+  PatchPoint MethodRedefined(#<Class:#<Object>>@0x1008, len@0x1010, cme:0x1018)
+         14 │+  v21:ObjectSubclass[class_exact:#<Class:#<Object>>] = GuardType v6, ObjectSubclass[class_exact:#<Class:#<Object>>] recompile
+         15 │+  PushInlineFrame :len, v21 (0x1040), num_args=1
+         16 │+  v31:BasicObject = Send v12, :length # SendFallbackReason: Send: megamorphic call site
+         17 │+  PopInlineFrame
+         18 │+  CheckInterrupts
+         19 │+  Return v31
+────────────┴───────────────────────────────────────────────────────────────────
+Stopped on the first failure. Run `cargo insta test` to run all snapshots.
+
+thread 'hir::opt_tests::hir_opt_tests::test_inlined_skewed_megamorphic_receiver_uses_static_type' (46316281) panicked at /Users/irinanazarova/Projects/ruby-vs-python-bench/research/reportagg/cargo-home/registry/src/index.crates.io-1949cf8c6b5b557f/insta-1.47.2/src/runtime.rs:719:13:
+snapshot assertion for 'inlined_skewed_megamorphic_receiver_uses_static_type' failed in line 25725
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    hir::opt_tests::hir_opt_tests::test_inlined_skewed_megamorphic_receiver_uses_static_type
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 2460 filtered out; finished in 0.15s
+

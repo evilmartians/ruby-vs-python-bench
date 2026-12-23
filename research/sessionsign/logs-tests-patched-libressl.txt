@@ -1,0 +1,5 @@
+(Transcribed from the run's output; the original log was truncated when a duplicate run was stopped.)
+bundle: research/sessionsign/build/patched-libressl/openssl.bundle (LibreSSL 4.2.1)
+Finished tests in 1475.329871s, 0.4901 tests/s, 4.1198 assertions/s.
+723 tests, 6078 assertions, 0 failures, 0 errors, 47 skips
+ruby -v: ruby 4.1.0dev (2026-12-21T19:49:49Z master 8b26712bad) +PRISM [arm64-darwin25]

@@ -1,0 +1,6 @@
+gem_today 38413
+gem_dup 17330
+hmac_oneshot 11660
+evp_mac_new 15901
+evp_mac_dup 7623
+md_template 2675

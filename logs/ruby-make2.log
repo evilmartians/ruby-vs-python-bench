@@ -1,0 +1,182 @@
+/opt/homebrew/opt/ruby/bin/ruby --disable=gems "./tool/mkdepend.rb" --root="." \
+	     --scope=core --output=.deps
+	BASERUBY = /opt/homebrew/opt/ruby/bin/ruby --disable=gems
+	CC = clang -std=gnu23
+	LD = ld
+	LDSHARED = clang -std=gnu23 -dynamiclib
+	CFLAGS = -fstack-protector-strong -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=2 -fdeclspec  -O3 -fno-fast-math -ggdb3 -Wall -Wextra -Wextra-tokens -Wdeprecated-declarations -Wdivision-by-zero -Wdiv-by-zero -Wimplicit-function-declaration -Wimplicit-int -Wpointer-arith -Wwrite-strings -Wold-style-definition -Wmissing-noreturn -Wno-cast-function-type -Wno-long-long -Wno-missing-field-initializers -Wno-overlength-strings -Wno-tautological-compare -Wno-unused-parameter -Wno-unused-value -Wunused-variable -Wno-constant-logical-operand -Wno-parentheses-equality -Wno-self-assign -Wmisleading-indentation -Wshorten-64-to-32 -Wundef  -pipe -arch arm64
+	XCFLAGS = -fno-strict-overflow -fvisibility=hidden -fexcess-precision=standard -DRUBY_EXPORT -fPIE -DPRISM_XALLOCATOR -I. -I.ext/include/arm64-darwin25 -I.ext/include -I./include -I. -I./prism -I./enc/unicode/18.0.0 -I/opt/homebrew/Cellar/openssl@3/3.6.5/include -I/opt/homebrew/Cellar/libyaml/0.2.5/include -I/opt/homebrew/Cellar/libffi/3.8.3/include -I/opt/homebrew/Cellar/readline/8.3.6/include -I/opt/homebrew/Cellar/gmp/6.3.0/include  -Dmodular_gc_dir=
+	CPPFLAGS = -D_XOPEN_SOURCE -D_DARWIN_C_SOURCE -D_DARWIN_UNLIMITED_SELECT -D_REENTRANT   
+	DLDFLAGS = -L/opt/homebrew/Cellar/openssl@3/3.6.5/lib -L/opt/homebrew/Cellar/libyaml/0.2.5/lib -L/opt/homebrew/Cellar/libffi/3.8.3/lib -L/opt/homebrew/Cellar/readline/8.3.6/lib -L/opt/homebrew/Cellar/gmp/6.3.0/lib -Wl,-undefined,dynamic_lookup -fstack-protector-strong -Wl,-pie -framework CoreFoundation  -arch arm64
+	SOLIBS = -lgmp -ldl -lobjc -lpthread 
+	LANG = C.UTF-8
+	LC_ALL = 
+	LC_CTYPE = 
+	MFLAGS = - --jobserver-fds=3,4 -j
+	RUSTC = rustc
+	YJIT_RUSTC_ARGS = --crate-name=yjit --crate-type=rlib -g -C lto=thin -C opt-level=3 -C overflow-checks=on --edition=2021 '--out-dir=/Users/irinanazarova/Projects/ruby-vs-python-bench/src/ruby/target/release/' './yjit/src/lib.rs'
+	ZJIT_RUSTC_ARGS = --crate-name=zjit --crate-type=rlib -g -C lto=thin -C opt-level=3 -C overflow-checks=on --edition=2024 '--out-dir=/Users/irinanazarova/Projects/ruby-vs-python-bench/src/ruby/target/release/' './zjit/src/lib.rs'
+Apple clang version 21.0.0 (clang-2100.1.1.101)
+Target: arm64-apple-darwin25.6.0
+Thread model: posix
+InstalledDir: /Library/Developer/CommandLineTools/usr/bin
+generating enc.mk
+Update prism to 7ff20e7095fc78a5aaec89b007885295c77c1f7e
+echo 7ff20e7095fc78a5aaec89b007885295c77c1f7e | /bin/sh ./tool/ifchange .bundle/.timestamp/prism.revision -
+.bundle/.timestamp/prism.revision unchanged
+making srcs under enc
+making enc
+make[1]: Nothing to be done for `enc'.
+make[1]: Nothing to be done for `srcs'.
+generating transdb.h
+transdb.h unchanged
+generating makefiles ext/configure-ext.mk
+making trans
+make[1]: Nothing to be done for `trans'.
+making encs
+ext/configure-ext.mk updated
+make[1]: Nothing to be done for `encs'.
+configuring openssl
+generating makefile exts.mk
+exts.mk updated
+compiling ossl.c
+compiling debug.c
+compiling bigdecimal.c
+compiling closure.c
+compiling nkf.c
+compiling api_node.c
+compiling iseq_collector.c
+compiling ossl_asn1.c
+compiling conversions.c
+linking shared-object debug/debug.bundle
+compiling fiddle.c
+compiling missing.c
+compiling function.c
+compiling ossl_bio.c
+compiling handle.c
+compiling ossl_bn.c
+compiling memory_view.c
+compiling cparse.c
+compiling pinned.c
+linking shared-object racc/cparse.bundle
+compiling ossl_cipher.c
+linking shared-object nkf.bundle
+compiling pointer.c
+compiling ../../../../.././.bundle/gems/rbs-4.3.0/ext/rbs_extension/../../src/ast.c
+linking shared-object bigdecimal.bundle
+compiling extension.c
+linking shared-object fiddle.bundle
+compiling ../../../../.././.bundle/gems/rbs-4.3.0/ext/rbs_extension/../../src/lexer.c
+compiling ossl_config.c
+compiling syslog.c
+compiling ../../../../.././.bundle/gems/prism-2.3.0/ext/prism/../../src/arena.c
+compiling ../../../../.././.bundle/gems/rbs-4.3.0/ext/rbs_extension/../../src/lexstate.c
+linking shared-object syslog_ext.bundle
+compiling blake3init.c
+compiling ../../../../.././.bundle/gems/rbs-4.3.0/ext/rbs_extension/../../src/location.c
+compiling ossl_digest.c
+compiling ../../../../.././.bundle/gems/rbs-4.3.0/ext/rbs_extension/../../src/parser.c
+compiling blake3.c
+compiling ossl_engine.c
+compiling bubblebabble.c
+linking shared-object digest/bubblebabble.bundle
+compiling ../../../../.././.bundle/gems/prism-2.3.0/ext/prism/../../src/bignum.c
+compiling ossl_hmac.c
+compiling blake3_dispatch.c
+compiling blake3_portable.c
+compiling ../../../../.././.bundle/gems/rbs-4.3.0/ext/rbs_extension/../../src/serialize.c
+compiling crc32init.c
+compiling blake3_neon.c
+compiling ossl_hpke.c
+compiling crc32.c
+compiling ../../../../.././.bundle/gems/prism-2.3.0/ext/prism/../../src/buffer.c
+linking shared-object digest/crc32.bundle
+compiling md5init.c
+compiling ossl_kdf.c
+compiling ../../../../.././.bundle/gems/rbs-4.3.0/ext/rbs_extension/../../src/string.c
+compiling ../../../../.././.bundle/gems/rbs-4.3.0/ext/rbs_extension/../../src/util/rbs_allocator.c
+linking shared-object digest/blake3.bundle
+linking shared-object digest/md5.bundle
+compiling rmd160init.c
+compiling ../../../../.././.bundle/gems/rbs-4.3.0/ext/rbs_extension/../../src/util/rbs_assert.c
+compiling rmd160.c
+compiling ../../../../.././.bundle/gems/rbs-4.3.0/ext/rbs_extension/../../src/util/rbs_buffer.c
+compiling sha1init.c
+compiling sha2init.c
+compiling ossl_ns_spki.c
+compiling ../../../../.././.bundle/gems/rbs-4.3.0/ext/rbs_extension/../../src/util/rbs_constant_pool.c
+linking shared-object digest/sha1.bundle
+compiling ../../../../.././.bundle/gems/rbs-4.3.0/ext/rbs_extension/../../src/util/rbs_encoding.c
+compiling ../../../../.././.bundle/gems/prism-2.3.0/ext/prism/../../src/char.c
+linking shared-object digest/sha2.bundle
+linking shared-object digest/rmd160.bundle
+compiling ../../../../.././.bundle/gems/prism-2.3.0/ext/prism/../../src/comments.c
+compiling ossl_ocsp.c
+installing default sha2 libraries
+compiling generator.c
+compiling ../../../../.././.bundle/gems/rbs-4.3.0/ext/rbs_extension/../../src/util/rbs_unescape.c
+compiling ossl_pkcs12.c
+compiling ../../../../.././.bundle/gems/prism-2.3.0/ext/prism/../../src/constant_pool.c
+compiling ast_translation.c
+compiling class_constants.c
+compiling ../../../../.././.bundle/gems/prism-2.3.0/ext/prism/../../src/diagnostic.c
+compiling parser.c
+compiling ../../../../.././.bundle/gems/prism-2.3.0/ext/prism/../../src/double.c
+compiling legacy_location.c
+compiling ossl_pkcs7.c
+compiling main.c
+compiling ../../../../.././.bundle/gems/prism-2.3.0/ext/prism/../../src/encoding.c
+compiling ../../../../.././.bundle/gems/prism-2.3.0/ext/prism/../../src/errors_format.c
+compiling rbs_string_bridging.c
+compiling ossl_pkey.c
+compiling ../../../../.././.bundle/gems/prism-2.3.0/ext/prism/../../src/integer.c
+compiling ../../../../.././.bundle/gems/prism-2.3.0/ext/prism/../../src/json.c
+linking shared-object rbs_extension.bundle
+linking shared-object json/ext/generator.bundle
+compiling ../../../../.././.bundle/gems/prism-2.3.0/ext/prism/../../src/line_offset_list.c
+linking shared-object json/ext/parser.bundle
+compiling ossl_pkey_dh.c
+compiling ossl_pkey_dsa.c
+compiling ../../../../.././.bundle/gems/prism-2.3.0/ext/prism/../../src/list.c
+compiling ../../../../.././.bundle/gems/prism-2.3.0/ext/prism/../../src/memchr.c
+compiling ossl_pkey_ec.c
+compiling ossl_pkey_rsa.c
+compiling ../../../../.././.bundle/gems/prism-2.3.0/ext/prism/../../src/memequal.c
+compiling ../../../../.././.bundle/gems/prism-2.3.0/ext/prism/../../src/node.c
+compiling ossl_provider.c
+compiling ossl_rand.c
+compiling ../../../../.././.bundle/gems/prism-2.3.0/ext/prism/../../src/options.c
+compiling ossl_ssl.c
+compiling ossl_ssl_session.c
+compiling ../../../../.././.bundle/gems/prism-2.3.0/ext/prism/../../src/parser.c
+compiling ossl_ts.c
+compiling ossl_x509.c
+compiling ../../../../.././.bundle/gems/prism-2.3.0/ext/prism/../../src/prettyprint.c
+compiling ossl_x509attr.c
+compiling ossl_x509cert.c
+compiling ossl_x509crl.c
+compiling ../../../../.././.bundle/gems/prism-2.3.0/ext/prism/../../src/prism.c
+compiling ../../../../.././.bundle/gems/prism-2.3.0/ext/prism/../../src/regexp.c
+compiling ossl_x509ext.c
+compiling ../../../../.././.bundle/gems/prism-2.3.0/ext/prism/../../src/serialize.c
+compiling ossl_x509name.c
+compiling ../../../../.././.bundle/gems/prism-2.3.0/ext/prism/../../src/source.c
+compiling ossl_x509req.c
+compiling ossl_x509revoked.c
+compiling ../../../../.././.bundle/gems/prism-2.3.0/ext/prism/../../src/static_literals.c
+compiling ../../../../.././.bundle/gems/prism-2.3.0/ext/prism/../../src/string_query.c
+compiling ossl_x509store.c
+compiling ../../../../.././.bundle/gems/prism-2.3.0/ext/prism/../../src/stringy.c
+installing default openssl libraries
+compiling ../../../../.././.bundle/gems/prism-2.3.0/ext/prism/../../src/strncasecmp.c
+compiling ../../../../.././.bundle/gems/prism-2.3.0/ext/prism/../../src/strpbrk.c
+compiling ../../../../.././.bundle/gems/prism-2.3.0/ext/prism/../../src/tokens.c
+compiling ../../../../.././.bundle/gems/prism-2.3.0/ext/prism/../../src/xxh3.c
+linking shared-object openssl.bundle
+linking shared-object prism/prism.bundle
+/opt/homebrew/opt/ruby/bin/ruby --disable=gems "./tool/mkdepend.rb" --root="." \
+	     --scope=core --output=.deps
+config.status: creating ruby-runner.h
+ln -sf ../../rbconfig.rb .ext/arm64-darwin25/rbconfig.rb
+linking ruby
+make[1]: Nothing to be done for `note'.

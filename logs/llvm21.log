@@ -1,0 +1,65 @@
+Warning: The following taps are not trusted:
+  benbjohnson/litestream
+  homebrew-ffmpeg/ffmpeg
+  oven-sh/bun
+
+Homebrew is currently ignoring formulae, casks and commands
+from these taps because tap trust is required.
+Prefer trusting only the specific formulae, casks or commands you need.
+Trust installed formulae from these taps with:
+  brew trust --formula benbjohnson/litestream/litestream
+  brew trust --formula oven-sh/bun/bun
+Trust other specific casks and commands with:
+  brew trust --cask <user>/<tap>/<cask>
+  brew trust --command <user>/<tap>/<command>
+Whole-tap trust is broader and includes all current and future formulae,
+casks and commands from the listed taps. Trust whole taps with:
+  brew trust benbjohnson/litestream homebrew-ffmpeg/ffmpeg oven-sh/bun
+Untap them with:
+  brew untap benbjohnson/litestream homebrew-ffmpeg/ffmpeg oven-sh/bun
+For more information, see:
+  https://docs.brew.sh/Tap-Trust
+
+==> Downloading bottle manifests
+✔︎ Bottle Manifest llvm@21 (21.1.8_1)
+==> Fetching downloads for: llvm@21
+✔︎ Bottle llvm@21 (21.1.8_1)
+==> Pouring llvm@21--21.1.8_1.arm64_tahoe.bottle.tar.gz
+Warning: llvm@21 was installed but not linked because llvm is already installed.
+To link this version, run:
+  brew link llvm@21
+🍺  /opt/homebrew/Cellar/llvm@21/21.1.8_1: 8,675 files, 1.5GB
+==> Caveats
+==> llvm@21
+CLANG_CONFIG_FILE_SYSTEM_DIR: /opt/homebrew/etc/clang
+CLANG_CONFIG_FILE_USER_DIR:   ~/.config/clang
+
+LLD is now provided in a separate formula:
+  brew install lld@21
+
+Using `clang`, `clang++`, etc., requires a CLT installation at `/Library/Developer/CommandLineTools`.
+If you don't want to install the CLT, you can write appropriate configuration files pointing to your
+SDK at ~/.config/clang.
+
+To use the bundled libunwind please use the following LDFLAGS:
+  LDFLAGS="-L/opt/homebrew/opt/llvm@21/lib/unwind -lunwind"
+
+To use the bundled libc++ please use the following LDFLAGS:
+  LDFLAGS="-L/opt/homebrew/opt/llvm@21/lib/c++ -L/opt/homebrew/opt/llvm@21/lib/unwind -lunwind"
+Features newer than system libc++ will require the following define to enable:
+  CPPFLAGS="-D_LIBCPP_DISABLE_AVAILABILITY"
+
+NOTE: You probably want to use the libunwind and libc++ provided by macOS unless you know what you're doing.
+
+llvm@21 is keg-only, which means it was not symlinked into /opt/homebrew,
+because this is an alternate version of another formula.
+
+If you need to have llvm@21 first in your PATH, run:
+  printf '%s\n' export\ PATH\=/opt/homebrew/opt/llvm@21/bin:\$PATH >> ~/.zshrc
+
+For compilers to find llvm@21 you may need to set:
+  export LDFLAGS=-L/opt/homebrew/opt/llvm@21/lib
+  export CPPFLAGS=-I/opt/homebrew/opt/llvm@21/include
+
+For cmake to find llvm@21 you may need to set:
+  export CMAKE_PREFIX_PATH=/opt/homebrew/opt/llvm@21

@@ -1,0 +1,6 @@
+pgo-yjit-digest-hmac-variant 28813310
+pgo-yjit-template-variant 34573140
+py-sha2-variant 46388494
+py-hmac-copy 48342827
+pgo-zjit-patched 27491184
+pgo-zjit-stock 57485784

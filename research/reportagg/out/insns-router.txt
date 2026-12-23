@@ -1,0 +1,4 @@
+fresh-zjit Router insns/iter=45703791 (N1=5:976892576 N2=45:2805044221)
+proposed-zjit Router insns/iter=28404542 (N1=5:869276750 N2=45:2005458462)
+fresh-yjit Router insns/iter=44680928 (N1=5:922808508 N2=45:2710045655)
+proposed-yjit Router insns/iter=30287240 (N1=5:854833327 N2=45:2066322933)

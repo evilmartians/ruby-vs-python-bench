@@ -1,0 +1,63 @@
+ruby 4.1.0dev (2026-12-22T17:55:43Z proposed-core e4f2c76c62) +PRISM [arm64-darwin25]
+== check.sh (1 iteration, vs CPython main)
+JsonApi          interp  ok (26697224)
+JsonApi          --yjit  ok (26697224)
+JsonApi          --zjit  ok (26697224)
+HtmlRender       interp  ok (46331)
+HtmlRender       --yjit  ok (46331)
+HtmlRender       --zjit  ok (46331)
+Router           interp  ok (3339975284)
+Router           --yjit  ok (3339975284)
+Router           --zjit  ok (3339975284)
+RequestParse     interp  ok (3910933858)
+RequestParse     --yjit  ok (3910933858)
+RequestParse     --zjit  ok (3910933858)
+OrmHydrate       interp  ok (934668398)
+OrmHydrate       --yjit  ok (934668398)
+OrmHydrate       --zjit  ok (934668398)
+ReportAggregate  interp  ok (855153012)
+ReportAggregate  --yjit  ok (855153012)
+ReportAggregate  --zjit  ok (855153012)
+TextProcessing   interp  ok (123286811)
+TextProcessing   --yjit  ok (123286811)
+TextProcessing   --zjit  ok (123286811)
+SessionSign      interp  ok (3114018251)
+SessionSign      --yjit  ok (3114018251)
+SessionSign      --zjit  ok (3114018251)
+check.sh exit 0
+== check_warm.sh (30 iterations, vs known checksums)
+JsonApi          interp  ok (26697224)
+JsonApi          --yjit  ok (26697224)
+JsonApi          --zjit  ok (26697224)
+HtmlRender       interp  ok (46331)
+HtmlRender       --yjit  ok (46331)
+HtmlRender       --zjit  ok (46331)
+Router           interp  ok (3339975284)
+Router           --yjit  ok (3339975284)
+Router           --zjit  ok (3339975284)
+RequestParse     interp  ok (3910933858)
+RequestParse     --yjit  ok (3910933858)
+RequestParse     --zjit  ok (3910933858)
+OrmHydrate       interp  ok (934668398)
+OrmHydrate       --yjit  ok (934668398)
+OrmHydrate       --zjit  ok (934668398)
+ReportAggregate  interp  ok (855153012)
+ReportAggregate  --yjit  ok (855153012)
+ReportAggregate  --zjit  ok (855153012)
+TextProcessing   interp  ok (123286811)
+TextProcessing   --yjit  ok (123286811)
+TextProcessing   --zjit  ok (123286811)
+SessionSign      interp  ok (3114018251)
+SessionSign      --yjit  ok (3114018251)
+SessionSign      --zjit  ok (3114018251)
+check_warm exit 0
+diff_iterators [] identical to ruby-master-fresh
+diff_array_cmp [] identical to ruby-master-fresh
+diff_iterators [--yjit] identical to ruby-master-fresh
+diff_array_cmp [--yjit] identical to ruby-master-fresh
+diff_iterators [--zjit] identical to ruby-master-fresh
+diff_array_cmp [--zjit] identical to ruby-master-fresh
+diff_iterators [--zjit --zjit-call-threshold=2] identical to ruby-master-fresh
+diff_array_cmp [--zjit --zjit-call-threshold=2] identical to ruby-master-fresh
+diff_iterators [--yjit --yjit-call-threshold=2] identical to ruby-master-fresh
+diff_array_cmp [--yjit --yjit-call-threshold=2] identical to ruby-master-fresh

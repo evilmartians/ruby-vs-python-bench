@@ -1,0 +1,15 @@
+diff --git a/bignum.c b/bignum.c
+index 6ffcc61..3c5d537 100644
+--- a/bignum.c
++++ b/bignum.c
+@@ -2932,7 +2932,9 @@ static void
+ bary_divmod_branch(BDIGIT *qds, size_t qn, BDIGIT *rds, size_t rn, const BDIGIT *xds, size_t xn, const BDIGIT *yds, size_t yn)
+ {
+ #if USE_GMP
+-    if (GMP_DIV_DIGITS < xn) {
++    /* A short quotient (pidigits' extract step) costs O(yn * qn) natively;
++     * converting both operands to mpz and back costs more than that. */
++    if (GMP_DIV_DIGITS < xn && GMP_DIV_DIGITS < xn - yn) {
+         bary_divmod_gmp(qds, qn, rds, rn, xds, xn, yds, yn);
+         return;
+     }

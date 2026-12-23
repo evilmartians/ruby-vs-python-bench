@@ -1,0 +1,4 @@
+stock-zjit TextProcessing insns/iter=104788909 (N1=5:1408345151 N2=45:5599901549)
+proposed-zjit TextProcessing insns/iter=106197031 (N1=5:1345411912 N2=45:5593293175)
+stock-zjit SessionSign insns/iter=57569260 (N1=5:1006453349 N2=45:3309223753)
+proposed-zjit SessionSign insns/iter=56885643 (N1=5:1014112868 N2=45:3289538616)

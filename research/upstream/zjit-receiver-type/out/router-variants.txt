@@ -1,0 +1,20 @@
+## unpatched router_find
+default        Router: checksum=3339975284 insns=693625754 dyn=0 mega= exits=0 exc=
+it200          Router: checksum=3339975284 insns=703862504 dyn=0 mega= exits=0 exc=
+prelude        Router: checksum=3339975284 insns=695091312 dyn=0 mega= exits=0 exc=
+prelude_it200  Router: checksum=3339975284 insns=705033772 dyn=0 mega= exits=0 exc=
+## unpatched router_match_p
+default        Router: checksum=3339975284 insns=739236425 dyn=0 mega= exits=0 exc=
+it200          Router: checksum=3339975284 insns=749831716 dyn=0 mega= exits=0 exc=
+prelude        Router: checksum=3339975284 insns=770811576 dyn=0 mega= exits=0 exc=
+prelude_it200  Router: checksum=3339975284 insns=752058808 dyn=0 mega= exits=0 exc=
+## patched router_find
+default        Router: checksum=3339975284 insns=728160931 dyn=0 mega= exits=0 exc=
+it200          Router: checksum=3339975284 insns=734998893 dyn=0 mega= exits=0 exc=
+prelude        Router: checksum=3339975284 insns=714902090 dyn=0 mega= exits=0 exc=
+prelude_it200  Router: checksum=3339975284 insns=731922660 dyn=0 mega= exits=0 exc=
+## patched router_match_p
+default        Router: checksum=3339975284 insns=757601023 dyn=0 mega= exits=0 exc=
+it200          Router: checksum=3339975284 insns=748670015 dyn=0 mega= exits=0 exc=
+prelude        Router: checksum=3339975284 insns=735835838 dyn=0 mega= exits=0 exc=
+prelude_it200  Router: checksum=3339975284 insns=748836042 dyn=0 mega= exits=0 exc=

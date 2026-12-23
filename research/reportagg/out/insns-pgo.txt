@@ -1,0 +1,6 @@
+stock-pgo-zjit ReportAggregate insns/iter=11261276 (N1=20:964358358 N2=220:3216613666)
+proposed-pgo-zjit ReportAggregate insns/iter=7103469 (N1=20:869167535 N2=220:2289861363)
+stock-pgo-yjit ReportAggregate insns/iter=11649544 (N1=20:873182737 N2=220:3203091680)
+proposed-pgo-yjit ReportAggregate insns/iter=7633431 (N1=20:836819212 N2=220:2363505555)
+stock-pgo-interp ReportAggregate insns/iter=13495037 (N1=20:788168210 N2=220:3487175610)
+proposed-pgo-interp ReportAggregate insns/iter=11230946 (N1=20:760414793 N2=220:3006604172)
