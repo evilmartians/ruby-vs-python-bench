@@ -1,0 +1,64 @@
+# pidigits from the Computer Language Benchmarks Game (the program in
+# benchmark/so_pidigits.rb), 10,000 digits into a String instead of stdout.
+# Its time is mostly near-equal-length Bignum divisions with a one-digit
+# quotient, which go through GMP when Ruby is built with it.
+prelude: |
+  class PiDigitSpigot
+    def initialize
+      @z = Transformation.new(1, 0, 0, 1)
+      @x = Transformation.new(0, 0, 0, 0)
+      @inverse = Transformation.new(0, 0, 0, 0)
+    end
+
+    def next!
+      @y = @z.extract(3)
+      if safe?(@y)
+        @z = produce(@y)
+        @y
+      else
+        @z = consume(@x.next!)
+        next!
+      end
+    end
+
+    def safe?(digit) = digit == @z.extract(4)
+    def produce(i) = @inverse.qrst(10, -10 * i, 0, 1).compose(@z)
+    def consume(a) = @z.compose(a)
+  end
+
+  class Transformation
+    attr_reader :q, :r, :s, :t
+
+    def initialize(q, r, s, t)
+      @q, @r, @s, @t, @k = q, r, s, t, 0
+    end
+
+    def next!
+      @q = @k = @k + 1
+      @r = 4 * @k + 2
+      @s = 0
+      @t = 2 * @k + 1
+      self
+    end
+
+    def extract(j) = (@q * j + @r) / (@s * j + @t)
+
+    def compose(a)
+      self.class.new(@q * a.q, @q * a.r + r * a.t, @s * a.q + t * a.s, @s * a.r + t * a.t)
+    end
+
+    def qrst(*args)
+      initialize(*args)
+      self
+    end
+  end
+
+  def pidigits(n)
+    digits = PiDigitSpigot.new
+    out = +""
+    n.times { out << digits.next!.to_s }
+    out
+  end
+benchmark:
+  pidigits_10000: pidigits(10_000)
+loop_count: 1

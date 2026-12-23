@@ -1,0 +1,124 @@
+From b3f0b611316f2ee4382287ffc22e0b2f2d9a12ab Mon Sep 17 00:00:00 2001
+From: Irina Nazarova <inazarova@evilmartians.com>
+Date: Tue, 22 Dec 2026 22:23:25 -0800
+Subject: [PATCH] String#gsub: set $~ from the last match instead of searching
+ again
+
+After its loop, str_gsub searches once more from the start of the last
+match, only to set $~. For a string with one match that is the third
+search of the call.
+
+With a Regexp pattern in STR mode (String replacement) and FAST_MAP mode
+(Hash replacement with no default proc), no Ruby code runs between the
+searches, every search reuses the same MatchData, and the final failed
+search does not touch it. So that MatchData already holds the last match,
+with a frozen copy of the receiver as its string. Set $~ to it and skip
+the search. Block mode, the other Hash modes and String patterns keep the
+search.
+
+Also add String#gsub benchmarks for short lines and tag stripping.
+---
+ benchmark/string_gsub.yml | 16 ++++++++++++++++
+ string.c                  | 11 ++++++++++-
+ test/ruby/test_string.rb  | 32 ++++++++++++++++++++++++++++++++
+ 3 files changed, 58 insertions(+), 1 deletion(-)
+
+diff --git a/benchmark/string_gsub.yml b/benchmark/string_gsub.yml
+index c26e1a6..e08faa8 100644
+--- a/benchmark/string_gsub.yml
++++ b/benchmark/string_gsub.yml
+@@ -22,6 +22,10 @@ prelude: |
+ 
+   NO_MATCH_SHARED_STRING = ("a" * 100_000).freeze
+ 
++  # Short lines with one match each, as in a Markdown-subset renderer
++  LINES = Array.new(100) { |i| "Some words before **bold #{i}** with `code` and [a link](https://example.com/#{i}) after" }.freeze
++  HTML = LINES.map { |l| "<p>#{l.gsub(/\*\*(.+?)\*\*/, '<strong>\1</strong>')}</p>" }.join("\n").freeze
++
+ benchmark:
+   gsub_no_match_shared: |
+     str = NO_MATCH_SHARED_STRING.dup
+@@ -52,3 +56,15 @@ benchmark:
+     str = STR_UNICODE.b
+     str.gsub!(BINARY_PATTERN, ESCAPED_CHARS_BINARY)
+     str.force_encoding(Encoding::UTF_8)
++
++  template_backref_short_lines: |
++    LINES.each { |l| l.gsub(/\*\*(.+?)\*\*/, '<strong>\1</strong>') }
++
++  template_two_backrefs_short_lines: |
++    LINES.each { |l| l.gsub(/\[([^\]]+)\]\(([^)]+)\)/, '<a href="\2">\1</a>') }
++
++  static_replacement_short_lines: |
++    LINES.each { |l| l.gsub(/`[^`]+`/, "<code></code>") }
++
++  strip_tags: |
++    HTML.gsub(/<[^>]+>/, "")
+diff --git a/string.c b/string.c
+index 5caf067..168f619 100644
+--- a/string.c
++++ b/string.c
+@@ -7379,7 +7379,16 @@ str_gsub(int argc, VALUE *argv, VALUE str, int bang)
+     if (RSTRING_LEN(str) > offset) {
+         rb_enc_str_buf_cat(dest, cp, RSTRING_LEN(str) - offset, str_enc);
+     }
+-    rb_pat_search0(pat, str, last, 1, &match);
++    if ((mode == STR || mode == FAST_MAP) && !RB_TYPE_P(pat, T_STRING)) {
++        /* No Ruby code ran, every search reused +match+, and a failed search
++         * leaves it alone, so it still holds the last match, with a frozen
++         * copy of +str+ as its string: make it $~ instead of searching from
++         * +last+ again. */
++        rb_backref_set(match);
++    }
++    else {
++        rb_pat_search0(pat, str, last, 1, &match);
++    }
+     if (bang) {
+         str_shared_replace(str, dest);
+     }
+diff --git a/test/ruby/test_string.rb b/test/ruby/test_string.rb
+index 6572cdd..9d156f5 100644
+--- a/test/ruby/test_string.rb
++++ b/test/ruby/test_string.rb
+@@ -2451,6 +2451,38 @@ def test_gsub
+     assert_raise(ArgumentError) { S("foo").gsub }
+   end
+ 
++  def test_gsub_last_match
++    s = S("a1b22c333")
++    assert_equal(S("aXbXcX"), s.gsub(/(\d+)/, S("X")))
++    assert_equal(["333", "333"], $~.to_a)
++    assert_equal("a1b22c", $~.pre_match)
++    assert_equal([6, 9], $~.offset(0))
++    assert_equal(s, $~.string)
++    assert_predicate($~.string, :frozen?)
++
++    assert_equal(S("a<1>b<22>c<333>"), s.gsub(/(\d+)/, S('<\1>')))
++    assert_equal("333", $1)
++    assert_equal(/(\d+)/, $~.regexp)
++
++    assert_equal(S("a1b22c333"), s.gsub(/z/, S("x")))
++    assert_nil($~)
++
++    assert_equal(S("<a>1<b>22<c>333"), s.gsub(/[a-z]/, "a" => "<a>", "b" => "<b>", "c" => "<c>"))
++    assert_equal("c", $~[0])
++
++    t = S("a1b2")
++    t.gsub!(/(\d)/, S('<\1>'))
++    assert_equal(S("a<1>b<2>"), t)
++    assert_equal("a1b2", $~.string)
++    assert_equal("2", $1)
++
++    "x9" =~ /(\d)/
++    m = $~
++    assert_equal(S("aXbX"), S("a1b2").gsub(/(\d)/, S("X")))
++    assert_equal("9", m[1], "a MatchData already handed out is not reused")
++    assert_equal("2", $1)
++  end
++
+   def test_gsub_gc_compact_stress
+     EnvUtil.under_gc_compact_stress { assert_equal(S("h<e>ll<o>"), S("hello").gsub(/([aeiou])/, S('<\1>'))) }
+   end
+-- 
+2.50.1 (Apple Git-155)
+

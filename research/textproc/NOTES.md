@@ -381,3 +381,46 @@ a template, `html.escape`, `len(s.split())`), so no Python-side change is called
 - `upstream-prs/`: diffs of ruby/ruby#16987, #17415, #20923, #21007, #21008 as fetched.
 - `out/`: raw outputs, logs, the instrumented-build profile counts. `out/v1/`: revision 1's patch
   files. `out/v2/`: revision 2's test logs, counts, differential outputs and standalone tests.
+
+## Part 1 alone: closing re-search removal (December 23, 2026)
+
+Cut as `patches/ruby/4-string-gsub-template.part1.patch`: worktree `src/ruby-gsub-part1`, branch
+`gsub-part1`, b3f0b61 on 8b26712bad. `string.c`: after the loop, in STR and FAST_MAP mode with a
+Regexp pattern, `rb_backref_set(match)` replaces `rb_pat_search0(pat, str, last, 1, &match)`; every
+other case keeps the search. Why that is enough: every search in those modes reuses `match`
+(`match_alloc_or_reuse` keeps `RMATCH(match)->str`; `match_reuse` frees only the onig region and
+the char-offset cache), the final failed search returns before touching it, and the first search
+runs with `need_backref_str = -1`, so `match` already holds a frozen copy of the receiver even when
+later searches skip it (static template). The commit also carries `test_gsub_last_match` and the
+four `benchmark/string_gsub.yml` cases from `patches-gsub-bench.diff`. The real-callers YAML stays
+an attachment (`patches/ruby/4-string-gsub-template.real-callers.yml`).
+
+Build `opt/ruby-master-gsub-part1` (`-O3`, configure line of `ruby-master-fresh`). Tests
+(`research/patch-bench/out/tests-gsub1.log`, `correctness-gsub1-count.txt`):
+
+- `test_string`, `test_regexp`, `test_m17n`, `test_m17n_comb`: 1,005 tests, 0 failures, 0 errors
+  in the interpreter, `--yjit`, `--zjit`. `btest` PASS 2,162 / 2,159 (YJIT) / 2,162 (ZJIT).
+- `gsub_diff.rb`: 18,674 lines identical to `ruby-master-fresh` in all three modes after stripping
+  the "historical binary regexp match" warnings, of which master prints 507 and part 1 403.
+- `test_gsub_last_match` alone passes on stock master and on part 1 (19 assertions each).
+
+Wall clock (`research/patch-bench/time_rest.sh`, `out/time-gsub1-{interp,yjit,zjit}.md`, 5
+benchmark-driver runs, medians, load at the starts 1.5 to 4.3):
+
+| | interp | YJIT | ZJIT |
+|---|---:|---:|---:|
+| `template_backref_short_lines` | 1.28x | 1.29x | 1.31x |
+| `template_two_backrefs_short_lines` | 1.25x | 1.34x | 1.43x |
+| `static_replacement_short_lines` | 1.47x | 1.41x | 1.41x |
+| `strip_tags` | 0.99x | 0.98x | 0.99x |
+| existing six cases | 0.95-1.05x | 1.00-1.03x | 0.99-1.05x |
+| `Mail::Field#unfold`, folded | 1.28x | 1.23x | 1.23x |
+| `Date._parse` | 1.21x | 1.19x | 1.21x |
+| `Inflector#underscore` | 1.33x | 1.33x | 1.40x |
+| `simple_format` | 1.07x | 1.07x | 1.08x |
+| Redmine footnotes | 1.15x | 1.16x | 1.10x |
+| Rack decode (Hash) | 1.18x | 1.16x | 1.15x |
+
+Part 1 alone takes 20 to 32% off the time of the short-line cases in the interpreter (for
+comparison, the instruction estimate for the whole series on them was 37 to 46% fewer
+instructions). The ruby-bench `--headline` placeholder stays open.

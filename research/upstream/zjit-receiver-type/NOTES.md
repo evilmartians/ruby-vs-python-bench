@@ -126,3 +126,29 @@ Timing: the benchmark rerun had ended by 13:12, but other jobs kept the load at 
 - `src/ruby-zjit-receiver-type-build-dev`: `--enable-zjit=dev` build for `make zjit-test`. Homebrew's `cargo` is broken on this machine (libgit2 wants libllhttp 9.4, 9.5 is installed); I ran it through a wrapper that points `DYLD_FALLBACK_LIBRARY_PATH` at a symlink, and a downloaded `cargo-nextest`, both in the session scratchpad. Nothing system-wide was changed.
 - `pr_snippet.rb`: the shorter form of `repro.rb` used in `PR.md` (unpatched 1,000,000 dynamic sends and about 530M instructions, patched 0 and about 310M).
 - `out/`: stats, time output, counter tables and test logs.
+
+## ruby-bench counters, stock vs patched 8c579c076a (December 23, 2026)
+
+Full installs this time, so the Rails benchmarks can load OpenSSL: `opt/ruby-8c579c076a` (clean
+`src/ruby-upstream-2026-12-22`) and `opt/ruby-8c579c076a-zjitfix` (`src/ruby-zjit-receiver-type`,
+whose diff is byte-identical to `patches/ruby/3-...on-8c579c076a.patch`), both `-O3` with the
+configure line of `ruby-master-fresh` (`research/patch-bench/build2.sh`). `pr_snippet.rb` on them:
+1,000,000 and 0 dynamic sends, as before. Gems in `opt/gems-8c579c076a`, shared by both.
+
+`research/patch-bench/zjit_counters.sh`: ruby-bench ad736c2 (`research/real-callers/ruby-bench`),
+`--zjit --zjit-stats`, `ZJIT_BENCH_STATS=send_fallback_send_megamorphic,dynamic_send_count`,
+10 warm-up + 10 iterations, background priority. Counts, not timing (no gate); outputs
+`research/patch-bench/out/zjit-{lobsters,railsbench,shipit}-*.txt`.
+
+| per iteration (20th) | send_megamorphic stock | patched | dynamic_send stock | patched |
+|---|---:|---:|---:|---:|
+| lobsters | 99,548 | 99,548 | 560,574 | 560,574 |
+| railsbench | 189,766 | 189,766 | 716,554 | 716,554 |
+| shipit | 135,122 | 135,122 | 1,323,335 | 1,323,320 |
+
+Identical in every iteration (first iterations too), and the exit totals of
+`send_megamorphic` match (lobsters 2,025,580; railsbench 3,795,818; shipit 2,719,907 vs 2,719,904).
+The only differences in the full stats are a few dozen in unrelated counters (compiled iseqs
+6,120 vs 6,118 on lobsters). So the patch fixes the repro and nothing in these three apps.
+Filled into `patches/ruby/3-zjit-skewed-megamorphic-static-type.pr.md`; the `--headline` timing
+placeholder stays open (with identical counters there is nothing for it to show).

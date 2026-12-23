@@ -1,0 +1,55 @@
+== gsub_diff
+ref lines    19175, warnings 507
+[] warnings 403 DIFFERS
+[--yjit] warnings 403 DIFFERS
+[--zjit] warnings 403 DIFFERS
+=== test-all RUN_OPTS=''
+1005 tests, 596390 assertions, 0 failures, 0 errors, 2 skips
+exit 0
+=== test-all RUN_OPTS='--yjit'
+1005 tests, 596394 assertions, 0 failures, 0 errors, 1 skips
+exit 0
+=== test-all RUN_OPTS='--zjit'
+1005 tests, 596393 assertions, 0 failures, 0 errors, 1 skips
+exit 0
+=== btest RUN_OPTS=''
+PASS all 2162 tests
+exit 0
+=== btest RUN_OPTS='--yjit'
+PASS all 2159 tests
+exit 0
+=== btest RUN_OPTS='--zjit'
+PASS all 2162 tests
+exit 0
+== count diffs
+reference:     9350 lines, 3073af6800a3
+  [] identical
+  [--yjit] identical
+  [--zjit] identical
+  [--yjit --yjit-call-threshold=2] identical
+  [--zjit --zjit-call-threshold=2] identical
+reference:    39006 lines, 53c14b60aec5
+  [] identical
+  [--yjit] identical
+  [--zjit] identical
+  [--yjit --yjit-call-threshold=2] identical
+  [--zjit --zjit-call-threshold=2] identical
+=== test-all RUN_OPTS=''
+1687 tests, 46497 assertions, 0 failures, 0 errors, 6 skips
+exit 0
+=== test-all RUN_OPTS='--yjit'
+1690 tests, 46543 assertions, 0 failures, 0 errors, 6 skips
+exit 0
+=== test-all RUN_OPTS='--zjit'
+1687 tests, 46498 assertions, 0 failures, 0 errors, 6 skips
+exit 0
+=== btest RUN_OPTS=''
+PASS all 2162 tests
+exit 0
+=== btest RUN_OPTS='--yjit'
+PASS all 2159 tests
+exit 0
+=== btest RUN_OPTS='--zjit'
+PASS all 2162 tests
+exit 0
+gsub_diff: 18,674 lines identical after stripping warnings in interp/yjit/zjit; warnings 507 on master, 403 patched

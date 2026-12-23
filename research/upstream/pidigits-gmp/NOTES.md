@@ -291,3 +291,36 @@ The old suite notices each one only as a crash, a hang, or a mismatch in `Intege
 tests fail with an assertion naming the operand lengths, for example
 `20 BDIGITs, top BDIGIT 1, shift 640` (M2) and `20 x 21 BDIGITs, top BDIGITs 4294967295, 1` (M3).
 No wall-clock timing was done for this round.
+
+## benchmark-driver timings on a quiet-gated machine (December 23, 2026)
+
+New benchmark files: `benchmark/bignum_gmp_divmod.yml`, added to the patch commit
+(`patches/ruby/5-bignum-gmp-limb-copy.patch` regenerated, worktree `src/ruby-bignum-gmp`, branch
+`bignum-gmp-limb-copy`; `bignum.c` and the tests unchanged), and `patches/ruby/5-bignum-gmp-limb-copy.pidigits.yml`
+(attachment: the `so_pidigits.rb` program, 10,000 digits into a String, `loop_count: 1`).
+New build: `opt/ruby-master-nogmp` (8b26712bad, `-O3`, configure line of `ruby-master-fresh` plus
+`--without-gmp`, `research/patch-bench/build2.sh`). `opt/ruby-master-gmpconv` was reused: its
+install (14:32) came from the `bignum.c` of `bignum-gmp-limb-copy.patch` (13:36), identical to
+the `bignum.c` hunks of the current patch.
+
+`research/patch-bench/time_rest.sh` (three-way) and `time_big_ossl.sh` (two-way, earlier):
+benchmark-driver 0.17.0, 5 runs, median, interpreter, each run started after the 1-minute load
+stayed under 3 for three checks 30 s apart. Outputs `research/patch-bench/out/time-bignum-divmod-3way.md`,
+`time-pidigits-3way.md` (load at the starts 1.5 to 2.8), and the two-way `time-bignum-divmod.md`,
+`time-pidigits.md`, which agree within 2%.
+
+| | master with GMP | patched | master `--without-gmp` |
+|---|---:|---:|---:|
+| pidigits 10000 | 10.9 s | 4.57 s (2.38x) | 5.68 s |
+| `x / y` 5,000 / 5,000 digits | 6.56 µs | 0.93 µs (7.0x) | 1.70 µs |
+| `x.divmod(y)` same | 6.57 µs | 0.97 µs | 1.70 µs |
+| `x / y` 5,000 / 4,800 | 7.87 µs | 2.27 µs (3.5x) | 15.7 µs |
+| `x / y` 100,000 / 50,000 | 685 µs | 587 µs (1.17x) | 42,500 µs |
+| `x * y` 1,000 x 1,000 | 2.54 µs | 0.96 µs (2.6x) | 7.90 µs |
+| `to_s` 5,000 digits | 27.9 µs | 26.4 µs (1.06x) | 169 µs |
+
+- pidigits 10000 on master is 10.9 s quiet (the 11.3 s in the README was measured under load),
+  4.57 s patched; patched GMP now beats no GMP (5.68 s).
+- Linux x86_64 is still unmeasured; the issue text says so. BDIGIT is 32-bit on every 64-bit
+  platform (`internal/bignum.h`), so the same `mpz_import` byte loop applies there.
+- Filled into `patches/ruby/5-bignum-gmp-limb-copy.issue.md`.

@@ -1,4 +1,4 @@
-From c6b592d2c825680b28063e603d2563fc7c95ea16 Mon Sep 17 00:00:00 2001
+From f5c6a3622ee0e1f1dfeb77cb50f944443693c67c Mon Sep 17 00:00:00 2001
 From: Irina Nazarova <inazarova@evilmartians.com>
 Date: Tue, 22 Dec 2026 21:15:48 -0800
 Subject: [PATCH] Pack two BDIGITs per GMP limb instead of calling
@@ -30,10 +30,37 @@ results, against values computed without GMP: products built from
 factors shorter than GMP_MUL_DIGITS, shifts, and digit strings read a
 few digits at a time.
 ---
- bignum.c                 |  39 +++++++
- test/ruby/test_bignum.rb | 222 +++++++++++++++++++++++++++++++++++++++
- 2 files changed, 261 insertions(+)
+ benchmark/bignum_gmp_divmod.yml |  19 +++
+ bignum.c                        |  39 ++++++
+ test/ruby/test_bignum.rb        | 222 ++++++++++++++++++++++++++++++++
+ 3 files changed, 280 insertions(+)
+ create mode 100644 benchmark/bignum_gmp_divmod.yml
 
+diff --git a/benchmark/bignum_gmp_divmod.yml b/benchmark/bignum_gmp_divmod.yml
+new file mode 100644
+index 0000000..7dd3ff0
+--- /dev/null
++++ b/benchmark/bignum_gmp_divmod.yml
+@@ -0,0 +1,19 @@
++# Bignum operations that go through GMP when Ruby is built with it
++# (operands over 20 BDIGITs, about 190 decimal digits). Most of the cost of
++# a short quotient is converting the operands to mpz_t and the results back.
++prelude: |
++  def num(digits, base) = base**(digits * Math.log(10, base)).ceil % 10**digits + 10**(digits - 1)
++  X5000 = num(5_000, 7)
++  Y5000 = X5000 / 3 + 12345          # same length, quotient 2 or 3
++  Y4800 = num(4_800, 3)              # quotient of about 200 digits
++  X100K = num(100_000, 7)
++  Y50K  = num(50_000, 3)
++  M1000 = num(1_000, 7)
++  N1000 = num(1_000, 3)
++benchmark:
++  bignum_div_5000_by_5000: X5000 / Y5000
++  bignum_divmod_5000_by_5000: X5000.divmod(Y5000)
++  bignum_div_5000_by_4800: X5000 / Y4800
++  bignum_div_100000_by_50000: X100K / Y50K
++  bignum_mul_1000_by_1000: M1000 * N1000
++  bignum_to_s_5000: X5000.to_s
 diff --git a/bignum.c b/bignum.c
 index 6ffcc61..688441e 100644
 --- a/bignum.c

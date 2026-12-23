@@ -1,0 +1,71 @@
+== 2026-12-23 00:10:25 -0800 ["master::../../opt/ruby-master-fresh/bin/ruby -I../sessionsign/openssl-gem-master/lib -I../sessionsign/build/base-libressl", "patched::../../opt/ruby-master-fresh/bin/ruby -I../sessionsign/openssl-gem/lib -I../sessionsign/build/patched-libressl"] ["../../patches/openssl-gem/1-hmac-oneshot.bench.yml"] rounds=5 run_duration=1
+quiet: 0:11  up 28 days, 22:25, 24 users, load averages: 1.53 1.94 2.10
+-- round 1 ../../patches/openssl-gem/1-hmac-oneshot.bench.yml
+warming up......
+# Iteration per second (i/s)
+
+|                           |  master| patched|
+|:--------------------------|-------:|-------:|
+|hmac_hexdigest             |576.543k|791.174k|
+|hmac_digest                |541.698k|774.935k|
+|hmac_digest_digest_object  |602.110k|867.841k|
+|hmac_base64digest          |533.282k|736.219k|
+|hmac_keyed_dup_hexdigest   |825.115k|756.087k|
+|hmac_new_hexdigest         |570.255k|582.791k|
+after round 1: 0:12  up 28 days, 22:25, 24 users, load averages: 3.66 2.43 2.28
+quiet: 0:14  up 28 days, 22:27, 24 users, load averages: 1.98 2.16 2.19
+-- round 2 ../../patches/openssl-gem/1-hmac-oneshot.bench.yml
+warming up......
+# Iteration per second (i/s)
+
+|                           |  master| patched|
+|:--------------------------|-------:|-------:|
+|hmac_hexdigest             |575.157k|753.631k|
+|hmac_digest                |579.749k|811.449k|
+|hmac_digest_digest_object  |600.839k|867.313k|
+|hmac_base64digest          |536.488k|673.201k|
+|hmac_keyed_dup_hexdigest   |810.445k|819.325k|
+|hmac_new_hexdigest         |579.277k|577.139k|
+after round 2: 0:14  up 28 days, 22:27, 24 users, load averages: 1.83 2.12 2.17
+quiet: 0:15  up 28 days, 22:29, 24 users, load averages: 1.44 1.90 2.08
+-- round 3 ../../patches/openssl-gem/1-hmac-oneshot.bench.yml
+warming up......
+# Iteration per second (i/s)
+
+|                           |  master| patched|
+|:--------------------------|-------:|-------:|
+|hmac_hexdigest             |567.989k|801.957k|
+|hmac_digest                |543.423k|810.662k|
+|hmac_digest_digest_object  |580.840k|864.620k|
+|hmac_base64digest          |535.061k|734.784k|
+|hmac_keyed_dup_hexdigest   |808.418k|764.769k|
+|hmac_new_hexdigest         |577.954k|578.562k|
+after round 3: 0:16  up 28 days, 22:29, 24 users, load averages: 2.15 2.04 2.12
+quiet: 0:18  up 28 days, 22:31, 24 users, load averages: 1.39 1.95 2.08
+-- round 4 ../../patches/openssl-gem/1-hmac-oneshot.bench.yml
+warming up......
+# Iteration per second (i/s)
+
+|                           |  master| patched|
+|:--------------------------|-------:|-------:|
+|hmac_hexdigest             |575.256k|800.920k|
+|hmac_digest                |536.113k|809.948k|
+|hmac_digest_digest_object  |608.939k|873.092k|
+|hmac_base64digest          |539.073k|739.073k|
+|hmac_keyed_dup_hexdigest   |767.485k|820.951k|
+|hmac_new_hexdigest         |580.141k|581.042k|
+after round 4: 0:18  up 28 days, 22:32, 24 users, load averages: 2.08 2.08 2.13
+quiet: 0:20  up 28 days, 22:33, 24 users, load averages: 3.59 2.39 2.23
+-- round 5 ../../patches/openssl-gem/1-hmac-oneshot.bench.yml
+warming up......
+# Iteration per second (i/s)
+
+|                           |  master| patched|
+|:--------------------------|-------:|-------:|
+|hmac_hexdigest             |558.981k|787.822k|
+|hmac_digest                |576.718k|799.185k|
+|hmac_digest_digest_object  |607.810k|814.197k|
+|hmac_base64digest          |534.234k|740.770k|
+|hmac_keyed_dup_hexdigest   |811.155k|821.364k|
+|hmac_new_hexdigest         |538.340k|581.154k|
+after round 5: 0:20  up 28 days, 22:33, 24 users, load averages: 3.43 2.42 2.24

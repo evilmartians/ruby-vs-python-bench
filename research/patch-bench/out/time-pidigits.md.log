@@ -1,0 +1,41 @@
+== 2026-12-22 23:47:56 -0800 ["master::../../opt/ruby-master-fresh/bin/ruby", "patched::../../opt/ruby-master-gmpconv/bin/ruby"] ["../../patches/ruby/5-bignum-gmp-limb-copy.pidigits.yml"] rounds=5 run_duration=2
+quiet: 23:49  up 28 days, 22:03, 24 users, load averages: 2.03 2.18 2.20
+-- round 1 ../../patches/ruby/5-bignum-gmp-limb-copy.pidigits.yml
+# Iteration per second (i/s)
+
+|                |  master| patched|
+|:---------------|-------:|-------:|
+|pidigits_10000  |   0.092|   0.217|
+after round 1: 23:50  up 28 days, 22:03, 24 users, load averages: 1.87 2.14 2.18
+quiet: 23:51  up 28 days, 22:04, 24 users, load averages: 1.56 2.03 2.14
+-- round 2 ../../patches/ruby/5-bignum-gmp-limb-copy.pidigits.yml
+# Iteration per second (i/s)
+
+|                |  master| patched|
+|:---------------|-------:|-------:|
+|pidigits_10000  |   0.092|   0.218|
+after round 2: 23:51  up 28 days, 22:05, 24 users, load averages: 3.72 2.51 2.31
+quiet: 23:53  up 28 days, 22:07, 24 users, load averages: 2.15 2.31 2.25
+-- round 3 ../../patches/ruby/5-bignum-gmp-limb-copy.pidigits.yml
+# Iteration per second (i/s)
+
+|                |  master| patched|
+|:---------------|-------:|-------:|
+|pidigits_10000  |   0.092|   0.219|
+after round 3: 23:54  up 28 days, 22:07, 24 users, load averages: 1.82 2.22 2.22
+quiet: 23:55  up 28 days, 22:08, 24 users, load averages: 1.75 2.04 2.14
+-- round 4 ../../patches/ruby/5-bignum-gmp-limb-copy.pidigits.yml
+# Iteration per second (i/s)
+
+|                |  master| patched|
+|:---------------|-------:|-------:|
+|pidigits_10000  |   0.092|   0.218|
+after round 4: 23:55  up 28 days, 22:09, 24 users, load averages: 3.63 2.46 2.29
+quiet: 23:57  up 28 days, 22:11, 24 users, load averages: 2.13 2.19 2.20
+-- round 5 ../../patches/ruby/5-bignum-gmp-limb-copy.pidigits.yml
+# Iteration per second (i/s)
+
+|                |  master| patched|
+|:---------------|-------:|-------:|
+|pidigits_10000  |   0.091|   0.218|
+after round 5: 23:58  up 28 days, 22:11, 24 users, load averages: 1.95 2.15 2.18

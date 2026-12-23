@@ -1,0 +1,262 @@
+ruby 4.1.0dev (2026-12-22T12:30:50Z master 8c579c076a) +ZJIT +PRISM [arm64-darwin25]
+Command: bundle check 2> /dev/null || bundle install
+Fetching gem metadata from https://rubygems.org/...........
+Fetching rack 3.1.17
+Fetching digest 3.2.0
+Fetching rdoc 6.3.4.1
+Fetching json 2.17.1
+Fetching net-imap 0.2.5
+Fetching rack-session 2.1.1
+Fetching net-smtp 0.2.2
+Fetching timeout 0.4.3
+Fetching strscan 3.1.5
+Fetching rackup 2.2.1
+Installing digest 3.2.0 with native extensions
+Fetching jbuilder 2.13.0
+Installing json 2.17.1 with native extensions
+Fetching mutex_m 0.3.0
+Fetching sprockets 4.2.2
+Fetching sprockets-rails 3.2.2
+Fetching webrick 1.8.2
+Installing strscan 3.1.5 with native extensions
+Installing net-smtp 0.2.2
+Installing rack 3.1.17
+Installing net-imap 0.2.5
+Installing rack-session 2.1.1
+Installing jbuilder 2.13.0
+Installing rdoc 6.3.4.1
+Installing timeout 0.4.3
+Installing mutex_m 0.3.0
+Installing rackup 2.2.1
+Installing sprockets 4.2.2
+Installing sprockets-rails 3.2.2
+Installing webrick 1.8.2
+Bundle complete! 26 Gemfile dependencies, 67 gems now installed.
+Use `bundle info [gemname]` to see where a bundled gem is installed.
+Command: ruby bin/rails db:migrate db:seed
+/Users/irinanazarova/Projects/ruby-vs-python-bench/opt/gems-8c579c076a/gems/actionview-8.1.4.1/lib/action_view/render_parser.rb:30: warning: prism used to be loaded from the standard library, but is not part of the default gems since Ruby 4.1.0.
+You can add prism to your Gemfile or gemspec to fix this error.
+Also please contact the author of actionview-8.1.4.1 to request adding prism into its gemspec.
+Using 100 posts in the database
+/Users/irinanazarova/Projects/ruby-vs-python-bench/opt/gems-8c579c076a/gems/actionview-8.1.4.1/lib/action_view/render_parser.rb:30: warning: prism used to be loaded from the standard library, but is not part of the default gems since Ruby 4.1.0.
+You can add prism to your Gemfile or gemspec to fix this error.
+Also please contact the author of actionview-8.1.4.1 to request adding prism into its gemspec.
+itr:   time send_fallback_send_megamorphic dynamic_send_count
+ #1: 6440ms                        189,204            715,382
+ #2: 4567ms                        189,766            716,110
+ #3: 4657ms                        189,766            716,501
+ #4: 4518ms                        189,766            716,541
+ #5: 4610ms                        189,766            716,560
+ #6: 4569ms                        189,766            716,556
+ #7: 4379ms                        189,766            716,556
+ #8: 4523ms                        189,766            716,566
+ #9: 4442ms                        189,766            716,556
+#10: 4019ms                        189,766            716,556
+#11: 4468ms                        189,766            716,556
+#12: 4563ms                        189,766            716,556
+#13: 4589ms                        189,766            716,566
+#14: 4577ms                        189,766            716,556
+#15: 4479ms                        189,766            716,556
+#16: 4584ms                        189,766            716,554
+#17: 4380ms                        189,766            716,564
+#18: 4465ms                        189,766            716,554
+#19: 4468ms                        189,766            716,554
+#20: 4426ms                        189,766            716,554
+***ZJIT: Printing ZJIT statistics on exit***
+Top-20 not inlined C methods (51.7% of total 43,325,134):
+             Hash#fetch: 2,909,548 ( 6.7%)
+          Regexp#match?: 2,825,764 ( 6.5%)
+              Hash#key?: 2,509,305 ( 5.8%)
+                Hash#[]: 1,277,679 ( 2.9%)
+            Hash#delete: 1,240,216 ( 2.9%)
+             Array#any?: 1,230,971 ( 2.8%)
+             Kernel#dup: 1,204,699 ( 2.8%)
+       Symbol#end_with?:   957,744 ( 2.2%)
+               Hash#[]=:   917,058 ( 2.1%)
+  ERB::Util.html_escape:   843,376 ( 1.9%)
+             String.new:   803,756 ( 1.9%)
+        String#include?:   796,353 ( 1.8%)
+             Array#join:   785,605 ( 1.8%)
+           MatchData#[]:   665,092 ( 1.5%)
+          String#match?:   643,291 ( 1.5%)
+               String#b:   638,433 ( 1.5%)
+             Array#all?:   560,094 ( 1.3%)
+         Array#include?:   529,530 ( 1.2%)
+  String#force_encoding:   527,961 ( 1.2%)
+          Fiber.current:   519,198 ( 1.2%)
+Top-20 calls to C functions from JIT code (57.9% of total 125,892,041):
+                  rb_hash_aref: 21,732,190 (17.3%)
+  rb_vm_opt_send_without_block:  6,737,810 ( 5.4%)
+                  rb_hash_aset:  5,850,642 ( 4.6%)
+     rb_vm_getinstancevariable:  3,963,253 ( 3.1%)
+             rb_obj_is_kind_of:  3,836,835 ( 3.0%)
+                    Hash#fetch:  2,909,548 ( 2.3%)
+                 Regexp#match?:  2,825,764 ( 2.2%)
+               rb_vm_env_write:  2,733,478 ( 2.2%)
+                    rb_vm_send:  2,529,368 ( 2.0%)
+                     Hash#key?:  2,509,305 ( 2.0%)
+             rb_str_buf_append:  2,475,913 ( 2.0%)
+             rb_vm_invokeblock:  2,228,997 ( 1.8%)
+             rb_optimized_call:  2,094,396 ( 1.7%)
+        rb_str_concat_literals:  2,002,427 ( 1.6%)
+                         _bi13:  1,514,666 ( 1.2%)
+             rb_vm_sendforward:  1,501,581 ( 1.2%)
+             rb_vm_splat_array:  1,481,787 ( 1.2%)
+      rb_yarv_str_eql_internal:  1,387,202 ( 1.1%)
+                rb_str_setbyte:  1,350,694 ( 1.1%)
+                       Hash#[]:  1,277,679 ( 1.0%)
+Top-20 most called JIT functions (13.8% of total 91,715,312):
+                                 blank?@/Users/irinanazarova/Projects/ruby-vs-python-bench/opt/gems-8c579c076a/gems/activesupport-8.1.4.1/lib/active_support/core_ext/object/blank.rb:157: 1,306,818 ( 1.4%)
+                   block in symbolize_keys!@/Users/irinanazarova/Projects/ruby-vs-python-bench/opt/gems-8c579c076a/gems/activesupport-8.1.4.1/lib/active_support/core_ext/hash/keys.rb:35:   874,222 ( 1.0%)
+                                 html_escape@/Users/irinanazarova/Projects/ruby-vs-python-bench/opt/gems-8c579c076a/gems/activesupport-8.1.4.1/lib/active_support/core_ext/erb/util.rb:11:   843,383 ( 0.9%)
+                           block in initialize@/Users/irinanazarova/Projects/ruby-vs-python-bench/opt/gems-8c579c076a/gems/activesupport-8.1.4.1/lib/active_support/ordered_options.rb:94:   836,083 ( 0.9%)
+                                                                                                                                                                each@<internal:array>:266:   832,551 ( 0.9%)
+                                 fetch_value@/Users/irinanazarova/Projects/ruby-vs-python-bench/opt/gems-8c579c076a/gems/activemodel-8.1.4.1/lib/active_model/attribute_set/builder.rb:42:   710,971 ( 0.8%)
+                                                 safe_concat@/Users/irinanazarova/Projects/ruby-vs-python-bench/opt/gems-8c579c076a/gems/actionview-8.1.4.1/lib/action_view/buffers.rb:57:   674,091 ( 0.7%)
+                                                               get_header@/Users/irinanazarova/Projects/ruby-vs-python-bench/opt/gems-8c579c076a/gems/rack-3.1.17/lib/rack/request.rb:101:   640,320 ( 0.7%)
+                                                          <<@/Users/irinanazarova/Projects/ruby-vs-python-bench/opt/gems-8c579c076a/gems/actionview-8.1.4.1/lib/action_view/buffers.rb:43:   560,242 ( 0.6%)
+                                                                     level_key@/Users/irinanazarova/Projects/ruby-vs-python-bench/opt/gems-8c579c076a/gems/logger-1.7.0/lib/logger.rb:783:   519,198 ( 0.6%)
+                                                                level_override@/Users/irinanazarova/Projects/ruby-vs-python-bench/opt/gems-8c579c076a/gems/logger-1.7.0/lib/logger.rb:770:   519,198 ( 0.6%)
+                          local_level@/Users/irinanazarova/Projects/ruby-vs-python-bench/opt/gems-8c579c076a/gems/activesupport-8.1.4.1/lib/active_support/logger_thread_safe_level.rb:16:   519,198 ( 0.6%)
+                                level@/Users/irinanazarova/Projects/ruby-vs-python-bench/opt/gems-8c579c076a/gems/activesupport-8.1.4.1/lib/active_support/logger_thread_safe_level.rb:36:   519,198 ( 0.6%)
+  compute_if_absent@/Users/irinanazarova/Projects/ruby-vs-python-bench/opt/gems-8c579c076a/gems/concurrent-ruby-1.3.5/lib/concurrent-ruby/concurrent/collection/map/mri_map_backend.rb:22:   480,682 ( 0.5%)
+                                block in _load_from_sql@/Users/irinanazarova/Projects/ruby-vs-python-bench/opt/gems-8c579c076a/gems/activerecord-8.1.4.1/lib/active_record/querying.rb:89:   479,971 ( 0.5%)
+                                method_missing@/Users/irinanazarova/Projects/ruby-vs-python-bench/opt/gems-8c579c076a/gems/activesupport-8.1.4.1/lib/active_support/ordered_options.rb:50:   478,793 ( 0.5%)
+                                            []@/Users/irinanazarova/Projects/ruby-vs-python-bench/opt/gems-8c579c076a/gems/activesupport-8.1.4.1/lib/active_support/ordered_options.rb:42:   478,628 ( 0.5%)
+                      initialize@/Users/irinanazarova/Projects/ruby-vs-python-bench/opt/gems-8c579c076a/gems/activesupport-8.1.4.1/lib/active_support/core_ext/string/output_safety.rb:70:   459,295 ( 0.5%)
+                        block in fetch_value@/Users/irinanazarova/Projects/ruby-vs-python-bench/opt/gems-8c579c076a/gems/activemodel-8.1.4.1/lib/active_model/attribute_set/builder.rb:47:   449,571 ( 0.5%)
+                                                    fetch@/Users/irinanazarova/Projects/ruby-vs-python-bench/opt/gems-8c579c076a/gems/activerecord-8.1.4.1/lib/active_record/result.rb:76:   449,571 ( 0.5%)
+Top-3 not optimized method types for send (100.0% of total 1,532,243):
+  optimized_send: 906,609 (59.2%)
+       optimized: 505,490 (33.0%)
+            null: 120,144 ( 7.8%)
+Top-17 send fallback reasons (100.0% of total 14,466,409):
+                          send_megamorphic: 3,795,818 (26.2%)
+              one_or_more_complex_arg_pass: 2,131,022 (14.7%)
+               invokeblock_not_specialized: 2,002,853 (13.8%)
+               sendforward_not_specialized: 1,501,581 (10.4%)
+        send_not_optimized_need_permission: 1,097,212 ( 7.6%)
+  send_not_optimized_method_type_optimized:   906,609 ( 6.3%)
+                   super_complex_args_pass:   744,793 ( 5.1%)
+            send_not_optimized_method_type:   625,634 ( 4.3%)
+        invokesuperforward_not_specialized:   399,122 ( 2.8%)
+                 send_polymorphic_fallback:   351,593 ( 2.4%)
+                    send_block_arg_not_nil:   239,944 ( 1.7%)
+              invokeblock_polymorphic_miss:   226,144 ( 1.6%)
+                     super_call_with_block:   120,685 ( 0.8%)
+                          super_from_block:   120,393 ( 0.8%)
+                          send_polymorphic:   119,180 ( 0.8%)
+                         super_polymorphic:    83,660 ( 0.6%)
+                      singleton_class_seen:       166 ( 0.0%)
+Top-1 SendDirect fallback contexts (100.0% of total 199,956):
+  send: 199,956 (100.0%)
+Top-3 setivar fallback reasons (100.0% of total 82,073):
+               not_t_object: 81,649 (99.5%)
+           shape_transition:    242 ( 0.3%)
+  new_shape_needs_extension:    182 ( 0.2%)
+Top-3 getivar fallback reasons (100.0% of total 3,963,253):
+  no_profile_missing_ic: 3,962,742 (100.0%)
+          no_side_exits:       510 ( 0.0%)
+            polymorphic:         1 ( 0.0%)
+Top-4 HIR-level inlining rejection reasons (100.0% of total 3,407):
+  budget_exceeded: 2,643 (77.6%)
+        too_large:   721 (21.2%)
+   complex_params:    28 ( 0.8%)
+       ep_escapes:    15 ( 0.4%)
+Top-5 popular complex argument-parameter features not optimized (100.0% of total 918,297):
+  caller_kw_splat: 317,985 (34.6%)
+     caller_splat: 239,450 (26.1%)
+     param_kwrest: 199,956 (21.8%)
+  caller_blockarg: 159,869 (17.4%)
+     caller_kwarg:   1,037 ( 0.1%)
+Top-3 caller splat length profiles (100.0% of total 386,148):
+         monomorphic: 385,596 (99.9%)
+         polymorphic:     487 ( 0.1%)
+  skewed_polymorphic:      65 ( 0.0%)
+Top-14 side exit reasons (100.0% of total 274,881):
+                 exception_handler: 251,855 (91.6%)
+            fixnum_lshift_overflow:   9,841 ( 3.6%)
+                guard_type_failure:   4,744 ( 1.7%)
+               guard_shape_failure:   3,625 ( 1.3%)
+                   no_profile_send:   2,477 ( 0.9%)
+        function_stub_not_profiled:   1,432 ( 0.5%)
+                no_profile_getivar:     495 ( 0.2%)
+         invoke_block_iseq_changed:     179 ( 0.1%)
+                no_profile_setivar:     173 ( 0.1%)
+                 block_arg_not_nil:      30 ( 0.0%)
+       patchpoint_method_redefined:      20 ( 0.0%)
+  patchpoint_stable_constant_names:       6 ( 0.0%)
+      caller_splat_length_mismatch:       3 ( 0.0%)
+     invoke_block_handler_not_iseq:       1 ( 0.0%)
+                             send_count: 313,879,101
+                     dynamic_send_count:  14,466,409 ( 4.6%)
+                   optimized_send_count: 299,412,692 (95.4%)
+              iseq_optimized_send_count:  60,173,751 (19.2%)
+      inline_cfunc_optimized_send_count: 127,047,122 (40.5%)
+       inline_iseq_optimized_send_count:  62,656,863 (20.0%)
+                    inline_method_count:       1,783 ( 0.0%)
+      inline_block_optimized_send_count:   1,757,194 ( 0.6%)
+                     inline_block_count:          57 ( 0.0%)
+                     inline_throw_count:          12 ( 0.0%)
+               empty_inline_frame_count:          17 ( 0.0%)
+non_variadic_cfunc_optimized_send_count:  23,535,752 ( 7.5%)
+    variadic_cfunc_optimized_send_count:  19,789,382 ( 6.3%)
+                 caller_splat_optimized:     146,695 ( 0.0%)
+dynamic_setivar_count:                                            82,073
+dynamic_getivar_count:                                         3,963,253
+dynamic_definedivar_count:                                             0
+compiled_iseq_count:                                               2,503
+compiled_side_exit_count:                                         42,987
+failed_iseq_count:                                                     0
+jit_frame_count:                                                  61,381
+jit_frame_iseq_count:                                              2,557
+compile_time:                                                    3,116ms
+compile_side_exit_time:                                            187ms
+compile_side_exit_time_ratio:                                       6.0%
+compile_hir_time:                                                  956ms
+compile_hir_build_time:                                            267ms
+compile_hir_strength_reduce_time:                                  179ms
+compile_hir_inline_methods_time:                                    75ms
+compile_hir_remove_trivial_block_params_time:                       32ms
+compile_hir_optimize_load_store_time:                               48ms
+compile_hir_canonicalize_time:                                     136ms
+compile_hir_fold_constants_time:                                    41ms
+compile_hir_clean_cfg_time:                                         39ms
+compile_hir_remove_redundant_patch_points_time:                     30ms
+compile_hir_remove_duplicate_check_interrupts_time:                 19ms
+compile_hir_eliminate_empty_inline_frames_time:                      7ms
+compile_hir_eliminate_dead_code_time:                               60ms
+compile_lir_time:                                                1,999ms
+profile_time:                                                       34ms
+gc_time:                                                            75ms
+invalidation_time:                                                  11ms
+invalidation_count:                                                  165
+method_invalidation_count:                                            97
+constant_invalidation_count:                                          49
+constant_invalidation_kept:                                          213
+iseq_cref_rebound_count:                                              16
+vm_write_jit_frame_count:                                    231,209,986
+vm_write_sp_count:                                           231,209,986
+vm_write_stack_count:                                         17,982,057
+vm_write_to_parent_iseq_local_count:                             929,715
+guard_type_count:                                            170,197,105
+guard_type_exit_ratio:                                              0.0%
+guard_shape_count:                                            71,555,150
+guard_shape_exit_ratio:                                             0.0%
+load_field_count:                                            300,996,923
+store_field_count:                                            78,295,881
+throw_count:                                                     225,921
+side_exit_size_bytes:                                          3,983,324
+side_exit_size_ratio:                                              41.3%
+jit_frame_heap_bytes:                                          1,797,765
+jit_frame_region_bytes:                                                0
+code_region_bytes:                                             9,650,176
+zjit_alloc_bytes:                                              9,174,272
+total_mem_bytes:                                              18,824,448
+total_native_stack_bytes:                                      1,226,880
+side_exit_count:                                                 274,881
+zjit_insn_count:                                           1,449,401,989
+RSS: 125.5MiB
+RSS sampled (n=10): median 124.9MiB ± 0.2MiB (MAD), range [124.5, 125.5]MiB
+Writing file /Users/irinanazarova/Projects/ruby-vs-python-bench/research/real-callers/ruby-bench/data/results-ruby-4.1.0-2026-12-23-065442.json
+Average of last 10, non-warmup iters: 4500ms

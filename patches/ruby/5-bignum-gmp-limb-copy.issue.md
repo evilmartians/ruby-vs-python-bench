@@ -16,9 +16,19 @@ I also tried sending short quotients to `bary_divmod_normal`. That fixes pidigit
 
 ### Numbers
 
-[TO MEASURE: benchmark-driver bignum_gmp_divmod.yml (the snippet below), master vs patched, interpreter, macOS arm64 and Linux x86_64]
+Time per operation from benchmark-driver, median of 5 runs, interpreter. Three `-O3` builds of master 8b26712bad: with GMP 6.3.0, with GMP and this patch, and `--without-gmp`. macOS arm64 (M2 Pro). The machine was shared: each run started once the 1-minute load average had stayed under 3 for a minute, and it read 1.5 to 2.8 at the starts. `benchmark/bignum_gmp_divmod.yml` is in the patch; `pidigits.yml` is attached (the program of `benchmark/so_pidigits.rb`, 10,000 digits, writing to a String).
 
-[TO MEASURE: benchmark-driver pidigits.yml (pidigits 10000), master with GMP vs patched vs master without GMP, interpreter, Linux x86_64]
+| | master with GMP | patched | master without GMP |
+|---|---:|---:|---:|
+| pidigits 10000 | 10.9 s | 4.57 s (2.38x) | 5.68 s |
+| `x / y`, 5,000 / 5,000 digits | 6.56 µs | 0.93 µs (7.0x) | 1.70 µs |
+| `x.divmod(y)`, same | 6.57 µs | 0.97 µs (6.8x) | 1.70 µs |
+| `x / y`, 5,000 / 4,800 digits | 7.87 µs | 2.27 µs (3.5x) | 15.7 µs |
+| `x / y`, 100,000 / 50,000 digits | 685 µs | 587 µs (1.17x) | 42,500 µs |
+| `x * y`, 1,000 by 1,000 digits | 2.54 µs | 0.96 µs (2.6x) | 7.90 µs |
+| `x.to_s`, 5,000 digits | 27.9 µs | 26.4 µs (1.06x) | 169 µs |
+
+With the patch, pidigits is faster with GMP than without it. Not measured: Linux x86_64. A Linux build has the same 32-bit BDIGIT and 64-bit limb, so I expect the same conversion path, but I have no numbers for it.
 
 ```ruby
 x = 7**5917 % 10**5000 + 10**4999   # 5000 digits

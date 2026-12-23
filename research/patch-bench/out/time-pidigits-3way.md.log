@@ -1,0 +1,41 @@
+== 2026-12-23 04:34:34 -0800 ["master::../../opt/ruby-master-fresh/bin/ruby", "patched::../../opt/ruby-master-gmpconv/bin/ruby", "nogmp::../../opt/ruby-master-nogmp/bin/ruby"] ["../../patches/ruby/5-bignum-gmp-limb-copy.pidigits.yml"] rounds=5 run_duration=2
+quiet: 4:41  up 29 days,  2:54, 24 users, load averages: 2.03 2.89 3.86
+-- round 1 ../../patches/ruby/5-bignum-gmp-limb-copy.pidigits.yml
+# Iteration per second (i/s)
+
+|                |  master| patched|   nogmp|
+|:---------------|-------:|-------:|-------:|
+|pidigits_10000  |   0.092|   0.219|   0.176|
+after round 1: 4:41  up 29 days,  2:54, 24 users, load averages: 1.95 2.81 3.81
+quiet: 4:44  up 29 days,  2:57, 24 users, load averages: 2.83 2.98 3.70
+-- round 2 ../../patches/ruby/5-bignum-gmp-limb-copy.pidigits.yml
+# Iteration per second (i/s)
+
+|                |  master| patched|   nogmp|
+|:---------------|-------:|-------:|-------:|
+|pidigits_10000  |   0.092|   0.219|   0.176|
+after round 2: 4:44  up 29 days,  2:58, 24 users, load averages: 2.78 2.97 3.68
+quiet: 4:47  up 29 days,  3:01, 24 users, load averages: 2.33 2.69 3.42
+-- round 3 ../../patches/ruby/5-bignum-gmp-limb-copy.pidigits.yml
+# Iteration per second (i/s)
+
+|                |  master| patched|   nogmp|
+|:---------------|-------:|-------:|-------:|
+|pidigits_10000  |   0.092|   0.219|   0.177|
+after round 3: 4:48  up 29 days,  3:01, 24 users, load averages: 2.16 2.63 3.38
+quiet: 4:49  up 29 days,  3:02, 24 users, load averages: 2.14 2.41 3.21
+-- round 4 ../../patches/ruby/5-bignum-gmp-limb-copy.pidigits.yml
+# Iteration per second (i/s)
+
+|                |  master| patched|   nogmp|
+|:---------------|-------:|-------:|-------:|
+|pidigits_10000  |   0.091|   0.222|   0.174|
+after round 4: 4:50  up 29 days,  3:03, 24 users, load averages: 4.31 2.95 3.39
+quiet: 4:52  up 29 days,  3:05, 24 users, load averages: 2.19 2.47 3.11
+-- round 5 ../../patches/ruby/5-bignum-gmp-limb-copy.pidigits.yml
+# Iteration per second (i/s)
+
+|                |  master| patched|   nogmp|
+|:---------------|-------:|-------:|-------:|
+|pidigits_10000  |   0.092|   0.219|   0.176|
+after round 5: 4:52  up 29 days,  3:06, 24 users, load averages: 2.30 2.47 3.09

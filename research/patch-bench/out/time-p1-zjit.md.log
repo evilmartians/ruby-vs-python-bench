@@ -1,0 +1,156 @@
+== 2026-12-22 23:22:31 -0800 ["master::../../opt/ruby-master-fresh/bin/ruby --zjit", "patched::../../opt/ruby-master-p1-arycmp/bin/ruby --zjit"] ["../../src/ruby-p1-alone/benchmark/array_cmp.yml", "../real-callers/array_cmp_real_callers.yml"] rounds=5 run_duration=1
+quiet: 23:25  up 28 days, 21:38, 24 users, load averages: 1.77 2.22 2.49
+-- round 1 ../../src/ruby-p1-alone/benchmark/array_cmp.yml
+warming up...........
+# Iteration per second (i/s)
+
+|                      |  master| patched|
+|:---------------------|-------:|-------:|
+|int                   | 12.465M| 82.272M|
+|int_tie               |  9.898M| 83.051M|
+|string                | 12.111M| 76.168M|
+|float                 | 12.259M| 84.010M|
+|mixed                 | 10.153M|120.916M|
+|symbol                |  9.977M| 10.869M|
+|long_int              |677.058k|  6.109M|
+|long_int_then_symbol  |640.345k|  3.957M|
+|sort_by_pair          |  5.876k| 23.560k|
+|sort_pairs            |  6.603k| 27.120k|
+|max_pair              | 58.753k|309.832k|
+-- round 1 ../real-callers/array_cmp_real_callers.yml
+warming up......
+# Iteration per second (i/s)
+
+|                                       |  master| patched|
+|:--------------------------------------|-------:|-------:|
+|gitlab_ci_group_sort_by_sortable_name  |  3.202k|  4.701k|
+|gitlab_ci_group_sort_presplit_keys     |  6.843k| 19.870k|
+|discourse_reactions_per_topic_page     | 37.889k| 83.930k|
+|forem_reaction_categories_per_feed     | 72.454k|106.096k|
+|rails_server_timing_sort               | 31.062k|100.133k|
+|actionview_find_best_rank              |  3.830M| 23.123M|
+after round 1: 23:26  up 28 days, 21:39, 24 users, load averages: 2.50 2.35 2.52
+quiet: 23:27  up 28 days, 21:40, 24 users, load averages: 3.66 2.51 2.55
+-- round 2 ../../src/ruby-p1-alone/benchmark/array_cmp.yml
+warming up...........
+# Iteration per second (i/s)
+
+|                      |  master| patched|
+|:---------------------|-------:|-------:|
+|int                   | 12.488M| 83.831M|
+|int_tie               | 10.536M| 82.498M|
+|string                | 12.077M| 77.571M|
+|float                 | 11.555M| 85.461M|
+|mixed                 | 10.196M| 71.502M|
+|symbol                |  9.934M| 10.707M|
+|long_int              |676.008k|  6.029M|
+|long_int_then_symbol  |637.914k|  3.980M|
+|sort_by_pair          |  6.368k| 23.531k|
+|sort_pairs            |  6.559k| 27.004k|
+|max_pair              | 58.426k|311.651k|
+-- round 2 ../real-callers/array_cmp_real_callers.yml
+warming up......
+# Iteration per second (i/s)
+
+|                                       |  master| patched|
+|:--------------------------------------|-------:|-------:|
+|gitlab_ci_group_sort_by_sortable_name  |  2.974k|  4.723k|
+|gitlab_ci_group_sort_presplit_keys     |  6.971k| 22.991k|
+|discourse_reactions_per_topic_page     | 40.841k| 84.274k|
+|forem_reaction_categories_per_feed     | 68.357k|105.994k|
+|rails_server_timing_sort               | 30.964k| 99.598k|
+|actionview_find_best_rank              |  3.842M| 21.818M|
+after round 2: 23:28  up 28 days, 21:41, 24 users, load averages: 3.02 2.47 2.53
+quiet: 23:30  up 28 days, 21:43, 24 users, load averages: 2.28 2.40 2.49
+-- round 3 ../../src/ruby-p1-alone/benchmark/array_cmp.yml
+warming up...........
+# Iteration per second (i/s)
+
+|                      |  master| patched|
+|:---------------------|-------:|-------:|
+|int                   | 12.438M| 83.940M|
+|int_tie               | 10.545M| 82.670M|
+|string                | 11.265M| 77.292M|
+|float                 | 12.224M| 83.945M|
+|mixed                 | 10.159M| 73.644M|
+|symbol                |  9.347M| 10.909M|
+|long_int              |668.971k|  6.115M|
+|long_int_then_symbol  |635.904k|  3.929M|
+|sort_by_pair          |  6.365k| 23.485k|
+|sort_pairs            |  6.233k| 27.242k|
+|max_pair              | 59.271k|308.687k|
+-- round 3 ../real-callers/array_cmp_real_callers.yml
+warming up......
+# Iteration per second (i/s)
+
+|                                       |  master| patched|
+|:--------------------------------------|-------:|-------:|
+|gitlab_ci_group_sort_by_sortable_name  |  3.193k|  4.684k|
+|gitlab_ci_group_sort_presplit_keys     |  6.961k| 23.093k|
+|discourse_reactions_per_topic_page     | 36.674k| 84.134k|
+|forem_reaction_categories_per_feed     | 71.875k|106.216k|
+|rails_server_timing_sort               | 30.887k|100.036k|
+|actionview_find_best_rank              |  3.968M| 18.927M|
+after round 3: 23:31  up 28 days, 21:44, 24 users, load averages: 1.76 2.26 2.43
+quiet: 23:33  up 28 days, 21:47, 24 users, load averages: 1.73 2.22 2.40
+-- round 4 ../../src/ruby-p1-alone/benchmark/array_cmp.yml
+warming up...........
+# Iteration per second (i/s)
+
+|                      |  master| patched|
+|:---------------------|-------:|-------:|
+|int                   | 12.485M| 85.773M|
+|int_tie               |  9.992M| 81.885M|
+|string                | 12.011M| 77.567M|
+|float                 | 12.041M| 82.889M|
+|mixed                 |  9.540M| 71.064M|
+|symbol                |  9.882M| 10.911M|
+|long_int              |679.098k|  6.114M|
+|long_int_then_symbol  |596.756k|  3.972M|
+|sort_by_pair          |  6.261k| 22.621k|
+|sort_pairs            |  6.565k| 27.202k|
+|max_pair              | 59.075k|309.910k|
+-- round 4 ../real-callers/array_cmp_real_callers.yml
+warming up......
+# Iteration per second (i/s)
+
+|                                       |  master| patched|
+|:--------------------------------------|-------:|-------:|
+|gitlab_ci_group_sort_by_sortable_name  |  3.192k|  4.715k|
+|gitlab_ci_group_sort_presplit_keys     |  6.640k| 22.800k|
+|discourse_reactions_per_topic_page     | 39.819k| 83.608k|
+|forem_reaction_categories_per_feed     | 72.533k|106.930k|
+|rails_server_timing_sort               | 30.919k| 86.214k|
+|actionview_find_best_rank              |  3.973M| 23.259M|
+after round 4: 23:34  up 28 days, 21:47, 24 users, load averages: 1.69 2.16 2.37
+quiet: 23:35  up 28 days, 21:49, 24 users, load averages: 4.13 2.55 2.48
+-- round 5 ../../src/ruby-p1-alone/benchmark/array_cmp.yml
+warming up...........
+# Iteration per second (i/s)
+
+|                      |  master| patched|
+|:---------------------|-------:|-------:|
+|int                   | 11.770M| 99.481M|
+|int_tie               | 10.609M| 81.532M|
+|string                | 11.938M| 51.272M|
+|float                 | 12.311M| 81.034M|
+|mixed                 |  9.856M| 74.043M|
+|symbol                |  9.682M| 10.305M|
+|long_int              |677.939k|  6.064M|
+|long_int_then_symbol  |638.576k|  3.980M|
+|sort_by_pair          |  6.400k| 23.449k|
+|sort_pairs            |  6.141k| 27.132k|
+|max_pair              | 58.741k|311.231k|
+-- round 5 ../real-callers/array_cmp_real_callers.yml
+warming up......
+# Iteration per second (i/s)
+
+|                                       |  master| patched|
+|:--------------------------------------|-------:|-------:|
+|gitlab_ci_group_sort_by_sortable_name  |  3.208k|  4.696k|
+|gitlab_ci_group_sort_presplit_keys     |  6.979k| 23.013k|
+|discourse_reactions_per_topic_page     | 40.552k| 83.299k|
+|forem_reaction_categories_per_feed     | 68.030k|106.765k|
+|rails_server_timing_sort               | 31.185k| 99.777k|
+|actionview_find_best_rank              |  4.038M| 22.968M|
+after round 5: 23:36  up 28 days, 21:49, 24 users, load averages: 3.12 2.47 2.46

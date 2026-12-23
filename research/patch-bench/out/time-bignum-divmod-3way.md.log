@@ -1,0 +1,71 @@
+== 2026-12-23 03:11:49 -0800 ["master::../../opt/ruby-master-fresh/bin/ruby", "patched::../../opt/ruby-master-gmpconv/bin/ruby", "nogmp::../../opt/ruby-master-nogmp/bin/ruby"] ["../../src/ruby-bignum-gmp/benchmark/bignum_gmp_divmod.yml"] rounds=5 run_duration=1
+quiet: 3:14  up 29 days,  1:28, 24 users, load averages: 1.76 2.16 2.29
+-- round 1 ../../src/ruby-bignum-gmp/benchmark/bignum_gmp_divmod.yml
+warming up......
+# Iteration per second (i/s)
+
+|                            |  master| patched|   nogmp|
+|:---------------------------|-------:|-------:|-------:|
+|bignum_div_5000_by_5000     |153.153k|  1.081M|574.365k|
+|bignum_divmod_5000_by_5000  |152.144k|  1.038M|587.887k|
+|bignum_div_5000_by_4800     |121.421k|433.981k| 63.698k|
+|bignum_div_100000_by_50000  |  1.459k|  1.660k|  23.512|
+|bignum_mul_1000_by_1000     |389.391k|  1.042M|126.565k|
+|bignum_to_s_5000            | 33.670k| 37.854k|  5.871k|
+after round 1: 3:16  up 29 days,  1:29, 24 users, load averages: 1.71 2.04 2.23
+quiet: 3:19  up 29 days,  1:32, 24 users, load averages: 1.53 2.10 2.24
+-- round 2 ../../src/ruby-bignum-gmp/benchmark/bignum_gmp_divmod.yml
+warming up......
+# Iteration per second (i/s)
+
+|                            |  master| patched|   nogmp|
+|:---------------------------|-------:|-------:|-------:|
+|bignum_div_5000_by_5000     |152.742k|  1.075M|589.876k|
+|bignum_divmod_5000_by_5000  |153.150k|  1.037M|591.024k|
+|bignum_div_5000_by_4800     |115.573k|440.538k| 63.569k|
+|bignum_div_100000_by_50000  |  1.459k|  1.704k|  23.485|
+|bignum_mul_1000_by_1000     |393.844k|  1.084M|124.315k|
+|bignum_to_s_5000            | 35.793k| 38.075k|  5.930k|
+after round 2: 3:20  up 29 days,  1:33, 24 users, load averages: 2.18 2.11 2.22
+quiet: 3:23  up 29 days,  1:36, 24 users, load averages: 1.54 2.02 2.18
+-- round 3 ../../src/ruby-bignum-gmp/benchmark/bignum_gmp_divmod.yml
+warming up......
+# Iteration per second (i/s)
+
+|                            |  master| patched|   nogmp|
+|:---------------------------|-------:|-------:|-------:|
+|bignum_div_5000_by_5000     |152.408k|  1.061M|599.582k|
+|bignum_divmod_5000_by_5000  |143.774k|  1.029M|587.828k|
+|bignum_div_5000_by_4800     |127.142k|439.814k| 63.754k|
+|bignum_div_100000_by_50000  |  1.408k|  1.678k|  23.523|
+|bignum_mul_1000_by_1000     |406.788k|  1.076M|120.827k|
+|bignum_to_s_5000            | 35.387k| 38.432k|  5.942k|
+after round 3: 3:24  up 29 days,  1:37, 24 users, load averages: 2.26 2.08 2.18
+quiet: 3:27  up 29 days,  1:40, 24 users, load averages: 1.68 2.02 2.14
+-- round 4 ../../src/ruby-bignum-gmp/benchmark/bignum_gmp_divmod.yml
+warming up......
+# Iteration per second (i/s)
+
+|                            |  master| patched|   nogmp|
+|:---------------------------|-------:|-------:|-------:|
+|bignum_div_5000_by_5000     |141.629k|  1.072M|589.069k|
+|bignum_divmod_5000_by_5000  |153.042k|  1.019M|589.612k|
+|bignum_div_5000_by_4800     |128.371k|441.299k| 61.468k|
+|bignum_div_100000_by_50000  |  1.457k|  1.705k|  23.533|
+|bignum_mul_1000_by_1000     |405.757k|990.544k|126.889k|
+|bignum_to_s_5000            | 35.851k| 35.370k|  5.944k|
+after round 4: 3:29  up 29 days,  1:42, 24 users, load averages: 2.00 1.99 2.11
+quiet: 4:33  up 29 days,  2:46, 24 users, load averages: 2.80 3.93 4.68
+-- round 5 ../../src/ruby-bignum-gmp/benchmark/bignum_gmp_divmod.yml
+warming up......
+# Iteration per second (i/s)
+
+|                            |  master| patched|   nogmp|
+|:---------------------------|-------:|-------:|-------:|
+|bignum_div_5000_by_5000     |151.418k|  1.032M|592.024k|
+|bignum_divmod_5000_by_5000  |151.621k|  1.034M|591.409k|
+|bignum_div_5000_by_4800     |128.553k|370.102k| 63.142k|
+|bignum_div_100000_by_50000  |  1.459k|  1.705k|  23.523|
+|bignum_mul_1000_by_1000     |376.624k|  1.001M|126.915k|
+|bignum_to_s_5000            | 35.820k| 36.343k|  5.877k|
+after round 5: 4:34  up 29 days,  2:47, 24 users, load averages: 3.80 3.98 4.62

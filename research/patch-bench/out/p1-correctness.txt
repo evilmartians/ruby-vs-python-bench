@@ -1,0 +1,33 @@
+== ../reportagg/verify/diff_iterators.rb
+reference:    39006 lines, 53c14b60aec5
+  [] identical
+  [--yjit] identical
+  [--zjit] identical
+  [--yjit --yjit-call-threshold=2] identical
+  [--zjit --zjit-call-threshold=2] identical
+== ../reportagg/verify/diff_array_cmp.rb
+reference:     1232 lines, 647171368554
+  [] identical
+  [--yjit] identical
+  [--zjit] identical
+  [--yjit --yjit-call-threshold=2] identical
+  [--zjit --zjit-call-threshold=2] identical
+./run_tests.sh: line 13: out/tests-p1.log: No such file or directory
+./run_tests.sh: line 14: out/tests-p1.log: No such file or directory
+./run_tests.sh: line 17: out/tests-p1.log: No such file or directory
+./run_tests.sh: line 13: out/tests-p1.log: No such file or directory
+./run_tests.sh: line 14: out/tests-p1.log: No such file or directory
+./run_tests.sh: line 17: out/tests-p1.log: No such file or directory
+./run_tests.sh: line 13: out/tests-p1.log: No such file or directory
+./run_tests.sh: line 14: out/tests-p1.log: No such file or directory
+./run_tests.sh: line 17: out/tests-p1.log: No such file or directory
+./run_tests.sh: line 21: out/tests-p1.log: No such file or directory
+./run_tests.sh: line 22: out/tests-p1.log: No such file or directory
+./run_tests.sh: line 24: out/tests-p1.log: No such file or directory
+./run_tests.sh: line 21: out/tests-p1.log: No such file or directory
+./run_tests.sh: line 22: out/tests-p1.log: No such file or directory
+./run_tests.sh: line 24: out/tests-p1.log: No such file or directory
+./run_tests.sh: line 21: out/tests-p1.log: No such file or directory
+./run_tests.sh: line 22: out/tests-p1.log: No such file or directory
+./run_tests.sh: line 24: out/tests-p1.log: No such file or directory
+grep: out/tests-p1.log: No such file or directory

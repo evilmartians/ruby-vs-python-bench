@@ -606,3 +606,104 @@ returns Location objects, and `location_path`/`location_lineno` are static.
   loop, B's plain `Integer === value` / `total += value` gives ZJIT the better code (−74%, no
   per-element C call); a ZJIT-annotated `Primitive.rb_builtin_fixnum_p` (lowered to a type test
   like `rb_builtin_fixnum_inc`) would keep that without the interpreter's `===` call.
+
+## Patch 1 alone: tests and wall clock (December 22, 2026, late evening)
+
+Until now patch 1 (`Array#<=>`) was tested only stacked with the `count`/`sum` patch. Built
+alone this time: worktree `src/ruby-p1-alone` (branch `p1-alone`, 94bfd35 on 8b26712bad, the
+commit in `patches/ruby/1-array-cmp-fastpath.patch`), `-O3` with the configure line of
+`ruby-master-fresh` (`research/patch-bench/build.sh`), installed as `opt/ruby-master-p1-arycmp`.
+
+Tests (`research/patch-bench/out/tests-p1.log`, `p1-correctness.txt`):
+
+- `verify/diff_iterators.rb` (3,000 generated arrays, 39,006 lines) and `verify/diff_array_cmp.rb`
+  (1,232 lines): byte-identical to `ruby-master-fresh` in the interpreter, `--yjit`, `--zjit` and
+  both JITs at call threshold 2 (`research/patch-bench/diff.sh`).
+- `test_array`, `test_enum`, `test_backtrace`: 657 tests, 29,848 assertions, 0 failures, 0 errors,
+  in all three modes. `btest`: PASS 2,162 (interpreter, ZJIT), 2,159 (YJIT).
+
+Wall clock (`research/patch-bench/time_p1.sh`, outputs `research/patch-bench/out/time-p1-{interp,yjit,zjit}.md`
+with the raw values and `uptime` per run): benchmark-driver 0.17.0, ips runner, run-duration 1 s,
+5 runs per mode, median i/s; each run started after the 1-minute load stayed under 3 for three
+checks 30 s apart. Load at the starts 1.2 to 4.1 (the gate passes on the average, so a start can
+read above 3). macOS arm64, M2 Pro, both `-O3`.
+
+| benchmark | interp | YJIT | ZJIT |
+|---|---:|---:|---:|
+| `int` | 6.88x | 6.87x | 6.73x |
+| `string` | 6.55x | 6.41x | 6.44x |
+| `float` | 6.81x | 6.91x | 6.87x |
+| `symbol` (`[:a, 1] <=> [:a, 2]`) | 1.09x | 1.09x | 1.10x |
+| `long_int` | 9.05x | 9.19x | 9.02x |
+| `sort_by_pair` | 3.55x | 3.63x | 3.69x |
+| GitLab `sort_by { sortable_name }` | 1.41x | 1.54x | 1.47x |
+| GitLab presplit `sort` | 3.36x | 3.29x | 3.30x |
+| Discourse reactions | 1.82x | 1.96x | 2.11x |
+| Forem categories | 1.34x | 1.38x | 1.48x |
+| ServerTiming | 2.96x | 3.11x | 3.22x |
+| ActionView rank | 2.66x | 3.37x | 5.79x |
+
+- `int` is 82 ns to 12 ns per comparison (interpreter), a bigger ratio than the instruction
+  counts (1,922 to 363): the guard's hash insert/delete and setjmp cost more per instruction.
+- `symbol` gains 9% because the Integer pair after the Symbol pair skips its method call inside
+  the guard. The `[:a] <=> [:b]` case with nothing to skip has no benchmark row.
+- These ratios are filled into `patches/ruby/1-array-cmp-fastpath.pr.md`.
+
+## `count` alone (patch 2, unconditional): tests and wall clock (December 23, 2026)
+
+Built alone: worktree `src/ruby-count-alone` (branch `count-alone`, the two commits of
+`patches/ruby/2-array-count-in-ruby.unconditional.patch` on plain 8b26712bad), `-O3`, installed as
+`opt/ruby-master-count-alone`. The patch now applies on 8b26712bad, on 8b26712bad + patch 1 and
+on 8c579c076a (`git apply --check`), and was regenerated from this branch.
+
+**`benchmark/array_count.yml` had `loop_count: 2000`.** With a fixed 2,000 iterations the
+measurement for `[1, 2, 3].count` lasts about 20 µs, so it timed ZJIT compiling `count` and process
+noise (first run: ZJIT 0.06x, YJIT 0.19x). The line is removed from the patch, so benchmark-driver
+calibrates the loop; the rows below are from the rerun.
+
+Tests (`research/patch-bench/out/tests-count.log`): the 16 files of `always/run_tests.sh`: 1,687
+tests (1,690 under `--yjit`), 0 failures, 0 errors, 6 skips, in all three modes; `btest` PASS.
+`always/diff_sum.rb` (9,350 lines) and `verify/diff_iterators.rb` (39,006 lines) byte-identical to
+`ruby-master-fresh` in five modes (`research/patch-bench/diff.sh`).
+
+Wall clock (`research/patch-bench/time_count2.sh` for `array_count.yml`, `time_rest.sh` for the
+real callers; `out/time-count2-*.md`, `out/time-count-*.md`), 5 runs, medians, load at the starts
+1.2 to 4.3:
+
+| | interp | YJIT | ZJIT |
+|---|---:|---:|---:|
+| `orders.count { o[:paid] }`, 3,000 | 0.60x | 0.91x | 2.32x |
+| `[1, 2, 3].count { x > 1 }` | 0.48x | 0.87x | 2.85x |
+| `ints.count(7)` | 1.00x | 1.00x | 0.98x |
+| `[1, 2, 3].count` | 0.50x | 1.00x | 0.97x |
+| ActionView `count > 1` (real callers) | 0.68x | 1.11x | 1.52x |
+| `Journey::Route#score` | 0.86x | 1.12x | 1.26x |
+| Discourse `count { pending? }` | 0.54x | 1.64x | 2.79x |
+
+- **The instruction estimates understated the interpreter cost.** They put `count { }` at +1%
+  per element at 1,000 elements; wall clock says a 3,000-element `count` with an empty block is
+  68 to 80 µs (+17%), and 77 to 134 µs with `o[:paid]` (direct timing loop, two runs each,
+  `research/patch-bench/count_block_timing.rb`). Blockless `count` is 10 to 20 ns per call.
+- `array_count.yml` calls `count` from benchmark-driver's top-level loop, which no JIT compiles, so
+  its YJIT column is interpreted caller to compiled `count`: the block forms lose 9 to 13% there.
+  The real-caller shapes run inside a block that both JITs compile, and there YJIT gains 11 to
+  64%, ZJIT 26 to 179%.
+- So patch 2 as proposed trades a real interpreter slowdown on every `count` form except
+  `count(obj)` for JIT gains. The PR text now says this and asks whether `with_jit` is preferred.
+  The `--headline` placeholder stays open.
+
+### railsbench, master vs `count` alone (December 23, 2026, morning)
+
+`research/patch-bench/headline_count.sh`: ruby-bench ad736c2 `railsbench` run directly with its
+default harness (not `run_benchmarks.rb --headline`), 10 warm-up + 20 measured iterations per
+process, 3 processes per build and mode, builds alternated, each after the quiet gate; gems in
+`opt/gems-8b26712bad`. Outputs `research/patch-bench/out/headline-count.txt` and `out/headline-count/`.
+
+| mean ms per iteration (3 processes) | interp | YJIT | ZJIT |
+|---|---|---|---|
+| master `ruby-master-fresh` | 906, 939, 917 | 473, 476, 495 | 446, 444, 478 |
+| `ruby-master-count-alone` | 914, 904, 907 | 474, 478, 491 | 453, 453, 472 |
+
+Medians 917 vs 907, 476 vs 478, 446 vs 453: inside the per-build spread, so no measurable change.
+That fits the estimate (12,078 blockless calls at +10 ns is 0.12 ms of a 900 ms iteration).
+erubi-rails, lobsters and shipit were not run; that placeholder stays.

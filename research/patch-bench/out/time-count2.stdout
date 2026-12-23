@@ -1,0 +1,81 @@
+# time-count2-interp.md
+executables: master::../../opt/ruby-master-fresh/bin/ruby  ; patched::../../opt/ruby-master-count-alone/bin/ruby 
+== 2026-12-23 04:54:06 -0800 ["master::../../opt/ruby-master-fresh/bin/ruby ", "patched::../../opt/ruby-master-count-alone/bin/ruby "] ["../../src/ruby-count-alone/benchmark/array_count.yml"] rounds=5 run_duration=1
+5 benchmark-driver runs; medians of i/s
+uptime before each run:
+  4:55  up 29 days,  3:08, 24 users, load averages: 1.90 2.41 2.97
+  4:57  up 29 days,  3:10, 24 users, load averages: 3.65 2.73 3.02
+  4:59  up 29 days,  3:12, 24 users, load averages: 2.34 2.52 2.89
+  5:04  up 29 days,  3:17, 24 users, load averages: 1.66 2.49 2.82
+  5:07  up 29 days,  3:20, 24 users, load averages: 1.62 2.63 2.88
+
+| benchmark | master i/s | patched i/s | patched/master | range of patched/master over runs |
+|---|---:|---:|---:|---|
+| array_count_block | 12.4k | 7.4k | 0.60x | 0.54-0.68 |
+| array_count_block_small | 12.180M | 5.828M | 0.48x | 0.47-0.52 |
+| array_count_obj | 163.2k | 163.3k | 1.00x | 0.93-1.00 |
+| array_count_small | 100.057M | 50.146M | 0.50x | 0.46-0.60 |
+
+raw i/s per run:
+  array_count_block master: 12.2k 13.1k 13.2k 11.3k 12.4k
+  array_count_block patched: 7.4k 8.0k 7.1k 7.8k 7.4k
+  array_count_block_small master: 12.180M 11.441M 12.241M 12.122M 12.180M
+  array_count_block_small patched: 5.677M 5.950M 5.952M 5.651M 5.828M
+  array_count_obj master: 163.7k 162.7k 163.8k 163.2k 163.2k
+  array_count_obj patched: 163.9k 158.1k 152.4k 163.3k 163.3k
+  array_count_small master: 100.185M 83.710M 100.057M 100.561M 99.640M
+  array_count_small patched: 53.230M 50.146M 49.260M 52.947M 46.130M
+# time-count2-yjit.md
+executables: master::../../opt/ruby-master-fresh/bin/ruby --yjit ; patched::../../opt/ruby-master-count-alone/bin/ruby --yjit
+== 2026-12-23 05:07:49 -0800 ["master::../../opt/ruby-master-fresh/bin/ruby --yjit", "patched::../../opt/ruby-master-count-alone/bin/ruby --yjit"] ["../../src/ruby-count-alone/benchmark/array_count.yml"] rounds=5 run_duration=1
+5 benchmark-driver runs; medians of i/s
+uptime before each run:
+  5:10  up 29 days,  3:23, 24 users, load averages: 2.80 2.78 2.90
+  5:12  up 29 days,  3:25, 24 users, load averages: 3.98 3.01 2.97
+  5:14  up 29 days,  3:27, 24 users, load averages: 2.48 2.75 2.87
+  5:17  up 29 days,  3:31, 24 users, load averages: 2.60 2.84 2.89
+  5:19  up 29 days,  3:32, 24 users, load averages: 4.34 3.24 3.03
+
+| benchmark | master i/s | patched i/s | patched/master | range of patched/master over runs |
+|---|---:|---:|---:|---|
+| array_count_block | 15.2k | 13.9k | 0.91x | 0.85-0.94 |
+| array_count_block_small | 16.732M | 14.483M | 0.87x | 0.82-0.89 |
+| array_count_obj | 163.7k | 163.8k | 1.00x | 0.93-1.07 |
+| array_count_small | 100.822M | 100.335M | 1.00x | 0.84-1.20 |
+
+raw i/s per run:
+  array_count_block master: 14.8k 15.2k 15.3k 15.1k 15.2k
+  array_count_block patched: 13.9k 13.9k 13.0k 13.9k 13.9k
+  array_count_block_small master: 16.614M 16.820M 16.652M 16.836M 16.732M
+  array_count_block_small patched: 14.728M 14.483M 14.620M 13.744M 13.829M
+  array_count_obj master: 156.6k 152.9k 164.2k 163.7k 163.9k
+  array_count_obj patched: 164.0k 163.8k 153.3k 163.5k 164.0k
+  array_count_small master: 99.273M 94.754M 100.822M 100.852M 102.130M
+  array_count_small patched: 100.323M 106.065M 100.335M 120.928M 85.367M
+# time-count2-zjit.md
+executables: master::../../opt/ruby-master-fresh/bin/ruby --zjit ; patched::../../opt/ruby-master-count-alone/bin/ruby --zjit
+== 2026-12-23 05:19:51 -0800 ["master::../../opt/ruby-master-fresh/bin/ruby --zjit", "patched::../../opt/ruby-master-count-alone/bin/ruby --zjit"] ["../../src/ruby-count-alone/benchmark/array_count.yml"] rounds=5 run_duration=1
+5 benchmark-driver runs; medians of i/s
+uptime before each run:
+  5:22  up 29 days,  3:35, 24 users, load averages: 1.88 2.65 2.82
+  5:25  up 29 days,  3:38, 24 users, load averages: 1.20 2.30 2.66
+  5:27  up 29 days,  3:40, 24 users, load averages: 3.07 2.55 2.71
+  5:28  up 29 days,  3:42, 24 users, load averages: 2.26 2.43 2.64
+  6:34  up 29 days,  4:47, 24 users, load averages: 2.71 4.12 4.82
+
+| benchmark | master i/s | patched i/s | patched/master | range of patched/master over runs |
+|---|---:|---:|---:|---|
+| array_count_block | 14.7k | 34.0k | 2.32x | 2.16-2.41 |
+| array_count_block_small | 16.493M | 46.986M | 2.85x | 2.84-2.94 |
+| array_count_obj | 162.8k | 159.0k | 0.98x | 0.95-1.05 |
+| array_count_small | 101.410M | 97.978M | 0.97x | 0.78-1.01 |
+
+raw i/s per run:
+  array_count_block master: 14.1k 15.1k 15.1k 14.1k 14.7k
+  array_count_block patched: 34.0k 34.0k 32.6k 34.0k 33.1k
+  array_count_block_small master: 16.440M 16.508M 16.493M 16.533M 15.918M
+  array_count_block_small patched: 47.703M 48.248M 46.830M 46.986M 46.786M
+  array_count_obj master: 163.7k 156.7k 162.8k 163.8k 152.4k
+  array_count_obj patched: 154.8k 164.1k 157.0k 163.3k 159.0k
+  array_count_small master: 97.954M 101.481M 101.410M 125.546M 97.772M
+  array_count_small patched: 98.999M 86.648M 98.405M 97.978M 96.506M

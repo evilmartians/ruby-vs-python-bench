@@ -225,3 +225,30 @@ So threshold 1 is no fix for ZJIT here. Only entering JIT code mid-call would he
 - `cycles.txt`, `kn-cycles.txt`: instructions and cycles from `/usr/bin/time -l` (Mandelbrot
   lines are 30 and 60 iterations).
 - `ISSUE-DRAFT.md`: the upstream issue text. Not posted.
+
+## The back-edge commit, timed (December 23, 2026)
+
+`k0kubun/ruby` `zjit-headline20` was fetched into `src/ruby-upstream-2026-12-22`
+(`refs/remotes/k0kubun/zjit-headline20`, tip d048c1f24, December 18). 98b8881e73 is no longer on
+it: the branch was rebased, and "ZJIT: Compile and recompile back-edge-hot ISEQs promptly" is now
+9f3de1e72 (4th from the tip; `JIT_BACKEDGE` in `insns.def`, `vm_exec.h`, `zjit.c`, 79 lines). Not
+compared with 98b8881e73's diff, which isn't fetchable here. Built `-O3` with the configure line
+of `ruby-master-fresh`: `opt/ruby-k0-backedge` (9f3de1e72) and `opt/ruby-k0-backedge-parent`
+(54eb3804c), worktrees `src/ruby-k0-backedge*`.
+
+`research/patch-bench/time_backedge.rb`: 5 rounds, each after the quiet gate (1-minute load 1.7
+to 2.4 at the starts), builds rotated per round; `--zjit`; AWFY Mandelbrot 12 iterations at
+inner 220 (per-iteration times), then the k-nucleotide port on one worker (`onecpu.rb`, 5M input,
+whole process). Output `research/patch-bench/out/time-backedge.md`.
+
+| Mandelbrot ms | it 1 | 2 | 3 | 4..12 |
+|---|---:|---:|---:|---:|
+| master 8b26712bad | 167.6 | 169.0 | 167.2 | 167 to 168.5 |
+| parent 54eb3804c | 171.8 | 169.2 | 169.1 | 166.7 to 168.7 |
+| back-edge 9f3de1e72 | 163.5 | 167.4 | 76.5 | 75.0 to 76.8 |
+
+k-nucleotide: 10.15 s master, 10.28 s parent, 10.09 s back-edge (medians; per-run spread about
+0.5 s), so no change. The commit makes Mandelbrot compile on its 3rd call (the back-edge samples
+in calls 1 and 2 count toward the threshold), sooner than `--zjit-call-threshold=1` did on
+master 3732ab9a9f (80 ms from iteration 6). It does nothing for a loop in a method called once, as expected
+of a commit without OSR. Filled into `patches/ruby/7-zjit-loop-warmup.issue.md`.

@@ -29,11 +29,36 @@ No ruby-bench headline benchmark exercises `Array#<=>`. `mail` calls it once per
 
 ### Numbers
 
-[TO MEASURE: benchmark-driver benchmark/array_cmp.yml, master vs patched, interpreter/YJIT/ZJIT]
+benchmark-driver, patched i/s over master i/s, median of 5 runs. `-O3` builds of master 8b26712bad with and without this patch, macOS arm64 (M2 Pro). Other work shared the machine: each run started once the 1-minute load average had stayed under 3 for a minute, and it was 1.2 to 4.1 at the starts.
 
-[TO MEASURE: benchmark-driver array_cmp_real_callers.yml, master vs patched, interpreter/YJIT/ZJIT]
+| `benchmark/array_cmp.yml` | interpreter | YJIT | ZJIT |
+|---|---:|---:|---:|
+| `int`: `[-1000, 5] <=> [-999, 5]` | 6.88x | 6.87x | 6.73x |
+| `int_tie` | 7.80x | 7.84x | 7.83x |
+| `string` | 6.55x | 6.41x | 6.44x |
+| `float` | 6.81x | 6.91x | 6.87x |
+| `mixed`: `[7, "beta"] <=> [7, "betb"]` | 7.17x | 7.22x | 7.25x |
+| `symbol`: `[:a, 1] <=> [:a, 2]` | 1.09x | 1.09x | 1.10x |
+| `long_int`: 100 equal Integers, then a deciding pair | 9.05x | 9.19x | 9.02x |
+| `long_int_then_symbol` | 6.20x | 6.20x | 6.23x |
+| `sort_by_pair`: 200 pairs, `sort_by { \|id, total\| [-total, id] }` | 3.55x | 3.63x | 3.69x |
+| `sort_pairs` | 4.17x | 4.16x | 4.14x |
+| `max_pair` | 5.33x | 5.30x | 5.27x |
 
-`array_cmp_real_callers.yml` holds the call shapes above, copied from their source.
+`int` goes from 82 ns to 12 ns per comparison in the interpreter. In `symbol` the Symbols still take the guarded path; the Integers after them don't.
+
+| `array_cmp_real_callers.yml` | interpreter | YJIT | ZJIT |
+|---|---:|---:|---:|
+| GitLab, `sort_by { sortable_name(n) }` over 154 job names | 1.41x | 1.54x | 1.47x |
+| GitLab, the same keys presplit, `sort` | 3.36x | 3.29x | 3.30x |
+| Discourse reactions, 20 posts | 1.82x | 1.96x | 2.11x |
+| Forem reaction categories, 25 articles | 1.34x | 1.38x | 1.48x |
+| `ServerTiming`, 60 events, Float keys | 2.96x | 3.11x | 3.22x |
+| ActionView template rank, 3 keys of 4 Integers | 2.66x | 3.37x | 5.79x |
+
+The first GitLab row includes building the keys (a regexp `split` and `to_i` per piece), which the patch doesn't change.
+
+`array_cmp_real_callers.yml`, attached to this PR, holds the call shapes above, copied from their source. The patch adds only `benchmark/array_cmp.yml`.
 
 Supplementary: instructions retired per operation, interpreter, `-O3` builds of the same commit, macOS arm64, `/usr/bin/time -l` with startup subtracted.
 
@@ -60,4 +85,4 @@ New tests in `test/ruby/test_array.rb`. They pass on master too, so they pin the
 - mixed prefixes, nested and recursive arrays, a String subclass and a String with a singleton `<=>`;
 - redefined `Integer#<=>` and `Float#<=>` and a prepended `String#<=>`, in `assert_separately`, and an element `<=>` that clears both arrays.
 
-A differential script compares 35 values, most of them Float edge cases, in every pair and in six positions, plus `sort`, `sort_by`, `max` and `min`. Its output is identical on master and with this patch, in the interpreter, with `--yjit` and with `--zjit`. A second script runs 3,000 generated arrays through `<=>` and `sort_by` on pair keys, in the same three modes and with both JITs at call threshold 2. It also gives identical output. That run, and `test_array`, `test_enum` and `test_backtrace` in all three modes, used a build that also carried two other Array changes.
+A differential script compares 35 values, most of them Float edge cases, in every pair and in six positions, plus `sort`, `sort_by`, `max` and `min`. Its output is identical on master and with this patch, in the interpreter, with `--yjit` and with `--zjit`. A second script runs 3,000 generated arrays through `<=>` and `sort_by` on pair keys, in the same three modes and with both JITs at call threshold 2. It also gives identical output. Both scripts ran on a build of master with only this patch, as did `test_array`, `test_enum` and `test_backtrace` (657 tests, 0 failures) and `btest` in all three modes.

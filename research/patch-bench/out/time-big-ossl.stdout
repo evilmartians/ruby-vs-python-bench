@@ -1,0 +1,117 @@
+# time-bignum-divmod.md
+executables: master::../../opt/ruby-master-fresh/bin/ruby ; patched::../../opt/ruby-master-gmpconv/bin/ruby
+== 2026-12-22 23:37:22 -0800 ["master::../../opt/ruby-master-fresh/bin/ruby", "patched::../../opt/ruby-master-gmpconv/bin/ruby"] ["../../src/ruby-bignum-gmp/benchmark/bignum_gmp_divmod.yml"] rounds=5 run_duration=1
+5 benchmark-driver runs; medians of i/s
+uptime before each run:
+  23:38  up 28 days, 21:52, 24 users, load averages: 1.45 1.91 2.22
+  23:42  up 28 days, 21:55, 24 users, load averages: 1.69 1.91 2.17
+  23:43  up 28 days, 21:57, 24 users, load averages: 3.60 2.30 2.28
+  23:46  up 28 days, 21:59, 24 users, load averages: 1.72 2.00 2.15
+  23:47  up 28 days, 22 hrs, 24 users, load averages: 2.71 2.11 2.17
+
+| benchmark | master i/s | patched i/s | patched/master | range of patched/master over runs |
+|---|---:|---:|---:|---|
+| bignum_div_5000_by_5000 | 150.5k | 1.065M | 7.07x | 6.94-7.32 |
+| bignum_divmod_5000_by_5000 | 152.0k | 1.018M | 6.70x | 6.10-6.81 |
+| bignum_div_5000_by_4800 | 128.0k | 441.1k | 3.45x | 2.82-3.52 |
+| bignum_div_100000_by_50000 | 1.4k | 1.6k | 1.08x | 1.06-1.20 |
+| bignum_mul_1000_by_1000 | 404.1k | 1.082M | 2.68x | 2.64-2.69 |
+| bignum_to_s_5000 | 35.8k | 38.0k | 1.06x | 0.97-1.06 |
+
+raw i/s per run:
+  bignum_div_5000_by_5000 master: 150.5k 145.6k 151.4k 146.0k 153.1k
+  bignum_div_5000_by_5000 patched: 1.067M 1.065M 1.051M 1.057M 1.073M
+  bignum_divmod_5000_by_5000 master: 152.8k 152.0k 151.9k 151.8k 152.8k
+  bignum_divmod_5000_by_5000 patched: 931.7k 1.018M 1.000M 1.034M 1.035M
+  bignum_div_5000_by_4800 master: 128.0k 128.0k 126.0k 125.2k 128.7k
+  bignum_div_5000_by_4800 patched: 361.1k 441.7k 437.2k 441.1k 443.1k
+  bignum_div_100000_by_50000 master: 1.4k 1.4k 1.5k 1.4k 1.4k
+  bignum_div_100000_by_50000 patched: 1.7k 1.6k 1.5k 1.6k 1.6k
+  bignum_mul_1000_by_1000 master: 405.3k 403.5k 404.1k 405.2k 403.8k
+  bignum_mul_1000_by_1000 patched: 1.069M 1.084M 1.082M 1.087M 1.081M
+  bignum_to_s_5000 master: 35.9k 35.8k 35.6k 35.8k 35.7k
+  bignum_to_s_5000 patched: 34.8k 38.1k 37.3k 38.1k 38.0k
+# time-pidigits.md
+executables: master::../../opt/ruby-master-fresh/bin/ruby ; patched::../../opt/ruby-master-gmpconv/bin/ruby
+== 2026-12-22 23:47:56 -0800 ["master::../../opt/ruby-master-fresh/bin/ruby", "patched::../../opt/ruby-master-gmpconv/bin/ruby"] ["../../patches/ruby/5-bignum-gmp-limb-copy.pidigits.yml"] rounds=5 run_duration=2
+5 benchmark-driver runs; medians of i/s
+uptime before each run:
+  23:49  up 28 days, 22:03, 24 users, load averages: 2.03 2.18 2.20
+  23:51  up 28 days, 22:04, 24 users, load averages: 1.56 2.03 2.14
+  23:53  up 28 days, 22:07, 24 users, load averages: 2.15 2.31 2.25
+  23:55  up 28 days, 22:08, 24 users, load averages: 1.75 2.04 2.14
+  23:57  up 28 days, 22:11, 24 users, load averages: 2.13 2.19 2.20
+
+| benchmark | master i/s | patched i/s | patched/master | range of patched/master over runs |
+|---|---:|---:|---:|---|
+| pidigits_10000 | 0.09 | 0.22 | 2.37x | 2.36-2.40 |
+
+raw i/s per run:
+  pidigits_10000 master: 0.09 0.09 0.09 0.09 0.09
+  pidigits_10000 patched: 0.22 0.22 0.22 0.22 0.22
+# time-hmac-ossl365.md
+executables: master::../../opt/ruby-master-fresh/bin/ruby -I../sessionsign/openssl-gem-master/lib -I../sessionsign/build/base ; patched::../../opt/ruby-master-fresh/bin/ruby -I../sessionsign/openssl-gem/lib -I../sessionsign/build/patched
+== 2026-12-22 23:58:15 -0800 ["master::../../opt/ruby-master-fresh/bin/ruby -I../sessionsign/openssl-gem-master/lib -I../sessionsign/build/base", "patched::../../opt/ruby-master-fresh/bin/ruby -I../sessionsign/openssl-gem/lib -I../sessionsign/build/patched"] ["../../patches/openssl-gem/1-hmac-oneshot.bench.yml"] rounds=5 run_duration=1
+5 benchmark-driver runs; medians of i/s
+uptime before each run:
+  23:59  up 28 days, 22:12, 24 users, load averages: 1.99 2.11 2.16
+  0:02  up 28 days, 22:16, 24 users, load averages: 1.99 2.34 2.28
+  0:06  up 28 days, 22:19, 24 users, load averages: 1.81 2.22 2.24
+  0:07  up 28 days, 22:21, 24 users, load averages: 3.04 2.25 2.23
+  0:10  up 28 days, 22:23, 24 users, load averages: 1.91 2.10 2.18
+
+| benchmark | master i/s | patched i/s | patched/master | range of patched/master over runs |
+|---|---:|---:|---:|---|
+| hmac_hexdigest | 302.4k | 1.019M | 3.37x | 3.14-3.69 |
+| hmac_digest | 323.8k | 1.039M | 3.21x | 3.18-3.36 |
+| hmac_digest_digest_object | 328.9k | 1.080M | 3.28x | 3.25-3.35 |
+| hmac_base64digest | 305.9k | 926.6k | 3.03x | 2.98-3.21 |
+| hmac_keyed_dup_hexdigest | 779.3k | 780.6k | 1.00x | 0.95-1.09 |
+| hmac_new_hexdigest | 325.3k | 323.9k | 1.00x | 0.99-1.00 |
+
+raw i/s per run:
+  hmac_hexdigest master: 302.4k 297.5k 323.5k 277.1k 324.2k
+  hmac_hexdigest patched: 1.019M 1.011M 1.017M 1.022M 1.020M
+  hmac_digest master: 323.8k 325.1k 307.4k 324.2k 321.9k
+  hmac_digest patched: 1.031M 1.044M 1.033M 1.054M 1.039M
+  hmac_digest_digest_object master: 327.1k 331.0k 330.7k 328.6k 328.9k
+  hmac_digest_digest_object patched: 1.096M 1.077M 1.076M 1.082M 1.080M
+  hmac_base64digest master: 288.0k 305.9k 310.3k 312.7k 293.0k
+  hmac_base64digest patched: 925.5k 918.3k 926.6k 931.2k 929.8k
+  hmac_keyed_dup_hexdigest master: 779.3k 748.9k 784.7k 716.0k 783.7k
+  hmac_keyed_dup_hexdigest patched: 780.6k 782.6k 745.6k 781.2k 780.1k
+  hmac_new_hexdigest master: 324.1k 327.0k 326.4k 325.3k 325.0k
+  hmac_new_hexdigest patched: 324.6k 324.5k 323.9k 321.3k 323.2k
+# time-hmac-libressl.md
+executables: master::../../opt/ruby-master-fresh/bin/ruby -I../sessionsign/openssl-gem-master/lib -I../sessionsign/build/base-libressl ; patched::../../opt/ruby-master-fresh/bin/ruby -I../sessionsign/openssl-gem/lib -I../sessionsign/build/patched-libressl
+== 2026-12-23 00:10:25 -0800 ["master::../../opt/ruby-master-fresh/bin/ruby -I../sessionsign/openssl-gem-master/lib -I../sessionsign/build/base-libressl", "patched::../../opt/ruby-master-fresh/bin/ruby -I../sessionsign/openssl-gem/lib -I../sessionsign/build/patched-libressl"] ["../../patches/openssl-gem/1-hmac-oneshot.bench.yml"] rounds=5 run_duration=1
+5 benchmark-driver runs; medians of i/s
+uptime before each run:
+  0:11  up 28 days, 22:25, 24 users, load averages: 1.53 1.94 2.10
+  0:14  up 28 days, 22:27, 24 users, load averages: 1.98 2.16 2.19
+  0:15  up 28 days, 22:29, 24 users, load averages: 1.44 1.90 2.08
+  0:18  up 28 days, 22:31, 24 users, load averages: 1.39 1.95 2.08
+  0:20  up 28 days, 22:33, 24 users, load averages: 3.59 2.39 2.23
+
+| benchmark | master i/s | patched i/s | patched/master | range of patched/master over runs |
+|---|---:|---:|---:|---|
+| hmac_hexdigest | 575.2k | 791.2k | 1.38x | 1.31-1.41 |
+| hmac_digest | 543.4k | 809.9k | 1.49x | 1.39-1.51 |
+| hmac_digest_digest_object | 602.1k | 867.3k | 1.44x | 1.34-1.49 |
+| hmac_base64digest | 535.1k | 736.2k | 1.38x | 1.25-1.39 |
+| hmac_keyed_dup_hexdigest | 810.4k | 819.3k | 1.01x | 0.92-1.07 |
+| hmac_new_hexdigest | 578.0k | 581.0k | 1.01x | 1.00-1.08 |
+
+raw i/s per run:
+  hmac_hexdigest master: 576.5k 575.2k 568.0k 575.3k 559.0k
+  hmac_hexdigest patched: 791.2k 753.6k 802.0k 800.9k 787.8k
+  hmac_digest master: 541.7k 579.7k 543.4k 536.1k 576.7k
+  hmac_digest patched: 774.9k 811.4k 810.7k 809.9k 799.2k
+  hmac_digest_digest_object master: 602.1k 600.8k 580.8k 608.9k 607.8k
+  hmac_digest_digest_object patched: 867.8k 867.3k 864.6k 873.1k 814.2k
+  hmac_base64digest master: 533.3k 536.5k 535.1k 539.1k 534.2k
+  hmac_base64digest patched: 736.2k 673.2k 734.8k 739.1k 740.8k
+  hmac_keyed_dup_hexdigest master: 825.1k 810.4k 808.4k 767.5k 811.2k
+  hmac_keyed_dup_hexdigest patched: 756.1k 819.3k 764.8k 821.0k 821.4k
+  hmac_new_hexdigest master: 570.3k 579.3k 578.0k 580.1k 538.3k
+  hmac_new_hexdigest patched: 582.8k 577.1k 578.6k 581.0k 581.2k

@@ -526,3 +526,31 @@ Read from gem sources (`gem fetch` + `unpack`) and shallow clones of rails `main
   - `modules/{3.6.4,3.6.5}/fips.dylib`
   - `conf/`: `fipsmodule-*.cnf` and `openssl-fips-*.cnf`
   - the gem builds, and `logs/`
+
+## 7. Wall clock for the one-shot (December 23, 2026, just after midnight)
+
+First timing of e7bc380. `patches/openssl-gem/1-hmac-oneshot.bench.yml` (benchmark-driver format;
+ruby/openssl has no benchmark directory, so it is an attachment to the PR) run by
+`research/patch-bench/time_big_ossl.sh` through `research/patch-bench/bdrun.rb`: benchmark-driver
+0.17.0, ips runner, run-duration 1 s, 5 runs, median i/s, `opt/ruby-master-fresh` (8b26712bad,
+`-O3`, interpreter), `build/base` + `openssl-gem-master/lib` (be6d828) against `build/patched` +
+`openssl-gem/lib` (e7bc380), and the two LibreSSL 4.2.1 bundles. Each run started after the
+1-minute load stayed under 3 for three checks 30 s apart; load at the starts 1.4 to 3.6. Which
+bundle loads was checked first (`$LOADED_FEATURES`, and `HMAC.method(:hexdigest).source_location`
+is `nil` only on the patched builds). Outputs: `research/patch-bench/out/time-hmac-{ossl365,libressl}.md`.
+
+| µs per call | OpenSSL 3.6.5 master | e7bc380 | LibreSSL 4.2.1 master | e7bc380 |
+|---|---:|---:|---:|---:|
+| `HMAC.hexdigest` | 3.31 | 0.98 (3.37x) | 1.74 | 1.26 (1.38x) |
+| `HMAC.digest` | 3.09 | 0.96 (3.21x) | 1.84 | 1.23 (1.49x) |
+| `HMAC.digest(Digest obj)` | 3.04 | 0.93 (3.28x) | 1.66 | 1.15 (1.44x) |
+| `HMAC.base64digest` | 3.27 | 1.08 (3.03x) | 1.87 | 1.36 (1.38x) |
+| `keyed.dup.update.hexdigest` | 1.28 | 1.28 | 1.23 | 1.22 |
+| `HMAC.new.update.hexdigest` | 3.07 | 3.09 | 1.73 | 1.72 |
+
+- The 3.4x on OpenSSL 3.6.5 matches the instruction counts (42,700 to 13,450 per call, 3.2x).
+- On OpenSSL 3 the one-shot is now cheaper than copying a keyed instance (0.98 against 1.28 µs),
+  which is what Rails main switched to. On LibreSSL master's one-shot is already cheap (1.74 µs)
+  and the patched one ties the copy (1.26 against 1.22).
+- OpenSSL 1.1.1 isn't installed here, so that column of the placeholder stays unmeasured; the PR
+  text says so. Filled into `patches/openssl-gem/1-hmac-oneshot.pr.md`.

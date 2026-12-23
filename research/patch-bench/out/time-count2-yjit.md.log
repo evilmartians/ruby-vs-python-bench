@@ -1,0 +1,61 @@
+== 2026-12-23 05:07:49 -0800 ["master::../../opt/ruby-master-fresh/bin/ruby --yjit", "patched::../../opt/ruby-master-count-alone/bin/ruby --yjit"] ["../../src/ruby-count-alone/benchmark/array_count.yml"] rounds=5 run_duration=1
+quiet: 5:10  up 29 days,  3:23, 24 users, load averages: 2.80 2.78 2.90
+-- round 1 ../../src/ruby-count-alone/benchmark/array_count.yml
+warming up....
+# Iteration per second (i/s)
+
+|                         |  master| patched|
+|:------------------------|-------:|-------:|
+|array_count_block        | 14.847k| 13.942k|
+|array_count_block_small  | 16.614M| 14.728M|
+|array_count_obj          |156.597k|164.031k|
+|array_count_small        | 99.273M|100.323M|
+after round 1: 5:10  up 29 days,  3:23, 24 users, load averages: 2.92 2.81 2.91
+quiet: 5:12  up 29 days,  3:25, 24 users, load averages: 3.98 3.01 2.97
+-- round 2 ../../src/ruby-count-alone/benchmark/array_count.yml
+warming up....
+# Iteration per second (i/s)
+
+|                         |  master| patched|
+|:------------------------|-------:|-------:|
+|array_count_block        | 15.219k| 13.940k|
+|array_count_block_small  | 16.820M| 14.483M|
+|array_count_obj          |152.851k|163.839k|
+|array_count_small        | 94.754M|106.065M|
+after round 2: 5:12  up 29 days,  3:25, 24 users, load averages: 3.83 3.03 2.97
+quiet: 5:14  up 29 days,  3:27, 24 users, load averages: 2.48 2.75 2.87
+-- round 3 ../../src/ruby-count-alone/benchmark/array_count.yml
+warming up....
+# Iteration per second (i/s)
+
+|                         |  master| patched|
+|:------------------------|-------:|-------:|
+|array_count_block        | 15.320k| 12.988k|
+|array_count_block_small  | 16.652M| 14.620M|
+|array_count_obj          |164.197k|153.267k|
+|array_count_small        |100.822M|100.335M|
+after round 3: 5:14  up 29 days,  3:28, 24 users, load averages: 2.79 2.81 2.89
+quiet: 5:17  up 29 days,  3:31, 24 users, load averages: 2.60 2.84 2.89
+-- round 4 ../../src/ruby-count-alone/benchmark/array_count.yml
+warming up....
+# Iteration per second (i/s)
+
+|                         |  master| patched|
+|:------------------------|-------:|-------:|
+|array_count_block        | 15.103k| 13.870k|
+|array_count_block_small  | 16.836M| 13.744M|
+|array_count_obj          |163.687k|163.458k|
+|array_count_small        |100.852M|120.928M|
+after round 4: 5:18  up 29 days,  3:31, 24 users, load averages: 2.51 2.81 2.88
+quiet: 5:19  up 29 days,  3:32, 24 users, load averages: 4.34 3.24 3.03
+-- round 5 ../../src/ruby-count-alone/benchmark/array_count.yml
+warming up....
+# Iteration per second (i/s)
+
+|                         |  master| patched|
+|:------------------------|-------:|-------:|
+|array_count_block        | 15.234k| 13.903k|
+|array_count_block_small  | 16.732M| 13.829M|
+|array_count_obj          |163.923k|163.998k|
+|array_count_small        |102.130M| 85.367M|
+after round 5: 5:19  up 29 days,  3:33, 24 users, load averages: 4.30 3.28 3.04

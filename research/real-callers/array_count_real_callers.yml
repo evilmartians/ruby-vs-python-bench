@@ -1,0 +1,52 @@
+# Array#count (patch 2) on call shapes copied from open-source applications.
+# benchmark-driver format, as in ruby/ruby benchmark/*.yml.
+#
+# Blockless count:
+#   ActionView::Resolver#filter_and_sort_by_details runs
+#   `filtered_templates.count > 1` on every template lookup (12,078 calls per
+#   railsbench iteration, 10,000 per erubi-rails iteration in ruby-bench).
+#   https://github.com/rails/rails/blob/c8df2188c20fe8e3313dcaa2b01e8e698d783fb9/actionview/lib/action_view/template/resolver.rb#L248
+#
+# count with a block:
+#   ActionDispatch::Journey::Route#score, once per candidate route when a URL
+#   is generated without a route name (url_for(controller:, action:),
+#   redirect_to with a Hash), through Formatter#match_route.
+#   https://github.com/rails/rails/blob/c8df2188c20fe8e3313dcaa2b01e8e698d783fb9/actionpack/lib/action_dispatch/journey/route.rb#L181
+#   https://github.com/rails/rails/blob/c8df2188c20fe8e3313dcaa2b01e8e698d783fb9/actionpack/lib/action_dispatch/journey/formatter.rb#L158
+#   Discourse PostSerializer#reviewable_score_pending_count, per post
+#   serialized outside a topic view:
+#   https://github.com/discourse/discourse/blob/e354c4782e423dbc51ca1fd352505f631a2db53e/app/serializers/post_serializer.rb#L672
+prelude: |
+  # Template lookups: most find one template, some two (a variant or a format).
+  TEMPLATE_LISTS = Array.new(100) { |i| i % 5 == 0 ? [:html_erb, :html_variant_erb] : [:html_erb] }.freeze
+
+  # Journey::Route#score over the candidate routes of one controller/action pair.
+  Route = Struct.new(:required_names, :names, :required_defaults) do
+    def score(supplied_keys)
+      required_names.each do |k|
+        return -1 unless supplied_keys.include?(k)
+      end
+
+      (required_defaults.length * 2) + names.count { |k| supplied_keys.include?(k) }
+    end
+  end
+  ROUTES = [
+    Route.new([], ["format"], { controller: "stories", action: "show" }),
+    Route.new(["id"], ["id", "format"], { controller: "stories", action: "show" }),
+    Route.new(["short_id"], ["short_id", "title", "format"], { controller: "stories", action: "show" }),
+    Route.new(["user_id", "id"], ["user_id", "id", "format"], { controller: "stories", action: "show" }),
+    Route.new(["id"], ["id", "page", "format"], { controller: "stories", action: "show" }),
+  ].freeze
+  SUPPLIED_KEYS = { "controller" => true, "action" => true, "short_id" => true, "title" => true }.freeze
+
+  ReviewableScore = Struct.new(:status) do
+    def pending? = status == :pending
+  end
+  POST_SCORES = Array.new(20) { |i| Array.new(i % 4) { |j| ReviewableScore.new(j.even? ? :pending : :agreed) } }.freeze
+benchmark:
+  actionview_template_count_gt_1: |
+    TEMPLATE_LISTS.each { |filtered_templates| filtered_templates.count > 1 }
+  journey_route_score: |
+    ROUTES.each { |route| route.score(SUPPLIED_KEYS) }
+  discourse_reviewable_score_pending_count: |
+    POST_SCORES.each { |reviewable_scores| reviewable_scores.count { |rs| rs.pending? } }

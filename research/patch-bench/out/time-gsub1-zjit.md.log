@@ -1,0 +1,156 @@
+== 2026-12-23 02:57:11 -0800 ["master::../../opt/ruby-master-fresh/bin/ruby --zjit", "patched::../../opt/ruby-master-gsub-part1/bin/ruby --zjit"] ["../../src/ruby-gsub-part1/benchmark/string_gsub.yml", "../real-callers/string_gsub_real_callers.yml"] rounds=5 run_duration=1
+quiet: 2:58  up 29 days,  1:11, 24 users, load averages: 1.47 2.00 2.42
+-- round 1 ../../src/ruby-gsub-part1/benchmark/string_gsub.yml
+warming up..........
+# Iteration per second (i/s)
+
+|                                   |  master| patched|
+|:----------------------------------|-------:|-------:|
+|gsub_no_match_shared               |452.470k|448.663k|
+|sub_no_match_shared                |453.545k|453.239k|
+|escape                             |  3.097k|  3.313k|
+|escape_bin                         |  5.849k|  5.854k|
+|escape_utf8                        |  3.259k|  3.094k|
+|escape_utf8_bin                    |  6.392k|  6.240k|
+|template_backref_short_lines       | 16.848k| 21.913k|
+|template_two_backrefs_short_lines  | 11.422k| 16.354k|
+|static_replacement_short_lines     | 24.401k| 34.891k|
+|strip_tags                         | 20.707k| 20.256k|
+-- round 1 ../real-callers/string_gsub_real_callers.yml
+warming up.......
+# Iteration per second (i/s)
+
+|                                |  master| patched|
+|:-------------------------------|-------:|-------:|
+|mail_field_unfold_all_headers   |129.005k|145.375k|
+|mail_field_unfold_folded_only   |159.180k|193.753k|
+|date_parse_gsub_bang            |240.202k|289.841k|
+|inflector_underscore_gsub       |187.975k|247.047k|
+|simple_format_br                |659.227k|711.210k|
+|redmine_footnote_ref            |545.190k|626.088k|
+|rack_decode_www_form_component  |323.567k|403.000k|
+after round 1: 2:59  up 29 days,  1:12, 24 users, load averages: 1.69 1.97 2.39
+quiet: 3:00  up 29 days,  1:14, 24 users, load averages: 2.68 2.17 2.41
+-- round 2 ../../src/ruby-gsub-part1/benchmark/string_gsub.yml
+warming up..........
+# Iteration per second (i/s)
+
+|                                   |  master| patched|
+|:----------------------------------|-------:|-------:|
+|gsub_no_match_shared               |453.983k|451.282k|
+|sub_no_match_shared                |452.287k|454.051k|
+|escape                             |  3.164k|  3.373k|
+|escape_bin                         |  5.898k|  5.806k|
+|escape_utf8                        |  3.276k|  3.078k|
+|escape_utf8_bin                    |  6.371k|  5.931k|
+|template_backref_short_lines       | 16.585k| 21.897k|
+|template_two_backrefs_short_lines  | 11.420k| 16.363k|
+|static_replacement_short_lines     | 24.478k| 33.364k|
+|strip_tags                         | 20.602k| 20.400k|
+-- round 2 ../real-callers/string_gsub_real_callers.yml
+warming up.......
+# Iteration per second (i/s)
+
+|                                |  master| patched|
+|:-------------------------------|-------:|-------:|
+|mail_field_unfold_all_headers   |134.074k|151.344k|
+|mail_field_unfold_folded_only   |158.471k|195.276k|
+|date_parse_gsub_bang            |226.251k|287.730k|
+|inflector_underscore_gsub       |169.289k|252.324k|
+|simple_format_br                |657.274k|711.244k|
+|redmine_footnote_ref            |548.101k|575.220k|
+|rack_decode_www_form_component  |350.906k|403.452k|
+after round 2: 3:01  up 29 days,  1:14, 24 users, load averages: 1.99 2.05 2.36
+quiet: 3:03  up 29 days,  1:16, 24 users, load averages: 1.63 1.90 2.27
+-- round 3 ../../src/ruby-gsub-part1/benchmark/string_gsub.yml
+warming up..........
+# Iteration per second (i/s)
+
+|                                   |  master| patched|
+|:----------------------------------|-------:|-------:|
+|gsub_no_match_shared               |455.531k|456.915k|
+|sub_no_match_shared                |454.335k|443.094k|
+|escape                             |  3.369k|  3.338k|
+|escape_bin                         |  5.871k|  5.858k|
+|escape_utf8                        |  3.042k|  3.262k|
+|escape_utf8_bin                    |  6.302k|  6.381k|
+|template_backref_short_lines       | 16.821k| 22.001k|
+|template_two_backrefs_short_lines  | 10.965k| 16.345k|
+|static_replacement_short_lines     | 24.643k| 34.743k|
+|strip_tags                         | 20.595k| 20.470k|
+-- round 3 ../real-callers/string_gsub_real_callers.yml
+warming up.......
+# Iteration per second (i/s)
+
+|                                |  master| patched|
+|:-------------------------------|-------:|-------:|
+|mail_field_unfold_all_headers   |126.304k|160.965k|
+|mail_field_unfold_folded_only   |160.889k|195.319k|
+|date_parse_gsub_bang            |241.161k|288.170k|
+|inflector_underscore_gsub       |180.097k|255.160k|
+|simple_format_br                |669.802k|711.753k|
+|redmine_footnote_ref            |544.966k|596.552k|
+|rack_decode_www_form_component  |350.635k|403.356k|
+after round 3: 3:03  up 29 days,  1:17, 24 users, load averages: 1.85 1.94 2.26
+quiet: 3:07  up 29 days,  1:20, 24 users, load averages: 1.98 2.26 2.35
+-- round 4 ../../src/ruby-gsub-part1/benchmark/string_gsub.yml
+warming up..........
+# Iteration per second (i/s)
+
+|                                   |  master| patched|
+|:----------------------------------|-------:|-------:|
+|gsub_no_match_shared               |456.459k|403.008k|
+|sub_no_match_shared                |452.435k|452.062k|
+|escape                             |  3.335k|  3.296k|
+|escape_bin                         |  5.354k|  5.842k|
+|escape_utf8                        |  3.268k|  3.268k|
+|escape_utf8_bin                    |  6.380k|  6.362k|
+|template_backref_short_lines       | 15.934k| 21.817k|
+|template_two_backrefs_short_lines  | 12.151k| 16.364k|
+|static_replacement_short_lines     | 24.548k| 31.862k|
+|strip_tags                         | 20.649k| 20.486k|
+-- round 4 ../real-callers/string_gsub_real_callers.yml
+warming up.......
+# Iteration per second (i/s)
+
+|                                |  master| patched|
+|:-------------------------------|-------:|-------:|
+|mail_field_unfold_all_headers   |134.225k|159.067k|
+|mail_field_unfold_folded_only   |158.924k|181.206k|
+|date_parse_gsub_bang            |240.936k|290.579k|
+|inflector_underscore_gsub       |188.692k|252.165k|
+|simple_format_br                |649.816k|665.878k|
+|redmine_footnote_ref            |546.978k|626.554k|
+|rack_decode_www_form_component  |350.183k|404.386k|
+after round 4: 3:08  up 29 days,  1:21, 24 users, load averages: 1.96 2.22 2.33
+quiet: 3:11  up 29 days,  1:24, 24 users, load averages: 1.66 2.24 2.33
+-- round 5 ../../src/ruby-gsub-part1/benchmark/string_gsub.yml
+warming up..........
+# Iteration per second (i/s)
+
+|                                   |  master| patched|
+|:----------------------------------|-------:|-------:|
+|gsub_no_match_shared               |439.577k|447.574k|
+|sub_no_match_shared                |454.415k|453.317k|
+|escape                             |  3.068k|  3.383k|
+|escape_bin                         |  5.698k|  5.847k|
+|escape_utf8                        |  3.122k|  3.269k|
+|escape_utf8_bin                    |  6.366k|  6.385k|
+|template_backref_short_lines       | 16.742k| 21.040k|
+|template_two_backrefs_short_lines  | 11.398k| 16.193k|
+|static_replacement_short_lines     | 24.622k| 34.534k|
+|strip_tags                         | 20.700k| 19.343k|
+-- round 5 ../real-callers/string_gsub_real_callers.yml
+warming up.......
+# Iteration per second (i/s)
+
+|                                |  master| patched|
+|:-------------------------------|-------:|-------:|
+|mail_field_unfold_all_headers   |127.128k|159.192k|
+|mail_field_unfold_folded_only   |158.850k|194.871k|
+|date_parse_gsub_bang            |239.886k|290.213k|
+|inflector_underscore_gsub       |174.990k|251.706k|
+|simple_format_br                |668.281k|712.993k|
+|redmine_footnote_ref            |545.756k|600.282k|
+|rack_decode_www_form_component  |352.143k|391.599k|
+after round 5: 3:11  up 29 days,  1:25, 24 users, load averages: 1.84 2.24 2.33

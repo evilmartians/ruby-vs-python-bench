@@ -1,0 +1,4 @@
+railsbench ruby-8c579c076a exit 0 20 iterations
+railsbench ruby-8c579c076a-zjitfix exit 0 20 iterations
+shipit ruby-8c579c076a exit 0 20 iterations
+shipit ruby-8c579c076a-zjitfix exit 0 20 iterations

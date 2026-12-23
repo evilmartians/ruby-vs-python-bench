@@ -1,0 +1,91 @@
+# String#gsub with a String replacement (patch 4) on call shapes copied from
+# open-source code. benchmark-driver format, as in ruby/ruby benchmark/*.yml.
+#
+# Primary: Mail::Field#unfold, a backreference template run once per header
+# field parsed. It is in the `mail` headline benchmark of ruby/ruby-bench,
+# which reaches it 31 times per message (counted with a TracePoint).
+#   https://github.com/mikel/mail/blob/d645d7b5b7d03218b0bc8971ef041c991a63f5f7/lib/mail/field.rb#L309-L311
+#   https://github.com/mikel/mail/blob/d645d7b5b7d03218b0bc8971ef041c991a63f5f7/lib/mail/constants.rb#L19-L22
+# The header values below follow the header block of ruby-bench's
+# benchmarks/mail/raw_email2.eml: its 21 header fields (the mbox From_ line
+# left out), 8 of them folded 1 to 3 times, with the addresses replaced.
+#
+# Secondary shapes:
+#   Date._parse (date gem, C) runs str.gsub!(pattern, " ") through rb_funcall
+#   on every Date.parse, DateTime.parse, Time.parse and Time.zone.parse:
+#   https://github.com/ruby/date/blob/fb2be88e991ae12978315d2ea0828586a3bc75aa/ext/date/date_parse.c#L2203-L2216
+#   ActiveSupport::Inflector#underscore, plain String replacement:
+#   https://github.com/rails/rails/blob/c8df2188c20fe8e3313dcaa2b01e8e698d783fb9/activesupport/lib/active_support/inflector/methods.rb#L116
+#   ActionView simple_format, backreference template per paragraph:
+#   https://github.com/rails/rails/blob/c8df2188c20fe8e3313dcaa2b01e8e698d783fb9/actionview/lib/action_view/helpers/text_helper.rb#L593
+#   Redmine's textile renderer, footnote references (per text segment):
+#   https://github.com/redmine/redmine/blob/9129d190eb11d5b85a408b62769c0ae66da70dc1/lib/redmine/wiki_formatting/textile/redcloth3.rb#L1049-L1050
+#   Rack query parsing through URI.decode_www_form_component, Hash replacement
+#   (FAST_MAP mode: only the closing re-search changes), per parameter:
+#   https://github.com/rack/rack/blob/9ea4721aa55ca62e02f2083ffa1e3a1a2cea730e/lib/rack/query_parser.rb#L276-L278
+prelude: |
+  require "uri"
+
+  # Mail::Constants, verbatim
+  white_space = %Q|\x9\x20|
+  LAX_CRLF  = /\r?\n/
+  WSP       = /[#{white_space}]/
+  UNFOLD_WS = /#{LAX_CRLF}(#{WSP})/m
+
+  HEADER_VALUES = [
+    "<sender.name@example.com>",
+    "list@lists.example.org",
+    "list@lists.example.org",
+    "from localhost (localhost [127.0.0.1])\n\tby mx.example.org (Postfix) with ESMTP id 06C9DA98D\n\tfor <list@lists.example.org>; Sun,  8 May 2005 12:09:12 -0700 (PDT)",
+    "from mx.example.org ([127.0.0.1])\n by localhost (mx.example.org [127.0.0.1]) (amavisd-new, port 10024)\n with ESMTP id 88783-08 for <list@lists.example.org>;\n Sun,  8 May 2005 12:09:12 -0700 (PDT)",
+    "from relay.example.org (relay.example.org [192.0.2.150])\n\tby mx.example.org (Postfix) with ESMTP id 18E2BA98C\n\tfor <list@lists.example.org>; Sun,  8 May 2005 12:09:11 -0700 (PDT)",
+    "from smtp.example.net (smtp.example.net [198.51.100.199])\n\tby relay.example.org (Postfix) with ESMTP id 6E0E218FF6\n\tfor <list@lists.example.org>; Sun,  8 May 2005 12:09:10 -0700 (PDT)",
+    "by smtp.example.net with SMTP id 13so1233405nzp\n        for <list@lists.example.org>; Sun, 08 May 2005 12:09:11 -0700 (PDT)",
+    "a=rsa-sha1; q=dns; c=nofws;\n        s=beta; d=example.net;\n        h=received:message-id:date:from:reply-to:to:subject:in-reply-to:mime-version:content-type:references;\n        b=QiJcZm2EXTj4qmpm0Tj6Y8Nh6mUtP6pZ2EY8sWDzMEGUlRA6fA9XmTqfEyyBGEbdYsDXiGRs6nrf0mJU0eKXlpLc0vEVa4X4o8mLbYWbcEEmXvG",
+    "by 10.36.10.16 with SMTP id 16mr1012493nzj;\n        Sun, 08 May 2005 12:09:11 -0700 (PDT)",
+    "by 10.36.5.10 with HTTP; Sun, 8 May 2005 12:09:11 -0700 (PDT)",
+    "<e85734b90505081209eaaa17b@mail.example.net>",
+    "Sun, 8 May 2005 14:09:11 -0500",
+    "Sender Name <sender.name@example.com>",
+    "Sender Name <sender.name@example.com>",
+    "List Owner <list@lists.example.org>",
+    "Fwd: Signed email causes file attachments",
+    "<F6E2D0B4-CC35-4A91-BA4C-C7C712B10C13@example.com>",
+    "1.0",
+    "multipart/mixed; \n\tboundary=\"----=_Part_5028_7368284.1115579351471\"",
+    "<F6E2D0B4-CC35-4A91-BA4C-C7C712B10C13@example.com>",
+  ].freeze
+  FOLDED_VALUES = HEADER_VALUES.select { |v| v.match?(UNFOLD_WS) }.freeze
+
+  # date_parse.c, pat_source (non-TIGHT_PARSER build)
+  DATE_PARSE_PAT = /[^-+',.\/:@[:alnum:]\[\]]+/
+  DATES = ["Sun, 8 May 2005 14:09:11 -0500", "2026-12-22 17:20:34 -0800",
+           "Tue, 22 Dec 2026 17:20:34 GMT", "December 22, 2026 5:20pm"].freeze
+
+  # Inflector#underscore input after its gsub("::", "/")
+  CLASS_PATHS = %w[ActiveRecord/Base ActionDispatch/Routing/RouteSet ActiveSupport/HashWithIndifferentAccess
+                   Admin/UsersController Api/V1/StatusesController HTMLParser CommitStatus Ci/PipelineSchedule].freeze
+  UNDERSCORE_RE = /(?<=[A-Z])(?=[A-Z][a-z])|(?<=[a-z\d])(?=[A-Z])/
+
+  PARAGRAPH = "Thanks for the report.\nI can reproduce it on 6.0.\nSteps:\n1. Open the issue\n2. Click Edit\n3. Save".freeze
+  SIMPLE_FORMAT_RE = /([^\n]\n)(?=[^\n])/
+
+  FOOTNOTE_RE = /(?<=[\p{Word}\]])\[([0-9]+?)\](\s)?/
+  TEXTILE_SEGMENT = "As described in the spec[1] and the follow-up[2], the fix needs a migration[3].".freeze
+
+  QUERY_VALUES = ["hello+world", "caf%C3%A9+au+lait", "a%2Fb%2Fc", "plain", "q%3Druby+3.4%26sort%3Dnew"].freeze
+benchmark:
+  mail_field_unfold_all_headers: |
+    HEADER_VALUES.each { |v| v.gsub(UNFOLD_WS, '\1') }
+  mail_field_unfold_folded_only: |
+    FOLDED_VALUES.each { |v| v.gsub(UNFOLD_WS, '\1') }
+  date_parse_gsub_bang: |
+    DATES.each { |d| d.dup.gsub!(DATE_PARSE_PAT, " ") }
+  inflector_underscore_gsub: |
+    CLASS_PATHS.each { |w| w.dup.gsub!(UNDERSCORE_RE, "_") }
+  simple_format_br: |
+    PARAGRAPH.dup.gsub!(SIMPLE_FORMAT_RE, '\1<br />')
+  redmine_footnote_ref: |
+    TEXTILE_SEGMENT.dup.gsub!(FOOTNOTE_RE, '<sup><a href="#fn\1">\1</a></sup>\2')
+  rack_decode_www_form_component: |
+    QUERY_VALUES.each { |v| v.b.gsub(/\+|%\h\h/, URI::TBLDECWWWCOMP_) }

@@ -9,7 +9,7 @@ Callers in current releases include:
 - rack-session 2.1.2 (encrypted cookies), devise 5.0.4 (reset, confirmation and unlock tokens), rotp 6.4.0 (TOTP/HOTP).
 - Webhook signatures in stripe 22.0.0, twilio-ruby 7.14.1, slack-ruby-client 3.4.0, shopify_api 16.5.0 and shopify_app 23.0.6. OAuth 1.0 signing in oauth 1.1.9, simple_oauth 1.0.4 and signet 0.22.6. Also omniauth-facebook 11.0.0 and googleauth 1.18.0.
 
-Rails main has moved `MessageVerifier` (unless frozen) and CSRF to copying a keyed `OpenSSL::HMAC` (rails/rails#59430, rails/rails#59197). With this PR the one-shot costs less than that copy. The other gems get the speedup with no change.
+Rails main has moved `MessageVerifier` (unless frozen) and CSRF to copying a keyed `OpenSSL::HMAC` (rails/rails#59430, rails/rails#59197). With this PR the one-shot costs less than that copy on OpenSSL 3, and about the same on LibreSSL. The other gems get the speedup with no change.
 
 ### What it does
 
@@ -24,11 +24,22 @@ Rails main has moved `MessageVerifier` (unless frozen) and CSRF to copying a key
 
 The C code removed in #371 passed `md = NULL`, so `HMAC()` wrote into its static buffer, and it did not check for failure. This version writes into a buffer on the stack. If `HMAC()` fails, it runs the `HMAC.new` code path instead, so the class methods accept what they accepted before and raise the same `OpenSSL::HMACError`. On success that path is never touched.
 
-#1133 proposed moving HMAC to `EVP_MAC`. You pointed out that LibreSSL and AWS-LC don't have it, so that would mean two implementations. `HMAC()` exists in every library this gem supports: OpenSSL 1.1.1, OpenSSL 3.x, LibreSSL and AWS-LC. There is no `#ifdef`. You also suggested copying a keyed instance. The numbers below put this one-shot below that copy.
+#1133 proposed moving HMAC to `EVP_MAC`. You pointed out that LibreSSL and AWS-LC don't have it, so that would mean two implementations. `HMAC()` exists in every library this gem supports: OpenSSL 1.1.1, OpenSSL 3.x, LibreSSL and AWS-LC. There is no `#ifdef`. You also suggested copying a keyed instance. On OpenSSL 3.6 the numbers below put this one-shot below that copy.
 
 ### Cost per call
 
-[TO MEASURE: benchmark-driver hmac_oneshot.yml (HMAC.hexdigest and HMAC.digest, SHA256, 50-byte key, 144-byte message; plus hmac.dup.update(data).hexdigest), master vs patched, OpenSSL 3.6 / OpenSSL 1.1.1 / LibreSSL]
+Microseconds per call, from benchmark-driver i/s, median of 5 runs. `hmac_oneshot.yml` is attached (this repository has no benchmark directory). HMAC-SHA256 of a 144-byte message with a 50-byte key, Ruby master 8b26712bad (`-O3`, interpreter), macOS arm64 (M2 Pro). The machine was shared: each run started once the 1-minute load average had stayed under 3 for a minute, and it read 1.4 to 3.6 at the starts.
+
+| | OpenSSL 3.6.5, master | with this PR | LibreSSL 4.2.1, master | with this PR |
+|---|---:|---:|---:|---:|
+| `HMAC.hexdigest("SHA256", key, data)` | 3.31 | 0.98 (3.4x) | 1.74 | 1.26 (1.4x) |
+| `HMAC.digest("SHA256", key, data)` | 3.09 | 0.96 (3.2x) | 1.84 | 1.23 (1.5x) |
+| `HMAC.digest(OpenSSL::Digest.new("SHA256"), key, data)` | 3.04 | 0.93 (3.3x) | 1.66 | 1.15 (1.4x) |
+| `HMAC.base64digest("SHA256", key, data)` | 3.27 | 1.08 (3.0x) | 1.87 | 1.36 (1.4x) |
+| `hmac.dup.update(data).hexdigest`, keyed instance | 1.28 | 1.28 | 1.23 | 1.22 |
+| `HMAC.new(key, "SHA256").update(data).hexdigest` | 3.07 | 3.09 | 1.73 | 1.72 |
+
+On OpenSSL 3.6 the one-shot now costs less than copying a keyed instance. On LibreSSL, where `EVP_PKEY` setup is cheaper, it costs about the same as the copy. The instance rows are unchanged, as expected. Not measured here: OpenSSL 1.1.1 and 3.0 (not installed on this machine) and Linux.
 
 Supplementary: instructions retired per HMAC-SHA256 of a 144-byte message with a 50-byte key, OpenSSL 3.6.5, macOS arm64, `/usr/bin/time -l`. Ruby rows are over 100,000 calls, net of an empty loop, as the range across 3 processes.
 

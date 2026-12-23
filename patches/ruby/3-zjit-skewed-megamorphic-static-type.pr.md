@@ -54,7 +54,15 @@ None visible from Ruby. In compiled code, a skewed megamorphic call site whose r
 
 ### Numbers
 
-[TO MEASURE: --zjit-stats send_fallback_send_megamorphic and dynamic_send_count on ruby-bench lobsters, railsbench, shipit, master vs patched]
+`--zjit --zjit-stats` on ruby-bench (ad736c2) `lobsters`, `railsbench` and `shipit`, master 8c579c076a with and without this change, 20 iterations each. Counts per iteration once they settle (iteration 20):
+
+| | `send_fallback_send_megamorphic`, master | patched | `dynamic_send_count`, master | patched |
+|---|---:|---:|---:|---:|
+| `lobsters` | 99,548 | 99,548 | 560,574 | 560,574 |
+| `railsbench` | 189,766 | 189,766 | 716,554 | 716,554 |
+| `shipit` | 135,122 | 135,122 | 1,323,335 | 1,323,320 |
+
+The change does not move these counters, so the megamorphic sends in these three apps are not the case it handles. It fixes the pattern in the repro, which I have not found in a headline benchmark.
 
 [TO MEASURE: ruby-bench --headline lobsters, railsbench, shipit, master vs patched, ZJIT]
 

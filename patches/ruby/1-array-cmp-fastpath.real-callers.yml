@@ -1,0 +1,73 @@
+# Array#<=> (patch 1) on call shapes copied from open-source applications.
+# benchmark-driver format, as in ruby/ruby benchmark/*.yml.
+#
+# Primary: GitLab's natural sort of CI job names.
+#   CommitStatus#sortable_name splits a job name into alternating String and
+#   Integer pieces ("rspec unit 3/28" -> ["rspec unit ", 3, "/", 28]), and
+#   Ci::Group.fabricate sorts every job of a stage by it. The pipeline graph
+#   runs this once per stage (GraphQL Types::Ci::StageType#groups).
+#   https://github.com/gitlabhq/gitlabhq/blob/d7b9a6176ab4e279465ba3ee09922cde2b74de47/app/models/commit_status.rb#L343-L347
+#   https://github.com/gitlabhq/gitlabhq/blob/d7b9a6176ab4e279465ba3ee09922cde2b74de47/app/models/ci/group.rb#L26
+#   https://github.com/gitlabhq/gitlabhq/blob/d7b9a6176ab4e279465ba3ee09922cde2b74de47/app/graphql/types/ci/stage_type.rb#L78
+#
+# Secondary shapes:
+#   Discourse reactions, once per post serialized (reactions_for_post):
+#   https://github.com/discourse/discourse/blob/e354c4782e423dbc51ca1fd352505f631a2db53e/plugins/discourse-reactions/lib/discourse_reactions/reactions_serializer_helpers.rb#L250
+#   Forem reaction summary, once per story card in a feed:
+#   https://github.com/forem/forem/blob/4a8138dd3405be257463a0b29043a527cca776ea/app/models/concerns/reactable.rb#L121
+#   Rails ActionDispatch::ServerTiming, once per event name per request:
+#   https://github.com/rails/rails/blob/c8df2188c20fe8e3313dcaa2b01e8e698d783fb9/actionpack/lib/action_dispatch/middleware/server_timing.rb#L85
+#   Rails ActionView template ranking (4 Integers per key):
+#   https://github.com/rails/rails/blob/c8df2188c20fe8e3313dcaa2b01e8e698d783fb9/actionview/lib/action_view/template/resolver.rb#L235
+prelude: |
+  srand(42)
+
+  # A test stage the size of a large monorepo pipeline: 154 jobs.
+  names = []
+  { "rspec unit pg16 " => 28, "rspec integration pg16 " => 16,
+    "rspec system pg16 " => 30, "rspec migration pg16 " => 8,
+    "rspec-ee unit pg16 " => 24, "rspec-ee system pg16 " => 20,
+    "jest " => 10, "qa e2e " => 12 }.each do |prefix, n|
+    1.upto(n) { |i| names << "#{prefix}#{i}/#{n}" }
+  end
+  names.concat(["rubocop", "eslint", "haml-lint", "static-analysis", "db:check-schema", "graphql-schema-dump"])
+  JOB_NAMES = names.shuffle.freeze
+
+  # CommitStatus#sortable_name, verbatim
+  def sortable_name(name)
+    name.to_s.split(/(\d+)/).map do |v|
+      /\d+/.match?(v) ? v.to_i : v
+    end
+  end
+  SORTABLE_KEYS = JOB_NAMES.map { |n| sortable_name(n) }.freeze
+
+  # 20 posts' reactions, 1 to 8 emoji each, small counts with ties
+  EMOJI = %w[heart +1 laughing open_mouth clap confetti_ball hugs tada eyes rocket].freeze
+  POST_REACTIONS = Array.new(20) do
+    EMOJI.sample(rand(1..8)).map { |e| { id: e, type: :emoji, count: rand(1..6) } }
+  end.freeze
+
+  # Forem: up to 5 public categories per article, position as a tie-breaker
+  POSITIONS = { "like" => 1, "unicorn" => 2, "exploding_head" => 3, "raised_hands" => 4, "fire" => 5 }.freeze
+  ARTICLE_COUNTS = Array.new(25) do
+    POSITIONS.keys.sample(rand(1..5)).map { |c| { category: c, count: rand(1..40) } }
+  end.freeze
+
+  # ServerTiming: ~60 sql.active_record events in one request, some nested
+  Event = Struct.new(:time, :duration)
+  t = 1_000_000.0
+  EVENTS = Array.new(60) { t += rand * 2; Event.new(t, rand * 3) }.shuffle.freeze
+
+  # ActionView: three templates matching one lookup, ranked
+  RANKS = [[0, 1, 0, 0], [0, 0, 0, 1], [0, 0, 0, 0]].freeze
+benchmark:
+  gitlab_ci_group_sort_by_sortable_name: JOB_NAMES.sort_by { |n| sortable_name(n) }
+  gitlab_ci_group_sort_presplit_keys: SORTABLE_KEYS.sort
+  discourse_reactions_per_topic_page: |
+    POST_REACTIONS.each { |reactions| reactions.sort_by { |reaction| [-reaction[:count].to_i, reaction[:id]] } }
+  forem_reaction_categories_per_feed: |
+    ARTICLE_COUNTS.each { |counts| counts.sort_by { |c| [-c[:count], POSITIONS[c[:category]] || 99] }.first(3) }
+  rails_server_timing_sort: EVENTS.sort_by { |event| [event.time, -event.duration] }
+  actionview_find_best_rank: |
+    best_rank = nil
+    RANKS.each { |rank| best_rank = rank if best_rank.nil? || (rank <=> best_rank) < 0 }

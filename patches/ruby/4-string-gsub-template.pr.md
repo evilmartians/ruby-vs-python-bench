@@ -13,13 +13,33 @@ Block mode, and Hash mode with a default proc or non-String values, keep the sea
 - Rack decodes every query parameter through [`URI.decode_www_form_component`](https://github.com/ruby/uri/blob/507e59c5f366933144366ed6c6fa8231bfeb8a64/lib/uri/common.rb#L465), a `gsub` with a Hash (FAST_MAP).
 - [`HexaPDF::Serializer#serialize_string`](https://github.com/gettalong/hexapdf/blob/dd1c5d10196949981f8243fba91366b447c86c72/lib/hexapdf/serializer.rb#L290) runs `gsub!` with a Hash for every PDF string.
 
+`string_gsub_real_callers.yml`, attached to this PR, holds the first three shapes and three more (Rails' `Inflector#underscore` and `simple_format`, Redmine's textile footnotes). The patch doesn't add it to `benchmark/`; it adds four short-line and tag-strip cases to `benchmark/string_gsub.yml`.
+
 Several ruby-bench headline benchmarks reach this path. Calls per iteration: `hexapdf` about 71,000, `railsbench` about 6,000, `mail` about 4,750, `lobsters` about 4,100, `liquid-render` about 2,080, `sequel` 2,000.
 
 ### Numbers
 
-[TO MEASURE: benchmark-driver benchmark/string_gsub.yml, master vs patched, interpreter/YJIT/ZJIT]
+benchmark-driver, patched i/s over master i/s, median of 5 runs. `-O3` builds of master 8b26712bad with and without this change, macOS arm64 (M2 Pro). Other work shared the machine: each run started once the 1-minute load average had stayed under 3 for a minute, and it read 1.5 to 4.3 at the starts.
 
-[TO MEASURE: benchmark-driver string_gsub_real_callers.yml, master vs patched, interpreter/YJIT/ZJIT]
+| `benchmark/string_gsub.yml` | interpreter | YJIT | ZJIT |
+|---|---:|---:|---:|
+| `template_backref_short_lines` (new) | 1.28x | 1.29x | 1.31x |
+| `template_two_backrefs_short_lines` (new) | 1.25x | 1.34x | 1.43x |
+| `static_replacement_short_lines` (new) | 1.47x | 1.41x | 1.41x |
+| `strip_tags` (new; one 11 KB string) | 0.99x | 0.98x | 0.99x |
+| `gsub_no_match_shared`, `sub_no_match_shared`, `escape`, `escape_bin`, `escape_utf8`, `escape_utf8_bin` (existing) | 0.95x to 1.05x | 1.00x to 1.03x | 0.99x to 1.05x |
+
+The existing cases run one long string, or none matches, so one search fewer per call is lost in the noise.
+
+| `string_gsub_real_callers.yml` | interpreter | YJIT | ZJIT |
+|---|---:|---:|---:|
+| `Mail::Field#unfold`, the 8 folded header values | 1.28x | 1.23x | 1.23x |
+| `Mail::Field#unfold`, all 21 values | 1.17x | 1.18x | 1.23x |
+| `Date._parse`'s `gsub!` | 1.21x | 1.19x | 1.21x |
+| `Inflector#underscore` | 1.33x | 1.33x | 1.40x |
+| `simple_format` | 1.07x | 1.07x | 1.08x |
+| Redmine footnote references | 1.15x | 1.16x | 1.10x |
+| Rack `decode_www_form_component` (Hash) | 1.18x | 1.16x | 1.15x |
 
 [TO MEASURE: ruby-bench --headline hexapdf, railsbench, mail, lobsters, liquid-render, sequel, master vs patched, interpreter/YJIT/ZJIT]
 
@@ -34,7 +54,7 @@ Supplementary: on a Markdown-style text renderer, about 3,600 of the 18,162 succ
 
 `test_gsub_last_match` in `test/ruby/test_string.rb` checks `$~` after `gsub` and `gsub!`: its contents and string, that the string is frozen, `nil` after no match, Hash mode, and that a MatchData already handed out is left alone. It passes on master too.
 
-[TO RUN on this part alone: test_string, test_regexp, test_m17n, test_m17n_comb, btest, the gsub differential]
+On master with only this change: `test_string`, `test_regexp`, `test_m17n` and `test_m17n_comb`, 1,005 tests, 0 failures, in the interpreter, with `--yjit` and with `--zjit`; `btest` passes in all three modes. A differential script of 18,674 `gsub`, `gsub!`, `sub`, Hash and block cases (17 receivers in six encodings, 18 patterns, 19 templates) prints the same results and `$~` fields as master in all three modes. The only difference is the warning count: 403 "historical binary regexp match" warnings against master's 507.
 
 ---
 
