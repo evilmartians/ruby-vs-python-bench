@@ -65,7 +65,7 @@ index f52311b..8fa7e0d 100644
  
 +    #[test]
 +    fn test_inlined_skewed_megamorphic_receiver_uses_static_type() {
-+        // `len`'s `x.length` sees nine receiver classes, mostly Array: a skewed megamorphic
++        // `len`'s `x.length` sees ten receiver classes, mostly Array: a skewed megamorphic
 +        // profile. Inlined into `test`, the receiver is an array literal, so the static
 +        // type ArrayExact should still specialize the send.
 +        assert_eq!(crate::profile::DISTRIBUTION_SIZE, 8, "If you change distribution size, update the number of classes used");

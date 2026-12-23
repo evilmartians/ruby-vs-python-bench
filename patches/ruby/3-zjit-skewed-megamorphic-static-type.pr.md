@@ -1,65 +1,65 @@
-# ZJIT: Use the static receiver type when the profile is skewed megamorphic
+# ZJIT: Use the static receiver class for skewed megamorphic profiles
 
-Draft, not filed. Branch `proposed-core` in `src/ruby-proposed` (on master 8b26712bad), commit 3 of 3.
-It doesn't depend on the other two commits and applies to master on its own.
-Patch: `0003-ZJIT-Use-the-static-receiver-type-when-the-profile-i.patch` in this folder.
-Microbenchmark: `research/reportagg/bench/zjit_skewed_megamorphic.rb` (prints the dynamic send
-counters under `--zjit-stats`); there is no `benchmark/*.yml` for it, since the effect is on
-compiled HIR rather than on one Ruby method.
+`resolve_receiver_type` falls back to the statically known receiver class when the profile is `NoProfile`, `Polymorphic` or `Megamorphic`. It does not do this for `SkewedMegamorphic`. `type_specialize` then emits a dynamic `Send` with `SendFallbackReason: megamorphic call site`, even when the receiver's type in HIR is `ArrayExact` or `ObjectExact`.
 
-Same change as `pr/zjit-skewed-megamorphic`, plus the two doc comments the review called stale.
+This happens in inlined methods. A callee's profile is shared by all its callers, so it can be megamorphic while the receiver's exact class is known in one caller. #18565 added the static fallback for megamorphic profiles and #19162 for polymorphic ones. A skewed megamorphic profile is the same case. Today it gets worse code than a plain megamorphic profile.
 
-## Title
+A skewed profile is easy to get. Since #19540, a receiver with a singleton class is profiled as "other". So 4 samples of one class plus 1 object with a singleton method is skewed megamorphic. Shopify/ruby#1099 found that singleton receivers are 50 to 69% of `send_megamorphic` in nine Rails apps.
 
-ZJIT: Use the static receiver type when the profile is skewed megamorphic
+### Repro on master, default flags
 
-## Body
+```ruby
+def len(x) = x.length
 
-`resolve_receiver_type` falls back to the statically known class when the profile says
-`NoProfile`, `Polymorphic` or `Megamorphic`, but not when it says `SkewedMegamorphic`. So a
-receiver HIR already knows is `ArrayExact` still becomes a dynamic `Send` with
-`SendFallbackReason: megamorphic call site` whenever its profile saw more than eight types with one
-of them dominant.
+def hot(a, n)
+  return 0 if a.empty? # guards a as ArrayExact
+  s = 0
+  i = 0
+  while i < n
+    s += len(a)
+    i += 1
+  end
+  s
+end
 
-I hit this with inlining. A small method's profile is shared by every caller, so once it's inlined
-into a caller that passes an array literal, its `x.length` or `self[i]` keeps the polluted profile
-even though the receiver type is known right there. With this change those calls become
-`ArrayLength` / `ArrayAref`.
+def singleton_string = (+"abc").tap { |s| def s.tag = nil }
 
-`SkewedMegamorphic` didn't do anything with its `profiled_type` at the call sites that go through
-`resolve_receiver_type` (the doc comment said it "may be optimized in the future, but for now we
-don't"), so treating it like `Megamorphic` here only adds the static fallback. When there's no
-static type it returns the profile result unchanged, as before.
+25.times { len([1, 2]) }
+[[1], [1], [1], [1], singleton_string].each { |x| len(x) }
 
-The commit also rewrites two doc comments: `resolve_receiver_type`'s said it checks the static
-class first and the profile second, which is the reverse of what the code does, and
-`resolve_receiver_type_from_profile`'s said SkewedMegamorphic isn't optimized, which is no longer
-the whole story.
+arr = [1, 2, 3]
+40.times { hot(arr, 10) }
+RubyVM::ZJIT.reset_stats!
+200.times { hot(arr, 5_000) }
+p RubyVM::ZJIT.stats.slice(:dynamic_send_count, :send_fallback_send_megamorphic)
+```
 
-A related gap I didn't touch: `single_class_ignoring_slot_size` folds slot-size variants of one
-class only for polymorphic profiles, so an Array method called on arrays of many sizes can count as
-megamorphic when it's really one class.
+With `ruby --zjit --zjit-stats-quiet`, master prints 1,000,000 for both counters. With this change both are 0. On master the inlined `len` keeps `Send v109, :length # SendFallbackReason: Send: megamorphic call site` with `v109:ArrayExact`. With this change it is `ArrayLength`. If the profile is plain megamorphic (2 Arrays and 3 singleton objects), master already compiles `ArrayLength`.
 
-### Overlap
+A dynamic send never side-exits, so the method is never recompiled and the slow path stays.
 
-ruby/ruby#18616 ("Seed polymorphic type branches with shape data too", open, approved) rewrites
-`type_specialize` around the same match but keeps `resolve_receiver_type` as is and still routes
-`SkewedMegamorphic` to `SendMegamorphic`. This patch changes only `resolve_receiver_type`'s match
-arm and the two doc comments, so it should rebase over #18616 with at most a textual merge in
-`opt_tests.rs`. If #18616 lands first I'll rebase.
+### The change
+
+One line: `ReceiverTypeResolution::SkewedMegamorphic { .. }` joins the arm that falls back to the static class. Nothing guards on a skewed megamorphic profile's dominant type today, so the arm loses nothing. Without a static class, the profile result is returned as before. Guarding on the dominant type in that case could be a follow-up.
+
+### Behaviour changes
+
+None visible from Ruby. In compiled code, a skewed megamorphic call site whose receiver class is known statically gets the same specialized code as a megamorphic one, behind the usual `PatchPoint`s.
 
 ### Tests
 
-`test_inlined_skewed_megamorphic_receiver_uses_static_type` in `zjit/src/hir/opt_tests.rs`:
-`len(x) = x.length` is profiled with arrays plus nine other receiver classes, then inlined into a
-method that passes an array literal. Without the fix the inlined call is
-`Send v12, :length # SendFallbackReason: Send: megamorphic call site`; with it, `ArrayLength`.
-`make zjit-test` on the three-commit branch: 2,460 tests run, 2,460 passed, 1 skipped.
+`opt_neq_object_with_skewed_megamorphic_eq_profile` in `zjit/src/hir/opt_tests.rs` is a copy of `opt_neq_object_with_polymorphic_eq_profile` from #19162. The `==` inside `BasicObject#!=` has one profile, shared by every caller. The test fills it with Symbols, one object with a singleton class and two Objects, which makes it skewed megamorphic. Then `NULL != value`, where `NULL` is an Object constant, should still fold to `IsBitEqual`. Without the change it compiles `Send v16, :==, v10 # SendFallbackReason: Send: megamorphic call site`.
+
+`make zjit-test`: 2,464 passed, 1 skipped. `test/ruby/test_zjit_cli.rb` passes. `btest` passes with `--zjit` and with `--zjit-call-threshold=1`.
 
 ### Numbers
 
-On a Router-style workload (`each_with_index` inlined into a loop) the earlier measurement had
-dynamic sends drop from 1,412,995 to 725 and `break` become a jump. The merge-ready set has no
-Ruby `each_with_index`, so that case is gone from our workloads; we did not build the set without
-this commit to measure its share separately. It matters for any inlined method with a polluted
-profile.
+[TO MEASURE: --zjit-stats send_fallback_send_megamorphic and dynamic_send_count on ruby-bench lobsters, railsbench, shipit, master vs patched]
+
+[TO MEASURE: ruby-bench --headline lobsters, railsbench, shipit, master vs patched, ZJIT]
+
+Supplementary: instructions retired for the whole repro process, 3 runs each, drop from about 530M to 310M. A `!=` version of it drops from about 815M to 584M.
+
+### Overlap
+
+#18616 rewrites the code around this match and keeps `resolve_receiver_type` as it is. The two should conflict only in `opt_tests.rs`. I will rebase if #18616 lands first.

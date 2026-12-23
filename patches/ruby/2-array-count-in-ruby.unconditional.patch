@@ -1,0 +1,274 @@
+From e309b74473805bec009b9bee8bc85668a2e93f32 Mon Sep 17 00:00:00 2001
+From: Irina Nazarova <inazarova@evilmartians.com>
+Date: Tue, 22 Dec 2026 21:42:44 -0800
+Subject: [PATCH 1/2] Report the caller's line for warnings from builtin
+ methods in Ruby
+
+Since Ruby 4.0 a backtrace shows a builtin method written in Ruby at its
+caller's line, as for a method written in C, instead of at its
+<internal:...> source [Bug #20968]. rb_source_location, which rb_warn and
+friends use for the "file:line:" prefix, still named the internal frame,
+so a warning from a primitive pointed into <internal:array> and the like.
+Skip <internal:...> frames there too, falling back to the innermost frame
+when every frame is internal.
+---
+ vm.c | 23 ++++++++++++++++++++++-
+ 1 file changed, 22 insertions(+), 1 deletion(-)
+
+diff --git a/vm.c b/vm.c
+index ae12151..54672ed 100644
+--- a/vm.c
++++ b/vm.c
+@@ -2414,11 +2414,32 @@ rb_sourceline(void)
+     }
+ }
+ 
++/*
++ * The innermost Ruby-level frame that is not <internal:...>, or the innermost
++ * one if all are. Backtraces show a builtin method written in Ruby at its
++ * caller's line, as for a C method [Bug #20968]; this does the same for
++ * warnings and other messages that report a source location.
++ */
++static const rb_control_frame_t *
++vm_source_location_cfp(const rb_execution_context_t *ec)
++{
++    static const char prefix[] = "<internal:";
++    const rb_control_frame_t *first = rb_vm_get_ruby_level_next_cfp(ec, ec->cfp);
++    const rb_control_frame_t *cfp = first;
++
++    while (cfp) {
++        VALUE path = rb_iseq_path(CFP_ISEQ(cfp));
++        if (strncmp(RSTRING_PTR(path), prefix, sizeof(prefix) - 1) != 0) return cfp;
++        cfp = rb_vm_get_ruby_level_next_cfp(ec, RUBY_VM_PREVIOUS_CONTROL_FRAME(cfp));
++    }
++    return first;
++}
++
+ VALUE
+ rb_source_location(int *pline)
+ {
+     const rb_execution_context_t *ec = GET_EC();
+-    const rb_control_frame_t *cfp = rb_vm_get_ruby_level_next_cfp(ec, ec->cfp);
++    const rb_control_frame_t *cfp = vm_source_location_cfp(ec);
+ 
+     if (cfp && VM_FRAME_RUBYFRAME_P(cfp)) {
+         if (pline) *pline = rb_vm_get_sourceline(cfp);
+-- 
+2.50.1 (Apple Git-155)
+
+
+From 3bd12a775c03a196fe553e2ba011f339fcc7fb54 Mon Sep 17 00:00:00 2001
+From: Irina Nazarova <inazarova@evilmartians.com>
+Date: Tue, 22 Dec 2026 21:42:33 -0800
+Subject: [PATCH 2/2] Rewrite Array#count in Ruby
+
+Like Array#each_index, define Array#count in array.rb for the interpreter
+and the JITs alike, so YJIT and ZJIT can inline the block, and remove the
+C implementation. The method no longer differs by JIT mode in its
+TracePoint events, Method#parameters or source_location.
+
+Blockless count returns the length from a cexpr. count(obj) stays in C,
+including the "given block not used" warning.
+---
+ array.c                   | 73 ++++++++-------------------------------
+ array.rb                  | 40 +++++++++++++++++++++
+ benchmark/array_count.yml | 12 +++++++
+ test/ruby/test_array.rb   | 16 +++++++++
+ 4 files changed, 83 insertions(+), 58 deletions(-)
+ create mode 100644 benchmark/array_count.yml
+
+diff --git a/array.c b/array.c
+index ad61430..deb8679 100644
+--- a/array.c
++++ b/array.c
+@@ -6766,63 +6766,6 @@ rb_ary_compact(VALUE ary)
+     return ary;
+ }
+ 
+-/*
+- *  call-seq:
+- *    count -> integer
+- *    count(object) -> integer
+- *    count {|element| ... } -> integer
+- *
+- *  Returns a count of specified elements.
+- *
+- *  With no argument and no block, returns the count of all elements:
+- *
+- *    [0, :one, 'two', 3, 3.0].count # => 5
+- *
+- *  With argument +object+ given, returns the count of elements <tt>==</tt> to +object+:
+- *
+- *    [0, :one, 'two', 3, 3.0].count(3) # => 2
+- *
+- *  With no argument and a block given, calls the block with each element;
+- *  returns the count of elements for which the block returns a truthy value:
+- *
+- *    [0, 1, 2, 3].count {|element| element > 1 } # => 2
+- *
+- *  With argument +object+ and a block given, issues a warning, ignores the block,
+- *  and returns the count of elements <tt>==</tt> to +object+.
+- *
+- *  Related: see {Methods for Querying}[rdoc-ref:Array@Methods+for+Querying].
+- */
+-
+-static VALUE
+-rb_ary_count(int argc, VALUE *argv, VALUE ary)
+-{
+-    rb_len_t i, n = 0;
+-
+-    if (rb_check_arity(argc, 0, 1) == 0) {
+-        VALUE v;
+-
+-        if (!rb_block_given_p())
+-            return LEN2NUM(RARRAY_LEN(ary));
+-
+-        for (i = 0; i < RARRAY_LEN(ary); i++) {
+-            v = RARRAY_AREF(ary, i);
+-            if (RTEST(rb_yield(v))) n++;
+-        }
+-    }
+-    else {
+-        VALUE obj = argv[0];
+-
+-        if (rb_block_given_p()) {
+-            rb_warn("given block not used");
+-        }
+-        for (i = 0; i < RARRAY_LEN(ary); i++) {
+-            if (rb_equal(RARRAY_AREF(ary, i), obj)) n++;
+-        }
+-    }
+-
+-    return LEN2NUM(n);
+-}
+-
+ static VALUE
+ flatten(VALUE ary, int level)
+ {
+@@ -9240,7 +9183,6 @@ Init_Array(void)
+     rb_define_method(rb_cArray, "compact!", rb_ary_compact_bang, 0);
+     rb_define_method(rb_cArray, "flatten", rb_ary_flatten, -1);
+     rb_define_method(rb_cArray, "flatten!", rb_ary_flatten_bang, -1);
+-    rb_define_method(rb_cArray, "count", rb_ary_count, -1);
+     rb_define_method(rb_cArray, "cycle", rb_ary_cycle, -1);
+     rb_define_method(rb_cArray, "permutation", rb_ary_permutation, -1);
+     rb_define_method(rb_cArray, "combination", rb_ary_combination, 1);
+@@ -9268,4 +9210,19 @@ Init_Array(void)
+     rb_vm_register_global_object(rb_cArray_empty_frozen);
+ }
+ 
++// Array#count(obj) in array.rb
++static VALUE
++ary_count_obj(rb_execution_context_t *ec, VALUE self, VALUE obj)
++{
++    rb_len_t i, n = 0;
++
++    if (rb_block_given_p()) {
++        rb_warn("given block not used");
++    }
++    for (i = 0; i < RARRAY_LEN(self); i++) {
++        if (rb_equal(RARRAY_AREF(self, i), obj)) n++;
++    }
++    return LEN2NUM(n);
++}
++
+ #include "array.rbinc"
+diff --git a/array.rb b/array.rb
+index 975257b..6a42835 100644
+--- a/array.rb
++++ b/array.rb
+@@ -256,6 +256,46 @@ def each_index
+     self
+   end
+ 
++  # call-seq:
++  #   count -> integer
++  #   count(object) -> integer
++  #   count {|element| ... } -> integer
++  #
++  # Returns a count of specified elements.
++  #
++  # With no argument and no block, returns the count of all elements:
++  #
++  #   [0, :one, 'two', 3, 3.0].count # => 5
++  #
++  # With argument +object+ given, returns the count of elements <tt>==</tt> to +object+:
++  #
++  #   [0, :one, 'two', 3, 3.0].count(3) # => 2
++  #
++  # With no argument and a block given, calls the block with each element;
++  # returns the count of elements for which the block returns a truthy value:
++  #
++  #   [0, 1, 2, 3].count {|element| element > 1 } # => 2
++  #
++  # With argument +object+ and a block given, issues a warning, ignores the block,
++  # and returns the count of elements <tt>==</tt> to +object+.
++  #
++  # Related: see {Methods for Querying}[rdoc-ref:Array@Methods+for+Querying].
++  def count(obj = (obj_omitted = true; nil))
++    Primitive.attr! :inline_block, :always_inline, :without_interrupts
++
++    return Primitive.ary_count_obj(obj) unless obj_omitted
++    return Primitive.cexpr!('LEN2NUM(RARRAY_LEN(self))') unless defined?(yield)
++    n = 0
++    i = 0
++    until Primitive.rb_builtin_ary_at_end(i)
++      if yield(Primitive.rb_builtin_ary_at(i))
++        n = Primitive.rb_builtin_fixnum_inc(n)
++      end
++      i = Primitive.rb_builtin_fixnum_inc(i)
++    end
++    n
++  end
++
+   with_jit do
+     if Primitive.rb_builtin_basic_definition_p(:each)
+       undef :each
+diff --git a/benchmark/array_count.yml b/benchmark/array_count.yml
+new file mode 100644
+index 0000000..75a66ca
+--- /dev/null
++++ b/benchmark/array_count.yml
+@@ -0,0 +1,12 @@
++# Array#count, defined in Ruby in array.rb. The blockless forms call C from
++# the Ruby method and show what its frame costs.
++prelude: |
++  orders = Array.new(3000) { |i| { id: i, total: 500 + (i * 7919) % 100000, paid: i.odd? } }
++  ints = Array.new(3000) { |i| i }
++  small = [1, 2, 3]
++benchmark:
++  array_count_block: orders.count { |o| o[:paid] }
++  array_count_block_small: small.count { |x| x > 1 }
++  array_count_obj: ints.count(7)
++  array_count_small: small.count
++loop_count: 2000
+diff --git a/test/ruby/test_array.rb b/test/ruby/test_array.rb
+index ca51080..3b66728 100644
+--- a/test/ruby/test_array.rb
++++ b/test/ruby/test_array.rb
+@@ -4210,6 +4210,22 @@ def test_sum
+     assert_raise(TypeError) {[1].sum("")}
+   end
+ 
++  def test_count_with_block_and_argument
++    assert_equal(2, [1, 2, 3].count(&:odd?))
++    assert_equal(0, [].count {|x| x })
++    assert_equal(1, [1, nil, false].count {|x| x })
++    assert_equal(2, [1, 2, 1].count(1))
++    assert_equal(1, [nil, 1].count(nil))
++  end
++
++  def test_count_given_block_not_used_warning_location
++    line = __LINE__ + 1
++    assert_warning(/\A#{Regexp.quote(__FILE__)}:#{line}: warning: given block not used\n\z/) { [1, 2, 1].count(1) {} }
++    line = __LINE__ + 1
++    assert_warning(/\A#{Regexp.quote(__FILE__)}:#{line}: warning: given block not used\n\z/) { [[1]].each {|a| a.count(1) {} } }
++    assert_warning("") { $VERBOSE = nil; [1].count(1) {} }
++  end
++
+   def test_big_array_literal_with_kwsplat
+     lit = "["
+     10000.times { lit << "{}," }
+-- 
+2.50.1 (Apple Git-155)
+

@@ -1,87 +1,61 @@
-# Draft: bug report (not posted)
+Note for Feature #12497 ("GMP version of divmod may be slower"), with a patch attached.
 
-Feature #12497 ("GMP version of divmod may be slower", 2016, assigned to akr) reports the same
-symptom on the same benchmark. Check its latest notes first. If it is still open, post the
-Description below as a note there, with the patch attached, rather than opening a new ticket.
-The fields below are for a new ticket if that is preferred.
+ruby -v: ruby 4.1.0dev (2026-12-21T19:49:49Z master 8b26712bad) +PRISM [arm64-darwin25], GMP 6.3.0
 
-**Tracker:** Bug
+I think I found the cause of this. The time goes to converting numbers to and from GMP, not to GMP's division. On pidigits 8000, `__gmpz_import` and `__gmpz_export` take 58% of the samples. GMP's own `mpn` functions take about 2%.
 
-**Subject:** Bignum division and multiplication with GMP spend most of their time in mpz_import/mpz_export
+The cause is the word size we pass. `bdigits_to_mpz` calls `mpz_import` with `sizeof(BDIGIT)`, which is 4 bytes. A GMP limb is 8 bytes on 64-bit platforms. `mpz_import` has a fast path only when the word size equals the limb size. Otherwise it shifts the number in one byte at a time. `mpz_export` does the same on the way out. `bary_mul_gmp`, `big2str_gmp`, `str2big_gmp` and `bary_powm_gmp` use the same two helpers.
 
-**ruby -v:** ruby 4.1.0dev (2026-12-21T19:49:49Z master 8b26712bad) +PRISM [arm64-darwin25]
+pidigits makes this visible. It divides two numbers of nearly the same length and gets a one-digit quotient. The division is one pass, but `bary_divmod_gmp` first imports both operands and then exports the quotient and the remainder.
 
-**Description:**
+### The patch
 
-On a Ruby built with GMP, the Benchmarks Game pidigits program runs about twice as slow as on a
-Ruby built without GMP. This looks like the cause of #12497.
+When a BDIGIT is half a limb, the patch packs two BDIGITs into each limb with `mpz_limbs_write`, and unpacks them with `mpz_limbs_read`. It uses shifts, so byte order does not matter. Other layouts (BDIGIT as wide as a limb, nails, GMP before 6.0) keep `mpz_import` and `mpz_export`. The GMP thresholds do not change.
 
-I profiled it. Most of the time goes to converting numbers to and from GMP, not to GMP's
-arithmetic. On pidigits 8000, `__gmpz_import` and `__gmpz_export` take 58% of the samples.
-GMP's own `mpn` functions take about 2%.
+I also tried sending short quotients to `bary_divmod_normal`. That fixes pidigits, but our schoolbook division is already slower than master's GMP route once the quotient is longer than about 10 BDIGITs. Some divisions became up to 2x slower, so I fixed the conversion instead.
 
-The reason is in how we call `mpz_import`. `bdigits_to_mpz` passes `sizeof(BDIGIT)` as the word
-size. BDIGIT is 4 bytes and a GMP limb is 8 bytes on 64-bit platforms. `mpz_import` only has a
-fast path when the word size equals the limb size. Otherwise it shifts the number in one byte at
-a time. `mpz_export` does the same on the way out.
+### Numbers
 
-pidigits makes this visible because it divides two numbers of nearly the same length and gets a
-one-digit quotient. The division is one pass, but `bary_divmod_gmp` first imports both operands
-and then exports the quotient and the remainder.
+[TO MEASURE: benchmark-driver bignum_gmp_divmod.yml (the snippet below), master vs patched, interpreter, macOS arm64 and Linux x86_64]
 
-Instructions retired for pidigits 5000 (macOS, `/usr/bin/time -l`):
-
-| Build | Instructions |
-|---|---:|
-| master with GMP | 27.8 G |
-| Ruby 4.0.10 and 3.4.13 with GMP | 27.8 G |
-| master, GMP division path disabled | 12.2 G |
-| master with GMP and the attached patch | 8.4 G |
-
-Instructions per `x / y` (sizes in decimal digits):
-
-| x / y | master | GMP division disabled | patched |
-|---|---:|---:|---:|
-| 5,000 / 4,999 | 90,189 | 26,905 | 14,298 |
-| 100,000 / 99,999 | 1,669,216 | 459,365 | 162,175 |
-| 5,200 / 5,000 | 111,114 | 216,907 | 32,999 |
-| 100,000 / 50,000 | 11,279,987 | 471,333,360 | 10,350,202 |
-
-The attached patch keeps the GMP threshold as it is. When a BDIGIT is half a limb, it packs two
-BDIGITs into each limb with `mpz_limbs_write` and unpacks them with `mpz_limbs_read`. It uses
-shifts, so byte order does not matter. Other layouts keep `mpz_import` and `mpz_export`. The
-`mpz_limbs_*` functions need GMP 6.0 or later.
-
-With the patch, GMP division is faster than our own division at every size I tried above about
-100 BDIGITs, even for a one-digit quotient. No case I measured got slower than master. Large
-multiplications also get cheaper, because `bary_mul_gmp` uses the same helpers: 1,000 by 1,000
-digits goes from 39,828 to 18,963 instructions.
-
-I also tried the simpler fix of sending short quotients to `bary_divmod_normal`. It fixes
-pidigits, but our schoolbook division is already slower than master's GMP route once the
-quotient is longer than about 10 BDIGITs, so it makes some divisions up to 2x slower. That is why
-I went with the conversion.
-
-One case stays slower than without GMP: a quotient of one or two BDIGITs on a number under about
-90 BDIGITs. There the fixed cost of a GMP call (four `mpz_t`s) dominates. The patch still makes
-it 1.7x to 3x cheaper than today. Tuning `GMP_DIV_DIGITS` for that case could be a separate
-change.
-
-To reproduce:
+[TO MEASURE: benchmark-driver pidigits.yml (pidigits 10000), master with GMP vs patched vs master without GMP, interpreter, Linux x86_64]
 
 ```ruby
 x = 7**5917 % 10**5000 + 10**4999   # 5000 digits
 y = x / 3 + 12345                   # same length, quotient 2 or 3
-t = Process.clock_gettime(Process::CLOCK_MONOTONIC)
 100_000.times { x / y }
-p Process.clock_gettime(Process::CLOCK_MONOTONIC) - t
 ```
 
-On my machine (busy, median of three runs) this takes 0.78 s on master with GMP, 0.12 s with the
-patch, and 0.19 s on Ruby 4.0.5 built without GMP.
+Supplementary: instructions retired (`/usr/bin/time -l`, macOS arm64).
 
-test/ruby/test_bignum.rb, test_integer.rb and test_integer_comb.rb pass with the patch.
+| | master with GMP | master, GMP division disabled | patched |
+|---|---:|---:|---:|
+| pidigits 5000, whole program | 27.8 G | 12.2 G | 8.6 G |
+| `x / y`, 5,000 / 4,999 digits | 90,189 | 26,905 | 14,298 |
+| `x / y`, 100,000 / 99,999 digits | 1,669,216 | 459,365 | 162,175 |
+| `x / y`, 5,200 / 5,000 digits | 111,114 | 216,907 | 32,999 |
+| `x / y`, 100,000 / 50,000 digits | 11,279,987 | 471,333,360 | 10,350,202 |
 
-Homebrew builds Ruby `--without-gmp`, so most macOS users don't see this. The official Docker
-images, the Debian and Ubuntu packages, and ruby-build on a Mac with Homebrew's gmp installed
-all link GMP.
+The "GMP division disabled" column and the per-division rows come from one test build that selects the division policy at run time. Its limb-copy policy is the patch's conversion code. Ruby 4.0.10 and 3.4.13 built with GMP also take 27.8 G on pidigits 5000. Ruby 4.0.5 built without GMP takes 14.6 G.
+
+No division I measured got more expensive than on master. Large multiplications also get cheaper: 1,000 by 1,000 digits goes from 39,828 to 18,963 instructions. One case is still slower than without GMP: a quotient of one or two BDIGITs from a number under about 90 BDIGITs. There the fixed cost of a GMP call (four `mpz_t`s) dominates. The patch makes it 1.7x to 3x cheaper than today. Tuning `GMP_DIV_DIGITS` for it could be a separate change.
+
+### Behaviour changes
+
+None in results. The new path runs only with GMP 6.0 or later, no nails, and a BDIGIT half the size of a limb. Every other build keeps the current code.
+
+### Tests
+
+The patch adds 9 tests to `test/ruby/test_bignum.rb`. Each crosses the GMP thresholds and checks GMP's answer against one computed without GMP (products of factors under 20 BDIGITs, shifts, digit strings read in pieces):
+
+- products with odd and even BDIGIT counts, squares, shifts that end on either half of a limb, and two operands over 10,000 BDIGITs;
+- results whose top limb has a zero low half or a zero high half;
+- division on both sides of `GMP_DIV_DIGITS`, all sign combinations, exact quotients, and remainders of 1 and `y - 1`;
+- `to_s`, `to_i` and `Integer()` in bases 10, 7 and 36 over the same range;
+- `pow(e, m)` with known answers, including a zero going in and a zero coming out.
+
+`test_bignum.rb`, `test_integer.rb` and `test_integer_comb.rb`: 170 tests, 0 failures, on the patched build and on master. I broke the patch in five ways to check the tests. Each broken build fails the new tests with a message that names the operand lengths. The existing tests caught each one only as a crash, a hang or an `Integer#digits` mismatch.
+
+### Who is affected
+
+`configure` links GMP when it finds it. The official Docker images, the Debian and Ubuntu packages, and ruby-build on a Mac with Homebrew's gmp all link it. Homebrew's own `ruby` is built `--without-gmp`. Only numbers past 20 BDIGITs (about 190 decimal digits) take this path.
