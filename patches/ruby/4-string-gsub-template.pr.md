@@ -41,7 +41,18 @@ The existing cases run one long string, or none matches, so one search fewer per
 | Redmine footnote references | 1.15x | 1.16x | 1.10x |
 | Rack `decode_www_form_component` (Hash) | 1.18x | 1.16x | 1.15x |
 
-[TO MEASURE: ruby-bench --headline hexapdf, railsbench, mail, lobsters, liquid-render, sequel, master vs patched, interpreter/YJIT/ZJIT]
+ruby-bench headline benchmarks, master 8b26712bad against master with this patch. Each benchmark ran under its own harness (10 warm-up and 20 measured iterations; not `run_benchmarks.rb --headline`), two rounds, December 23. Ratios are master's mean time over the patched build's, round 1 / round 2:
+
+| Benchmark | interpreter | YJIT | ZJIT |
+|---|---:|---:|---:|
+| hexapdf | 1.01 / 1.00 | 1.00 / 1.00 | 0.99 / 0.99 |
+| railsbench | 0.99 / 1.01 | 0.98 / 0.65 | 0.99 / 0.95 |
+| mail | 0.97 / 0.99 | 1.02 / 0.99 | 1.11 / 1.23 |
+| lobsters | 1.02 / 1.09 | 1.03 / 0.98 | 1.00 / 0.99 |
+| liquid-render | 1.01 / 0.95 | 1.00 / 1.01 | 1.00 / 1.03 |
+| sequel | 1.03 / 0.93 | 1.16 / 1.05 | 1.02 / 1.00 |
+
+No measurable change in either direction. Round 1 sits within 0.97 to 1.03 except two benchmarks whose iterations take 24 to 42 ms, timed to 1 ms (mail under ZJIT, sequel under YJIT). Round 2 ran under load, with iterations up to 1.6x longer than round 1's, and its outliers go both ways (railsbench YJIT 0.65, mail ZJIT 1.23). Outputs: `research/patch-bench/out/headline-rest/p4-*`.
 
 Supplementary: on a Markdown-style text renderer, about 3,600 of the 18,162 successful `onig_search` calls per run were this closing search (call counts from an instrumented build).
 

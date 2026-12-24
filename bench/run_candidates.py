@@ -3,8 +3,10 @@
 A copy of bench/run.py's method (INVOCATIONS fresh processes x ITERATIONS iterations,
 score = median of the second half of every invocation, config order shuffled per
 benchmark and invocation), with extra configs: new Ruby builds, runtime flags, Ruby
-code variants loaded with -r (workloads.rb itself is never edited), their Python
-counterparts, and alternative implementations. bench/run.py is left as it was.
+code variants loaded with -r (workloads.rb and workloads.py were revised for idiom on
+December 23, 2026, and Router moved to route objects on December 24: rounds before
+idiomatic-web-1 ran the earlier code, and Router rounds before router-find-1 ran `index`
+over pairs), their Python counterparts, and alternative implementations. bench/run.py is left as it was.
 
 A config may restrict itself to some benchmarks ("benches") or suites ("suites"), and
 may replace the harness script or working directory per suite ("script", "cwd").
@@ -51,7 +53,9 @@ CORE = rb("ruby-master-proposed-core")         # merge-ready subset: array-cmp, 
 COREPGO = rb("ruby-master-proposed-core-pgo")
 GSUB = rb("ruby-master-textproc-gsub")         # 8b26712bad + gsub patch (not merged)
 GSUBPGO = rb("ruby-master-textproc-gsub-pgo")
-GMPCONV = rb("ruby-master-gmpconv")            # 8b26712bad + bignum GMP limb copy (not merged)
+GMPCONV = rb("ruby-master-gmpconv")
+P1 = rb("ruby-master-p1-arycmp")              # -O3, 8b26712bad + patch 1 only
+P12 = rb("ruby-master-count-always")          # -O3, + patch 1, count-only patch 2, patch 3            # 8b26712bad + bignum GMP limb copy (not merged)
 PYPY = os.path.join(OPT, "pypy3.12-v8.1.1-macos_arm64", "bin", "pypy3")
 GRAALPY = os.path.join(OPT, "graalpy3.13-25.6.5.1-macos-aarch64", "bin", "graalpy")
 JEMALLOC = "/opt/homebrew/opt/jemalloc/lib/libjemalloc.2.dylib"
@@ -148,6 +152,10 @@ CONFIGS = {
     "allfair-pgo-zjit-inl":   ruby([PGO, "--zjit"] + INL + ALLFAIR),
     "allfair-zjitfix-prelude-inl": ruby([ZFIX, "--zjit"] + INL + ["-r", PRELUDE] + ALLFAIR),
     "allfair-zjitfix-zjit":   ruby([ZFIX, "--zjit"] + ALLFAIR),
+    # Router written as a match method that returns at the first hit (one match per route),
+    # the reviewer's alternative in research/idiomatic/REVIEW.md; published Router uses match?.
+    "router1match-pgo-zjit":  ruby([PGO, "--zjit", "-r", os.path.join(ROOT, "research", "idiomatic", "ruby", "router_single_match.rb")], benches={"Router"}),
+    "router1match-pgo-yjit":  ruby([PGO, "--yjit", "-r", os.path.join(ROOT, "research", "idiomatic", "ruby", "router_single_match.rb")], benches={"Router"}),
     "routermatchp-zjit":      ruby([RUBY, "--zjit"] + variant("router_match_p"), benches={"Router"}),
     # Borderline variants, each with its Python counterpart
     "hmac-template-yjit":     ruby([RUBY, "--yjit"] + variant("session_sign_hmac_template"), benches={"SessionSign"}),
@@ -174,6 +182,15 @@ CONFIGS = {
     "py-dataclass-tc":        python([PYTC], jit=False, script={"web": os.path.join(PC, "report_aggregate_dataclass.py")}, benches={"ReportAggregate"}),
     "py-dataclass":           python([PY], jit=False, script={"web": os.path.join(PC, "report_aggregate_dataclass.py")}, benches={"ReportAggregate"}),
     "py-dataclass-jit":       python([PY], jit=True, script={"web": os.path.join(PC, "report_aggregate_dataclass.py")}, benches={"ReportAggregate"}),
+    # Patches 1 and 2 as now proposed (count only, sum held back), -O3 builds, ReportAggregate
+    "p1-zjit":                ruby([P1, "--zjit"], benches={"ReportAggregate"}),
+    "p12-zjit":               ruby([P12, "--zjit"], benches={"ReportAggregate"}),
+    "topn-fresh-zjit":        ruby([FRESH, "--zjit"] + variant("report_aggregate_topn"), benches={"ReportAggregate"}),
+    "topn-p1-zjit":           ruby([P1, "--zjit"] + variant("report_aggregate_topn"), benches={"ReportAggregate"}),
+    "topn-p12-zjit":          ruby([P12, "--zjit"] + variant("report_aggregate_topn"), benches={"ReportAggregate"}),
+    "data-fresh-zjit":        ruby([FRESH, "--zjit"] + variant("report_aggregate_data"), benches={"ReportAggregate"}),
+    "data-p1-zjit":           ruby([P1, "--zjit"] + variant("report_aggregate_data"), benches={"ReportAggregate"}),
+    "data-p12-zjit":          ruby([P12, "--zjit"] + variant("report_aggregate_data"), benches={"ReportAggregate"}),
     "trs-zjit":               ruby([RUBY, "--zjit"] + variant("text_processing_tr_s"), benches={"TextProcessing"}),
     "trs-yjit":               ruby([RUBY, "--yjit"] + variant("text_processing_tr_s"), benches={"TextProcessing"}),
     "trs-pgo-yjit":           ruby([PGO, "--yjit"] + variant("text_processing_tr_s"), benches={"TextProcessing"}),

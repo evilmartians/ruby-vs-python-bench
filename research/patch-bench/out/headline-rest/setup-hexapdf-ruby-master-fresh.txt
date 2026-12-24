@@ -1,0 +1,16 @@
+ruby 4.1.0dev (2026-12-21T19:49:49Z master 8b26712bad) +PRISM [arm64-darwin25]
+Command: bundle check 2> /dev/null || bundle install
+Fetching gem metadata from https://rubygems.org/....
+Fetching geom2d 0.4.1
+Fetching cmdparse 3.0.7
+Fetching hexapdf 0.16.0
+Installing geom2d 0.4.1
+Installing cmdparse 3.0.7
+Installing hexapdf 0.16.0
+Bundle complete! 1 Gemfile dependency, 3 gems now installed.
+Use `bundle info [gemname]` to see where a bundled gem is installed.
+itr:   time
+ #1: 1406ms
+RSS: 337.7MiB
+RSS sampled (n=1): median 341.7MiB ± 0.0MiB (MAD), range [341.7, 341.7]MiB
+Writing file /Users/irinanazarova/Projects/ruby-vs-python-bench/research/real-callers/ruby-bench/data/results-ruby-4.1.0-2026-12-23-112220.json

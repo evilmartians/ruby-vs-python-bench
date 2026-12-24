@@ -707,3 +707,22 @@ process, 3 processes per build and mode, builds alternated, each after the quiet
 Medians 917 vs 907, 476 vs 478, 446 vs 453: inside the per-build spread, so no measurable change.
 That fits the estimate (12,078 blockless calls at +10 ns is 0.12 ms of a 900 ms iteration).
 erubi-rails, lobsters and shipit were not run; that placeholder stays.
+
+### Patch 1 and patches 1+2 on -O3 builds, ZJIT (December 23, 2026, afternoon)
+
+`bench/run_candidates.py`, rounds `p12-o3-1` and `p12-o3-2` in `results/candidates-2026-12-22.json`
+(load 2.7 to 3.6). `ruby-master-fresh` is -O3 master 8b26712bad; `ruby-master-p1-arycmp` adds
+patch 1 (`Array#<=>`) only; `ruby-master-count-always` adds patches 1 and 2. ms per iteration,
+round 1 / round 2:
+
+| | master | patch 1 | patches 1+2 |
+|---|---|---|---|
+| published code | 238.8 / 242.4 | 194.0 / 199.0 | 169.2 / 170.9 |
+| `report_aggregate_topn` | 162.0 / 162.8 | 147.9 / 151.0 | 147.7 / 149.0 |
+| `report_aggregate_data` | 166.6 / 167.7 | 122.6 / 122.8 | 122.3 / 127.0 |
+
+Python in the same rounds: `python-tc` 165.0 / 171.9, slots dataclass (`py-dataclass-tc`)
+119.6 / 121.5. Patch 1 alone takes 18% off the published code and still trails Python; patch 2
+was set aside on December 23 (`archive/README.md`), so the published claim uses patch 1 only.
+The idiomatic-code revision of December 23 left ReportAggregate unchanged on both sides, so these
+rounds still describe the published code.

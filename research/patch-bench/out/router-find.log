@@ -1,0 +1,5 @@
+Thu Dec 24 12:35:17 PST 2026
+12:35  up 30 days, 10:48, 26 users, load averages: 5.41 6.12 6.72
+web/Router fresh-yjit=125.4ms fresh-zjit=120.9ms pgo-yjit=102.9ms pgo-zjit=97.3ms router1match-pgo-zjit=113.0ms router1match-pgo-yjit=118.9ms python-3.16a=225.9ms python-3.16a-jit=209.3ms python-3.16a-ft=188.5ms python-3.16a-mimalloc=194.3ms python-3.16a-jit-mimalloc=183.8ms python-tc=229.2ms python-tc-mimalloc=195.7ms python-tc-jit=213.2ms
+web/Router fresh-yjit=125.2ms fresh-zjit=125.1ms pgo-yjit=102.0ms pgo-zjit=97.9ms router1match-pgo-zjit=112.5ms router1match-pgo-yjit=131.5ms python-3.16a=226.2ms python-3.16a-jit=209.1ms python-3.16a-ft=190.7ms python-3.16a-mimalloc=195.1ms python-3.16a-jit-mimalloc=180.9ms python-tc=229.0ms python-tc-mimalloc=198.9ms python-tc-jit=208.6ms
+EXIT=0

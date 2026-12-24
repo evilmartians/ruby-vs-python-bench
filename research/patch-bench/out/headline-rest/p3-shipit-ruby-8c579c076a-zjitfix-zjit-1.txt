@@ -1,0 +1,46 @@
+ruby 4.1.0dev (2026-12-22T12:30:50Z zjit-skewed-megamo.. 8c579c076a) +ZJIT +PRISM [arm64-darwin25]
+Command: bundle check 2> /dev/null || bundle install
+The Gemfile's dependencies are satisfied
+itr:   time
+ #1: 1805ms
+ #2:  525ms
+ #3:  416ms
+ #4:  400ms
+ #5:  386ms
+ #6:  381ms
+ #7:  410ms
+ #8:  356ms
+ #9:  373ms
+#10:  380ms
+#11:  347ms
+#12:  445ms
+#13:  363ms
+#14:  390ms
+#15:  366ms
+#16:  352ms
+#17:  371ms
+#18:  393ms
+#19:  357ms
+#20:  356ms
+#21:  352ms
+#22:  355ms
+#23:  380ms
+#24:  347ms
+#25:  451ms
+#26:  358ms
+#27:  380ms
+#28:  357ms
+#29:  350ms
+#30:  354ms
+ZJIT stats:
+code_region_bytes:     13,811,712
+zjit_alloc_bytes:      20,554,576
+compile_time            1823.70ms
+profile_time              18.65ms
+gc_time                   51.88ms
+invalidation_time          2.84ms
+side_exit_count:          247,162
+RSS: 178.6MiB
+RSS sampled (n=20): median 176.9MiB ± 0.8MiB (MAD), range [170.3, 178.4]MiB
+Writing file /Users/irinanazarova/Projects/ruby-vs-python-bench/research/real-callers/ruby-bench/data/results-ruby-4.1.0-2026-12-23-190738.json
+Average of last 20, non-warmup iters: 371ms

@@ -30,7 +30,7 @@ class SessionSign:
             payload = json.dumps(session, separators=(",", ":")).encode()
             data = base64.urlsafe_b64encode(payload).rstrip(b"=").decode()
             cookie = f"{data}--{self.sign(data)}"
-            value, digest = cookie.split("--", 1)
+            value, digest = cookie.rsplit("--", 1)
             if not hmac.compare_digest(digest, self.sign(value)):
                 raise ValueError("bad signature")
             decoded = json.loads(base64.urlsafe_b64decode(value + "=" * (-len(value) % 4)))

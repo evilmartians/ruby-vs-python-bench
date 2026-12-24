@@ -423,4 +423,28 @@ benchmark-driver runs, medians, load at the starts 1.5 to 4.3):
 
 Part 1 alone takes 20 to 32% off the time of the short-line cases in the interpreter (for
 comparison, the instruction estimate for the whole series on them was 37 to 46% fewer
-instructions). The ruby-bench `--headline` placeholder stays open.
+instructions). The ruby-bench `--headline` placeholder was filled on December 23 (next section).
+
+### ruby-bench headline apps, master vs gsub part 1 (December 23, 2026)
+
+`research/patch-bench/headline_rest.sh`, p4 rounds: hexapdf, railsbench, mail, lobsters,
+liquid-render and sequel from ruby-bench ad736c2, each under its own harness (10 warm-up + 20
+measured iterations, not `run_benchmarks.rb --headline`), `ruby-master-fresh` against
+`ruby-master-gsub-part1`, interpreter, YJIT and ZJIT, two rounds. Outputs
+`research/patch-bench/out/headline-rest/p4-*-{1,2}.txt`.
+
+Master mean over patched mean, round 1 / round 2:
+
+| | interp | YJIT | ZJIT |
+|---|---|---|---|
+| hexapdf | 1.01 / 1.00 | 1.00 / 1.00 | 0.99 / 0.99 |
+| railsbench | 0.99 / 1.01 | 0.98 / 0.65 | 0.99 / 0.95 |
+| mail | 0.97 / 0.99 | 1.02 / 0.99 | 1.11 / 1.23 |
+| lobsters | 1.02 / 1.09 | 1.03 / 0.98 | 1.00 / 0.99 |
+| liquid-render | 1.01 / 0.95 | 1.00 / 1.01 | 1.00 / 1.03 |
+| sequel | 1.03 / 0.93 | 1.16 / 1.05 | 1.02 / 1.00 |
+
+No measurable change. Round 2 ran under load (iterations up to 1.6x round 1's); its outliers go
+both ways. mail and sequel iterations are 24 to 42 ms at 1 ms resolution. The patch's effect
+shows on the benchmark-driver cases and real callers above, which call `gsub` with a template on
+short strings. We did not profile how much of an iteration these six apps spend in such calls.

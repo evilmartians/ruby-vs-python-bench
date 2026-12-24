@@ -34,7 +34,7 @@ module Workloads
       @sessions.each do |session|
         data = Base64.urlsafe_encode64(JSON.generate(session), padding: false)
         cookie = "#{data}--#{sign(data)}"
-        value, digest = cookie.split("--", 2)
+        value, _, digest = cookie.rpartition("--")
         expected = sign(value)
         raise "bad signature" unless digest.bytesize == expected.bytesize && OpenSSL.fixed_length_secure_compare(digest, expected)
         decoded = JSON.parse(Base64.urlsafe_decode64(value))

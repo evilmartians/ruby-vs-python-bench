@@ -1,0 +1,76 @@
+ruby 4.1.0dev (2026-12-21T19:49:49Z master 8b26712bad) +PRISM [arm64-darwin25]
+Command: bundle check 2> /dev/null || bundle install
+Fetching gem metadata from https://rubygems.org/........
+Fetching connection_pool 2.5.3
+Fetching prism 1.9.0
+Fetching loofah 2.24.1
+Fetching rack 3.2.0
+Fetching benchmark 0.4.1
+Fetching uri 1.0.3
+Fetching actionview 8.0.3
+Fetching activesupport 8.0.3
+Fetching minitest 6.0.2
+Fetching rails-html-sanitizer 1.6.2
+Fetching actionpack 8.0.3
+Fetching activejob 8.0.3
+Fetching actionmailer 8.0.3
+Fetching activemodel 8.0.3
+Fetching regexp_parser 2.11.0
+Fetching childprocess 4.1.0
+Fetching rack-mini-profiler 2.3.4
+Fetching rack-proxy 0.7.7
+Fetching railties 8.0.3
+Fetching rubyzip 3.0.0
+Fetching selenium-webdriver 4.1.0
+Fetching semantic_range 3.1.0
+Fetching spring 4.4.0
+Fetching sprockets-rails 3.4.0
+Fetching turbolinks-source 5.2.0
+Fetching turbolinks 5.2.1
+Fetching webdrivers 5.3.1
+Fetching webpacker 5.4.4
+Installing benchmark 0.4.1
+Installing prism 1.9.0 with native extensions
+Installing rails-html-sanitizer 1.6.2
+Installing uri 1.0.3
+Installing minitest 6.0.2
+Installing activejob 8.0.3
+Installing actionmailer 8.0.3
+Installing actionview 8.0.3
+Installing activemodel 8.0.3
+Installing activesupport 8.0.3
+Installing rack 3.2.0
+Installing rack-proxy 0.7.7
+Installing childprocess 4.1.0
+Installing regexp_parser 2.11.0
+Installing rubyzip 3.0.0
+Installing railties 8.0.3
+Installing semantic_range 3.1.0
+Installing selenium-webdriver 4.1.0
+Installing actionpack 8.0.3
+Installing rack-mini-profiler 2.3.4
+Installing spring 4.4.0
+Installing turbolinks 5.2.1
+Installing turbolinks-source 5.2.0
+Installing sprockets-rails 3.4.0
+Installing webdrivers 5.3.1
+Installing webpacker 5.4.4
+Installing connection_pool 2.5.3
+Installing loofah 2.24.1
+Bundle complete! 24 Gemfile dependencies, 81 gems now installed.
+Use `bundle info [gemname]` to see where a bundled gem is installed.
+Post-install message from webdrivers:
+Webdrivers gem update options
+*****************************
+
+Selenium itself now manages drivers by default: https://www.selenium.dev/documentation/selenium_manager
+* If you are using Ruby 3+ — please update to Selenium 4.11+ and stop requiring this gem
+* If you are using Ruby 2.6+ and Selenium 4.0+ — this version will work for now
+* If you use Ruby < 2.6 or Selenium 3, a 6.0 version of this gem with additional support is planned
+
+Restrict your gemfile to "webdrivers", "= 5.3.0" to stop seeing this message
+itr:   time
+ #1:  692ms
+RSS: 92.2MiB
+RSS sampled (n=1): median 92.2MiB ± 0.0MiB (MAD), range [92.2, 92.2]MiB
+Writing file /Users/irinanazarova/Projects/ruby-vs-python-bench/research/real-callers/ruby-bench/data/results-ruby-4.1.0-2026-12-23-112341.json

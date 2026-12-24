@@ -1,0 +1,156 @@
+--- a/web/python/workloads.py
++++ b/web/python/workloads.py
+@@ -10,6 +10,7 @@
+ import re
+ from collections import defaultdict
+ from datetime import datetime
++from typing import NamedTuple
+ from urllib.parse import parse_qsl
+ 
+ 
+@@ -100,21 +101,31 @@
+         return f"{s[:n - 3]}..." if len(s) > n else s
+ 
+     def run(self):
+-        h = html.escape
+         buf = ["<!DOCTYPE html><html><head><title>Products</title></head><body>"]
+-        buf.append(f"<header><p>Signed in as {h(self.user)}</p></header><table>")
++        buf.append(f"<header><p>Signed in as {html.escape(self.user)}</p></header><table>")
+         for p in self.products:
+-            css = "sold-out" if p["stock"] == 0 else "low" if p["stock"] < 5 else "ok"
+-            buf.append(f'<tr class="{css}"><td><a href="/products/{p["id"]}">{h(p["name"])}</a></td>')
+-            buf.append(f'<td>{h(self.truncate(p["description"], 80))}</td><td>${self.price(p["price_cents"])}</td><td>')
++            if p["stock"] == 0:
++                css = "sold-out"
++            elif p["stock"] < 5:
++                css = "low"
++            else:
++                css = "ok"
++            buf.append(f'<tr class="{css}"><td><a href="/products/{p["id"]}">{html.escape(p["name"])}</a></td>')
++            buf.append(f'<td>{html.escape(self.truncate(p["description"], 80))}</td>'
++                       f'<td>${self.price(p["price_cents"])}</td><td>')
+             for t in p["tags"]:
+-                buf.append(f'<span class="tag">{h(t)}</span>')
++                buf.append(f'<span class="tag">{html.escape(t)}</span>')
+             buf.append("</td></tr>")
+         buf.append("</table></body></html>")
+         return len("".join(buf))
+ 
+ 
+ # 3. Match request paths against Rails-style routes and extract params.
++class Route(NamedTuple):
++    index: int
++    regex: re.Pattern
++
++
+ class Router:
+     RESOURCES = ("users posts comments orders products invoices teams projects "
+                  "tickets events").split()
+@@ -126,9 +137,9 @@
+         patterns += ["/users/:user_id/posts/:id", "/teams/:team_id/projects/:project_id/tickets/:id",
+                      "/orders/:order_id/invoices/:id/download", "/search/:query/page/:page"]
+         self.routes = []
+-        for pat in patterns:
+-            source = re.sub(r":(\w+)", lambda m: f"(?P<{m[1]}>[^/]+)", pat)
+-            self.routes.append((pat, re.compile(source)))
++        for index, pat in enumerate(patterns):
++            source = re.sub(r":(\w+)", r"(?P<\1>[^/]+)", pat)
++            self.routes.append(Route(index, re.compile(source)))
+         rng = Rng(3)
+         self.paths = []
+         for _ in range(1000):
+@@ -136,20 +147,20 @@
+             pat = patterns[i] if i < len(patterns) else f"/missing/{rng.int(100)}"
+             self.paths.append(re.sub(r":\w+", lambda m: str(1 + rng.int(99999)), pat))
+ 
++    def match(self, path):
++        """Return (index, params) of the first route that matches, or (-1, {})."""
++        for route in self.routes:
++            if m := route.regex.fullmatch(path):
++                return route.index, m.groupdict()
++        return -1, {}
++
+     def run(self):
+         acc = 0
+         for path in self.paths:
+-            index = -1
+-            params = {}
+-            for i, (_, regex) in enumerate(self.routes):
+-                m = regex.fullmatch(path)
+-                if m:
+-                    index = i
+-                    params = m.groupdict()
+-                    break
++            index, params = self.match(path)
+             acc = mix(acc, index + 1)
+-            for v in params.values():
+-                acc = mix(acc, len(v))
++            for value in params.values():
++                acc = mix(acc, len(value))
+         return acc
+ 
+ 
+@@ -175,7 +186,7 @@
+         for raw in self.requests:
+             head, body = raw.split("\r\n\r\n", 1)
+             lines = head.split("\r\n")
+-            _method, target, _version = lines[0].split(" ")
++            _method, target, _version = lines[0].split()
+             _path, query = target.split("?", 1)
+             headers = {}
+             for line in lines[1:]:
+@@ -234,8 +245,8 @@
+             age = str(5 + rng.int(100))
+             balance = str(rng.int(1000000))
+             active = "t" if rng.int(2) == 0 else "f"
+-            created = "2026-%02d-%02d %02d:%02d:%02d" % (
+-                1 + rng.int(12), 1 + rng.int(28), rng.int(24), rng.int(60), rng.int(60))
++            created = (f"2026-{1 + rng.int(12):02d}-{1 + rng.int(28):02d} "
++                       f"{rng.int(24):02d}:{rng.int(60):02d}:{rng.int(60):02d}")
+             role = "owner" if rng.int(8) == 0 else rng.pick(ROLES)
+             self.rows.append([str(i), email, name, age, balance, active, created, role])
+ 
+@@ -271,10 +282,10 @@
+         for o in paid:
+             groups[o["month"]].append(o)
+         monthly = {}
+-        for month, os_ in groups.items():
+-            total = sum(o["total_cents"] for o in os_)
+-            monthly[month] = {"count": len(os_), "sum": total, "avg": total // len(os_),
+-                              "items": sum(o["items"] for o in os_)}
++        for month, orders in groups.items():
++            total = sum(o["total_cents"] for o in orders)
++            monthly[month] = {"count": len(orders), "sum": total, "avg": total // len(orders),
++                              "items": sum(o["items"] for o in orders)}
+         refunds = sum(1 for o in self.orders if o["status"] == "refunded")
+         acc = refunds * 10000 // len(self.orders)
+         for cid, total in top:
+@@ -334,9 +345,7 @@
+         text = self.TAG.sub("", markup)
+         if len(text) <= n:
+             return text
+-        cut = text[:n]
+-        i = cut.rfind(" ")
+-        return f"{cut[:n if i == -1 else i]}..."
++        return f"{text[:n].rsplit(' ', 1)[0]}..."
+ 
+     def run(self):
+         acc = 0
+@@ -355,7 +364,7 @@
+     def __init__(self):
+         rng = Rng(8)
+         self.sessions = [
+-            {"user_id": rng.int(100000), "csrf": "%08x%08x" % (rng.int(1 << 30), rng.int(1 << 30)),
++            {"user_id": rng.int(100000), "csrf": f"{rng.int(1 << 30):08x}{rng.int(1 << 30):08x}",
+              "flash": sentence(rng, 5), "expires_at": 1_800_000_000 + rng.int(86400)}
+             for _ in range(500)
+         ]
+@@ -369,7 +378,7 @@
+             payload = json.dumps(session, separators=(",", ":")).encode()
+             data = base64.urlsafe_b64encode(payload).rstrip(b"=").decode()
+             cookie = f"{data}--{self.sign(data)}"
+-            value, digest = cookie.split("--", 1)
++            value, digest = cookie.rsplit("--", 1)
+             if not hmac.compare_digest(digest, self.sign(value)):
+                 raise ValueError("bad signature")
+             decoded = json.loads(base64.urlsafe_b64decode(value + "=" * (-len(value) % 4)))

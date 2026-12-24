@@ -1,0 +1,14 @@
+ruby 4.1.0dev (2026-12-21T19:49:49Z master 8b26712bad) +PRISM [arm64-darwin25]
+Command: bundle check 2> /dev/null || bundle install
+Fetching gem metadata from https://rubygems.org/.........
+Fetching sequel 5.94.0
+Fetching sqlite3 1.7.3
+Installing sequel 5.94.0
+Installing sqlite3 1.7.3 with native extensions
+Bundle complete! 4 Gemfile dependencies, 4 gems now installed.
+Use `bundle info [gemname]` to see where a bundled gem is installed.
+itr:   time
+ #1:   31ms
+RSS: 37.6MiB
+RSS sampled (n=1): median 37.6MiB ± 0.0MiB (MAD), range [37.6, 37.6]MiB
+Writing file /Users/irinanazarova/Projects/ruby-vs-python-bench/research/real-callers/ruby-bench/data/results-ruby-4.1.0-2026-12-23-112259.json

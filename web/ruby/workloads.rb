@@ -3,6 +3,8 @@
 # Web-app workloads, standard library only. Each class builds its data in
 # initialize (not timed) and returns an integer checksum from #run (timed).
 # python/workloads.py mirrors this file step for step; the checksums match.
+# Both files are written the way an experienced developer in each language would
+# write them; research/idiomatic/ explains every choice (December 23, 2026).
 
 require "json"
 require "uri"
@@ -52,7 +54,7 @@ module Workloads
       @orders = Array.new(300) do |i|
         {
           "id" => i,
-          "number" => "ORD-#{(100000 + i)}",
+          "number" => "ORD-#{100000 + i}",
           "status" => rng.pick(STATUSES),
           "customer" => {
             "id" => rng.int(1000),
@@ -71,9 +73,8 @@ module Workloads
 
     def run
       body = JSON.generate(@orders)
-      total = 0
-      JSON.parse(body).each do |order|
-        order["items"].each { |item| total += item["qty"] * item["price_cents"] }
+      total = JSON.parse(body).sum do |order|
+        order["items"].sum { |item| item["qty"] * item["price_cents"] }
       end
       Workloads.mix(body.length, total)
     end
@@ -93,7 +94,7 @@ module Workloads
 
     def h(s) = ERB::Util.html_escape(s)
 
-    def price(cents) = "#{cents / 100}.#{(cents % 100).to_s.rjust(2, "0")}"
+    def price(cents) = format("%d.%02d", cents / 100, cents % 100)
 
     def truncate(s, n) = s.length > n ? "#{s[0, n - 3]}..." : s
 
@@ -101,7 +102,11 @@ module Workloads
       buf = +"<!DOCTYPE html><html><head><title>Products</title></head><body>"
       buf << "<header><p>Signed in as #{h(@user)}</p></header><table>"
       @products.each do |p|
-        css = if p[:stock] == 0 then "sold-out" elsif p[:stock] < 5 then "low" else "ok" end
+        css = case p[:stock]
+              when 0 then "sold-out"
+              when ...5 then "low"
+              else "ok"
+              end
         buf << "<tr class=\"#{css}\"><td><a href=\"/products/#{p[:id]}\">#{h(p[:name])}</a></td>"
         buf << "<td>#{h(truncate(p[:description], 80))}</td><td>$#{price(p[:price_cents])}</td><td>"
         p[:tags].each { |t| buf << "<span class=\"tag\">#{h(t)}</span>" }
@@ -117,16 +122,15 @@ module Workloads
     RESOURCES = %w[users posts comments orders products invoices teams projects
                    tickets events].freeze
 
+    Route = Data.define(:index, :regexp)
+
     def initialize
-      patterns = []
-      RESOURCES.each do |r|
-        patterns << "/#{r}" << "/#{r}/new" << "/#{r}/:id" << "/#{r}/:id/edit"
-      end
-      patterns << "/users/:user_id/posts/:id" << "/teams/:team_id/projects/:project_id/tickets/:id"
-      patterns << "/orders/:order_id/invoices/:id/download" << "/search/:query/page/:page"
-      @routes = patterns.map do |pat|
-        source = pat.gsub(/:(\w+)/) { "(?<#{$1}>[^/]+)" }
-        [pat, Regexp.new("\\A#{source}\\z")]
+      patterns = RESOURCES.flat_map { |r| ["/#{r}", "/#{r}/new", "/#{r}/:id", "/#{r}/:id/edit"] }
+      patterns += ["/users/:user_id/posts/:id", "/teams/:team_id/projects/:project_id/tickets/:id",
+                   "/orders/:order_id/invoices/:id/download", "/search/:query/page/:page"]
+      @routes = patterns.each_with_index.map do |pat, index|
+        source = pat.gsub(/:(\w+)/, '(?<\1>[^/]+)')
+        Route.new(index:, regexp: /\A#{source}\z/)
       end
       rng = Rng.new(3)
       @paths = Array.new(1000) do
@@ -138,16 +142,9 @@ module Workloads
     def run
       acc = 0
       @paths.each do |path|
-        index = -1
-        params = {}
-        @routes.each_with_index do |(_, re), i|
-          if (m = re.match(path))
-            index = i
-            params = m.named_captures
-            break
-          end
-        end
-        acc = Workloads.mix(acc, index + 1)
+        route = @routes.find { |r| r.regexp.match?(path) }
+        params = route ? route.regexp.match(path).named_captures : {}
+        acc = Workloads.mix(acc, route ? route.index + 1 : 0)
         params.each_value { |v| acc = Workloads.mix(acc, v.length) }
       end
       acc
@@ -174,7 +171,7 @@ module Workloads
       @requests.each do |raw|
         head, body = raw.split("\r\n\r\n", 2)
         lines = head.split("\r\n")
-        _method, target, _version = lines[0].split(" ")
+        _method, target, _version = lines[0].split
         _path, query = target.split("?", 2)
         headers = {}
         lines[1..].each do |line|
@@ -350,14 +347,16 @@ module Workloads
 
     def sign(data) = OpenSSL::HMAC.hexdigest("SHA256", SECRET, data)
 
+    def secure_compare(a, b) = a.bytesize == b.bytesize && OpenSSL.fixed_length_secure_compare(a, b)
+
     def run
       acc = 0
       @sessions.each do |session|
         data = Base64.urlsafe_encode64(JSON.generate(session), padding: false)
         cookie = "#{data}--#{sign(data)}"
-        value, digest = cookie.split("--", 2)
-        expected = sign(value)
-        raise "bad signature" unless digest.bytesize == expected.bytesize && OpenSSL.fixed_length_secure_compare(digest, expected)
+        value, _, digest = cookie.rpartition("--")
+        raise "bad signature" unless secure_compare(digest, sign(value))
+
         decoded = JSON.parse(Base64.urlsafe_decode64(value))
         acc = Workloads.mix(acc, decoded["user_id"] + cookie.length)
       end

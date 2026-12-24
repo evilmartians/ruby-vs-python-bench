@@ -1,0 +1,13 @@
+ruby 4.1.0dev (2026-12-21T19:49:49Z master 8b26712bad) +PRISM [arm64-darwin25]
+Command: bundle check 2> /dev/null || bundle install
+Fetching https://github.com/Shopify/liquid.git
+Fetching gem metadata from https://rubygems.org/.
+Fetching bigdecimal 3.2.2
+Installing bigdecimal 3.2.2 with native extensions
+Bundle complete! 3 Gemfile dependencies, 3 gems now installed.
+Use `bundle info [gemname]` to see where a bundled gem is installed.
+itr:   time
+ #1:  109ms
+RSS: 34.5MiB
+RSS sampled (n=1): median 34.4MiB ± 0.0MiB (MAD), range [34.4, 34.4]MiB
+Writing file /Users/irinanazarova/Projects/ruby-vs-python-bench/research/real-callers/ruby-bench/data/results-ruby-4.1.0-2026-12-23-112252.json

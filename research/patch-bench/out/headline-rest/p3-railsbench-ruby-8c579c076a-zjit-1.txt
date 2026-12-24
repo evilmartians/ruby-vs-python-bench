@@ -1,0 +1,54 @@
+ruby 4.1.0dev (2026-12-22T12:30:50Z master 8c579c076a) +ZJIT +PRISM [arm64-darwin25]
+Command: bundle check 2> /dev/null || bundle install
+The Gemfile's dependencies are satisfied
+Command: ruby bin/rails db:migrate db:seed
+/Users/irinanazarova/Projects/ruby-vs-python-bench/opt/gems-8c579c076a/gems/actionview-8.1.4.1/lib/action_view/render_parser.rb:30: warning: prism used to be loaded from the standard library, but is not part of the default gems since Ruby 4.1.0.
+You can add prism to your Gemfile or gemspec to fix this error.
+Also please contact the author of actionview-8.1.4.1 to request adding prism into its gemspec.
+Using 100 posts in the database
+/Users/irinanazarova/Projects/ruby-vs-python-bench/opt/gems-8c579c076a/gems/actionview-8.1.4.1/lib/action_view/render_parser.rb:30: warning: prism used to be loaded from the standard library, but is not part of the default gems since Ruby 4.1.0.
+You can add prism to your Gemfile or gemspec to fix this error.
+Also please contact the author of actionview-8.1.4.1 to request adding prism into its gemspec.
+itr:   time
+ #1:  807ms
+ #2:  461ms
+ #3:  535ms
+ #4:  454ms
+ #5:  447ms
+ #6:  456ms
+ #7:  434ms
+ #8:  456ms
+ #9:  436ms
+#10:  442ms
+#11:  442ms
+#12:  438ms
+#13:  437ms
+#14:  499ms
+#15:  442ms
+#16:  448ms
+#17:  457ms
+#18:  448ms
+#19:  443ms
+#20:  434ms
+#21:  448ms
+#22:  441ms
+#23:  436ms
+#24:  442ms
+#25:  487ms
+#26:  443ms
+#27:  444ms
+#28:  450ms
+#29:  446ms
+#30:  443ms
+ZJIT stats:
+code_region_bytes:      5,177,344
+zjit_alloc_bytes:       8,641,357
+compile_time             631.82ms
+profile_time               6.13ms
+gc_time                    9.32ms
+invalidation_time          2.08ms
+side_exit_count:          400,863
+RSS: 122.3MiB
+RSS sampled (n=20): median 121.2MiB ± 0.5MiB (MAD), range [120.1, 122.3]MiB
+Writing file /Users/irinanazarova/Projects/ruby-vs-python-bench/research/real-callers/ruby-bench/data/results-ruby-4.1.0-2026-12-23-190230.json
+Average of last 20, non-warmup iters: 448ms

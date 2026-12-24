@@ -1,0 +1,14 @@
+ruby 4.1.0dev (2026-12-21T19:49:49Z master 8b26712bad) +PRISM [arm64-darwin25]
+Command: bundle check 2> /dev/null || bundle install
+Fetching gem metadata from https://rubygems.org/..........
+Fetching net-smtp 0.2.1
+Fetching mail 2.7.1
+Installing net-smtp 0.2.1
+Installing mail 2.7.1
+Bundle complete! 2 Gemfile dependencies, 5 gems now installed.
+Use `bundle info [gemname]` to see where a bundled gem is installed.
+itr:   time
+ #1:  106ms
+RSS: 55.4MiB
+RSS sampled (n=1): median 55.4MiB ± 0.0MiB (MAD), range [55.4, 55.4]MiB
+Writing file /Users/irinanazarova/Projects/ruby-vs-python-bench/research/real-callers/ruby-bench/data/results-ruby-4.1.0-2026-12-23-112234.json
