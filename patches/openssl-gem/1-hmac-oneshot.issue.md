@@ -25,9 +25,9 @@ Others keep the same key but call the class methods, so each library would need 
 
 ### Cost per call
 
-I built a prototype to measure this. Microseconds per call, HMAC-SHA256, 144-byte message, 50-byte key, benchmark-driver, median of 5 runs:
+I measured this with a prototype. Microseconds per call, HMAC-SHA256, 144-byte message, 50-byte key, benchmark-driver, median of 5 runs:
 
-| | `HMAC.hexdigest` today | with `HMAC()` | | keyed `dup`, today |
+| | `HMAC.hexdigest` today | with `HMAC()` | speedup | keyed `dup`, today |
 |---|---:|---:|---:|---:|
 | OpenSSL 3.0.22 (Debian 12) | 8.16 | 1.77 | 4.6x | 2.21 |
 | OpenSSL 3.5.10 (Debian 13) | 5.17 | 1.53 | 3.4x | 2.09 |
@@ -63,7 +63,7 @@ Rails main doesn't call the class methods on these paths, so it doesn't change. 
 <details><summary>Correctness</summary>
 
 - Output is identical to `HMAC.new(key, md).update(data).digest` on 11,400 random cases on OpenSSL 3.0.22, 3.5.10, 3.6.5 and 4.1.1, and on 10,200 on LibreSSL 4.2.1. The cases cover 17 algorithms given as names, an OID and `OpenSSL::Digest` objects, keys of 0 to 400 bytes and data of 0 to 2,000 bytes.
-- Exceptions, and the order of the argument checks (key, digest, data), are the same as today.
+- Exceptions, and the order of the argument checks (key, digest, data), are the same as today. The fuzz script also prints the exception class for seven invalid calls, and ruby/openssl master and the prototype print the same on OpenSSL 3.0.22, 3.5.10 and 3.6.5.
 - The test suite passes on OpenSSL 3.0.22, 3.5.10, 3.6.5 and 4.1.1, on LibreSSL 4.2.1, and in FIPS mode with the 3.6.5 and 3.6.4 providers.
 - Not tested: OpenSSL 1.1.1, AWS-LC, and x86-64.
 
