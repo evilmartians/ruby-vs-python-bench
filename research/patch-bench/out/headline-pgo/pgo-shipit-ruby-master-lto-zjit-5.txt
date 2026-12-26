@@ -1,0 +1,46 @@
+ruby 4.1.0dev (2026-12-21T19:49:49Z master 8b26712bad) +ZJIT +PRISM [arm64-darwin25]
+Command: bundle check 2> /dev/null || bundle install
+The Gemfile's dependencies are satisfied
+itr:   time
+ #1: 2585ms
+ #2:  798ms
+ #3:  596ms
+ #4:  605ms
+ #5:  560ms
+ #6:  539ms
+ #7:  671ms
+ #8:  502ms
+ #9:  576ms
+#10:  502ms
+#11:  507ms
+#12:  517ms
+#13:  580ms
+#14:  503ms
+#15:  516ms
+#16:  668ms
+#17:  512ms
+#18:  512ms
+#19:  562ms
+#20:  506ms
+#21:  499ms
+#22:  507ms
+#23:  570ms
+#24:  495ms
+#25:  591ms
+#26:  498ms
+#27:  611ms
+#28:  572ms
+#29:  518ms
+#30:  498ms
+ZJIT stats:
+code_region_bytes:     13,828,096
+zjit_alloc_bytes:      20,553,561
+compile_time            2671.34ms
+profile_time              28.60ms
+gc_time                  131.98ms
+invalidation_time          4.18ms
+side_exit_count:          247,295
+RSS: 175.2MiB
+RSS sampled (n=20): median 172.2MiB ± 1.6MiB (MAD), range [167.6, 175.2]MiB
+Writing file /Users/irinanazarova/Projects/ruby-vs-python-bench/research/real-callers/ruby-bench/data/results-ruby-4.1.0-2026-12-26-002646.json
+Average of last 20, non-warmup iters: 537ms

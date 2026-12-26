@@ -1,0 +1,23 @@
+# OpenSSL::HMAC one-shot class methods against copying a keyed instance.
+# benchmark-driver format (gem install benchmark_driver). Run it against two
+# builds of the extension by giving each executable its own load path:
+#
+#   benchmark-driver hmac_oneshot.yml \
+#     -e "master::ruby -I master/lib -I master/build" \
+#     -e "patched::ruby -I patched/lib -I patched/build"
+#
+# HMAC-SHA256 of a 144-byte message with a 50-byte key: the shape of a
+# signed cookie or message verifier digest.
+prelude: |
+  require "openssl"
+  KEY = (0...50).map { |i| (i * 37 % 256).chr }.join.b
+  DATA = ("session_id=0123456789abcdef&user_id=42&expires=" * 3).byteslice(0, 144).b
+  KEYED = OpenSSL::HMAC.new(KEY, "SHA256")
+  SHA256 = OpenSSL::Digest.new("SHA256")
+benchmark:
+  hmac_hexdigest: OpenSSL::HMAC.hexdigest("SHA256", KEY, DATA)
+  hmac_digest: OpenSSL::HMAC.digest("SHA256", KEY, DATA)
+  hmac_digest_digest_object: OpenSSL::HMAC.digest(SHA256, KEY, DATA)
+  hmac_base64digest: OpenSSL::HMAC.base64digest("SHA256", KEY, DATA)
+  hmac_keyed_dup_hexdigest: KEYED.dup.update(DATA).hexdigest
+  hmac_new_hexdigest: OpenSSL::HMAC.new(KEY, "SHA256").update(DATA).hexdigest

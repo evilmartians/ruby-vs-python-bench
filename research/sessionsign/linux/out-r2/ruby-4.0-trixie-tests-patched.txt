@@ -1,0 +1,23 @@
+Loaded suite -e
+Started
+O
+===============================================================================
+Omission: DTLS 1.3 is not supported [test_minmax_version_dtls13(OpenSSL::TestDTLS)]
+/w-patched/test/openssl/test_dtls.rb:250:in 'OpenSSL::TestDTLS#test_minmax_version_dtls13'
+===============================================================================
+O
+===============================================================================
+Omission: Only for FIPS mode environment [test_fips_mode_get_is_true_on_fips_mode_enabled(OpenSSL::TestFIPS)]
+/w-patched/test/openssl/test_fips.rb:9:in 'OpenSSL::TestFIPS#test_fips_mode_get_is_true_on_fips_mode_enabled'
+===============================================================================
+O
+===============================================================================
+Omission: Only for FIPS mode environment [test_fips_mode_get_with_fips_mode_set(OpenSSL::TestFIPS)]
+/w-patched/test/openssl/test_fips.rb:42:in 'OpenSSL::TestFIPS#test_fips_mode_get_with_fips_mode_set'
+===============================================================================
+Finished in 13.655870363 seconds.
+-------------------------------------------------------------------------------
+750 tests, 6648 assertions, 0 failures, 0 errors, 0 pendings, 3 omissions, 0 notifications
+100% passed
+-------------------------------------------------------------------------------
+54.92 tests/s, 486.82 assertions/s

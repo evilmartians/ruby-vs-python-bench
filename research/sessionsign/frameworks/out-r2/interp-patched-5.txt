@@ -1,0 +1,13 @@
+ 1:52  up 32 days, 5 mins, 26 users, load averages: 1.88 2.15 2.12
+openssl gem 4.1.0, OpenSSL 3.6.5 29 Sep 2026, HMAC.hexdigest: C one-shot (patched), ruby 4.1.0dev (2026-12-21T19:49:49Z master 8b26712bad) +PRISM [arm64-darwin25]
+rails81-generate                 3399 ns
+railsmain-generate               3930 ns
+rails81-verify                   5596 ns
+railsmain-verify                 6191 ns
+rails81-csrf-page                8883 ns
+railsmain-csrf-page             12981 ns
+sinatra-session-encrypt          9394 ns
+sinatra-session-decrypt          5546 ns
+sinatra-csrf-token              10615 ns
+roda-request                    48479 ns
+sinatra-request                112263 ns

@@ -103,3 +103,33 @@ direction; its benchmark-driver rows are medians of 5 and steadier.
 and 11.2 µs for the CSRF page, against Rails main's 4.3 and 18.3.
 
 These are an aarch64 VM on a Mac. Most production servers are x86-64; we have not measured there.
+
+## Quiet rerun (December 26, 2026, 1:39 to 2:10 am)
+
+The same scripts after the overnight PGO rounds, with load 1.5 to 2.9: macOS with 5 rounds
+(`out-r2/`), both Linux images with 3 (`../linux/out-r2/`). **Every result repeats.** The
+processes now agree within 7% on macOS, within 5% on OpenSSL 3.0.22 and within 13% on 3.5.10.
+The first run's OpenSSL 3.5.10 noise is gone.
+
+| Case (YJIT, µs) | macOS 3.6.5 master | patched | 3.0.22 master | patched | 3.5.10 master | patched |
+|---|---:|---:|---:|---:|---:|---:|
+| rails81-generate | 6.4 | 3.2 | 10.5 | 3.7 | 7.2 | 3.5 |
+| railsmain-generate | 3.6 | 3.6 | 4.2 | 4.2 | 4.1 | 4.1 |
+| rails81-verify | 8.0 | 4.5 | 13.4 | 5.9 | 9.4 | 5.4 |
+| railsmain-verify | 5.1 | 5.0 | 6.4 | 6.4 | 6.1 | 6.2 |
+| rails81-csrf-page | 21.0 | 8.4 | 38.4 | 10.7 | 26.4 | 8.8 |
+| railsmain-csrf-page | 12.7 | 12.6 | 18.1 | 17.8 | 19.3 | 18.9 |
+| sinatra-session-encrypt | 12.1 | 8.5 | 17.0 | 9.5 | 12.5 | 7.8 |
+| sinatra-session-decrypt | 8.3 | 4.9 | 15.1 | 7.7 | 10.9 | 6.4 |
+| sinatra-csrf-token | 10.7 | 7.2 | 15.1 | 7.7 | 10.4 | 6.0 |
+| roda-request | 55.2 | 37.2 | 84.8 | 47.1 | 60.3 | 38.2 |
+| sinatra-request | 81.8 | 69.9 | 114.3 | 85.8 | 87.2 | 71.2 |
+
+benchmark-driver, `HMAC.hexdigest`: 3.0.22 from 122,489 to 563,805 i/s (4.60x), 3.5.10 from
+193,324 to 652,166 (3.37x); keyed `dup` 1.00x and 1.01x. Test suites and the fuzz pass again on
+both images.
+
+**A correction to the caller list:** rack-session's `Encryptor` and Roda's `sessions` plugin key
+both HMACs with fixed app secrets (`@cipher_secret`, `@hmac_secret`); the per-cookie random value
+is the data. They could keep a keyed instance. The callers whose key changes per call are the CSRF
+tokens (rack-protection, Roda `route_csrf`, Rails 8.1: a per-session secret), aws-sigv4 and rotp.

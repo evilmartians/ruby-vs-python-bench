@@ -90,3 +90,185 @@ start Fri Dec 25 17:38:55 PST 2026
 20:59  up 31 days, 19:12, 26 users, load averages: 3.63 3.69 3.89 | pgo activerecord ruby-master-lto zjit r2: Average of last 20, non-warmup iters: 76ms
 21:00  up 31 days, 19:13, 26 users, load averages: 3.21 3.52 3.81 | pgo activerecord ruby-master-fresh zjit r2: Average of last 20, non-warmup iters: 77ms
 done Fri Dec 25 21:00:13 PST 2026
+start Fri Dec 25 21:40:25 PST 2026
+21:41  up 31 days, 19:54, 26 users, load averages: 3.22 4.04 4.66 | pgo railsbench ruby-master-fresh interp r3: Average of last 20, non-warmup iters: 954ms
+21:42  up 31 days, 19:56, 26 users, load averages: 1.99 3.47 4.38 | pgo railsbench ruby-master-lto interp r3: Average of last 20, non-warmup iters: 934ms
+21:44  up 31 days, 19:57, 26 users, load averages: 1.70 2.98 4.09 | pgo railsbench ruby-master-pgo interp r3: Average of last 20, non-warmup iters: 868ms
+21:45  up 31 days, 19:59, 26 users, load averages: 1.63 2.65 3.86 | pgo railsbench ruby-master-fresh yjit r3: Average of last 20, non-warmup iters: 515ms
+21:47  up 31 days, 20 hrs, 26 users, load averages: 2.40 2.71 3.78 | pgo railsbench ruby-master-lto yjit r3: Average of last 20, non-warmup iters: 486ms
+21:48  up 31 days, 20:01, 26 users, load averages: 1.84 2.49 3.60 | pgo railsbench ruby-master-pgo yjit r3: Average of last 20, non-warmup iters: 406ms
+21:49  up 31 days, 20:03, 26 users, load averages: 1.02 2.13 3.37 | pgo railsbench ruby-master-fresh zjit r3: Average of last 20, non-warmup iters: 444ms
+21:51  up 31 days, 20:04, 26 users, load averages: 1.02 1.92 3.18 | pgo railsbench ruby-master-lto zjit r3: Average of last 20, non-warmup iters: 420ms
+21:52  up 31 days, 20:05, 26 users, load averages: 2.43 2.25 3.21 | pgo railsbench ruby-master-pgo zjit r3: Average of last 20, non-warmup iters: 388ms
+21:53  up 31 days, 20:06, 26 users, load averages: 1.77 2.11 3.07 | pgo lobsters ruby-master-fresh interp r3: Average of last 20, non-warmup iters: 402ms
+21:54  up 31 days, 20:08, 26 users, load averages: 1.15 1.83 2.88 | pgo lobsters ruby-master-lto interp r3: Average of last 20, non-warmup iters: 404ms
+21:56  up 31 days, 20:09, 26 users, load averages: 1.43 1.79 2.78 | pgo lobsters ruby-master-pgo interp r3: Average of last 20, non-warmup iters: 386ms
+21:57  up 31 days, 20:10, 26 users, load averages: 1.83 1.95 2.76 | pgo lobsters ruby-master-fresh yjit r3: Average of last 20, non-warmup iters: 257ms
+21:58  up 31 days, 20:11, 26 users, load averages: 1.19 1.75 2.62 | pgo lobsters ruby-master-lto yjit r3: Average of last 20, non-warmup iters: 249ms
+21:59  up 31 days, 20:12, 26 users, load averages: 1.64 1.76 2.55 | pgo lobsters ruby-master-pgo yjit r3: Average of last 20, non-warmup iters: 240ms
+22:00  up 31 days, 20:14, 26 users, load averages: 1.60 1.71 2.46 | pgo lobsters ruby-master-fresh zjit r3: Average of last 20, non-warmup iters: 243ms
+22:02  up 31 days, 20:15, 26 users, load averages: 3.76 2.49 2.70 | pgo lobsters ruby-master-lto zjit r3: Average of last 20, non-warmup iters: 239ms
+22:03  up 31 days, 20:16, 26 users, load averages: 2.33 2.34 2.63 | pgo lobsters ruby-master-pgo zjit r3: Average of last 20, non-warmup iters: 226ms
+22:04  up 31 days, 20:17, 26 users, load averages: 1.14 1.98 2.47 | pgo erubi-rails ruby-master-fresh interp r3: Average of last 20, non-warmup iters: 651ms
+22:05  up 31 days, 20:19, 26 users, load averages: 1.60 1.98 2.43 | pgo erubi-rails ruby-master-lto interp r3: Average of last 20, non-warmup iters: 633ms
+22:07  up 31 days, 20:20, 26 users, load averages: 2.46 2.16 2.45 | pgo erubi-rails ruby-master-pgo interp r3: Average of last 20, non-warmup iters: 576ms
+22:08  up 31 days, 20:21, 26 users, load averages: 1.37 1.92 2.34 | pgo erubi-rails ruby-master-fresh yjit r3: Average of last 20, non-warmup iters: 353ms
+22:09  up 31 days, 20:23, 26 users, load averages: 1.90 2.00 2.33 | pgo erubi-rails ruby-master-lto yjit r3: Average of last 20, non-warmup iters: 326ms
+22:10  up 31 days, 20:24, 26 users, load averages: 1.68 1.92 2.27 | pgo erubi-rails ruby-master-pgo yjit r3: Average of last 20, non-warmup iters: 290ms
+22:12  up 31 days, 20:25, 26 users, load averages: 2.58 2.18 2.34 | pgo erubi-rails ruby-master-fresh zjit r3: Average of last 20, non-warmup iters: 319ms
+22:13  up 31 days, 20:26, 26 users, load averages: 2.65 2.31 2.38 | pgo erubi-rails ruby-master-lto zjit r3: Average of last 20, non-warmup iters: 309ms
+22:14  up 31 days, 20:27, 26 users, load averages: 2.12 2.24 2.34 | pgo erubi-rails ruby-master-pgo zjit r3: Average of last 20, non-warmup iters: 280ms
+22:15  up 31 days, 20:28, 26 users, load averages: 1.74 2.15 2.31 | pgo shipit ruby-master-fresh interp r3: Average of last 20, non-warmup iters: 789ms
+22:17  up 31 days, 20:30, 26 users, load averages: 3.27 2.69 2.51 | pgo shipit ruby-master-lto interp r3: Average of last 20, non-warmup iters: 767ms
+22:18  up 31 days, 20:31, 26 users, load averages: 3.07 2.72 2.53 | pgo shipit ruby-master-pgo interp r3: Average of last 20, non-warmup iters: 741ms
+22:19  up 31 days, 20:33, 26 users, load averages: 2.57 2.66 2.53 | pgo shipit ruby-master-fresh yjit r3: Average of last 20, non-warmup iters: 387ms
+22:21  up 31 days, 20:34, 26 users, load averages: 2.72 2.82 2.60 | pgo shipit ruby-master-lto yjit r3: Average of last 20, non-warmup iters: 369ms
+22:22  up 31 days, 20:35, 26 users, load averages: 2.57 2.76 2.60 | pgo shipit ruby-master-pgo yjit r3: Average of last 20, non-warmup iters: 346ms
+22:23  up 31 days, 20:36, 26 users, load averages: 3.07 2.86 2.64 | pgo shipit ruby-master-fresh zjit r3: Average of last 20, non-warmup iters: 364ms
+22:25  up 31 days, 20:38, 26 users, load averages: 2.36 2.79 2.65 | pgo shipit ruby-master-lto zjit r3: Average of last 20, non-warmup iters: 362ms
+22:26  up 31 days, 20:40, 26 users, load averages: 3.05 3.05 2.77 | pgo shipit ruby-master-pgo zjit r3: Average of last 20, non-warmup iters: 335ms
+22:28  up 31 days, 20:41, 26 users, load averages: 3.04 3.04 2.79 | pgo activerecord ruby-master-fresh interp r3: Average of last 20, non-warmup iters: 142ms
+22:29  up 31 days, 20:42, 26 users, load averages: 3.92 3.34 2.92 | pgo activerecord ruby-master-lto interp r3: Average of last 20, non-warmup iters: 136ms
+22:30  up 31 days, 20:43, 26 users, load averages: 2.85 3.12 2.86 | pgo activerecord ruby-master-pgo interp r3: Average of last 20, non-warmup iters: 134ms
+22:31  up 31 days, 20:44, 26 users, load averages: 2.97 3.07 2.86 | pgo activerecord ruby-master-fresh yjit r3: Average of last 20, non-warmup iters: 65ms
+22:32  up 31 days, 20:45, 26 users, load averages: 2.12 2.81 2.77 | pgo activerecord ruby-master-lto yjit r3: Average of last 20, non-warmup iters: 56ms
+22:33  up 31 days, 20:46, 26 users, load averages: 2.70 2.89 2.81 | pgo activerecord ruby-master-pgo yjit r3: Average of last 20, non-warmup iters: 54ms
+22:34  up 31 days, 20:47, 26 users, load averages: 2.65 2.87 2.81 | pgo activerecord ruby-master-fresh zjit r3: Average of last 20, non-warmup iters: 51ms
+22:35  up 31 days, 20:48, 26 users, load averages: 2.34 2.76 2.77 | pgo activerecord ruby-master-lto zjit r3: Average of last 20, non-warmup iters: 49ms
+22:36  up 31 days, 20:49, 26 users, load averages: 3.59 3.09 2.89 | pgo activerecord ruby-master-pgo zjit r3: Average of last 20, non-warmup iters: 46ms
+22:37  up 31 days, 20:50, 26 users, load averages: 3.33 3.20 2.95 | pgo railsbench ruby-master-pgo interp r4: Average of last 20, non-warmup iters: 837ms
+22:39  up 31 days, 20:52, 26 users, load averages: 3.12 3.15 2.95 | pgo railsbench ruby-master-lto interp r4: Average of last 20, non-warmup iters: 884ms
+22:40  up 31 days, 20:53, 26 users, load averages: 3.04 3.21 3.00 | pgo railsbench ruby-master-fresh interp r4: Average of last 20, non-warmup iters: 920ms
+22:42  up 31 days, 20:55, 26 users, load averages: 2.13 3.03 2.97 | pgo railsbench ruby-master-pgo yjit r4: Average of last 20, non-warmup iters: 407ms
+22:43  up 31 days, 20:57, 26 users, load averages: 2.20 2.85 2.90 | pgo railsbench ruby-master-lto yjit r4: Average of last 20, non-warmup iters: 448ms
+22:45  up 31 days, 20:58, 26 users, load averages: 2.63 2.88 2.91 | pgo railsbench ruby-master-fresh yjit r4: Average of last 20, non-warmup iters: 470ms
+22:48  up 31 days, 21:02, 26 users, load averages: 3.16 3.58 3.24 | pgo railsbench ruby-master-pgo zjit r4: Average of last 20, non-warmup iters: 386ms
+22:51  up 31 days, 21:04, 26 users, load averages: 3.11 3.57 3.30 | pgo railsbench ruby-master-lto zjit r4: Average of last 20, non-warmup iters: 427ms
+22:52  up 31 days, 21:05, 26 users, load averages: 2.66 3.38 3.26 | pgo railsbench ruby-master-fresh zjit r4: Average of last 20, non-warmup iters: 450ms
+22:53  up 31 days, 21:07, 26 users, load averages: 2.46 3.22 3.21 | pgo lobsters ruby-master-pgo interp r4: Average of last 20, non-warmup iters: 385ms
+22:55  up 31 days, 21:08, 26 users, load averages: 2.12 3.08 3.17 | pgo lobsters ruby-master-lto interp r4: Average of last 20, non-warmup iters: 405ms
+22:56  up 31 days, 21:09, 26 users, load averages: 2.35 3.02 3.14 | pgo lobsters ruby-master-fresh interp r4: Average of last 20, non-warmup iters: 407ms
+22:58  up 31 days, 21:11, 26 users, load averages: 2.94 3.02 3.13 | pgo lobsters ruby-master-pgo yjit r4: Average of last 20, non-warmup iters: 236ms
+22:59  up 31 days, 21:12, 26 users, load averages: 2.83 3.03 3.12 | pgo lobsters ruby-master-lto yjit r4: Average of last 20, non-warmup iters: 251ms
+23:00  up 31 days, 21:13, 26 users, load averages: 2.10 2.73 3.00 | pgo lobsters ruby-master-fresh yjit r4: Average of last 20, non-warmup iters: 252ms
+23:01  up 31 days, 21:14, 26 users, load averages: 2.11 2.63 2.94 | pgo lobsters ruby-master-pgo zjit r4: Average of last 20, non-warmup iters: 224ms
+23:02  up 31 days, 21:16, 26 users, load averages: 1.76 2.43 2.84 | pgo lobsters ruby-master-lto zjit r4: Average of last 20, non-warmup iters: 237ms
+23:04  up 31 days, 21:17, 26 users, load averages: 2.71 2.67 2.90 | pgo lobsters ruby-master-fresh zjit r4: Average of last 20, non-warmup iters: 257ms
+23:05  up 31 days, 21:18, 26 users, load averages: 2.43 2.61 2.86 | pgo erubi-rails ruby-master-pgo interp r4: Average of last 20, non-warmup iters: 591ms
+23:06  up 31 days, 21:19, 26 users, load averages: 1.73 2.37 2.74 | pgo erubi-rails ruby-master-lto interp r4: Average of last 20, non-warmup iters: 639ms
+23:08  up 31 days, 21:21, 26 users, load averages: 2.82 2.75 2.85 | pgo erubi-rails ruby-master-fresh interp r4: Average of last 20, non-warmup iters: 650ms
+23:09  up 31 days, 21:23, 26 users, load averages: 2.09 2.62 2.80 | pgo erubi-rails ruby-master-pgo yjit r4: Average of last 20, non-warmup iters: 288ms
+23:11  up 31 days, 21:24, 26 users, load averages: 2.67 2.72 2.82 | pgo erubi-rails ruby-master-lto yjit r4: Average of last 20, non-warmup iters: 312ms
+23:12  up 31 days, 21:25, 26 users, load averages: 3.30 2.99 2.92 | pgo erubi-rails ruby-master-fresh yjit r4: Average of last 20, non-warmup iters: 325ms
+23:13  up 31 days, 21:26, 26 users, load averages: 2.32 2.76 2.84 | pgo erubi-rails ruby-master-pgo zjit r4: Average of last 20, non-warmup iters: 292ms
+23:14  up 31 days, 21:27, 26 users, load averages: 1.97 2.61 2.77 | pgo erubi-rails ruby-master-lto zjit r4: Average of last 20, non-warmup iters: 311ms
+23:15  up 31 days, 21:29, 26 users, load averages: 3.38 2.86 2.85 | pgo erubi-rails ruby-master-fresh zjit r4: Average of last 20, non-warmup iters: 323ms
+23:16  up 31 days, 21:30, 26 users, load averages: 3.02 2.87 2.85 | pgo shipit ruby-master-pgo interp r4: Average of last 20, non-warmup iters: 741ms
+23:18  up 31 days, 21:31, 26 users, load averages: 2.28 2.68 2.78 | pgo shipit ruby-master-lto interp r4: Average of last 20, non-warmup iters: 765ms
+23:19  up 31 days, 21:33, 26 users, load averages: 4.08 3.05 2.90 | pgo shipit ruby-master-fresh interp r4: Average of last 20, non-warmup iters: 776ms
+23:21  up 31 days, 21:34, 26 users, load averages: 2.42 2.79 2.82 | pgo shipit ruby-master-pgo yjit r4: Average of last 20, non-warmup iters: 348ms
+23:22  up 31 days, 21:35, 26 users, load averages: 1.35 2.40 2.67 | pgo shipit ruby-master-lto yjit r4: Average of last 20, non-warmup iters: 368ms
+23:23  up 31 days, 21:36, 26 users, load averages: 2.68 2.58 2.71 | pgo shipit ruby-master-fresh yjit r4: Average of last 20, non-warmup iters: 403ms
+23:25  up 31 days, 21:38, 26 users, load averages: 2.90 2.88 2.82 | pgo shipit ruby-master-pgo zjit r4: Average of last 20, non-warmup iters: 335ms
+23:26  up 31 days, 21:39, 26 users, load averages: 1.77 2.58 2.71 | pgo shipit ruby-master-lto zjit r4: Average of last 20, non-warmup iters: 358ms
+23:27  up 31 days, 21:41, 26 users, load averages: 1.91 2.45 2.65 | pgo shipit ruby-master-fresh zjit r4: Average of last 20, non-warmup iters: 365ms
+23:29  up 31 days, 21:42, 26 users, load averages: 2.83 2.72 2.74 | pgo activerecord ruby-master-pgo interp r4: Average of last 20, non-warmup iters: 134ms
+23:30  up 31 days, 21:43, 26 users, load averages: 2.49 2.65 2.71 | pgo activerecord ruby-master-lto interp r4: Average of last 20, non-warmup iters: 136ms
+23:31  up 31 days, 21:44, 26 users, load averages: 2.77 2.73 2.74 | pgo activerecord ruby-master-fresh interp r4: Average of last 20, non-warmup iters: 139ms
+23:32  up 31 days, 21:45, 26 users, load averages: 3.89 2.96 2.82 | pgo activerecord ruby-master-pgo yjit r4: Average of last 20, non-warmup iters: 57ms
+23:33  up 31 days, 21:46, 26 users, load averages: 2.34 2.68 2.72 | pgo activerecord ruby-master-lto yjit r4: Average of last 20, non-warmup iters: 54ms
+23:34  up 31 days, 21:47, 26 users, load averages: 2.07 2.54 2.66 | pgo activerecord ruby-master-fresh yjit r4: Average of last 20, non-warmup iters: 61ms
+23:35  up 31 days, 21:48, 26 users, load averages: 1.73 2.34 2.57 | pgo activerecord ruby-master-pgo zjit r4: Average of last 20, non-warmup iters: 46ms
+23:36  up 31 days, 21:49, 26 users, load averages: 4.68 2.97 2.79 | pgo activerecord ruby-master-lto zjit r4: Average of last 20, non-warmup iters: 49ms
+23:38  up 31 days, 21:51, 26 users, load averages: 2.71 2.81 2.75 | pgo activerecord ruby-master-fresh zjit r4: Average of last 20, non-warmup iters: 50ms
+23:39  up 31 days, 21:52, 26 users, load averages: 2.99 2.88 2.77 | pgo railsbench ruby-master-fresh interp r5: Average of last 20, non-warmup iters: 913ms
+23:40  up 31 days, 21:53, 26 users, load averages: 2.20 2.68 2.71 | pgo railsbench ruby-master-lto interp r5: Average of last 20, non-warmup iters: 886ms
+23:42  up 31 days, 21:55, 26 users, load averages: 2.97 2.96 2.82 | pgo railsbench ruby-master-pgo interp r5: Average of last 20, non-warmup iters: 842ms
+23:43  up 31 days, 21:56, 26 users, load averages: 2.18 2.74 2.75 | pgo railsbench ruby-master-fresh yjit r5: Average of last 20, non-warmup iters: 474ms
+23:44  up 31 days, 21:58, 26 users, load averages: 2.14 2.62 2.70 | pgo railsbench ruby-master-lto yjit r5: Average of last 20, non-warmup iters: 456ms
+23:46  up 31 days, 21:59, 26 users, load averages: 2.71 2.78 2.76 | pgo railsbench ruby-master-pgo yjit r5: Average of last 20, non-warmup iters: 406ms
+23:47  up 31 days, 22 hrs, 26 users, load averages: 2.02 2.55 2.67 | pgo railsbench ruby-master-fresh zjit r5: Average of last 20, non-warmup iters: 445ms
+23:48  up 31 days, 22:01, 26 users, load averages: 2.95 2.76 2.74 | pgo railsbench ruby-master-lto zjit r5: Average of last 20, non-warmup iters: 466ms
+23:53  up 31 days, 22:07, 26 users, load averages: 1.91 2.85 2.81 | pgo railsbench ruby-master-pgo zjit r5: Average of last 20, non-warmup iters: 384ms
+23:55  up 31 days, 22:08, 26 users, load averages: 1.24 2.46 2.66 | pgo lobsters ruby-master-fresh interp r5: Average of last 20, non-warmup iters: 397ms
+23:56  up 31 days, 22:09, 26 users, load averages: 1.18 2.17 2.54 | pgo lobsters ruby-master-lto interp r5: Average of last 20, non-warmup iters: 394ms
+23:57  up 31 days, 22:10, 26 users, load averages: 1.24 1.94 2.42 | pgo lobsters ruby-master-pgo interp r5: Average of last 20, non-warmup iters: 386ms
+23:58  up 31 days, 22:12, 26 users, load averages: 1.73 2.09 2.44 | pgo lobsters ruby-master-fresh yjit r5: Average of last 20, non-warmup iters: 255ms
+ 0:00  up 31 days, 22:13, 26 users, load averages: 1.28 1.91 2.34 | pgo lobsters ruby-master-lto yjit r5: Average of last 20, non-warmup iters: 266ms
+ 0:01  up 31 days, 22:14, 26 users, load averages: 1.33 1.80 2.26 | pgo lobsters ruby-master-pgo yjit r5: Average of last 20, non-warmup iters: 235ms
+ 0:02  up 31 days, 22:15, 26 users, load averages: 1.24 1.69 2.18 | pgo lobsters ruby-master-fresh zjit r5: Average of last 20, non-warmup iters: 246ms
+ 0:03  up 31 days, 22:17, 26 users, load averages: 1.30 1.69 2.14 | pgo lobsters ruby-master-lto zjit r5: Average of last 20, non-warmup iters: 239ms
+ 0:05  up 31 days, 22:18, 26 users, load averages: 1.16 1.60 2.08 | pgo lobsters ruby-master-pgo zjit r5: Average of last 20, non-warmup iters: 238ms
+ 0:06  up 31 days, 22:19, 26 users, load averages: 1.65 1.69 2.07 | pgo erubi-rails ruby-master-fresh interp r5: Average of last 20, non-warmup iters: 651ms
+ 0:07  up 31 days, 22:20, 26 users, load averages: 1.32 1.61 2.00 | pgo erubi-rails ruby-master-lto interp r5: Average of last 20, non-warmup iters: 631ms
+ 0:08  up 31 days, 22:22, 26 users, load averages: 2.20 1.89 2.08 | pgo erubi-rails ruby-master-pgo interp r5: Average of last 20, non-warmup iters: 576ms
+ 0:10  up 31 days, 22:23, 26 users, load averages: 1.69 1.77 2.01 | pgo erubi-rails ruby-master-fresh yjit r5: Average of last 20, non-warmup iters: 324ms
+ 0:11  up 31 days, 22:24, 26 users, load averages: 1.11 1.57 1.91 | pgo erubi-rails ruby-master-lto yjit r5: Average of last 20, non-warmup iters: 318ms
+ 0:12  up 31 days, 22:25, 26 users, load averages: 1.48 1.59 1.89 | pgo erubi-rails ruby-master-pgo yjit r5: Average of last 20, non-warmup iters: 287ms
+ 0:13  up 31 days, 22:27, 26 users, load averages: 2.90 2.01 2.03 | pgo erubi-rails ruby-master-fresh zjit r5: Average of last 20, non-warmup iters: 319ms
+ 0:14  up 31 days, 22:28, 26 users, load averages: 1.53 1.79 1.94 | pgo erubi-rails ruby-master-lto zjit r5: Average of last 20, non-warmup iters: 307ms
+ 0:16  up 31 days, 22:29, 26 users, load averages: 1.48 1.73 1.90 | pgo erubi-rails ruby-master-pgo zjit r5: Average of last 20, non-warmup iters: 292ms
+ 0:17  up 31 days, 22:30, 26 users, load averages: 1.43 1.71 1.88 | pgo shipit ruby-master-fresh interp r5: Average of last 20, non-warmup iters: 774ms
+ 0:18  up 31 days, 22:31, 26 users, load averages: 2.22 1.90 1.94 | pgo shipit ruby-master-lto interp r5: Average of last 20, non-warmup iters: 775ms
+ 0:20  up 31 days, 22:33, 26 users, load averages: 1.33 1.68 1.85 | pgo shipit ruby-master-pgo interp r5: Average of last 20, non-warmup iters: 739ms
+ 0:21  up 31 days, 22:34, 26 users, load averages: 1.57 1.68 1.83 | pgo shipit ruby-master-fresh yjit r5: Average of last 20, non-warmup iters: 380ms
+ 0:22  up 31 days, 22:36, 26 users, load averages: 1.85 1.76 1.84 | pgo shipit ruby-master-lto yjit r5: Average of last 20, non-warmup iters: 365ms
+ 0:24  up 31 days, 22:37, 26 users, load averages: 3.25 2.18 1.99 | pgo shipit ruby-master-pgo yjit r5: Average of last 20, non-warmup iters: 515ms
+ 0:25  up 31 days, 22:38, 26 users, load averages: 1.66 2.01 1.94 | pgo shipit ruby-master-fresh zjit r5: Average of last 20, non-warmup iters: 552ms
+ 0:26  up 31 days, 22:39, 26 users, load averages: 1.46 1.87 1.89 | pgo shipit ruby-master-lto zjit r5: Average of last 20, non-warmup iters: 537ms
+ 0:28  up 31 days, 22:41, 26 users, load averages: 2.36 2.04 1.95 | pgo shipit ruby-master-pgo zjit r5: Average of last 20, non-warmup iters: 510ms
+ 0:29  up 31 days, 22:42, 26 users, load averages: 1.73 1.91 1.91 | pgo activerecord ruby-master-fresh interp r5: Average of last 20, non-warmup iters: 206ms
+ 0:30  up 31 days, 22:43, 26 users, load averages: 1.36 1.77 1.86 | pgo activerecord ruby-master-lto interp r5: Average of last 20, non-warmup iters: 201ms
+ 0:31  up 31 days, 22:44, 26 users, load averages: 1.20 1.62 1.79 | pgo activerecord ruby-master-pgo interp r5: Average of last 20, non-warmup iters: 197ms
+ 0:32  up 31 days, 22:46, 26 users, load averages: 1.36 1.67 1.80 | pgo activerecord ruby-master-fresh yjit r5: Average of last 20, non-warmup iters: 85ms
+ 0:33  up 31 days, 22:47, 26 users, load averages: 1.26 1.58 1.75 | pgo activerecord ruby-master-lto yjit r5: Average of last 20, non-warmup iters: 82ms
+ 0:34  up 31 days, 22:48, 26 users, load averages: 1.17 1.48 1.70 | pgo activerecord ruby-master-pgo yjit r5: Average of last 20, non-warmup iters: 87ms
+ 0:36  up 31 days, 22:49, 26 users, load averages: 2.57 1.70 1.76 | pgo activerecord ruby-master-fresh zjit r5: Average of last 20, non-warmup iters: 73ms
+ 0:37  up 31 days, 22:50, 26 users, load averages: 1.91 1.72 1.76 | pgo activerecord ruby-master-lto zjit r5: Average of last 20, non-warmup iters: 75ms
+ 0:38  up 31 days, 22:51, 26 users, load averages: 1.78 1.72 1.76 | pgo activerecord ruby-master-pgo zjit r5: Average of last 20, non-warmup iters: 68ms
+ 0:39  up 31 days, 22:52, 26 users, load averages: 1.10 1.54 1.69 | pgo railsbench ruby-master-pgo interp r6: Average of last 20, non-warmup iters: 1239ms
+ 0:40  up 31 days, 22:54, 26 users, load averages: 2.35 1.94 1.83 | pgo railsbench ruby-master-lto interp r6: Average of last 20, non-warmup iters: 1303ms
+ 0:42  up 31 days, 22:55, 26 users, load averages: 1.44 1.74 1.76 | pgo railsbench ruby-master-fresh interp r6: Average of last 20, non-warmup iters: 1329ms
+ 0:44  up 31 days, 22:57, 26 users, load averages: 1.67 1.70 1.74 | pgo railsbench ruby-master-pgo yjit r6: Average of last 20, non-warmup iters: 606ms
+ 0:45  up 31 days, 22:58, 26 users, load averages: 2.00 1.89 1.81 | pgo railsbench ruby-master-lto yjit r6: Average of last 20, non-warmup iters: 669ms
+ 0:47  up 31 days, 23 hrs, 26 users, load averages: 2.46 1.97 1.85 | pgo railsbench ruby-master-fresh yjit r6: Average of last 20, non-warmup iters: 685ms
+ 0:48  up 31 days, 23:01, 26 users, load averages: 1.79 1.93 1.84 | pgo railsbench ruby-master-pgo zjit r6: Average of last 20, non-warmup iters: 575ms
+ 0:49  up 31 days, 23:03, 26 users, load averages: 2.40 2.15 1.93 | pgo railsbench ruby-master-lto zjit r6: Average of last 20, non-warmup iters: 626ms
+ 0:51  up 31 days, 23:04, 26 users, load averages: 1.94 2.09 1.93 | pgo railsbench ruby-master-fresh zjit r6: Average of last 20, non-warmup iters: 651ms
+ 0:52  up 31 days, 23:05, 26 users, load averages: 1.26 1.88 1.86 | pgo lobsters ruby-master-pgo interp r6: Average of last 20, non-warmup iters: 571ms
+ 0:53  up 31 days, 23:07, 26 users, load averages: 2.83 2.27 2.01 | pgo lobsters ruby-master-lto interp r6: Average of last 20, non-warmup iters: 594ms
+ 0:55  up 31 days, 23:08, 26 users, load averages: 1.17 1.90 1.89 | pgo lobsters ruby-master-fresh interp r6: Average of last 20, non-warmup iters: 612ms
+ 0:56  up 31 days, 23:09, 26 users, load averages: 0.97 1.68 1.81 | pgo lobsters ruby-master-pgo yjit r6: Average of last 20, non-warmup iters: 366ms
+ 0:58  up 31 days, 23:11, 26 users, load averages: 3.00 2.16 1.98 | pgo lobsters ruby-master-lto yjit r6: Average of last 20, non-warmup iters: 382ms
+ 0:59  up 31 days, 23:12, 26 users, load averages: 2.48 2.10 1.96 | pgo lobsters ruby-master-fresh yjit r6: Average of last 20, non-warmup iters: 390ms
+ 1:00  up 31 days, 23:13, 26 users, load averages: 1.50 1.93 1.91 | pgo lobsters ruby-master-pgo zjit r6: Average of last 20, non-warmup iters: 346ms
+ 1:02  up 31 days, 23:15, 26 users, load averages: 3.28 2.36 2.07 | pgo lobsters ruby-master-lto zjit r6: Average of last 20, non-warmup iters: 361ms
+ 1:03  up 31 days, 23:16, 26 users, load averages: 1.51 2.05 1.98 | pgo lobsters ruby-master-fresh zjit r6: Average of last 20, non-warmup iters: 372ms
+ 1:04  up 31 days, 23:17, 26 users, load averages: 1.36 1.88 1.92 | pgo erubi-rails ruby-master-pgo interp r6: Average of last 20, non-warmup iters: 858ms
+ 1:06  up 31 days, 23:19, 26 users, load averages: 3.19 2.19 2.02 | pgo erubi-rails ruby-master-lto interp r6: Average of last 20, non-warmup iters: 924ms
+ 1:07  up 31 days, 23:20, 26 users, load averages: 2.03 2.11 2.01 | pgo erubi-rails ruby-master-fresh interp r6: Average of last 20, non-warmup iters: 964ms
+ 1:09  up 31 days, 23:22, 26 users, load averages: 0.96 1.79 1.90 | pgo erubi-rails ruby-master-pgo yjit r6: Average of last 20, non-warmup iters: 412ms
+ 1:10  up 31 days, 23:23, 26 users, load averages: 3.58 2.22 2.04 | pgo erubi-rails ruby-master-lto yjit r6: Average of last 20, non-warmup iters: 453ms
+ 1:11  up 31 days, 23:24, 26 users, load averages: 2.18 2.12 2.01 | pgo erubi-rails ruby-master-fresh yjit r6: Average of last 20, non-warmup iters: 479ms
+ 1:12  up 31 days, 23:26, 26 users, load averages: 2.08 2.07 2.00 | pgo erubi-rails ruby-master-pgo zjit r6: Average of last 20, non-warmup iters: 413ms
+ 1:14  up 31 days, 23:27, 26 users, load averages: 1.62 1.92 1.95 | pgo erubi-rails ruby-master-lto zjit r6: Average of last 20, non-warmup iters: 448ms
+ 1:15  up 31 days, 23:28, 26 users, load averages: 2.40 2.20 2.05 | pgo erubi-rails ruby-master-fresh zjit r6: Average of last 20, non-warmup iters: 469ms
+ 1:16  up 31 days, 23:29, 26 users, load averages: 1.36 1.92 1.96 | pgo shipit ruby-master-pgo interp r6: Average of last 20, non-warmup iters: 1086ms
+ 1:18  up 31 days, 23:31, 26 users, load averages: 1.51 1.84 1.92 | pgo shipit ruby-master-lto interp r6: Average of last 20, non-warmup iters: 1127ms
+ 1:19  up 31 days, 23:33, 26 users, load averages: 2.80 2.32 2.10 | pgo shipit ruby-master-fresh interp r6: Average of last 20, non-warmup iters: 1145ms
+ 1:21  up 31 days, 23:34, 26 users, load averages: 2.07 2.21 2.08 | pgo shipit ruby-master-pgo yjit r6: Average of last 20, non-warmup iters: 527ms
+ 1:22  up 31 days, 23:36, 26 users, load averages: 1.26 1.90 1.97 | pgo shipit ruby-master-lto yjit r6: Average of last 20, non-warmup iters: 559ms
+ 1:24  up 31 days, 23:37, 26 users, load averages: 2.03 2.10 2.05 | pgo shipit ruby-master-fresh yjit r6: Average of last 20, non-warmup iters: 573ms
+ 1:25  up 31 days, 23:38, 26 users, load averages: 1.53 1.96 2.00 | pgo shipit ruby-master-pgo zjit r6: Average of last 20, non-warmup iters: 504ms
+ 1:26  up 31 days, 23:40, 26 users, load averages: 1.07 1.73 1.90 | pgo shipit ruby-master-lto zjit r6: Average of last 20, non-warmup iters: 531ms
+ 1:28  up 31 days, 23:41, 26 users, load averages: 2.12 2.05 2.02 | pgo shipit ruby-master-fresh zjit r6: Average of last 20, non-warmup iters: 551ms
+ 1:29  up 31 days, 23:42, 26 users, load averages: 1.27 1.81 1.93 | pgo activerecord ruby-master-pgo interp r6: Average of last 20, non-warmup iters: 196ms
+ 1:30  up 31 days, 23:44, 26 users, load averages: 1.31 1.67 1.86 | pgo activerecord ruby-master-lto interp r6: Average of last 20, non-warmup iters: 202ms
+ 1:31  up 31 days, 23:45, 26 users, load averages: 2.01 1.84 1.91 | pgo activerecord ruby-master-fresh interp r6: Average of last 20, non-warmup iters: 202ms
+ 1:33  up 31 days, 23:46, 26 users, load averages: 1.61 1.73 1.86 | pgo activerecord ruby-master-pgo yjit r6: Average of last 20, non-warmup iters: 79ms
+ 1:34  up 31 days, 23:47, 26 users, load averages: 1.83 1.77 1.86 | pgo activerecord ruby-master-lto yjit r6: Average of last 20, non-warmup iters: 83ms
+ 1:35  up 31 days, 23:48, 26 users, load averages: 1.92 1.78 1.86 | pgo activerecord ruby-master-fresh yjit r6: Average of last 20, non-warmup iters: 88ms
+ 1:37  up 31 days, 23:50, 26 users, load averages: 1.88 2.10 1.99 | pgo activerecord ruby-master-pgo zjit r6: Average of last 20, non-warmup iters: 67ms
+ 1:38  up 31 days, 23:51, 26 users, load averages: 1.64 1.98 1.95 | pgo activerecord ruby-master-lto zjit r6: Average of last 20, non-warmup iters: 70ms
+ 1:39  up 31 days, 23:52, 26 users, load averages: 1.23 1.77 1.87 | pgo activerecord ruby-master-fresh zjit r6: Average of last 20, non-warmup iters: 73ms
+done Sat Dec 26 01:39:25 PST 2026

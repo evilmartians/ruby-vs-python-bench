@@ -249,50 +249,48 @@ announcement fixing the date. `4.1.0-preview2` is installed through mise
 [4.1.0 NEWS](https://docs.ruby-lang.org/en/master/NEWS_md.html) is published. When 4.1.0 ships,
 `build.sh` builds it unchanged from a release tarball's source.
 
-## PGO and LTO on Rails benchmarks (December 25, 2026)
+## PGO and LTO on Rails benchmarks (December 25 and 26, 2026)
 
-Script: `research/patch-bench/headline_pgo.sh run 2`, output in
-`research/patch-bench/out/headline-pgo/`. Five Rails-shaped ruby-bench benchmarks (railsbench,
-lobsters, erubi-rails, shipit, activerecord), each on `ruby-master-fresh` (-O3),
-`ruby-master-lto` (ThinLTO) and `ruby-master-pgo` (PGO+ThinLTO), in interpreter, YJIT and ZJIT
-modes. Each run is the benchmark's own harness: "Average of last 20, non-warmup iters". Two rounds,
-build order reversed in round 2. Quiet gate 4.5; one-minute load ran 2.1 to 4.4 at job start.
+Script: `research/patch-bench/headline_pgo.sh run 6`, output in
+`research/patch-bench/out/headline-pgo/` (rounds 1 and 2 on the evening of December 25, rounds 3
+to 6 overnight). Five Rails-shaped ruby-bench benchmarks (railsbench, lobsters, erubi-rails,
+shipit, activerecord), each on `ruby-master-fresh` (-O3), `ruby-master-lto` (ThinLTO) and
+`ruby-master-pgo` (PGO+ThinLTO), all from master 8b26712bad, in interpreter, YJIT and ZJIT modes.
+Each run is the benchmark's own harness: "Average of last 20, non-warmup iters". Builds run back
+to back within each benchmark and mode, in reversed order on even rounds. Quiet gate 4.5;
+one-minute load at job start ran 2.1 to 4.4 in rounds 1 and 2 and 1.2 to 2.5 overnight.
 
 The PGO profile comes from `make btest` and `test-all`. It contains no Rails code.
 
-**PGO+LTO is faster than -O3 on Rails benchmarks by about 5 to 10%.** Ratios are -O3 time over
-build time, computed within each round, geometric mean of 10 (5 benchmarks x 2 rounds):
+**PGO+LTO runs Rails benchmarks 8 to 10% faster than -O3.** Ratios are -O3 time over build time,
+computed within each round, geometric mean of 30 (5 benchmarks x 6 rounds):
 
 | Mode | LTO only vs -O3 | PGO+LTO vs -O3 | PGO+LTO vs LTO |
 |---|---|---|---|
-| interpreter | 1.02x (faster in 5 of 10) | 1.09x (9 of 10) | 1.07x (9 of 10) |
-| YJIT | 0.99x (5 of 10) | 1.05x (7 of 10) | 1.07x (8 of 10) |
-| ZJIT | 1.05x (7 of 10) | 1.10x (8 of 10) | 1.05x (7 of 10) |
+| interpreter | 1.02x (faster in 22 of 30) | 1.08x (29 of 30) | 1.06x (29 of 30) |
+| YJIT | 1.03x (24 of 30) | 1.08x (25 of 30) | 1.06x (25 of 30) |
+| ZJIT | 1.04x (25 of 30) | 1.10x (28 of 30) | 1.07x (27 of 30) |
 
-**LTO alone does not measurably help; the gain comes from PGO.**
+**LTO alone gives 2 to 4%; most of the gain comes from PGO.**
 
-**Per-benchmark numbers are too noisy to quote.** Round 2 ran 30 to 40% slower than round 1 for
-every build (railsbench interpreter: 960 ms in round 1, 1,361 in round 2 on -O3), under the same
-load average and with no thermal warning recorded. Single ratios range from 0.76x to 1.39x. The
-geometric means agree in direction across all three modes; the size needs more rounds on a quiet
-machine before a public number.
+PGO+LTO against -O3 per benchmark, geometric mean of 6 rounds:
 
-Raw values, ms, round 1 / round 2:
+| Benchmark | interpreter | YJIT | ZJIT |
+|---|---|---|---|
+| railsbench | 1.08x | 1.13x | 1.16x |
+| lobsters | 1.06x | 1.10x | 1.10x |
+| erubi-rails | 1.13x | 1.17x | 1.10x |
+| shipit | 1.08x | 0.95x | 1.12x |
+| activerecord | 1.03x | 1.08x | 1.04x |
 
-| Benchmark | Mode | -O3 | LTO | PGO+LTO |
-|---|---|---|---|---|
-| railsbench | interp | 960/1361 | 974/1314 | 900/1294 |
-| railsbench | yjit | 535/825 | 495/688 | 626/655 |
-| railsbench | zjit | 503/671 | 499/752 | 420/583 |
-| lobsters | interp | 481/628 | 471/677 | 412/616 |
-| lobsters | yjit | 312/430 | 299/418 | 272/360 |
-| lobsters | zjit | 359/385 | 260/361 | 259/406 |
-| erubi-rails | interp | 706/1044 | 716/989 | 632/867 |
-| erubi-rails | yjit | 364/512 | 406/517 | 312/421 |
-| erubi-rails | zjit | 347/466 | 353/484 | 314/455 |
-| shipit | interp | 847/1330 | 850/1149 | 803/1078 |
-| shipit | yjit | 445/576 | 632/549 | 587/604 |
-| shipit | zjit | 629/630 | 558/577 | 560/513 |
-| activerecord | interp | 215/211 | 217/195 | 208/215 |
-| activerecord | yjit | 88/88 | 91/89 | 87/80 |
-| activerecord | zjit | 79/77 | 78/76 | 71/93 |
+**shipit under YJIT is the one case where PGO+LTO is slower** (0.95x; 1.01x in rounds 3 to 6
+alone). The quieter overnight rounds 3 to 6 give the same picture: 1.07x, 1.10x and 1.11x, with
+PGO+LTO faster in 20, 18 and 20 of 20.
+
+**Rounds 2 and 6 ran 30 to 45% slower than the others for every build** (railsbench interpreter on
+-O3: 960, 1,361, 954, 920, 913 and 1,329 ms), with no thermal warning recorded and with load no
+higher than in the other rounds. Rounds 2 and 4 used the same reversed build order, so the order is
+not the cause. Since all three builds of a benchmark and mode run back to back, ratios within a
+round are unaffected, which is why the tables use within-round ratios.
+
+Raw values are in `progress.txt`.

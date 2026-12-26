@@ -7,7 +7,7 @@
 # benchmark-driver file from patches/openssl-gem/, and frameworks/bench.rb (Rails, Sinatra, Roda).
 # Usage: linux/run.sh [image ...]      Output: linux/out/<tag>-*.txt
 H=${0:A:h}; SS=$H/..; P=$H/../../../patches/openssl-gem
-mkdir -p $H/out
+O=${OUT:-$H/out}; mkdir -p $O
 imgs=($@); (( $#imgs )) || imgs=(ruby:3.4-bookworm ruby:4.0-trixie)
 for img in $imgs; do
   tag=${img//[:\/]/-}
@@ -15,5 +15,5 @@ for img in $imgs; do
     -v $SS/openssl-gem:/src/patched:ro -v $SS/openssl-gem-master:/src/master:ro \
     -v $SS/fuzz_oneshot.rb:/src/fuzz_oneshot.rb:ro -v $SS/frameworks/bench.rb:/src/bench.rb:ro \
     -v $P/1-hmac-oneshot.bench.yml:/src/bench.yml:ro -v $H/inner.sh:/src/inner.sh:ro \
-    -v $H/out:/out $img bash /src/inner.sh
+    -v $O:/out $img bash /src/inner.sh
 done

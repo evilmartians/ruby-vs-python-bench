@@ -1,0 +1,148 @@
+Loaded suite -e
+Started
+O
+===============================================================================
+Omission: DHKEM is not supported [test_dhkem_ec(OpenSSL::TestPKey)]
+/w-patched/test/openssl/test_pkey.rb:362:in 'OpenSSL::TestPKey#test_dhkem_ec'
+===============================================================================
+O
+===============================================================================
+Omission: DHKEM is not supported [test_dhkem_x25519(OpenSSL::TestPKey)]
+/w-patched/test/openssl/test_pkey.rb:335:in 'OpenSSL::TestPKey#test_dhkem_x25519'
+===============================================================================
+O
+===============================================================================
+Omission: ML-KEM is not supported [test_ml_kem(OpenSSL::TestPKey)]
+/w-patched/test/openssl/test_pkey.rb:308:in 'OpenSSL::TestPKey#test_ml_kem'
+===============================================================================
+O
+===============================================================================
+Omission: EVP_DigestSqueeze() is not supported [test_xof_squeeze(OpenSSL::TestDigest)]
+/w-patched/test/openssl/test_digest.rb:144:in 'OpenSSL::TestDigest#test_xof_squeeze'
+===============================================================================
+O
+===============================================================================
+Omission: Only for FIPS mode environment [test_fips_mode_get_is_true_on_fips_mode_enabled(OpenSSL::TestFIPS)]
+/w-patched/test/openssl/test_fips.rb:9:in 'OpenSSL::TestFIPS#test_fips_mode_get_is_true_on_fips_mode_enabled'
+===============================================================================
+O
+===============================================================================
+Omission: Only for FIPS mode environment [test_fips_mode_get_with_fips_mode_set(OpenSSL::TestFIPS)]
+/w-patched/test/openssl/test_fips.rb:42:in 'OpenSSL::TestFIPS#test_fips_mode_get_with_fips_mode_set'
+===============================================================================
+O
+===============================================================================
+Omission: HPKE is not supported by this OpenSSL [test_base_mode_roundtrip_chacha20poly1305(OpenSSL::TestHPKE)]
+/w-patched/test/openssl/test_hpke.rb:16:in 'OpenSSL::TestHPKE#setup'
+===============================================================================
+O
+===============================================================================
+Omission: HPKE is not supported by this OpenSSL [test_base_mode_roundtrip_p256(OpenSSL::TestHPKE)]
+/w-patched/test/openssl/test_hpke.rb:16:in 'OpenSSL::TestHPKE#setup'
+===============================================================================
+O
+===============================================================================
+Omission: HPKE is not supported by this OpenSSL [test_base_mode_roundtrip_x25519(OpenSSL::TestHPKE)]
+/w-patched/test/openssl/test_hpke.rb:16:in 'OpenSSL::TestHPKE#setup'
+===============================================================================
+O
+===============================================================================
+Omission: HPKE is not supported by this OpenSSL [test_base_mode_roundtrip_x448(OpenSSL::TestHPKE)]
+/w-patched/test/openssl/test_hpke.rb:16:in 'OpenSSL::TestHPKE#setup'
+===============================================================================
+O
+===============================================================================
+Omission: HPKE is not supported by this OpenSSL [test_context_cannot_be_reinitialized(OpenSSL::TestHPKE)]
+/w-patched/test/openssl/test_hpke.rb:16:in 'OpenSSL::TestHPKE#setup'
+===============================================================================
+O
+===============================================================================
+Omission: HPKE is not supported by this OpenSSL [test_export_different_labels_differ(OpenSSL::TestHPKE)]
+/w-patched/test/openssl/test_hpke.rb:16:in 'OpenSSL::TestHPKE#setup'
+===============================================================================
+O
+===============================================================================
+Omission: HPKE is not supported by this OpenSSL [test_export_only_suite(OpenSSL::TestHPKE)]
+/w-patched/test/openssl/test_hpke.rb:16:in 'OpenSSL::TestHPKE#setup'
+===============================================================================
+O
+===============================================================================
+Omission: HPKE is not supported by this OpenSSL [test_export_secret_agreement(OpenSSL::TestHPKE)]
+/w-patched/test/openssl/test_hpke.rb:16:in 'OpenSSL::TestHPKE#setup'
+===============================================================================
+O
+===============================================================================
+Omission: HPKE is not supported by this OpenSSL [test_keygen_for_all_kems(OpenSSL::TestHPKE)]
+/w-patched/test/openssl/test_hpke.rb:16:in 'OpenSSL::TestHPKE#setup'
+===============================================================================
+O
+===============================================================================
+Omission: HPKE is not supported by this OpenSSL [test_keygen_rejects_non_suite(OpenSSL::TestHPKE)]
+/w-patched/test/openssl/test_hpke.rb:16:in 'OpenSSL::TestHPKE#setup'
+===============================================================================
+O
+===============================================================================
+Omission: HPKE is not supported by this OpenSSL [test_keygen_returns_pkey(OpenSSL::TestHPKE)]
+/w-patched/test/openssl/test_hpke.rb:16:in 'OpenSSL::TestHPKE#setup'
+===============================================================================
+O
+===============================================================================
+Omission: HPKE is not supported by this OpenSSL [test_open_fails_on_tampered_ciphertext(OpenSSL::TestHPKE)]
+/w-patched/test/openssl/test_hpke.rb:16:in 'OpenSSL::TestHPKE#setup'
+===============================================================================
+O
+===============================================================================
+Omission: HPKE is not supported by this OpenSSL [test_open_fails_with_wrong_aad(OpenSSL::TestHPKE)]
+/w-patched/test/openssl/test_hpke.rb:16:in 'OpenSSL::TestHPKE#setup'
+===============================================================================
+O
+===============================================================================
+Omission: HPKE is not supported by this OpenSSL [test_seal_open_multiple_messages_in_order(OpenSSL::TestHPKE)]
+/w-patched/test/openssl/test_hpke.rb:16:in 'OpenSSL::TestHPKE#setup'
+===============================================================================
+O
+===============================================================================
+Omission: HPKE is not supported by this OpenSSL [test_string_arguments_are_required(OpenSSL::TestHPKE)]
+/w-patched/test/openssl/test_hpke.rb:16:in 'OpenSSL::TestHPKE#setup'
+===============================================================================
+O
+===============================================================================
+Omission: HPKE is not supported by this OpenSSL [test_suite_is_frozen_after_initialization(OpenSSL::TestHPKE)]
+/w-patched/test/openssl/test_hpke.rb:16:in 'OpenSSL::TestHPKE#setup'
+===============================================================================
+O
+===============================================================================
+Omission: HPKE is not supported by this OpenSSL [test_suite_names_are_case_insensitive(OpenSSL::TestHPKE)]
+/w-patched/test/openssl/test_hpke.rb:16:in 'OpenSSL::TestHPKE#setup'
+===============================================================================
+O
+===============================================================================
+Omission: HPKE is not supported by this OpenSSL [test_suite_new_unknown_name_raises(OpenSSL::TestHPKE)]
+/w-patched/test/openssl/test_hpke.rb:16:in 'OpenSSL::TestHPKE#setup'
+===============================================================================
+O
+===============================================================================
+Omission: HPKE is not supported by this OpenSSL [test_suite_new_with_integer_ids(OpenSSL::TestHPKE)]
+/w-patched/test/openssl/test_hpke.rb:16:in 'OpenSSL::TestHPKE#setup'
+===============================================================================
+O
+===============================================================================
+Omission: HPKE is not supported by this OpenSSL [test_suite_new_with_integer_ids_out_of_range(OpenSSL::TestHPKE)]
+/w-patched/test/openssl/test_hpke.rb:16:in 'OpenSSL::TestHPKE#setup'
+===============================================================================
+O
+===============================================================================
+Omission: HPKE is not supported by this OpenSSL [test_suite_new_with_integer_ids_validates_suite(OpenSSL::TestHPKE)]
+/w-patched/test/openssl/test_hpke.rb:16:in 'OpenSSL::TestHPKE#setup'
+===============================================================================
+O
+===============================================================================
+Omission: HPKE is not supported by this OpenSSL [test_suite_new_with_names(OpenSSL::TestHPKE)]
+/w-patched/test/openssl/test_hpke.rb:16:in 'OpenSSL::TestHPKE#setup'
+===============================================================================
+Finished in 12.588194756 seconds.
+-------------------------------------------------------------------------------
+728 tests, 6315 assertions, 0 failures, 0 errors, 0 pendings, 28 omissions, 0 notifications
+100% passed
+-------------------------------------------------------------------------------
+57.83 tests/s, 501.66 assertions/s

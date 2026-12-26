@@ -1,0 +1,6 @@
+aarch64
+OpenSSL 3.0.22 25 Aug 2026 (Library: OpenSSL 3.0.22 25 Aug 2026)
+ruby 3.4.13 (2026-11-19 revision 48857d6f2e) +PRISM [aarch64-linux]
+10
+/b-master/openssl.so OpenSSL 3.0.22 25 Aug 2026 hexdigest in Ruby
+/b-patched/openssl.so OpenSSL 3.0.22 25 Aug 2026 hexdigest in C

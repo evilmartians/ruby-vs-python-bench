@@ -2,7 +2,7 @@
 
 `OpenSSL::HMAC.hexdigest(digest, key, data)` builds a full HMAC instance for every call: an `EVP_PKEY`, `EVP_DigestSignInit()`, and on OpenSSL 3 one more `EVP_PKEY_CTX` copy at the end. For a short message that setup is most of the cost. This PR implements `.digest` and `.hexdigest` in C with the one-shot `HMAC()`. The instance API does not change.
 
-Most callers can't keep a keyed instance, because the key changes from call to call: jwt, aws-sigv4, devise, rotp, rack-session, and webhook checks in stripe and shopify_api, among others. Rails 8.1 calls it for `MessageVerifier` and CSRF tokens.
+Some callers can't keep a keyed instance, because the key changes from call to call: CSRF tokens in rack-protection, Roda's `route_csrf` and Rails 8.1 (a per-session secret), aws-sigv4 (four chained HMACs, each keyed with the previous result) and rotp (one secret per user). Others keep the same key but call the class methods, such as rack-session's `Encryptor` and Roda's `sessions` plugin. Rails 8.1 calls them for `MessageVerifier` and CSRF tokens.
 
 ### Why `HMAC()` again (#371, #1133)
 

@@ -1,0 +1,38 @@
+# OpenSSL::HMAC one-shots with a different key and message on every call.
+# benchmark-driver format, run like hmac_oneshot.bench.yml:
+#
+#   benchmark-driver hmac_varied.bench.yml \
+#     -e "master::ruby -I master/lib -I master/build" \
+#     -e "patched::ruby -I patched/lib -I patched/build"
+#
+# 1,024 keys (16 to 64 bytes) and messages (100 to 200 bytes) from a fixed
+# seed; each call takes the next pair. The calls sit in methods so that a JIT
+# compiles the caller too. rotate_only is the index and lookup alone, to
+# subtract from the others.
+prelude: |
+  require "openssl"
+  rng = Random.new(20261223)
+  KEYS = Array.new(1024) { rng.bytes(16 + rng.rand(49)).freeze }.freeze
+  MSGS = Array.new(1024) { rng.bytes(100 + rng.rand(101)).freeze }.freeze
+  $i = 0
+  def rotate_only
+    i = $i = ($i + 1) & 1023
+    KEYS[i].bytesize + MSGS[i].bytesize
+  end
+  def varied_hexdigest
+    i = $i = ($i + 1) & 1023
+    OpenSSL::HMAC.hexdigest("SHA256", KEYS[i], MSGS[i])
+  end
+  def varied_digest
+    i = $i = ($i + 1) & 1023
+    OpenSSL::HMAC.digest("SHA256", KEYS[i], MSGS[i])
+  end
+  def varied_new_hexdigest
+    i = $i = ($i + 1) & 1023
+    OpenSSL::HMAC.new(KEYS[i], "SHA256").update(MSGS[i]).hexdigest
+  end
+benchmark:
+  varied_rotate_only: rotate_only
+  varied_hexdigest: varied_hexdigest
+  varied_digest: varied_digest
+  varied_new_hexdigest: varied_new_hexdigest

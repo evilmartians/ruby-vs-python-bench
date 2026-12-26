@@ -1,0 +1,38 @@
+ruby 4.1.0dev (2026-12-21T19:49:49Z master 8b26712bad) +PRISM [arm64-darwin25]
+Command: bundle check 2> /dev/null || bundle install
+The Gemfile's dependencies are satisfied
+itr:   time
+ #1:  652ms
+ #2:  697ms
+ #3:  643ms
+ #4:  639ms
+ #5:  646ms
+ #6:  641ms
+ #7:  640ms
+ #8:  660ms
+ #9:  691ms
+#10:  641ms
+#11:  645ms
+#12:  654ms
+#13:  644ms
+#14:  642ms
+#15:  643ms
+#16:  646ms
+#17:  697ms
+#18:  647ms
+#19:  642ms
+#20:  643ms
+#21:  653ms
+#22:  646ms
+#23:  642ms
+#24:  643ms
+#25:  696ms
+#26:  644ms
+#27:  650ms
+#28:  650ms
+#29:  641ms
+#30:  651ms
+RSS: 91.0MiB
+RSS sampled (n=20): median 91.0MiB ± 0.0MiB (MAD), range [91.0, 91.0]MiB
+Writing file /Users/irinanazarova/Projects/ruby-vs-python-bench/research/real-callers/ruby-bench/data/results-ruby-4.1.0-2026-12-25-220435.json
+Average of last 20, non-warmup iters: 651ms
