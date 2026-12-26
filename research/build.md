@@ -122,7 +122,7 @@ matches nothing, so the partial link of the Rust JIT library exports no symbols 
 (`libruby.symbols` is 0 bytes). Passing `rb_cv_symbol_prefix=_` to configure fixes both. The
 strip flags check also misfires (`-A -n` instead of `-S -x`); it affects only `make install-strip`.
 Upstream has [Bug #21620](https://bugs.ruby-lang.org/issues/21620) for an earlier GCC LTO crash
-(fixed in 2025), but we found no report of this macOS one. PGO itself has an open, stalled
+(fixed in 2025). We filed this macOS one as [Bug #22830](https://bugs.ruby-lang.org/issues/22830) on December 26, 2026. PGO itself has an open, stalled
 proposal: [Feature #19256](https://bugs.ruby-lang.org/issues/19256), status Feedback since 2022.
 Ruby's build has no PGO or LTO switch, so the flags go in by hand as above.
 
@@ -260,7 +260,7 @@ Each run is the benchmark's own harness: "Average of last 20, non-warmup iters".
 to back within each benchmark and mode, in reversed order on even rounds. Quiet gate 4.5;
 one-minute load at job start ran 2.1 to 4.4 in rounds 1 and 2 and 1.2 to 2.5 overnight.
 
-The PGO profile comes from `make btest` and `test-all`. It contains no Rails code.
+The PGO profile comes from 5,213 tests of Ruby's own `test-all`, chosen to mirror CPython's PGO test list (see "CPython's PGO training set" above). It contains no Rails code and no benchmark.
 
 **PGO+LTO runs Rails benchmarks 8 to 10% faster than -O3.** Ratios are -O3 time over build time,
 computed within each round, geometric mean of 30 (5 benchmarks x 6 rounds):

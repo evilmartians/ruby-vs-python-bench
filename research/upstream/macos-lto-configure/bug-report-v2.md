@@ -1,14 +1,31 @@
+<!-- Filed as https://bugs.ruby-lang.org/issues/22830 on December 26, 2026, with the three patches attached. -->
+
 Tracker: Bug
 
 Subject: configure finds no symbol prefix under -flto on macOS, so miniruby fails to link
 
-ruby -v: ruby 4.1.0dev (2026-12-21T19:49:49Z master 8b26712bad) +PRISM [arm64-darwin25]
+ruby -v: ruby 4.2.0dev (2026-12-26T10:14:36Z master 2557f930f0) +PRISM [arm64-darwin25]
 
-Backport: probably 3.3 and later. #7677 is in v3_3_0 and not in v3_2_0. I only built master.
+Backport: probably 3.3 and later, including 4.1. [GH-7677](https://github.com/ruby/ruby/pull/7677) is in v3_3_0 and not in v3_2_0. I only built master.
 
 ---
 
-Building master with ThinLTO on macOS fails at `linking miniruby`.
+On macOS, Ruby built with `-flto` does not link. configure cannot read its LTO test object, so it finds no symbol prefix (`NONE` instead of `_`), and `miniruby` fails with 90 undefined symbols. The first attached patch builds that test object with `-fno-lto`. The second adds `-Wl,-export_dynamic`: without it, the linked `ruby` crashes when it loads an extension. On Linux, with GCC and clang LTO, `config.h` and the Makefile are identical with and without both patches.
+
+### How to reproduce
+
+A quick check, without building Ruby:
+
+```
+$ echo 'void conftest_external(void) {}' > t.c
+$ clang -flto=thin -c t.c -o t.o
+$ nm t.o
+---------------- T _conftest_external
+$ nm --no-llvm-bc t.o
+nm: error: t.o: The file was not recognized as a valid object file
+```
+
+configure runs `nm --no-llvm-bc` on an object like this one. The full build:
 
 macOS 26.7.3 on arm64, Apple clang 21.0.0 (clang-2100.1.1.101), the Command Line Tools `nm` (llvm-nm), rustc 1.95.0:
 
@@ -40,17 +57,9 @@ ld: symbol(s) not found for architecture arm64
 
 ### Cause
 
-Since 08324ab9eb (#7677), `NM` is `nm --no-llvm-bc`. The flag keeps nm quiet on the Rust archive, whose bitcode comes from a newer LLVM than nm's. The prefix check runs `$NM` on a test object built with the user's CFLAGS. Under `-flto` that object is LLVM bitcode, and `nm --no-llvm-bc` cannot read it:
+Since 08324ab9eb ([GH-7677](https://github.com/ruby/ruby/pull/7677)), `NM` is `nm --no-llvm-bc`. The flag keeps nm quiet on the Rust archive, whose bitcode comes from a newer LLVM than nm's. The prefix check runs `$NM` on a test object built with the user's CFLAGS. Under `-flto` that object is LLVM bitcode, and `nm --no-llvm-bc` cannot read it, as the quick check above shows.
 
-```
-$ clang -flto=thin -c t.c -o t.o
-$ nm t.o
----------------- T _conftest_external
-$ nm --no-llvm-bc t.o
-nm: error: t.o: The file was not recognized as a valid object file
-```
-
-Since cbd763a46b (#17374) this error goes to `/dev/null`, so the check records `NONE` without a message. With an empty `SYMBOL_PREFIX`:
+Since cbd763a46b ([GH-17374](https://github.com/ruby/ruby/pull/17374)) this error goes to `/dev/null`, so the check records `NONE` without a message. With an empty `SYMBOL_PREFIX`:
 
 - `coroutine/arm64/Context.S` defines `coroutine_transfer` without the underscore.
 - `defs/jit.mk` builds the Rust export list with `sed -n '/^$(SYMBOL_PREFIX)rb_/p'`. With the empty prefix the pattern is `^rb_`, but on macOS every name starts with `_rb_`. So `libruby.symbols` is empty, and the partial link hides every YJIT and ZJIT symbol.
@@ -59,7 +68,7 @@ Since cbd763a46b (#17374) this error goes to `/dev/null`, so the check records `
 
 On Linux the correct prefix is empty, and configure turns `NONE` into an empty prefix. So the same failed check gives the right result there. With clang 18 on Linux, `llvm-nm --no-llvm-bc` fails on the test object in the same way. I think this is why the clang LTO CI job passes.
 
-### Fix 1
+### Fix for the prefix check
 
 The prefix is fixed by the platform ABI. It does not change with LTO. So I build the test object with `-fno-lto`. Then any nm can read it, and `--no-llvm-bc` can stay for the Rust archive. GCC and clang both accept `-fno-lto`; I tested only Apple clang.
 
@@ -96,7 +105,7 @@ ruby(dln_load_feature)
 
 On macOS the extension bundles link against the `ruby` executable with `-bundle_loader`. Under LTO, ld64 removes the globals that nothing inside the executable calls, unless it gets `-export_dynamic`. `nm -gU ruby` counts 887 globals in the LTO build and 1,927 in a build without LTO. `rb_encdb_declare` is one of the missing ones. Without LTO the flag changes nothing. Linux already passes `-rdynamic`, and CPython adds `-Wl,-export_dynamic` to its LTO flags on macOS.
 
-### Proposal for the second problem
+### Fix for the crash
 
 I am less sure this is the right place for it. Add the flag when extensions are bundles linked against the executable:
 
@@ -115,7 +124,11 @@ I am less sure this is the right place for it. Add the flag when extensions are 
  ])
 ```
 
-### Tested, on master 8b26712bad
+### Tested
+
+On today's master 2557f930f0, macOS arm64, `-flto=thin`: without the patches configure prints `NONE` and `miniruby` fails to link with `_coroutine_transfer` and 89 YJIT/ZJIT symbols undefined. With both patches it finds `_`, adds `-Wl,-export_dynamic`, builds, loads extensions, and `make btest` passes 2165/2165.
+
+The rest was tested on master 8b26712bad (December 21):
 
 - macOS arm64, Apple clang 21, `-flto=thin`, both changes: configure finds `_` and adds `-Wl,-export_dynamic`. Builds with YJIT and ZJIT. `make btest` 2162/2162, `make test` passes, `make test-all` 42,336 tests, 0 failures, 1 error. Extensions load.
 - macOS without LTO, with and without both changes: the same results. `config.h` is identical; the Makefiles differ only in `LDFLAGS`. `ruby` linked from the same objects with and without `-Wl,-export_dynamic` is byte-identical, and so is a bundle.
