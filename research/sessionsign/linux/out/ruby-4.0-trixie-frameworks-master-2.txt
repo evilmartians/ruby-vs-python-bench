@@ -1,0 +1,12 @@
+openssl gem 4.1.0, OpenSSL 3.5.10 1 Dec 2026, HMAC.hexdigest: ruby (master), ruby 4.0.10 (2026-11-19 revision a704b7cd95) +YJIT +PRISM [aarch64-linux]
+rails81-generate                 7897 ns
+railsmain-generate               4244 ns
+rails81-verify                   9568 ns
+railsmain-verify                 6553 ns
+rails81-csrf-page               30006 ns
+railsmain-csrf-page             24032 ns
+sinatra-session-encrypt         19682 ns
+sinatra-session-decrypt         11749 ns
+sinatra-csrf-token              11818 ns
+roda-request                    68214 ns
+sinatra-request                 91867 ns

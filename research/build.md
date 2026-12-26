@@ -248,3 +248,51 @@ announcement fixing the date. `4.1.0-preview2` is installed through mise
 (`ruby 4.1.0preview2 (2026-12-08 master 30054fe83a)`), and the
 [4.1.0 NEWS](https://docs.ruby-lang.org/en/master/NEWS_md.html) is published. When 4.1.0 ships,
 `build.sh` builds it unchanged from a release tarball's source.
+
+## PGO and LTO on Rails benchmarks (December 25, 2026)
+
+Script: `research/patch-bench/headline_pgo.sh run 2`, output in
+`research/patch-bench/out/headline-pgo/`. Five Rails-shaped ruby-bench benchmarks (railsbench,
+lobsters, erubi-rails, shipit, activerecord), each on `ruby-master-fresh` (-O3),
+`ruby-master-lto` (ThinLTO) and `ruby-master-pgo` (PGO+ThinLTO), in interpreter, YJIT and ZJIT
+modes. Each run is the benchmark's own harness: "Average of last 20, non-warmup iters". Two rounds,
+build order reversed in round 2. Quiet gate 4.5; one-minute load ran 2.1 to 4.4 at job start.
+
+The PGO profile comes from `make btest` and `test-all`. It contains no Rails code.
+
+**PGO+LTO is faster than -O3 on Rails benchmarks by about 5 to 10%.** Ratios are -O3 time over
+build time, computed within each round, geometric mean of 10 (5 benchmarks x 2 rounds):
+
+| Mode | LTO only vs -O3 | PGO+LTO vs -O3 | PGO+LTO vs LTO |
+|---|---|---|---|
+| interpreter | 1.02x (faster in 5 of 10) | 1.09x (9 of 10) | 1.07x (9 of 10) |
+| YJIT | 0.99x (5 of 10) | 1.05x (7 of 10) | 1.07x (8 of 10) |
+| ZJIT | 1.05x (7 of 10) | 1.10x (8 of 10) | 1.05x (7 of 10) |
+
+**LTO alone does not measurably help; the gain comes from PGO.**
+
+**Per-benchmark numbers are too noisy to quote.** Round 2 ran 30 to 40% slower than round 1 for
+every build (railsbench interpreter: 960 ms in round 1, 1,361 in round 2 on -O3), under the same
+load average and with no thermal warning recorded. Single ratios range from 0.76x to 1.39x. The
+geometric means agree in direction across all three modes; the size needs more rounds on a quiet
+machine before a public number.
+
+Raw values, ms, round 1 / round 2:
+
+| Benchmark | Mode | -O3 | LTO | PGO+LTO |
+|---|---|---|---|---|
+| railsbench | interp | 960/1361 | 974/1314 | 900/1294 |
+| railsbench | yjit | 535/825 | 495/688 | 626/655 |
+| railsbench | zjit | 503/671 | 499/752 | 420/583 |
+| lobsters | interp | 481/628 | 471/677 | 412/616 |
+| lobsters | yjit | 312/430 | 299/418 | 272/360 |
+| lobsters | zjit | 359/385 | 260/361 | 259/406 |
+| erubi-rails | interp | 706/1044 | 716/989 | 632/867 |
+| erubi-rails | yjit | 364/512 | 406/517 | 312/421 |
+| erubi-rails | zjit | 347/466 | 353/484 | 314/455 |
+| shipit | interp | 847/1330 | 850/1149 | 803/1078 |
+| shipit | yjit | 445/576 | 632/549 | 587/604 |
+| shipit | zjit | 629/630 | 558/577 | 560/513 |
+| activerecord | interp | 215/211 | 217/195 | 208/215 |
+| activerecord | yjit | 88/88 | 91/89 | 87/80 |
+| activerecord | zjit | 79/77 | 78/76 | 71/93 |

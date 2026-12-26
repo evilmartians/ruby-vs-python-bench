@@ -35,3 +35,4 @@ research/rails-pgo/src/
 research/rails-pgo/build-*/
 research/rails-pgo/gems-*/
 research/rails-pgo/*.tar.gz
+research/sessionsign/frameworks/gems/

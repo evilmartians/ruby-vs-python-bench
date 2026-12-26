@@ -1,0 +1,49 @@
+ruby 4.1.0dev (2026-12-21T19:49:49Z master 8b26712bad) +ZJIT +PRISM [arm64-darwin25]
+Command: bundle check 2> /dev/null || bundle install
+The Gemfile's dependencies are satisfied
+/Users/irinanazarova/Projects/ruby-vs-python-bench/opt/gems-8b26712bad/gems/actionview-8.1.4.1/lib/action_view/render_parser.rb:30: warning: prism used to be loaded from the standard library, but is not part of the default gems since Ruby 4.1.0.
+You can add prism to your Gemfile or gemspec to fix this error.
+Also please contact the author of actionview-8.1.4.1 to request adding prism into its gemspec.
+itr:   time
+ #1: 1645ms
+ #2:  552ms
+ #3:  467ms
+ #4:  323ms
+ #5:  336ms
+ #6:  324ms
+ #7:  261ms
+ #8:  284ms
+ #9:  270ms
+#10:  343ms
+#11:  279ms
+#12:  248ms
+#13:  244ms
+#14:  273ms
+#15:  270ms
+#16:  253ms
+#17:  241ms
+#18:  279ms
+#19:  362ms
+#20:  281ms
+#21:  235ms
+#22:  243ms
+#23:  235ms
+#24:  237ms
+#25:  236ms
+#26:  232ms
+#27:  238ms
+#28:  302ms
+#29:  245ms
+#30:  253ms
+ZJIT stats:
+code_region_bytes:     16,711,680
+zjit_alloc_bytes:      23,659,826
+compile_time            2441.17ms
+profile_time              30.19ms
+gc_time                   26.47ms
+invalidation_time          4.95ms
+side_exit_count:          249,616
+RSS: 377.3MiB
+RSS sampled (n=20): median 377.0MiB ± 0.1MiB (MAD), range [371.9, 377.3]MiB
+Writing file /Users/irinanazarova/Projects/ruby-vs-python-bench/research/real-callers/ruby-bench/data/results-ruby-4.1.0-2026-12-25-182335.json
+Average of last 20, non-warmup iters: 259ms

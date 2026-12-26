@@ -1,0 +1,6 @@
+aarch64
+OpenSSL 3.5.10 1 Dec 2026 (Library: OpenSSL 3.5.10 1 Dec 2026)
+ruby 4.0.10 (2026-11-19 revision a704b7cd95) +PRISM [aarch64-linux]
+10
+/b-master/openssl.so OpenSSL 3.5.10 1 Dec 2026 hexdigest in Ruby
+/b-patched/openssl.so OpenSSL 3.5.10 1 Dec 2026 hexdigest in C

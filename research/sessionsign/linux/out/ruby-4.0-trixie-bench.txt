@@ -1,0 +1,41 @@
+Warming up --------------------------------------
+           hmac_hexdigest   195.484k i/s -    200.512k times in 1.025719s (5.12μs/i)
+              hmac_digest   191.469k i/s -    197.860k times in 1.033378s (5.22μs/i)
+hmac_digest_digest_object   194.701k i/s -    204.182k times in 1.048696s (5.14μs/i)
+        hmac_base64digest   181.825k i/s -    193.490k times in 1.064154s (5.50μs/i)
+ hmac_keyed_dup_hexdigest   469.751k i/s -    503.074k times in 1.070938s (2.13μs/i)
+       hmac_new_hexdigest   182.695k i/s -    182.910k times in 1.001175s (5.47μs/i)
+Calculating -------------------------------------
+                              master     patched 
+           hmac_hexdigest   186.326k    631.619k i/s -    586.452k times in 3.147449s 0.928490s
+              hmac_digest   186.184k    627.867k i/s -    574.407k times in 3.085155s 0.914854s
+hmac_digest_digest_object   198.458k    703.399k i/s -    584.102k times in 2.943197s 0.830399s
+        hmac_base64digest   180.852k    531.557k i/s -    545.475k times in 3.016133s 1.026183s
+ hmac_keyed_dup_hexdigest   433.065k    472.854k i/s -      1.409M times in 3.254136s 2.980312s
+       hmac_new_hexdigest   187.920k    196.317k i/s -    548.086k times in 2.916594s 2.791838s
+
+Comparison:
+                        hmac_hexdigest
+                  patched:    631618.8 i/s 
+                   master:    186326.1 i/s - 3.39x  slower
+
+                           hmac_digest
+                  patched:    627867.3 i/s 
+                   master:    186184.2 i/s - 3.37x  slower
+
+             hmac_digest_digest_object
+                  patched:    703399.2 i/s 
+                   master:    198458.4 i/s - 3.54x  slower
+
+                     hmac_base64digest
+                  patched:    531557.4 i/s 
+                   master:    180852.4 i/s - 2.94x  slower
+
+              hmac_keyed_dup_hexdigest
+                  patched:    472853.8 i/s 
+                   master:    433064.9 i/s - 1.09x  slower
+
+                    hmac_new_hexdigest
+                  patched:    196317.3 i/s 
+                   master:    187919.9 i/s - 1.04x  slower
+

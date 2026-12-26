@@ -1,0 +1,8 @@
+error case 0: OpenSSL::Digest::DigestError
+error case 1: TypeError
+error case 2: TypeError
+error case 3: TypeError
+error case 4: OpenSSL::Digest::DigestError
+error case 5: TypeError
+error case 6: OpenSSL::HMACError
+ok 11400 cases
