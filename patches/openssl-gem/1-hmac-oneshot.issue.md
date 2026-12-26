@@ -1,5 +1,5 @@
-<!-- Draft issue for ruby/openssl. Not posted. Linux numbers from the quiet rerun of December 26,
-     2026 (research/sessionsign/*/out-r2); macOS rows from the PR draft. Replace [GIST] with the gist URL. -->
+<!-- Posted as https://github.com/ruby/openssl/issues/1205 on December 26, 2026. Linux numbers from the quiet rerun of December 26,
+     2026 (research/sessionsign/*/out-r2); macOS rows from the PR draft. -->
 
 # Faster `HMAC.digest` and `HMAC.hexdigest` with `HMAC()`, in every supported library
 
@@ -69,7 +69,7 @@ Rails main doesn't call the class methods on these paths, so it doesn't change. 
 
 </details>
 
-The scripts are in [GIST]: the two benchmark-driver files, the fuzz script and the framework benchmark.
+The scripts are in [this gist](https://gist.github.com/irinanazarova/cac9b99e5f3e169089021d9eefe90fb5): the two benchmark-driver files, the fuzz script and the framework benchmark.
 
 ### Open questions
 

@@ -1,6 +1,6 @@
 # OpenSSL::HMAC one-shot measurements
 
-Scripts behind the numbers in the ruby/openssl issue. Each one runs against two builds of the
+Scripts behind the numbers in [ruby/openssl#1205](https://github.com/ruby/openssl/issues/1205). Each one runs against two builds of the
 extension, ruby/openssl master and the one-shot version, given by load path:
 
 ```sh
