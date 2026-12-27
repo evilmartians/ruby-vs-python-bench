@@ -1,0 +1,13 @@
+<article id="post_{{ post.id }}" class="post">
+  <h2><a href="{{ post.get_absolute_url() }}">{{ post.title }}</a></h2>
+  <p class="meta">
+    By {{ post.author.name }} on {{ post.published_at.strftime("%B %-d, %Y %H:%M") }}
+    · {{ post.comments_count }} comment{{ "" if post.comments_count == 1 else "s" }}
+  </p>
+  <p>{{ post.excerpt }}</p>
+  <ul class="tags">
+    {% for tag in post.tags.all()|sort(attribute="name") %}
+      <li>{{ tag.name }}</li>
+    {% endfor %}
+  </ul>
+</article>

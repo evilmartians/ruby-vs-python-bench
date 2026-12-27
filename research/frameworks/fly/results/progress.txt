@@ -41,3 +41,16 @@ PREPARE-EXIT 0
 2026-12-27 02:31:59 single django-sync-1 api r3 load 0.99 1.00 1.00 | RESULT rps=183.6 p50=5.122 p90=6.140 p99=9.661 requests=5511 sock_errors=0 http_errors=0
 2026-12-27 02:32:49 single django-sync-1 post r3 load 1.00 1.00 1.00 | RESULT rps=535.2 p50=1.684 p90=2.058 p99=3.402 requests=16064 sock_errors=0 http_errors=0
 2026-12-27 02:32:51 single done
+2026-12-27 03:05:38 single django-jinja-sync-1 index r1 load 1.07 5.42 6.90 | RESULT rps=121.4 p50=7.812 p90=9.202 p99=13.183 requests=3645 sock_errors=0 http_errors=0
+2026-12-27 03:06:28 single django-jinja-sync-1 show r1 load 1.03 4.74 6.59 | RESULT rps=242.2 p50=3.949 p90=4.679 p99=5.822 requests=7272 sock_errors=0 http_errors=0
+2026-12-27 03:07:18 single django-jinja-sync-1 api r1 load 1.01 4.16 6.29 | RESULT rps=181.9 p50=5.186 p90=6.239 p99=9.271 requests=5462 sock_errors=0 http_errors=0
+2026-12-27 03:08:08 single django-jinja-sync-1 post r1 load 1.00 3.67 6.01 | RESULT rps=541.5 p50=1.668 p90=2.041 p99=3.258 requests=16252 sock_errors=0 http_errors=0
+2026-12-27 03:09:03 single django-jinja-sync-1 index r2 load 0.94 3.20 5.71 | RESULT rps=124.7 p50=7.657 p90=8.816 p99=12.851 requests=3742 sock_errors=0 http_errors=0
+2026-12-27 03:09:53 single django-jinja-sync-1 show r2 load 1.06 2.88 5.47 | RESULT rps=235.4 p50=4.050 p90=4.813 p99=6.104 requests=7069 sock_errors=0 http_errors=0
+2026-12-27 03:10:43 single django-jinja-sync-1 api r2 load 1.02 2.59 5.23 | RESULT rps=180.4 p50=5.197 p90=6.412 p99=9.900 requests=5416 sock_errors=0 http_errors=0
+2026-12-27 03:11:33 single django-jinja-sync-1 post r2 load 1.05 2.36 5.01 | RESULT rps=542.3 p50=1.665 p90=1.976 p99=4.063 requests=16277 sock_errors=0 http_errors=0
+2026-12-27 03:12:29 single django-jinja-sync-1 index r3 load 0.96 2.11 4.78 | RESULT rps=119.3 p50=7.955 p90=9.511 p99=13.132 requests=3581 sock_errors=0 http_errors=0
+2026-12-27 03:13:19 single django-jinja-sync-1 show r3 load 0.98 1.94 4.58 | RESULT rps=247.8 p50=3.875 p90=4.535 p99=5.499 requests=7439 sock_errors=0 http_errors=0
+2026-12-27 03:14:09 single django-jinja-sync-1 api r3 load 1.00 1.79 4.39 | RESULT rps=185.8 p50=5.083 p90=6.051 p99=9.350 requests=5576 sock_errors=0 http_errors=0
+2026-12-27 03:14:59 single django-jinja-sync-1 post r3 load 1.00 1.66 4.21 | RESULT rps=543.0 p50=1.671 p90=1.980 p99=3.289 requests=16294 sock_errors=0 http_errors=0
+2026-12-27 03:15:01 single done

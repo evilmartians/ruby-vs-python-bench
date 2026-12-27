@@ -142,3 +142,12 @@ MAILERS = {
 }
 
 STATIC_ROOT = BASE_DIR / "staticfiles"
+
+# Optional: Django's Jinja2 backend (DJANGO_TEMPLATES=jinja2). The templates are in blog/jinja2/.
+if os.environ.get("DJANGO_TEMPLATES") == "jinja2":
+    TEMPLATES.insert(0, {
+        "BACKEND": "django.template.backends.jinja2.Jinja2",
+        "DIRS": [],
+        "APP_DIRS": True,
+        "OPTIONS": {"environment": "blogsite.jinja2.environment"},
+    })

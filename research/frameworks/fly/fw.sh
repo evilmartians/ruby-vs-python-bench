@@ -33,7 +33,7 @@ prepare() {
     && cp storage/production.sqlite3 storage/pristine.sqlite3)
   log "rails: $(cd $APPS/rails_blog && bin/rails runner 'puts [RUBY_DESCRIPTION, "Rails #{Rails.version}", "YJIT #{RubyVM::YJIT.enabled?}", "sqlite #{SQLite3::SQLITE_VERSION}", "puma #{Puma::Const::VERSION}", "#{Post.count} posts #{Comment.count} comments"].join("; ")')"
   [ -d $VENV ] || $PY/bin/python3 -m venv $VENV
-  $VENV/bin/pip install -q "Django==6.1.4" "gunicorn==27.0.1" > $OUT/pip.log 2>&1
+  $VENV/bin/pip install -q "Django==6.1.4" "gunicorn==27.0.1" "Jinja2==3.1.6" > $OUT/pip.log 2>&1
   (cd $APPS/django_blog && rm -f db.sqlite3* && $VENV/bin/python manage.py migrate -v0 && $VENV/bin/python manage.py load_seed > /dev/null \
     && $VENV/bin/python manage.py collectstatic --noinput -v0 && cp db.sqlite3 pristine.sqlite3)
   log "django: $(cd $APPS/django_blog && $VENV/bin/python -c 'import sys, sqlite3, django, gunicorn; print(sys.version.split()[0], "Django", django.get_version(), "gunicorn", gunicorn.__version__, "sqlite", sqlite3.sqlite_version)')"
@@ -55,11 +55,14 @@ serve() {
   stop; reset_db
   local c=$1 cpus=${CPUS:-0-$(($(nproc) - 1))}
   export SECRET_KEY_BASE=$(cat $F/secret) DJANGO_SECRET_KEY=$(cat $F/secret)
+  # rails-<build>-<w>x<t>[-preload]; django-[jinja-]sync-<w>; django-[jinja-]gthread-<w>x<t>
+  local preload=""; [[ $c == *-preload ]] && { preload=--preload; c=${c%-preload}; }
+  if [[ $c == django-jinja-* ]]; then export DJANGO_TEMPLATES=jinja2; c=django-${c#django-jinja-}; else unset DJANGO_TEMPLATES; fi
   case $c in
     rails-*)
       local build=${c#rails-}; local wt=${build##*-}; build=${build%-*}; local w=${wt%x*} t=${wt#*x}
       ruby_env $build
-      mkdir -p $APPS/rails_blog/log $APPS/rails_blog/tmp && cd $APPS/rails_blog && WEB_CONCURRENCY=$w RAILS_MAX_THREADS=$t setsid -f taskset -c $cpus bundle exec puma -C config/puma.rb -b 'tcp://[::]:3000' >> log/production.log 2>&1 < /dev/null
+      mkdir -p $APPS/rails_blog/log $APPS/rails_blog/tmp && cd $APPS/rails_blog && WEB_CONCURRENCY=$w RAILS_MAX_THREADS=$t setsid -f taskset -c $cpus bundle exec puma -C config/puma.rb $preload -b 'tcp://[::]:3000' >> log/production.log 2>&1 < /dev/null
       local port=3000 ;;
     django-sync-*)
       cd $APPS/django_blog && setsid -f taskset -c $cpus $VENV/bin/gunicorn blogsite.wsgi -w ${c##*-} -b '[::]:8000' >> $OUT/gunicorn.log 2>&1 < /dev/null
@@ -95,7 +98,7 @@ quiet() { while awk '{exit !($1 >= 1.5)}' /proc/loadavg; do sleep 20; done; cut 
 
 # One process, one thread, one connection, per endpoint. Server on CPUs 0-3, wrk on CPU 6.
 single() {
-  local rounds=${1:-3} configs="rails-o3-0x1 rails-pgo-lto-0x1 django-sync-1"
+  local rounds=${1:-3} configs=${SINGLE_CONFIGS:-"rails-o3-0x1 rails-pgo-lto-0x1 django-sync-1"}
   for r in $(seq $rounds); do
     local order=$configs; [ $((r % 2)) = 0 ] && order=$(echo $configs | tr ' ' '\n' | tac | tr '\n' ' ')
     for c in $order; do
