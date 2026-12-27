@@ -1,0 +1,19 @@
+## smaps pid 13623 r1-pgolto-1x3 boot
+class                                                             n   SizeMB   RssMB   PssMB  PrivMB   ShrMB  AnonMB
+[heap] (brk: main malloc arena)                                   2     50.0    41.6    40.4    39.1     2.5    41.6
+anon: other mmap (GC heap pages / malloc mmap / pymalloc arenas)   26    302.2    31.1    31.0    30.9     0.2    31.1
+file: ruby binary (static libruby)                                5      8.0     5.0     2.8     0.5     4.5     0.2
+file: ruby C extensions (gems + stdlib)                         176      6.6     4.7     4.5     4.4     0.3     0.4
+file: system shared libs (ssl/crypto)                            10      7.3     4.4     3.8     3.1     1.4     0.6
+anon: glibc thread arena (64MB heap)                             16    512.0     2.9     2.9     2.9     0.0     2.9
+file: system shared libs (libc/ld/libm)                          15      3.1     2.4     0.6     0.0     2.4     0.0
+file: system shared libs (other)                                 60      2.4     0.6     0.5     0.4     0.2     0.1
+file: sqlite database (mmap)                                      2      7.9     0.5     0.5     0.5     0.0     0.0
+anon: thread stack (after guard page)                            42     37.1     0.3     0.2     0.1     0.1     0.3
+anon: executable (JIT code)                                       1      0.2     0.2     0.2     0.2     0.0     0.2
+[stack] main thread                                               1      0.1     0.1     0.1     0.1     0.0     0.1
+file: other (LC_CTYPE)                                            1      0.4     0.1     0.0     0.0     0.1     0.0
+file: other (gconv-modules.cache)                                 1      0.0     0.0     0.0     0.0     0.0     0.0
+kernel vdso/vvar                                                  3      0.0     0.0     0.0     0.0     0.0     0.0
+anon: ---p reservation/guard                                     44    191.8     0.0     0.0     0.0     0.0     0.0
+TOTAL                                                           405   1129.2    93.9    87.4    82.2    11.7    77.4

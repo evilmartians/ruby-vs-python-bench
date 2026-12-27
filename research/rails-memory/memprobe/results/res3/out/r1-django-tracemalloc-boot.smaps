@@ -1,0 +1,15 @@
+## smaps pid 14261 r1-django-tracemalloc boot
+class                                                             n   SizeMB   RssMB   PssMB  PrivMB   ShrMB  AnonMB
+[heap] (brk: main malloc arena)                                   2     35.0    34.4    34.2    34.0     0.4    34.4
+anon: other mmap (GC heap pages / malloc mmap / pymalloc arenas)   22     29.8    27.9    26.2    24.6     3.4    27.9
+file: python binary (static libpython)                            5      6.1     4.6     1.9     0.3     4.4     0.8
+file: system shared libs (ssl/crypto)                            10      7.3     3.6     2.8     1.9     1.7     0.6
+file: system shared libs (libc/ld/libm)                          15      3.1     2.3     0.6     0.0     2.3     0.0
+file: python stdlib C extensions                                165      2.7     1.5     1.2     0.8     0.7     0.3
+file: system shared libs (other)                                 35      2.8     1.5     1.4     1.4     0.1     0.1
+file: sqlite database (mmap)                                      2      7.3     0.5     0.5     0.5     0.0     0.0
+[stack] main thread                                               1      0.1     0.1     0.1     0.1     0.0     0.1
+file: other (LC_CTYPE)                                            1      0.4     0.1     0.0     0.0     0.1     0.0
+kernel vdso/vvar                                                  3      0.0     0.0     0.0     0.0     0.0     0.0
+file: other (gconv-modules.cache)                                 1      0.0     0.0     0.0     0.0     0.0     0.0
+TOTAL                                                           262     94.6    76.5    68.8    63.5    13.0    64.2

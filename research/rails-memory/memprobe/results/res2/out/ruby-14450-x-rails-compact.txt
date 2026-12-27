@@ -1,0 +1,1 @@
+compact done VmRSS:	  149824 kB | RssAnon:	  124156 kB | RssFile:	   25668 kB | RssShmem:	       0 kB | VmData:	  451600 kB | Threads:	12

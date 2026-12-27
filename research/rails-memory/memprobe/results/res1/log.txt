@@ -1,0 +1,62 @@
+2026-12-27 05:31:30 r1-base-1x3 rails-o3-1x3 boot worker=12309 rss=94.7 pss=87.7 uss=81.9 anon=76.8 MB env: MALLOC_ARENA_MAX= LD_PRELOAD= NOYJIT=
+2026-12-27 05:32:08 r1-base-1x3 rails-o3-1x3 after 30s load worker=12309 rss=151.0 pss=144.0 uss=138.5 anon=125.3 MB | RESULT rps=177.5 p50=43.068 p90=60.157 p99=189.913 requests=5329 sock_errors=0 http_errors=0
+2026-12-27 05:32:08   r1-base-1x3 worker 12309 rss=151.0 pss=144.0 uss=138.5 anon=125.3 MB
+2026-12-27 05:32:08   r1-base-1x3 master 12303 rss=28.7 pss=21.7 uss=16.2 anon=17.6 MB
+2026-12-27 05:32:17 r1-noyjit-1x3 rails-o3-1x3 boot worker=12414 rss=93.4 pss=86.5 uss=80.9 anon=76.4 MB env: MALLOC_ARENA_MAX= LD_PRELOAD= NOYJIT=1
+2026-12-27 05:32:56 r1-noyjit-1x3 rails-o3-1x3 after 30s load worker=12414 rss=120.0 pss=113.2 uss=107.8 anon=95.4 MB | RESULT rps=90.5 p50=87.470 p90=110.936 p99=137.710 requests=2719 sock_errors=0 http_errors=0
+2026-12-27 05:32:56   r1-noyjit-1x3 worker 12414 rss=120.0 pss=113.2 uss=107.8 anon=95.4 MB
+2026-12-27 05:32:56   r1-noyjit-1x3 master 12408 rss=28.6 pss=21.7 uss=16.2 anon=17.6 MB
+2026-12-27 05:33:05 r1-base-1x1 rails-o3-1x1 boot worker=12504 rss=95.0 pss=88.1 uss=82.4 anon=77.5 MB env: MALLOC_ARENA_MAX= LD_PRELOAD= NOYJIT=
+2026-12-27 05:33:44 r1-base-1x1 rails-o3-1x1 after 30s load worker=12504 rss=149.4 pss=142.6 uss=137.0 anon=124.2 MB | RESULT rps=186.8 p50=40.269 p90=51.068 p99=179.045 requests=5610 sock_errors=0 http_errors=0
+2026-12-27 05:33:44   r1-base-1x1 worker 12504 rss=149.4 pss=142.6 uss=137.0 anon=124.2 MB
+2026-12-27 05:33:44   r1-base-1x1 master 12498 rss=28.4 pss=21.5 uss=15.9 anon=17.6 MB
+2026-12-27 05:33:53 r1-arena2-1x3 rails-o3-1x3 boot worker=12591 rss=95.2 pss=88.3 uss=82.6 anon=77.5 MB env: MALLOC_ARENA_MAX=2 LD_PRELOAD= NOYJIT=
+2026-12-27 05:34:32 r1-arena2-1x3 rails-o3-1x3 after 30s load worker=12591 rss=146.8 pss=140.1 uss=134.5 anon=121.4 MB | RESULT rps=162.6 p50=46.826 p90=64.663 p99=188.263 requests=4882 sock_errors=0 http_errors=0
+2026-12-27 05:34:32   r1-arena2-1x3 worker 12591 rss=146.8 pss=140.1 uss=134.5 anon=121.4 MB
+2026-12-27 05:34:32   r1-arena2-1x3 master 12585 rss=28.4 pss=21.6 uss=16.1 anon=17.6 MB
+2026-12-27 05:34:41 r1-jemalloc-1x3 rails-o3-1x3 boot worker=12693 rss=95.6 pss=87.7 uss=81.3 anon=77.2 MB env: MALLOC_ARENA_MAX= LD_PRELOAD=/usr/lib/x86_64-linux-gnu/libjemalloc.so.2 NOYJIT=
+2026-12-27 05:35:20 r1-jemalloc-1x3 rails-o3-1x3 after 30s load worker=12693 rss=146.8 pss=138.9 uss=132.5 anon=120.5 MB | RESULT rps=176.9 p50=43.048 p90=60.423 p99=193.630 requests=5311 sock_errors=0 http_errors=0
+2026-12-27 05:35:20   r1-jemalloc-1x3 worker 12693 rss=146.8 pss=138.9 uss=132.5 anon=120.5 MB
+2026-12-27 05:35:20   r1-jemalloc-1x3 master 12687 rss=31.4 pss=22.6 uss=15.8 anon=18.4 MB
+2026-12-27 05:35:29 r1-noyjit-1x1 rails-o3-1x1 boot worker=12785 rss=92.2 pss=85.5 uss=79.9 anon=75.5 MB env: MALLOC_ARENA_MAX= LD_PRELOAD= NOYJIT=1
+2026-12-27 05:36:07 r1-noyjit-1x1 rails-o3-1x1 after 30s load worker=12785 rss=124.9 pss=118.3 uss=112.8 anon=100.6 MB | RESULT rps=102.3 p50=77.869 p90=89.215 p99=99.426 requests=3071 sock_errors=0 http_errors=0
+2026-12-27 05:36:07   r1-noyjit-1x1 worker 12785 rss=124.9 pss=118.3 uss=112.9 anon=100.6 MB
+2026-12-27 05:36:07   r1-noyjit-1x1 master 12779 rss=28.7 pss=22.0 uss=16.5 anon=17.6 MB
+2026-12-27 05:36:17 r1-noyjit-arena2-1x3 rails-o3-1x3 boot worker=12876 rss=93.0 pss=86.3 uss=80.7 anon=76.3 MB env: MALLOC_ARENA_MAX=2 LD_PRELOAD= NOYJIT=1
+2026-12-27 05:36:55 r1-noyjit-arena2-1x3 rails-o3-1x3 after 30s load worker=12876 rss=118.2 pss=111.5 uss=106.1 anon=93.7 MB | RESULT rps=95.1 p50=83.210 p90=107.238 p99=137.546 requests=2855 sock_errors=0 http_errors=0
+2026-12-27 05:36:55   r1-noyjit-arena2-1x3 worker 12876 rss=118.2 pss=111.5 uss=106.1 anon=93.7 MB
+2026-12-27 05:36:55   r1-noyjit-arena2-1x3 master 12870 rss=28.7 pss=21.9 uss=16.4 anon=17.6 MB
+2026-12-27 05:37:05 r2-base-1x3 rails-o3-1x3 boot worker=12967 rss=95.1 pss=88.2 uss=82.5 anon=77.6 MB env: MALLOC_ARENA_MAX= LD_PRELOAD= NOYJIT=
+2026-12-27 05:37:43 r2-base-1x3 rails-o3-1x3 after 30s load worker=12967 rss=154.3 pss=147.5 uss=142.0 anon=129.0 MB | RESULT rps=179.6 p50=42.490 p90=59.430 p99=179.700 requests=5394 sock_errors=0 http_errors=0
+2026-12-27 05:37:43   r2-base-1x3 worker 12967 rss=154.3 pss=147.5 uss=142.0 anon=129.0 MB
+2026-12-27 05:37:43   r2-base-1x3 master 12961 rss=28.7 pss=21.8 uss=16.2 anon=17.6 MB
+2026-12-27 05:37:53 r2-noyjit-1x3 rails-o3-1x3 boot worker=13058 rss=93.2 pss=86.4 uss=80.7 anon=76.3 MB env: MALLOC_ARENA_MAX= LD_PRELOAD= NOYJIT=1
+2026-12-27 05:38:31 r2-noyjit-1x3 rails-o3-1x3 after 30s load worker=13058 rss=120.2 pss=113.5 uss=108.0 anon=95.7 MB | RESULT rps=90.1 p50=87.168 p90=113.797 p99=141.698 requests=2707 sock_errors=0 http_errors=0
+2026-12-27 05:38:31   r2-noyjit-1x3 worker 13058 rss=120.2 pss=113.5 uss=108.0 anon=95.7 MB
+2026-12-27 05:38:31   r2-noyjit-1x3 master 13052 rss=28.4 pss=21.7 uss=16.1 anon=17.6 MB
+2026-12-27 05:38:41 r2-base-1x1 rails-o3-1x1 boot worker=13161 rss=95.2 pss=88.3 uss=82.5 anon=77.6 MB env: MALLOC_ARENA_MAX= LD_PRELOAD= NOYJIT=
+2026-12-27 05:39:19 r2-base-1x1 rails-o3-1x1 after 30s load worker=13161 rss=149.8 pss=143.0 uss=137.4 anon=124.4 MB | RESULT rps=192.2 p50=39.247 p90=47.866 p99=178.232 requests=5771 sock_errors=0 http_errors=0
+2026-12-27 05:39:19   r2-base-1x1 worker 13161 rss=149.8 pss=143.0 uss=137.4 anon=124.4 MB
+2026-12-27 05:39:19   r2-base-1x1 master 13155 rss=28.6 pss=21.7 uss=16.1 anon=17.6 MB
+2026-12-27 05:39:28 r2-arena2-1x3 rails-o3-1x3 boot worker=13251 rss=94.1 pss=87.3 uss=81.6 anon=76.7 MB env: MALLOC_ARENA_MAX=2 LD_PRELOAD= NOYJIT=
+2026-12-27 05:40:07 r2-arena2-1x3 rails-o3-1x3 after 30s load worker=13251 rss=155.3 pss=148.6 uss=143.1 anon=130.2 MB | RESULT rps=181.2 p50=42.213 p90=58.193 p99=195.807 requests=5441 sock_errors=0 http_errors=0
+2026-12-27 05:40:07   r2-arena2-1x3 worker 13251 rss=155.3 pss=148.6 uss=143.1 anon=130.2 MB
+2026-12-27 05:40:07   r2-arena2-1x3 master 13245 rss=28.6 pss=21.8 uss=16.3 anon=17.6 MB
+2026-12-27 05:40:16 r2-jemalloc-1x3 rails-o3-1x3 boot worker=13344 rss=95.5 pss=87.6 uss=81.2 anon=77.2 MB env: MALLOC_ARENA_MAX= LD_PRELOAD=/usr/lib/x86_64-linux-gnu/libjemalloc.so.2 NOYJIT=
+2026-12-27 05:40:55 r2-jemalloc-1x3 rails-o3-1x3 after 30s load worker=13344 rss=148.8 pss=140.9 uss=134.6 anon=122.7 MB | RESULT rps=186.9 p50=41.054 p90=55.863 p99=173.922 requests=5612 sock_errors=0 http_errors=0
+2026-12-27 05:40:55   r2-jemalloc-1x3 worker 13344 rss=148.8 pss=140.9 uss=134.6 anon=122.7 MB
+2026-12-27 05:40:55   r2-jemalloc-1x3 master 13338 rss=31.3 pss=22.6 uss=15.8 anon=18.4 MB
+2026-12-27 05:41:04 r2-noyjit-1x1 rails-o3-1x1 boot worker=13436 rss=93.1 pss=86.3 uss=80.7 anon=76.3 MB env: MALLOC_ARENA_MAX= LD_PRELOAD= NOYJIT=1
+2026-12-27 05:41:42 r2-noyjit-1x1 rails-o3-1x1 after 30s load worker=13436 rss=115.9 pss=109.2 uss=103.6 anon=91.4 MB | RESULT rps=101.0 p50=78.914 p90=89.772 p99=102.712 requests=3034 sock_errors=0 http_errors=0
+2026-12-27 05:41:42   r2-noyjit-1x1 worker 13436 rss=115.9 pss=109.2 uss=103.6 anon=91.4 MB
+2026-12-27 05:41:42   r2-noyjit-1x1 master 13430 rss=28.6 pss=21.8 uss=16.2 anon=17.6 MB
+2026-12-27 05:41:52 r2-noyjit-arena2-1x3 rails-o3-1x3 boot worker=13525 rss=93.1 pss=86.3 uss=80.7 anon=76.3 MB env: MALLOC_ARENA_MAX=2 LD_PRELOAD= NOYJIT=1
+2026-12-27 05:42:30 r2-noyjit-arena2-1x3 rails-o3-1x3 after 30s load worker=13525 rss=112.7 pss=106.0 uss=100.4 anon=88.2 MB | RESULT rps=91.3 p50=86.898 p90=111.229 p99=136.539 requests=2740 sock_errors=0 http_errors=0
+2026-12-27 05:42:30   r2-noyjit-arena2-1x3 worker 13525 rss=112.7 pss=106.0 uss=100.4 anon=88.2 MB
+2026-12-27 05:42:30   r2-noyjit-arena2-1x3 master 13519 rss=28.5 pss=21.7 uss=16.1 anon=17.6 MB
+2026-12-27 05:42:40 r1-pgolto-1x3 rails-pgo-lto-1x3 boot worker=13623 rss=93.9 pss=87.4 uss=82.2 anon=77.4 MB env: MALLOC_ARENA_MAX= LD_PRELOAD= NOYJIT=
+2026-12-27 05:43:18 r1-pgolto-1x3 rails-pgo-lto-1x3 after 30s load worker=13623 rss=156.7 pss=148.9 uss=142.3 anon=131.1 MB | RESULT rps=197.4 p50=38.580 p90=53.605 p99=175.737 requests=5926 sock_errors=0 http_errors=0
+2026-12-27 05:43:18   r1-pgolto-1x3 worker 13623 rss=156.7 pss=148.9 uss=142.3 anon=131.1 MB
+2026-12-27 05:43:18   r1-pgolto-1x3 master 13617 rss=27.5 pss=21.1 uss=16.0 anon=17.6 MB
+BATCH1 DONE
+2026-12-27 05:43:47 r1-django-sync-1 django-sync-1 boot worker=13727 rss=49.7 pss=42.3 uss=36.1 anon=37.5 MB env: MALLOC_ARENA_MAX= LD_PRELOAD= NOYJIT=

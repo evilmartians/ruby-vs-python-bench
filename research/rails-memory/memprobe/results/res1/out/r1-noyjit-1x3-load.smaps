@@ -1,0 +1,45 @@
+## smaps pid 12414 r1-noyjit-1x3 after load
+class                                                             n   SizeMB   RssMB   PssMB  PrivMB   ShrMB  AnonMB
+[heap] (brk: main malloc arena)                                   2     51.6    42.6    41.4    40.3     2.3    42.6
+anon: other mmap (GC heap pages / malloc mmap / pymalloc arenas)   29    308.2    36.7    36.6    36.6     0.1    36.7
+anon: glibc thread arena (64MB heap)                             18    576.0    14.4    14.4    14.4     0.0    14.4
+file: sqlite database (mmap)                                      2      7.9     7.9     7.9     7.9     0.0     0.0
+file: ruby binary (static libruby)                                5      9.3     5.3     2.7     0.1     5.2     0.2
+file: ruby C extensions (gems + stdlib)                         186      6.8     5.0     4.8     4.6     0.4     0.4
+file: system shared libs (ssl/crypto)                            10      7.3     4.5     3.9     3.2     1.4     0.6
+file: system shared libs (libc/ld/libm)                          15      3.1     2.4     0.5     0.0     2.4     0.0
+file: system shared libs (other)                                 60      2.4     0.6     0.5     0.4     0.2     0.1
+anon: thread stack (after guard page)                            43     38.1     0.3     0.3     0.2     0.1     0.3
+[stack] main thread                                               1      0.1     0.1     0.1     0.1     0.0     0.1
+file: other (LC_CTYPE)                                            1      0.4     0.1     0.0     0.0     0.1     0.0
+file: other (gconv-modules.cache)                                 1      0.0     0.0     0.0     0.0     0.0     0.0
+kernel vdso/vvar                                                  3      0.0     0.0     0.0     0.0     0.0     0.0
+anon: ---p reservation/guard                                     44     64.0     0.0     0.0     0.0     0.0     0.0
+TOTAL                                                           420   1075.3   120.0   113.2   107.8    12.2    95.4
+  557c32bbe000-557c3328b000 r-xp size=6964k rss=4460k pss=2284k anon=0k file: ruby binary (static libruby) /data/r41/opt/o3/bin/ruby
+  557c3328b000-557c33486000 r--p size=2028k rss=596k pss=298k anon=0k file: ruby binary (static libruby) /data/r41/opt/o3/bin/ruby
+  557c6a029000-557c6a93a000 rw-p size=9284k rss=9256k pss=8070k anon=9256k [heap] (brk: main malloc arena) [heap]
+  557c6a93a000-557c6d3ba000 rw-p size=43520k rss=34372k pss=34372k anon=34372k [heap] (brk: main malloc arena) [heap]
+  7fe120000000-7fe1202dc000 rw-p size=2928k rss=2924k pss=2924k anon=2924k anon: glibc thread arena (64MB heap) 
+  7fe138000000-7fe138399000 rw-p size=3684k rss=3640k pss=3640k anon=3640k anon: glibc thread arena (64MB heap) 
+  7fe13c000000-7fe13c363000 rw-p size=3468k rss=3420k pss=3420k anon=3420k anon: glibc thread arena (64MB heap) 
+  7fe140000000-7fe140458000 rw-p size=4448k rss=4404k pss=4404k anon=4404k anon: glibc thread arena (64MB heap) 
+  7fe14a200000-7fe14a800000 rw-p size=6144k rss=5124k pss=5124k anon=5124k anon: other mmap (GC heap pages / malloc mmap / pymalloc arenas) 
+  7fe14a800000-7fe14afea000 r--s size=8104k rss=8104k pss=8104k anon=0k file: sqlite database (mmap) /data/fw/apps/rails_blog/storage/production.sqlite3
+  7fe14b800000-7fe14c021000 rw-p size=8324k rss=8196k pss=8196k anon=8196k anon: other mmap (GC heap pages / malloc mmap / pymalloc arenas) 
+  7fe1500b0000-7fe1502b0000 rw-p size=2048k rss=2048k pss=2048k anon=2048k anon: other mmap (GC heap pages / malloc mmap / pymalloc arenas) 
+  7fe1502bf000-7fe1506c0000 rw-p size=4100k rss=3584k pss=3584k anon=3584k anon: other mmap (GC heap pages / malloc mmap / pymalloc arenas) 
+  7fe1506dc000-7fe1507f1000 r-xp size=1108k rss=1040k pss=1040k anon=0k file: ruby C extensions (gems + stdlib) e3-2.12.0-x86_64-linux-gnu/lib/sqlite3/4.1/sqlite3_native.so
+  7fe150830000-7fe150a30000 rw-p size=2048k rss=2048k pss=2048k anon=2048k anon: other mmap (GC heap pages / malloc mmap / pymalloc arenas) 
+  7fe150a3f000-7fe150c00000 rw-p size=1796k rss=1796k pss=1796k anon=1796k anon: other mmap (GC heap pages / malloc mmap / pymalloc arenas) 
+  7fe150c40000-7fe150d8b000 r-xp size=1324k rss=748k pss=748k anon=0k file: ruby C extensions (gems + stdlib) okogiri-1.20.0-x86_64-linux-gnu/lib/nokogiri/4.1/nokogiri.so
+  7fe150e60000-7fe151060000 rw-p size=2048k rss=2048k pss=2048k anon=2048k anon: other mmap (GC heap pages / malloc mmap / pymalloc arenas) 
+  7fe151064000-7fe151265000 rw-p size=2052k rss=2052k pss=2052k anon=2052k anon: other mmap (GC heap pages / malloc mmap / pymalloc arenas) 
+  7fe151270000-7fe151470000 rw-p size=2048k rss=2048k pss=2048k anon=2048k anon: other mmap (GC heap pages / malloc mmap / pymalloc arenas) 
+  7fe151c93000-7fe152019000 r-xp size=3608k rss=2948k pss=2854k anon=0k file: system shared libs (ssl/crypto) /usr/lib/x86_64-linux-gnu/libcrypto.so.3
+  7fe152019000-7fe152151000 r--p size=1248k rss=536k pss=472k anon=0k file: system shared libs (ssl/crypto) /usr/lib/x86_64-linux-gnu/libcrypto.so.3
+  7fe152151000-7fe1521d4000 r--p size=524k rss=524k pss=262k anon=524k file: system shared libs (ssl/crypto) /usr/lib/x86_64-linux-gnu/libcrypto.so.3
+  7fe152320000-7fe152720000 rw-p size=4096k rss=4096k pss=4092k anon=4096k anon: other mmap (GC heap pages / malloc mmap / pymalloc arenas) 
+  7fe1527b0000-7fe1529b0000 rw-p size=2048k rss=2048k pss=2046k anon=2048k anon: other mmap (GC heap pages / malloc mmap / pymalloc arenas) 
+  7fe154600000-7fe165400000 rw-p size=276480k rss=2256k pss=2216k anon=2256k anon: other mmap (GC heap pages / malloc mmap / pymalloc arenas) 
+  7fe1655b8000-7fe16571b000 r-xp size=1420k rss=1292k pss=221k anon=0k file: system shared libs (libc/ld/libm) /usr/lib/x86_64-linux-gnu/libc.so.6

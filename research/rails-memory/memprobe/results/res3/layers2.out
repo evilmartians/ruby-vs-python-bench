@@ -1,0 +1,276 @@
+--- round 1
+rails + AR/AC/AV railties only                 rss=  43.1 uss=  41.4 anon=  28.5 | gc_pages=135 feats=780 iseqs=18193
+rails/all                                      rss=  58.2 uss=  56.4 anon=  41.8 | gc_pages=159 feats=1069 iseqs=20444
+rails/all + Bundler.require (gems)             rss=  59.2 uss=  57.5 anon=  42.8 | gc_pages=159 feats=1202 iseqs=22983
+app initialized, eager_load=false              rss=  88.4 uss=  86.6 anon=  70.9 | gc_pages=372 feats=2202 iseqs=38781
+[043a1750-61bb-4a91-be15-b36ffaa70943] Started GET "/posts?page=1" for  at 2026-12-27 06:11:23 +0000
+[043a1750-61bb-4a91-be15-b36ffaa70943] Processing by PostsController#index as HTML
+[043a1750-61bb-4a91-be15-b36ffaa70943]   Parameters: {"page" => "1"}
+[043a1750-61bb-4a91-be15-b36ffaa70943]   Rendered layout layouts/application.html.erb (Duration: 319.0ms | GC: 14.7ms)
+[043a1750-61bb-4a91-be15-b36ffaa70943] Completed 200 OK in 337ms (Views: 304.3ms | ActiveRecord: 19.9ms (5 queries, 0 cached) | GC: 14.7ms)
+[b208370c-3757-44ef-ae09-8c6327fa193e] Started GET "/posts/1" for  at 2026-12-27 06:11:23 +0000
+[b208370c-3757-44ef-ae09-8c6327fa193e] Processing by PostsController#show as HTML
+[b208370c-3757-44ef-ae09-8c6327fa193e]   Parameters: {"id" => "1"}
+[b208370c-3757-44ef-ae09-8c6327fa193e]   Rendered layout layouts/application.html.erb (Duration: 87.7ms | GC: 0.1ms)
+[b208370c-3757-44ef-ae09-8c6327fa193e] Completed 200 OK in 175ms (Views: 88.8ms | ActiveRecord: 3.2ms (5 queries, 0 cached) | GC: 0.1ms)
+[9bccb2fc-8d69-4d64-8886-24a772ea2544] Started GET "/api/posts?page=1" for  at 2026-12-27 06:11:23 +0000
+[9bccb2fc-8d69-4d64-8886-24a772ea2544] Processing by Api::PostsController#index as JSON
+[9bccb2fc-8d69-4d64-8886-24a772ea2544]   Parameters: {"page" => "1"}
+[9bccb2fc-8d69-4d64-8886-24a772ea2544] Completed 200 OK in 52ms (Views: 47.5ms | ActiveRecord: 1.0ms (4 queries, 0 cached) | GC: 0.0ms)
+[3a4b8c1b-6721-48da-bed0-3d72f44d7561] Started GET "/posts?page=1" for  at 2026-12-27 06:11:23 +0000
+[3a4b8c1b-6721-48da-bed0-3d72f44d7561] Processing by PostsController#index as HTML
+[3a4b8c1b-6721-48da-bed0-3d72f44d7561]   Parameters: {"page" => "1"}
+[3a4b8c1b-6721-48da-bed0-3d72f44d7561]   Rendered layout layouts/application.html.erb (Duration: 72.4ms | GC: 0.2ms)
+[3a4b8c1b-6721-48da-bed0-3d72f44d7561] Completed 200 OK in 80ms (Views: 72.6ms | ActiveRecord: 0.8ms (5 queries, 0 cached) | GC: 0.3ms)
+[a393e56c-c027-4cc8-9958-e0aa36ac34cb] Started GET "/posts/1" for  at 2026-12-27 06:11:24 +0000
+[a393e56c-c027-4cc8-9958-e0aa36ac34cb] Processing by PostsController#show as HTML
+[a393e56c-c027-4cc8-9958-e0aa36ac34cb]   Parameters: {"id" => "1"}
+[a393e56c-c027-4cc8-9958-e0aa36ac34cb]   Rendered layout layouts/application.html.erb (Duration: 34.2ms | GC: 0.1ms)
+[a393e56c-c027-4cc8-9958-e0aa36ac34cb] Completed 200 OK in 55ms (Views: 34.9ms | ActiveRecord: 0.7ms (5 queries, 0 cached) | GC: 0.1ms)
+[df9a8687-1b60-44f6-aada-3c9e183e1654] Started GET "/api/posts?page=1" for  at 2026-12-27 06:11:24 +0000
+[df9a8687-1b60-44f6-aada-3c9e183e1654] Processing by Api::PostsController#index as JSON
+[df9a8687-1b60-44f6-aada-3c9e183e1654]   Parameters: {"page" => "1"}
+[df9a8687-1b60-44f6-aada-3c9e183e1654] Completed 200 OK in 21ms (Views: 17.1ms | ActiveRecord: 0.6ms (4 queries, 0 cached) | GC: 0.3ms)
+[dc49d6a9-c2cf-4840-8ff6-204f5221522f] Started GET "/posts?page=1" for  at 2026-12-27 06:11:24 +0000
+[dc49d6a9-c2cf-4840-8ff6-204f5221522f] Processing by PostsController#index as HTML
+[dc49d6a9-c2cf-4840-8ff6-204f5221522f]   Parameters: {"page" => "1"}
+[dc49d6a9-c2cf-4840-8ff6-204f5221522f]   Rendered layout layouts/application.html.erb (Duration: 21.3ms | GC: 0.1ms)
+[dc49d6a9-c2cf-4840-8ff6-204f5221522f] Completed 200 OK in 27ms (Views: 22.9ms | ActiveRecord: 0.8ms (5 queries, 0 cached) | GC: 0.1ms)
+[f9c5eebd-2c58-48a0-86fd-621132a87169] Started GET "/posts/1" for  at 2026-12-27 06:11:24 +0000
+[f9c5eebd-2c58-48a0-86fd-621132a87169] Processing by PostsController#show as HTML
+[f9c5eebd-2c58-48a0-86fd-621132a87169]   Parameters: {"id" => "1"}
+[f9c5eebd-2c58-48a0-86fd-621132a87169]   Rendered layout layouts/application.html.erb (Duration: 6.3ms | GC: 0.0ms)
+[f9c5eebd-2c58-48a0-86fd-621132a87169] Completed 200 OK in 28ms (Views: 7.1ms | ActiveRecord: 0.6ms (5 queries, 0 cached) | GC: 0.0ms)
+[2d1eb8d5-6406-46fc-930f-a04761399cfa] Started GET "/api/posts?page=1" for  at 2026-12-27 06:11:24 +0000
+[2d1eb8d5-6406-46fc-930f-a04761399cfa] Processing by Api::PostsController#index as JSON
+[2d1eb8d5-6406-46fc-930f-a04761399cfa]   Parameters: {"page" => "1"}
+[2d1eb8d5-6406-46fc-930f-a04761399cfa] Completed 200 OK in 19ms (Views: 17.7ms | ActiveRecord: 0.8ms (4 queries, 0 cached) | GC: 0.0ms)
+  + 9 requests (lazy autoload)                 rss= 105.7 uss= 103.8 anon=  85.1 | gc_pages=372 feats=2227 iseqs=39466
+  + GC.start                                   rss= 105.8 uss= 104.0 anon=  85.2 | gc_pages=372 feats=2227 iseqs=39373
+app initialized, eager_load=true               rss=  88.2 uss=  86.5 anon=  70.9 | gc_pages=371 feats=2203 iseqs=38783
+[ef230ac0-ee6e-4097-a18b-c95972429b99] Started GET "/posts?page=1" for  at 2026-12-27 06:11:25 +0000
+[ef230ac0-ee6e-4097-a18b-c95972429b99] Processing by PostsController#index as HTML
+[ef230ac0-ee6e-4097-a18b-c95972429b99]   Parameters: {"page" => "1"}
+[ef230ac0-ee6e-4097-a18b-c95972429b99]   Rendered layout layouts/application.html.erb (Duration: 315.9ms | GC: 14.6ms)
+[ef230ac0-ee6e-4097-a18b-c95972429b99] Completed 200 OK in 332ms (Views: 301.9ms | ActiveRecord: 19.0ms (5 queries, 0 cached) | GC: 14.6ms)
+[03a059cf-3405-416f-a9c6-22f079e6ddd2] Started GET "/posts/1" for  at 2026-12-27 06:11:25 +0000
+[03a059cf-3405-416f-a9c6-22f079e6ddd2] Processing by PostsController#show as HTML
+[03a059cf-3405-416f-a9c6-22f079e6ddd2]   Parameters: {"id" => "1"}
+[03a059cf-3405-416f-a9c6-22f079e6ddd2]   Rendered layout layouts/application.html.erb (Duration: 83.6ms | GC: 0.1ms)
+[03a059cf-3405-416f-a9c6-22f079e6ddd2] Completed 200 OK in 175ms (Views: 84.7ms | ActiveRecord: 3.4ms (5 queries, 0 cached) | GC: 0.1ms)
+[5c0f7c2c-8a22-4a00-8eb6-a37e037659d2] Started GET "/api/posts?page=1" for  at 2026-12-27 06:11:26 +0000
+[5c0f7c2c-8a22-4a00-8eb6-a37e037659d2] Processing by Api::PostsController#index as JSON
+[5c0f7c2c-8a22-4a00-8eb6-a37e037659d2]   Parameters: {"page" => "1"}
+[5c0f7c2c-8a22-4a00-8eb6-a37e037659d2] Completed 200 OK in 50ms (Views: 45.5ms | ActiveRecord: 1.2ms (4 queries, 0 cached) | GC: 0.1ms)
+[c5cba5e6-2539-4915-b5e6-371b7960d1c3] Started GET "/posts?page=1" for  at 2026-12-27 06:11:26 +0000
+[c5cba5e6-2539-4915-b5e6-371b7960d1c3] Processing by PostsController#index as HTML
+[c5cba5e6-2539-4915-b5e6-371b7960d1c3]   Parameters: {"page" => "1"}
+[c5cba5e6-2539-4915-b5e6-371b7960d1c3]   Rendered layout layouts/application.html.erb (Duration: 68.3ms | GC: 0.3ms)
+[c5cba5e6-2539-4915-b5e6-371b7960d1c3] Completed 200 OK in 75ms (Views: 68.4ms | ActiveRecord: 0.7ms (5 queries, 0 cached) | GC: 0.3ms)
+[4c309561-43b4-4062-bc4a-599a832b49b8] Started GET "/posts/1" for  at 2026-12-27 06:11:26 +0000
+[4c309561-43b4-4062-bc4a-599a832b49b8] Processing by PostsController#show as HTML
+[4c309561-43b4-4062-bc4a-599a832b49b8]   Parameters: {"id" => "1"}
+[4c309561-43b4-4062-bc4a-599a832b49b8]   Rendered layout layouts/application.html.erb (Duration: 30.7ms | GC: 0.1ms)
+[4c309561-43b4-4062-bc4a-599a832b49b8] Completed 200 OK in 51ms (Views: 31.6ms | ActiveRecord: 0.5ms (5 queries, 0 cached) | GC: 0.1ms)
+[02f2a3e4-7091-4cea-b019-4f0848d3c3c8] Started GET "/api/posts?page=1" for  at 2026-12-27 06:11:26 +0000
+[02f2a3e4-7091-4cea-b019-4f0848d3c3c8] Processing by Api::PostsController#index as JSON
+[02f2a3e4-7091-4cea-b019-4f0848d3c3c8]   Parameters: {"page" => "1"}
+[02f2a3e4-7091-4cea-b019-4f0848d3c3c8] Completed 200 OK in 20ms (Views: 16.4ms | ActiveRecord: 0.6ms (4 queries, 0 cached) | GC: 0.2ms)
+[87a5b438-9bb3-4922-a12d-55dd3b11c707] Started GET "/posts?page=1" for  at 2026-12-27 06:11:26 +0000
+[87a5b438-9bb3-4922-a12d-55dd3b11c707] Processing by PostsController#index as HTML
+[87a5b438-9bb3-4922-a12d-55dd3b11c707]   Parameters: {"page" => "1"}
+[87a5b438-9bb3-4922-a12d-55dd3b11c707]   Rendered layout layouts/application.html.erb (Duration: 19.1ms | GC: 0.0ms)
+[87a5b438-9bb3-4922-a12d-55dd3b11c707] Completed 200 OK in 25ms (Views: 20.6ms | ActiveRecord: 0.6ms (5 queries, 0 cached) | GC: 0.0ms)
+[2dc3d320-e079-4584-9288-fc8a9ad93bd0] Started GET "/posts/1" for  at 2026-12-27 06:11:26 +0000
+[2dc3d320-e079-4584-9288-fc8a9ad93bd0] Processing by PostsController#show as HTML
+[2dc3d320-e079-4584-9288-fc8a9ad93bd0]   Parameters: {"id" => "1"}
+[2dc3d320-e079-4584-9288-fc8a9ad93bd0]   Rendered layout layouts/application.html.erb (Duration: 5.8ms | GC: 0.0ms)
+[2dc3d320-e079-4584-9288-fc8a9ad93bd0] Completed 200 OK in 26ms (Views: 6.6ms | ActiveRecord: 0.5ms (5 queries, 0 cached) | GC: 0.0ms)
+[5b9f8e26-79be-4096-bb7a-d6210636bc37] Started GET "/api/posts?page=1" for  at 2026-12-27 06:11:26 +0000
+[5b9f8e26-79be-4096-bb7a-d6210636bc37] Processing by Api::PostsController#index as JSON
+[5b9f8e26-79be-4096-bb7a-d6210636bc37]   Parameters: {"page" => "1"}
+[5b9f8e26-79be-4096-bb7a-d6210636bc37] Completed 200 OK in 17ms (Views: 15.6ms | ActiveRecord: 0.6ms (4 queries, 0 cached) | GC: 0.0ms)
+  + 9 requests                                 rss= 105.4 uss= 103.6 anon=  85.1 | gc_pages=371 feats=2228 iseqs=39481
+  + GC.start                                   rss= 105.6 uss= 103.7 anon=  85.2 | gc_pages=371 feats=2228 iseqs=39373
+eager, YJIT off                                rss=  88.2 uss=  86.4 anon=  70.8 | gc_pages=370 feats=2203 iseqs=38783
+[1117d3ef-e01b-4291-b85d-70cd72a449cd] Started GET "/posts?page=1" for  at 2026-12-27 06:11:27 +0000
+[1117d3ef-e01b-4291-b85d-70cd72a449cd] Processing by PostsController#index as HTML
+[1117d3ef-e01b-4291-b85d-70cd72a449cd]   Parameters: {"page" => "1"}
+[1117d3ef-e01b-4291-b85d-70cd72a449cd]   Rendered layout layouts/application.html.erb (Duration: 32.1ms | GC: 2.0ms)
+[1117d3ef-e01b-4291-b85d-70cd72a449cd] Completed 200 OK in 54ms (Views: 31.4ms | ActiveRecord: 3.8ms (5 queries, 0 cached) | GC: 13.5ms)
+[d49b2872-350d-4d31-82fe-65a596d29b52] Started GET "/posts/1" for  at 2026-12-27 06:11:27 +0000
+[d49b2872-350d-4d31-82fe-65a596d29b52] Processing by PostsController#show as HTML
+[d49b2872-350d-4d31-82fe-65a596d29b52]   Parameters: {"id" => "1"}
+[d49b2872-350d-4d31-82fe-65a596d29b52]   Rendered layout layouts/application.html.erb (Duration: 7.7ms | GC: 0.1ms)
+[d49b2872-350d-4d31-82fe-65a596d29b52] Completed 200 OK in 15ms (Views: 7.7ms | ActiveRecord: 1.0ms (5 queries, 0 cached) | GC: 0.1ms)
+[a7887f9b-7275-4dc0-91ba-cd67f25662ec] Started GET "/api/posts?page=1" for  at 2026-12-27 06:11:27 +0000
+[a7887f9b-7275-4dc0-91ba-cd67f25662ec] Processing by Api::PostsController#index as JSON
+[a7887f9b-7275-4dc0-91ba-cd67f25662ec]   Parameters: {"page" => "1"}
+[a7887f9b-7275-4dc0-91ba-cd67f25662ec] Completed 200 OK in 7ms (Views: 6.1ms | ActiveRecord: 0.6ms (4 queries, 0 cached) | GC: 0.1ms)
+[76ea1545-35a9-4330-97a0-14bf77f0e5fe] Started GET "/posts?page=1" for  at 2026-12-27 06:11:27 +0000
+[76ea1545-35a9-4330-97a0-14bf77f0e5fe] Processing by PostsController#index as HTML
+[76ea1545-35a9-4330-97a0-14bf77f0e5fe]   Parameters: {"page" => "1"}
+[76ea1545-35a9-4330-97a0-14bf77f0e5fe]   Rendered layout layouts/application.html.erb (Duration: 9.9ms | GC: 0.2ms)
+[76ea1545-35a9-4330-97a0-14bf77f0e5fe] Completed 200 OK in 11ms (Views: 9.6ms | ActiveRecord: 0.7ms (5 queries, 0 cached) | GC: 0.2ms)
+[07165f67-59cd-43d1-90c0-2b10b45b9efd] Started GET "/posts/1" for  at 2026-12-27 06:11:27 +0000
+[07165f67-59cd-43d1-90c0-2b10b45b9efd] Processing by PostsController#show as HTML
+[07165f67-59cd-43d1-90c0-2b10b45b9efd]   Parameters: {"id" => "1"}
+[07165f67-59cd-43d1-90c0-2b10b45b9efd]   Rendered layout layouts/application.html.erb (Duration: 5.2ms | GC: 0.1ms)
+[07165f67-59cd-43d1-90c0-2b10b45b9efd] Completed 200 OK in 9ms (Views: 5.4ms | ActiveRecord: 0.5ms (5 queries, 0 cached) | GC: 0.1ms)
+[f4252200-2ea0-49f7-8c69-d25d91eaf09e] Started GET "/api/posts?page=1" for  at 2026-12-27 06:11:27 +0000
+[f4252200-2ea0-49f7-8c69-d25d91eaf09e] Processing by Api::PostsController#index as JSON
+[f4252200-2ea0-49f7-8c69-d25d91eaf09e]   Parameters: {"page" => "1"}
+[f4252200-2ea0-49f7-8c69-d25d91eaf09e] Completed 200 OK in 7ms (Views: 5.6ms | ActiveRecord: 0.7ms (4 queries, 0 cached) | GC: 0.2ms)
+[f1d44cbe-739c-4c49-a4c4-da0dfd6e778b] Started GET "/posts?page=1" for  at 2026-12-27 06:11:27 +0000
+[f1d44cbe-739c-4c49-a4c4-da0dfd6e778b] Processing by PostsController#index as HTML
+[f1d44cbe-739c-4c49-a4c4-da0dfd6e778b]   Parameters: {"page" => "1"}
+[f1d44cbe-739c-4c49-a4c4-da0dfd6e778b]   Rendered layout layouts/application.html.erb (Duration: 9.3ms | GC: 0.0ms)
+[f1d44cbe-739c-4c49-a4c4-da0dfd6e778b] Completed 200 OK in 10ms (Views: 8.9ms | ActiveRecord: 0.7ms (5 queries, 0 cached) | GC: 0.0ms)
+[bf394592-e65d-423f-96a6-d29dedee5e54] Started GET "/posts/1" for  at 2026-12-27 06:11:27 +0000
+[bf394592-e65d-423f-96a6-d29dedee5e54] Processing by PostsController#show as HTML
+[bf394592-e65d-423f-96a6-d29dedee5e54]   Parameters: {"id" => "1"}
+[bf394592-e65d-423f-96a6-d29dedee5e54]   Rendered layout layouts/application.html.erb (Duration: 5.7ms | GC: 0.0ms)
+[bf394592-e65d-423f-96a6-d29dedee5e54] Completed 200 OK in 8ms (Views: 5.8ms | ActiveRecord: 0.4ms (5 queries, 0 cached) | GC: 0.0ms)
+[09be738c-0e23-49e2-a41a-da5760c8cb0d] Started GET "/api/posts?page=1" for  at 2026-12-27 06:11:27 +0000
+[09be738c-0e23-49e2-a41a-da5760c8cb0d] Processing by Api::PostsController#index as JSON
+[09be738c-0e23-49e2-a41a-da5760c8cb0d]   Parameters: {"page" => "1"}
+[09be738c-0e23-49e2-a41a-da5760c8cb0d] Completed 200 OK in 7ms (Views: 5.8ms | ActiveRecord: 0.7ms (4 queries, 0 cached) | GC: 0.0ms)
+  + 9 requests (YJIT off)                      rss=  91.9 uss=  90.0 anon=  71.7 | gc_pages=370 feats=2228 iseqs=39488
+--- round 2
+rails + AR/AC/AV railties only                 rss=  43.2 uss=  41.5 anon=  28.5 | gc_pages=135 feats=780 iseqs=18193
+rails/all                                      rss=  57.7 uss=  56.0 anon=  41.8 | gc_pages=159 feats=1069 iseqs=20465
+rails/all + Bundler.require (gems)             rss=  59.4 uss=  57.7 anon=  42.8 | gc_pages=159 feats=1202 iseqs=22983
+app initialized, eager_load=false              rss=  88.1 uss=  86.4 anon=  70.9 | gc_pages=371 feats=2202 iseqs=38781
+[27bd2796-2d92-4db2-876d-a365c43fb52c] Started GET "/posts?page=1" for  at 2026-12-27 06:11:31 +0000
+[27bd2796-2d92-4db2-876d-a365c43fb52c] Processing by PostsController#index as HTML
+[27bd2796-2d92-4db2-876d-a365c43fb52c]   Parameters: {"page" => "1"}
+[27bd2796-2d92-4db2-876d-a365c43fb52c]   Rendered layout layouts/application.html.erb (Duration: 302.4ms | GC: 14.0ms)
+[27bd2796-2d92-4db2-876d-a365c43fb52c] Completed 200 OK in 320ms (Views: 288.7ms | ActiveRecord: 19.0ms (5 queries, 0 cached) | GC: 14.0ms)
+[8d6cad91-fcb5-411f-bb3b-81e65b145f4d] Started GET "/posts/1" for  at 2026-12-27 06:11:32 +0000
+[8d6cad91-fcb5-411f-bb3b-81e65b145f4d] Processing by PostsController#show as HTML
+[8d6cad91-fcb5-411f-bb3b-81e65b145f4d]   Parameters: {"id" => "1"}
+[8d6cad91-fcb5-411f-bb3b-81e65b145f4d]   Rendered layout layouts/application.html.erb (Duration: 78.7ms | GC: 0.1ms)
+[8d6cad91-fcb5-411f-bb3b-81e65b145f4d] Completed 200 OK in 165ms (Views: 79.8ms | ActiveRecord: 3.2ms (5 queries, 0 cached) | GC: 0.2ms)
+[fdf18412-adfc-4b22-b821-63317d6680e8] Started GET "/api/posts?page=1" for  at 2026-12-27 06:11:32 +0000
+[fdf18412-adfc-4b22-b821-63317d6680e8] Processing by Api::PostsController#index as JSON
+[fdf18412-adfc-4b22-b821-63317d6680e8]   Parameters: {"page" => "1"}
+[fdf18412-adfc-4b22-b821-63317d6680e8] Completed 200 OK in 48ms (Views: 43.0ms | ActiveRecord: 0.9ms (4 queries, 0 cached) | GC: 0.1ms)
+[090e89b8-7f87-42c1-9f38-a721f9747334] Started GET "/posts?page=1" for  at 2026-12-27 06:11:32 +0000
+[090e89b8-7f87-42c1-9f38-a721f9747334] Processing by PostsController#index as HTML
+[090e89b8-7f87-42c1-9f38-a721f9747334]   Parameters: {"page" => "1"}
+[090e89b8-7f87-42c1-9f38-a721f9747334]   Rendered layout layouts/application.html.erb (Duration: 65.0ms | GC: 0.3ms)
+[090e89b8-7f87-42c1-9f38-a721f9747334] Completed 200 OK in 72ms (Views: 65.1ms | ActiveRecord: 0.8ms (5 queries, 0 cached) | GC: 0.3ms)
+[ba83815f-73dd-4072-bf90-c51afafebea7] Started GET "/posts/1" for  at 2026-12-27 06:11:32 +0000
+[ba83815f-73dd-4072-bf90-c51afafebea7] Processing by PostsController#show as HTML
+[ba83815f-73dd-4072-bf90-c51afafebea7]   Parameters: {"id" => "1"}
+[ba83815f-73dd-4072-bf90-c51afafebea7]   Rendered layout layouts/application.html.erb (Duration: 29.0ms | GC: 0.1ms)
+[ba83815f-73dd-4072-bf90-c51afafebea7] Completed 200 OK in 47ms (Views: 29.8ms | ActiveRecord: 0.5ms (5 queries, 0 cached) | GC: 0.1ms)
+[3b0d75e2-7d15-4a27-bd4c-db048d04b23e] Started GET "/api/posts?page=1" for  at 2026-12-27 06:11:32 +0000
+[3b0d75e2-7d15-4a27-bd4c-db048d04b23e] Processing by Api::PostsController#index as JSON
+[3b0d75e2-7d15-4a27-bd4c-db048d04b23e]   Parameters: {"page" => "1"}
+[3b0d75e2-7d15-4a27-bd4c-db048d04b23e] Completed 200 OK in 20ms (Views: 15.9ms | ActiveRecord: 0.9ms (4 queries, 0 cached) | GC: 0.2ms)
+[870b44af-ed32-4420-a1dd-0f69b7426f33] Started GET "/posts?page=1" for  at 2026-12-27 06:11:32 +0000
+[870b44af-ed32-4420-a1dd-0f69b7426f33] Processing by PostsController#index as HTML
+[870b44af-ed32-4420-a1dd-0f69b7426f33]   Parameters: {"page" => "1"}
+[870b44af-ed32-4420-a1dd-0f69b7426f33]   Rendered layout layouts/application.html.erb (Duration: 17.8ms | GC: 0.0ms)
+[870b44af-ed32-4420-a1dd-0f69b7426f33] Completed 200 OK in 23ms (Views: 19.1ms | ActiveRecord: 0.6ms (5 queries, 0 cached) | GC: 0.0ms)
+[6be233c0-33ed-4863-818b-4eb02c6ef6da] Started GET "/posts/1" for  at 2026-12-27 06:11:32 +0000
+[6be233c0-33ed-4863-818b-4eb02c6ef6da] Processing by PostsController#show as HTML
+[6be233c0-33ed-4863-818b-4eb02c6ef6da]   Parameters: {"id" => "1"}
+[6be233c0-33ed-4863-818b-4eb02c6ef6da]   Rendered layout layouts/application.html.erb (Duration: 5.2ms | GC: 0.0ms)
+[6be233c0-33ed-4863-818b-4eb02c6ef6da] Completed 200 OK in 24ms (Views: 5.9ms | ActiveRecord: 0.5ms (5 queries, 0 cached) | GC: 0.0ms)
+[66213062-b482-487f-9f31-bd38df22c6a9] Started GET "/api/posts?page=1" for  at 2026-12-27 06:11:32 +0000
+[66213062-b482-487f-9f31-bd38df22c6a9] Processing by Api::PostsController#index as JSON
+[66213062-b482-487f-9f31-bd38df22c6a9]   Parameters: {"page" => "1"}
+[66213062-b482-487f-9f31-bd38df22c6a9] Completed 200 OK in 15ms (Views: 14.4ms | ActiveRecord: 0.6ms (4 queries, 0 cached) | GC: 0.0ms)
+  + 9 requests (lazy autoload)                 rss= 105.3 uss= 103.5 anon=  85.1 | gc_pages=371 feats=2227 iseqs=39478
+  + GC.start                                   rss= 105.4 uss= 103.6 anon=  85.2 | gc_pages=371 feats=2227 iseqs=39373
+app initialized, eager_load=true               rss=  88.2 uss=  86.5 anon=  70.9 | gc_pages=371 feats=2203 iseqs=38783
+[2092de49-c18b-491b-89cf-b0fdd73a7c64] Started GET "/posts?page=1" for  at 2026-12-27 06:11:33 +0000
+[2092de49-c18b-491b-89cf-b0fdd73a7c64] Processing by PostsController#index as HTML
+[2092de49-c18b-491b-89cf-b0fdd73a7c64]   Parameters: {"page" => "1"}
+[2092de49-c18b-491b-89cf-b0fdd73a7c64]   Rendered layout layouts/application.html.erb (Duration: 324.4ms | GC: 14.5ms)
+[2092de49-c18b-491b-89cf-b0fdd73a7c64] Completed 200 OK in 341ms (Views: 310.1ms | ActiveRecord: 19.3ms (5 queries, 0 cached) | GC: 14.5ms)
+[6acada7e-2806-4fdb-b49a-7ca2ad07e40c] Started GET "/posts/1" for  at 2026-12-27 06:11:34 +0000
+[6acada7e-2806-4fdb-b49a-7ca2ad07e40c] Processing by PostsController#show as HTML
+[6acada7e-2806-4fdb-b49a-7ca2ad07e40c]   Parameters: {"id" => "1"}
+[6acada7e-2806-4fdb-b49a-7ca2ad07e40c]   Rendered layout layouts/application.html.erb (Duration: 87.7ms | GC: 0.1ms)
+[6acada7e-2806-4fdb-b49a-7ca2ad07e40c] Completed 200 OK in 179ms (Views: 88.8ms | ActiveRecord: 3.3ms (5 queries, 0 cached) | GC: 0.2ms)
+[cdeee73c-75e5-418a-84ba-48f1bf58bc0b] Started GET "/api/posts?page=1" for  at 2026-12-27 06:11:34 +0000
+[cdeee73c-75e5-418a-84ba-48f1bf58bc0b] Processing by Api::PostsController#index as JSON
+[cdeee73c-75e5-418a-84ba-48f1bf58bc0b]   Parameters: {"page" => "1"}
+[cdeee73c-75e5-418a-84ba-48f1bf58bc0b] Completed 200 OK in 53ms (Views: 47.8ms | ActiveRecord: 0.9ms (4 queries, 0 cached) | GC: 0.1ms)
+[c33acd48-596e-4aef-8fb4-5cb9b6999377] Started GET "/posts?page=1" for  at 2026-12-27 06:11:34 +0000
+[c33acd48-596e-4aef-8fb4-5cb9b6999377] Processing by PostsController#index as HTML
+[c33acd48-596e-4aef-8fb4-5cb9b6999377]   Parameters: {"page" => "1"}
+[c33acd48-596e-4aef-8fb4-5cb9b6999377]   Rendered layout layouts/application.html.erb (Duration: 69.1ms | GC: 0.2ms)
+[c33acd48-596e-4aef-8fb4-5cb9b6999377] Completed 200 OK in 76ms (Views: 69.4ms | ActiveRecord: 0.7ms (5 queries, 0 cached) | GC: 0.2ms)
+[2bae4ff0-427e-43d9-9274-92fab9d9c547] Started GET "/posts/1" for  at 2026-12-27 06:11:34 +0000
+[2bae4ff0-427e-43d9-9274-92fab9d9c547] Processing by PostsController#show as HTML
+[2bae4ff0-427e-43d9-9274-92fab9d9c547]   Parameters: {"id" => "1"}
+[2bae4ff0-427e-43d9-9274-92fab9d9c547]   Rendered layout layouts/application.html.erb (Duration: 29.9ms | GC: 0.1ms)
+[2bae4ff0-427e-43d9-9274-92fab9d9c547] Completed 200 OK in 49ms (Views: 30.6ms | ActiveRecord: 0.4ms (5 queries, 0 cached) | GC: 0.1ms)
+[a1083148-9049-414c-87eb-2ea78cbe34dd] Started GET "/api/posts?page=1" for  at 2026-12-27 06:11:34 +0000
+[a1083148-9049-414c-87eb-2ea78cbe34dd] Processing by Api::PostsController#index as JSON
+[a1083148-9049-414c-87eb-2ea78cbe34dd]   Parameters: {"page" => "1"}
+[a1083148-9049-414c-87eb-2ea78cbe34dd] Completed 200 OK in 21ms (Views: 16.9ms | ActiveRecord: 0.6ms (4 queries, 0 cached) | GC: 0.2ms)
+[cfcd010d-6bd3-413b-9075-ee8b721816c8] Started GET "/posts?page=1" for  at 2026-12-27 06:11:34 +0000
+[cfcd010d-6bd3-413b-9075-ee8b721816c8] Processing by PostsController#index as HTML
+[cfcd010d-6bd3-413b-9075-ee8b721816c8]   Parameters: {"page" => "1"}
+[cfcd010d-6bd3-413b-9075-ee8b721816c8]   Rendered layout layouts/application.html.erb (Duration: 20.1ms | GC: 0.1ms)
+[cfcd010d-6bd3-413b-9075-ee8b721816c8] Completed 200 OK in 26ms (Views: 21.8ms | ActiveRecord: 0.8ms (5 queries, 0 cached) | GC: 0.1ms)
+[f4432fd0-3a49-4ae3-a1ac-763172315a0f] Started GET "/posts/1" for  at 2026-12-27 06:11:34 +0000
+[f4432fd0-3a49-4ae3-a1ac-763172315a0f] Processing by PostsController#show as HTML
+[f4432fd0-3a49-4ae3-a1ac-763172315a0f]   Parameters: {"id" => "1"}
+[f4432fd0-3a49-4ae3-a1ac-763172315a0f]   Rendered layout layouts/application.html.erb (Duration: 5.2ms | GC: 0.0ms)
+[f4432fd0-3a49-4ae3-a1ac-763172315a0f] Completed 200 OK in 26ms (Views: 6.3ms | ActiveRecord: 0.5ms (5 queries, 0 cached) | GC: 0.0ms)
+[a559dedb-3965-431d-9f44-b0da89a5789f] Started GET "/api/posts?page=1" for  at 2026-12-27 06:11:34 +0000
+[a559dedb-3965-431d-9f44-b0da89a5789f] Processing by Api::PostsController#index as JSON
+[a559dedb-3965-431d-9f44-b0da89a5789f]   Parameters: {"page" => "1"}
+[a559dedb-3965-431d-9f44-b0da89a5789f] Completed 200 OK in 17ms (Views: 15.8ms | ActiveRecord: 0.6ms (4 queries, 0 cached) | GC: 0.0ms)
+  + 9 requests                                 rss= 105.4 uss= 103.6 anon=  85.1 | gc_pages=371 feats=2228 iseqs=39481
+  + GC.start                                   rss= 105.6 uss= 103.8 anon=  85.2 | gc_pages=371 feats=2228 iseqs=39373
+eager, YJIT off                                rss=  88.1 uss=  86.3 anon=  70.9 | gc_pages=371 feats=2203 iseqs=38783
+[2110451c-c2cf-4430-a80f-5853a5353eb0] Started GET "/posts?page=1" for  at 2026-12-27 06:11:36 +0000
+[2110451c-c2cf-4430-a80f-5853a5353eb0] Processing by PostsController#index as HTML
+[2110451c-c2cf-4430-a80f-5853a5353eb0]   Parameters: {"page" => "1"}
+[2110451c-c2cf-4430-a80f-5853a5353eb0]   Rendered layout layouts/application.html.erb (Duration: 41.6ms | GC: 13.2ms)
+[2110451c-c2cf-4430-a80f-5853a5353eb0] Completed 200 OK in 51ms (Views: 40.7ms | ActiveRecord: 3.7ms (5 queries, 0 cached) | GC: 13.2ms)
+[f1dcf2cd-fb98-41e7-b082-8bc54595e483] Started GET "/posts/1" for  at 2026-12-27 06:11:36 +0000
+[f1dcf2cd-fb98-41e7-b082-8bc54595e483] Processing by PostsController#show as HTML
+[f1dcf2cd-fb98-41e7-b082-8bc54595e483]   Parameters: {"id" => "1"}
+[f1dcf2cd-fb98-41e7-b082-8bc54595e483]   Rendered layout layouts/application.html.erb (Duration: 6.6ms | GC: 0.1ms)
+[f1dcf2cd-fb98-41e7-b082-8bc54595e483] Completed 200 OK in 13ms (Views: 6.6ms | ActiveRecord: 0.9ms (5 queries, 0 cached) | GC: 0.1ms)
+[65912ae5-a6bf-4752-94c7-6eed7c5df2ba] Started GET "/api/posts?page=1" for  at 2026-12-27 06:11:36 +0000
+[65912ae5-a6bf-4752-94c7-6eed7c5df2ba] Processing by Api::PostsController#index as JSON
+[65912ae5-a6bf-4752-94c7-6eed7c5df2ba]   Parameters: {"page" => "1"}
+[65912ae5-a6bf-4752-94c7-6eed7c5df2ba] Completed 200 OK in 7ms (Views: 5.9ms | ActiveRecord: 0.5ms (4 queries, 0 cached) | GC: 0.0ms)
+[9505304b-9c63-4f4c-9068-d42dc695bfc6] Started GET "/posts?page=1" for  at 2026-12-27 06:11:36 +0000
+[9505304b-9c63-4f4c-9068-d42dc695bfc6] Processing by PostsController#index as HTML
+[9505304b-9c63-4f4c-9068-d42dc695bfc6]   Parameters: {"page" => "1"}
+[9505304b-9c63-4f4c-9068-d42dc695bfc6]   Rendered layout layouts/application.html.erb (Duration: 8.9ms | GC: 0.1ms)
+[9505304b-9c63-4f4c-9068-d42dc695bfc6] Completed 200 OK in 9ms (Views: 8.6ms | ActiveRecord: 0.5ms (5 queries, 0 cached) | GC: 0.1ms)
+[08b366d5-36ae-4bd0-b158-7b6206faf5d4] Started GET "/posts/1" for  at 2026-12-27 06:11:36 +0000
+[08b366d5-36ae-4bd0-b158-7b6206faf5d4] Processing by PostsController#show as HTML
+[08b366d5-36ae-4bd0-b158-7b6206faf5d4]   Parameters: {"id" => "1"}
+[08b366d5-36ae-4bd0-b158-7b6206faf5d4]   Rendered layout layouts/application.html.erb (Duration: 5.3ms | GC: 0.1ms)
+[08b366d5-36ae-4bd0-b158-7b6206faf5d4] Completed 200 OK in 8ms (Views: 5.3ms | ActiveRecord: 0.4ms (5 queries, 0 cached) | GC: 0.2ms)
+[05eaeef4-ce08-4c35-bd91-2768e5f26ad0] Started GET "/api/posts?page=1" for  at 2026-12-27 06:11:36 +0000
+[05eaeef4-ce08-4c35-bd91-2768e5f26ad0] Processing by Api::PostsController#index as JSON
+[05eaeef4-ce08-4c35-bd91-2768e5f26ad0]   Parameters: {"page" => "1"}
+[05eaeef4-ce08-4c35-bd91-2768e5f26ad0] Completed 200 OK in 6ms (Views: 5.4ms | ActiveRecord: 0.5ms (4 queries, 0 cached) | GC: 0.1ms)
+[bda4eb0f-1710-4f60-b812-0c1a765a10e5] Started GET "/posts?page=1" for  at 2026-12-27 06:11:36 +0000
+[bda4eb0f-1710-4f60-b812-0c1a765a10e5] Processing by PostsController#index as HTML
+[bda4eb0f-1710-4f60-b812-0c1a765a10e5]   Parameters: {"page" => "1"}
+[bda4eb0f-1710-4f60-b812-0c1a765a10e5]   Rendered layout layouts/application.html.erb (Duration: 9.6ms | GC: 0.1ms)
+[bda4eb0f-1710-4f60-b812-0c1a765a10e5] Completed 200 OK in 10ms (Views: 9.3ms | ActiveRecord: 0.6ms (5 queries, 0 cached) | GC: 0.1ms)
+[5e8c3bcc-40d6-43ac-9d58-458b18040672] Started GET "/posts/1" for  at 2026-12-27 06:11:36 +0000
+[5e8c3bcc-40d6-43ac-9d58-458b18040672] Processing by PostsController#show as HTML
+[5e8c3bcc-40d6-43ac-9d58-458b18040672]   Parameters: {"id" => "1"}
+[5e8c3bcc-40d6-43ac-9d58-458b18040672]   Rendered layout layouts/application.html.erb (Duration: 5.8ms | GC: 0.0ms)
+[5e8c3bcc-40d6-43ac-9d58-458b18040672] Completed 200 OK in 8ms (Views: 5.8ms | ActiveRecord: 0.5ms (5 queries, 0 cached) | GC: 0.0ms)
+[9173759e-3c22-4472-b807-d4c36bcbe1d4] Started GET "/api/posts?page=1" for  at 2026-12-27 06:11:36 +0000
+[9173759e-3c22-4472-b807-d4c36bcbe1d4] Processing by Api::PostsController#index as JSON
+[9173759e-3c22-4472-b807-d4c36bcbe1d4]   Parameters: {"page" => "1"}
+[9173759e-3c22-4472-b807-d4c36bcbe1d4] Completed 200 OK in 8ms (Views: 6.7ms | ActiveRecord: 0.7ms (4 queries, 0 cached) | GC: 0.0ms)
+  + 9 requests (YJIT off)                      rss=  91.7 uss=  89.9 anon=  71.7 | gc_pages=371 feats=2228 iseqs=39475

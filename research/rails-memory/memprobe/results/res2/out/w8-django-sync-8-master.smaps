@@ -1,0 +1,17 @@
+## smaps pid 15194 django sync-8 master
+class                                                             n   SizeMB   RssMB   PssMB  PrivMB   ShrMB  AnonMB
+anon: other mmap (GC heap pages / malloc mmap / pymalloc arenas)   19     12.2    10.2     8.4     8.2     2.0    10.2
+file: python binary (static libpython)                            5      6.1     5.4     1.2     0.4     5.1     0.8
+[heap] (brk: main malloc arena)                                   1      5.0     4.5     3.8     3.7     0.7     4.5
+file: system shared libs (ssl/crypto)                            10      7.3     2.6     0.9     0.7     1.8     0.6
+file: system shared libs (libc/ld/libm)                          15      3.1     2.2     0.3     0.0     2.2     0.0
+file: python stdlib C extensions                                105      1.2     1.2     0.5     0.5     0.7     0.2
+file: system shared libs (other)                                 20      1.2     0.6     0.5     0.5     0.1     0.0
+file: other (LC_CTYPE)                                            1      0.4     0.1     0.0     0.0     0.1     0.0
+[stack] main thread                                               1      0.1     0.1     0.1     0.1     0.0     0.1
+file: other (gconv-modules.cache)                                 1      0.0     0.0     0.0     0.0     0.0     0.0
+anon: thread stack (after guard page)                             1      8.0     0.0     0.0     0.0     0.0     0.0
+anon: glibc thread arena (64MB heap)                              2     64.0     0.0     0.0     0.0     0.0     0.0
+kernel vdso/vvar                                                  3      0.0     0.0     0.0     0.0     0.0     0.0
+anon: ---p reservation/guard                                      1      0.0     0.0     0.0     0.0     0.0     0.0
+TOTAL                                                           185    108.5    26.9    15.8    14.1    12.8    16.4

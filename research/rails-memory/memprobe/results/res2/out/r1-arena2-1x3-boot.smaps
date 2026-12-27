@@ -1,0 +1,19 @@
+## smaps pid 12591 r1-arena2-1x3 boot
+class                                                             n   SizeMB   RssMB   PssMB  PrivMB   ShrMB  AnonMB
+[heap] (brk: main malloc arena)                                   2     50.1    41.7    40.4    39.2     2.5    41.7
+anon: other mmap (GC heap pages / malloc mmap / pymalloc arenas)   26    302.1    31.3    31.1    31.0     0.2    31.3
+file: ruby binary (static libruby)                                5      9.3     6.2     3.4     0.6     5.5     0.2
+file: ruby C extensions (gems + stdlib)                         176      6.7     4.9     4.7     4.5     0.4     0.4
+file: system shared libs (ssl/crypto)                            10      7.3     4.5     3.9     3.2     1.3     0.6
+anon: glibc thread arena (64MB heap)                              2     64.0     2.8     2.8     2.8     0.0     2.8
+file: system shared libs (libc/ld/libm)                          15      3.1     2.2     0.5     0.0     2.1     0.0
+file: system shared libs (other)                                 60      2.4     0.6     0.5     0.4     0.2     0.1
+file: sqlite database (mmap)                                      2      7.9     0.5     0.5     0.5     0.0     0.0
+anon: thread stack (after guard page)                            42     37.1     0.3     0.2     0.1     0.1     0.3
+anon: executable (JIT code)                                       1      0.2     0.2     0.2     0.2     0.0     0.2
+file: other (LC_CTYPE)                                            1      0.4     0.1     0.0     0.0     0.1     0.0
+[stack] main thread                                               1      0.1     0.1     0.1     0.1     0.0     0.1
+file: other (gconv-modules.cache)                                 1      0.0     0.0     0.0     0.0     0.0     0.0
+kernel vdso/vvar                                                  3      0.0     0.0     0.0     0.0     0.0     0.0
+anon: ---p reservation/guard                                     43    128.0     0.0     0.0     0.0     0.0     0.0
+TOTAL                                                           390    618.7    95.2    88.3    82.6    12.5    77.5

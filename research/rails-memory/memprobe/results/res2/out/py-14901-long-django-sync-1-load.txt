@@ -1,0 +1,12 @@
+pid 14901 3.15.3 (main, Dec 27 2026, 01:46:42) [GCC 14.2.0]
+status_before VmRSS:	   64880 kB | RssAnon:	   45176 kB | RssFile:	   19704 kB | RssShmem:	       0 kB | VmData:	   45672 kB | Threads:	1
+allocated_blocks 276348
+gc_count (1281, 4, 14) gc_stats [{'collections': 3711, 'collected': 4803644, 'uncollectable': 0, 'candidates': 8618516, 'duration': 1.9917541789999982}, {'collections': 337, 'collected': 3102134, 'uncollectable': 0, 'candidates': 3681641, 'duration': 1.2860236679999992}, {'collections': 19, 'collected': 277388, 'uncollectable': 0, 'candidates': 1522304, 'duration': 0.4983359300000001}]
+gc_tracked_objects 80247
+top_types [('dict', 18275), ('function', 17311), ('tuple', 11718), ('list', 3799), ('ReferenceType', 3327), ('type', 2372), ('cell', 2264), ('ModelState', 2214), ('builtin_function_or_method', 1319), ('wrapper_descriptor', 1314), ('Tag', 1293), ('method_descriptor', 1183), ('set', 844), ('property', 711), ('module', 695), ('ModuleSpec', 692), ('SourceFileLoader', 609), ('member_descriptor', 594), ('QuerySet', 452), ('Query', 452)]
+functions 17311 code_objects_reachable 13783 code_getsizeof_sum 6224600 co_code_bytes 3317936
+classes 2824
+modules 700
+threads 1
+sqlite_memory_used 855688 highwater 1045136 lib /data/fw/py/lib/python3.15/lib-dynload/_sqlite3.cpython-315-x86_64-linux-gnu.so
+status_after VmRSS:	   67656 kB | RssAnon:	   47876 kB | RssFile:	   19780 kB | RssShmem:	       0 kB | VmData:	   49036 kB | Threads:	1

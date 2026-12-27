@@ -1,0 +1,58 @@
+--- ruby o3 round 1
+ruby bare                          rss=  13.6 pss=  11.9 uss=  11.6 anon=   5.3 | gc_pages=35 live_slots=29666 yjit=false feats=36
+ruby + bundler/setup               rss=  22.6 pss=  20.7 uss=  20.4 anon=  14.2 | gc_pages=99 live_slots=83559 yjit=false feats=157
+ruby + require rails/all           rss=  57.8 pss=  53.7 uss=  51.9 anon=  41.8 | gc_pages=158 live_slots=157998 yjit=false feats=1067
+Using vips to process variants requires the libvips library. Please install libvips using the instructions on the libvips website.
+app booted (eager_load, YJIT on)   rss=  88.2 pss=  83.9 uss=  82.0 anon=  70.8 | gc_pages=370 live_slots=409202 yjit=true feats=2201
+  + GC.start                       rss=  88.2 pss=  83.9 uss=  82.0 anon=  70.8 | gc_pages=370 live_slots=271211 yjit=true feats=2201
+  + GC.compact                     rss=  88.2 pss=  84.0 uss=  82.1 anon=  70.9 | gc_pages=370 live_slots=271236 yjit=true feats=2201
+Using vips to process variants requires the libvips library. Please install libvips using the instructions on the libvips website.
+app booted (eager_load, YJIT off)  rss=  87.9 pss=  83.6 uss=  81.7 anon=  70.9 | gc_pages=371 live_slots=409302 yjit=false feats=2201
+Using vips to process variants requires the libvips library. Please install libvips using the instructions on the libvips website.
+app booted + Process.warmup        rss=  79.3 pss=  74.9 uss=  73.0 anon=  61.9 | gc_pages=247 live_slots=271583 yjit=true feats=2208
+--- ruby o3 round 2
+ruby bare                          rss=  13.7 pss=  11.9 uss=  11.5 anon=   5.3 | gc_pages=35 live_slots=29666 yjit=false feats=36
+ruby + bundler/setup               rss=  22.6 pss=  20.8 uss=  20.5 anon=  14.2 | gc_pages=99 live_slots=83557 yjit=false feats=157
+ruby + require rails/all           rss=  57.9 pss=  53.7 uss=  51.9 anon=  41.7 | gc_pages=158 live_slots=154254 yjit=false feats=1067
+Using vips to process variants requires the libvips library. Please install libvips using the instructions on the libvips website.
+app booted (eager_load, YJIT on)   rss=  86.5 pss=  82.2 uss=  80.3 anon=  69.2 | gc_pages=348 live_slots=323670 yjit=true feats=2201
+  + GC.start                       rss=  86.5 pss=  82.2 uss=  80.3 anon=  69.2 | gc_pages=348 live_slots=271212 yjit=true feats=2201
+  + GC.compact                     rss=  86.5 pss=  82.2 uss=  80.4 anon=  69.2 | gc_pages=348 live_slots=271236 yjit=true feats=2201
+Using vips to process variants requires the libvips library. Please install libvips using the instructions on the libvips website.
+app booted (eager_load, YJIT off)  rss=  87.9 pss=  83.7 uss=  81.8 anon=  70.8 | gc_pages=371 live_slots=411875 yjit=false feats=2201
+Using vips to process variants requires the libvips library. Please install libvips using the instructions on the libvips website.
+app booted + Process.warmup        rss=  79.4 pss=  75.1 uss=  73.2 anon=  62.1 | gc_pages=249 live_slots=271575 yjit=true feats=2208
+--- python round 1
+  File "<string>", line 6
+    print(f"{tag:34s} rss={d[\"Rss\"]:6.1f} pss={d[\"Pss\"]:6.1f} uss={d[\"Private_Clean\"] + d[\"Private_Dirty\"]:6.1f} anon={d[\"Anonymous\"]:6.1f} | blocks={sys.getallocatedblocks()} gc_objs={len(gc.get_objects())} modules={len(sys.modules)}")
+                              ^
+SyntaxError: unexpected character after line continuation character
+  File "<string>", line 6
+    print(f"{tag:34s} rss={d[\"Rss\"]:6.1f} pss={d[\"Pss\"]:6.1f} uss={d[\"Private_Clean\"] + d[\"Private_Dirty\"]:6.1f} anon={d[\"Anonymous\"]:6.1f} | blocks={sys.getallocatedblocks()} gc_objs={len(gc.get_objects())} modules={len(sys.modules)}")
+                              ^
+SyntaxError: unexpected character after line continuation character
+  File "<string>", line 6
+    print(f"{tag:34s} rss={d[\"Rss\"]:6.1f} pss={d[\"Pss\"]:6.1f} uss={d[\"Private_Clean\"] + d[\"Private_Dirty\"]:6.1f} anon={d[\"Anonymous\"]:6.1f} | blocks={sys.getallocatedblocks()} gc_objs={len(gc.get_objects())} modules={len(sys.modules)}")
+                              ^
+SyntaxError: unexpected character after line continuation character
+  File "<string>", line 6
+    print(f"{tag:34s} rss={d[\"Rss\"]:6.1f} pss={d[\"Pss\"]:6.1f} uss={d[\"Private_Clean\"] + d[\"Private_Dirty\"]:6.1f} anon={d[\"Anonymous\"]:6.1f} | blocks={sys.getallocatedblocks()} gc_objs={len(gc.get_objects())} modules={len(sys.modules)}")
+                              ^
+SyntaxError: unexpected character after line continuation character
+--- python round 2
+  File "<string>", line 6
+    print(f"{tag:34s} rss={d[\"Rss\"]:6.1f} pss={d[\"Pss\"]:6.1f} uss={d[\"Private_Clean\"] + d[\"Private_Dirty\"]:6.1f} anon={d[\"Anonymous\"]:6.1f} | blocks={sys.getallocatedblocks()} gc_objs={len(gc.get_objects())} modules={len(sys.modules)}")
+                              ^
+SyntaxError: unexpected character after line continuation character
+  File "<string>", line 6
+    print(f"{tag:34s} rss={d[\"Rss\"]:6.1f} pss={d[\"Pss\"]:6.1f} uss={d[\"Private_Clean\"] + d[\"Private_Dirty\"]:6.1f} anon={d[\"Anonymous\"]:6.1f} | blocks={sys.getallocatedblocks()} gc_objs={len(gc.get_objects())} modules={len(sys.modules)}")
+                              ^
+SyntaxError: unexpected character after line continuation character
+  File "<string>", line 6
+    print(f"{tag:34s} rss={d[\"Rss\"]:6.1f} pss={d[\"Pss\"]:6.1f} uss={d[\"Private_Clean\"] + d[\"Private_Dirty\"]:6.1f} anon={d[\"Anonymous\"]:6.1f} | blocks={sys.getallocatedblocks()} gc_objs={len(gc.get_objects())} modules={len(sys.modules)}")
+                              ^
+SyntaxError: unexpected character after line continuation character
+  File "<string>", line 6
+    print(f"{tag:34s} rss={d[\"Rss\"]:6.1f} pss={d[\"Pss\"]:6.1f} uss={d[\"Private_Clean\"] + d[\"Private_Dirty\"]:6.1f} anon={d[\"Anonymous\"]:6.1f} | blocks={sys.getallocatedblocks()} gc_objs={len(gc.get_objects())} modules={len(sys.modules)}")
+                              ^
+SyntaxError: unexpected character after line continuation character

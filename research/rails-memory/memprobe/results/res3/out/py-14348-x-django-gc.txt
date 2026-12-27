@@ -1,0 +1,1 @@
+gc done VmRSS:	   67688 kB | RssAnon:	   47916 kB | RssFile:	   19772 kB | RssShmem:	       0 kB | VmData:	   48512 kB | Threads:	1

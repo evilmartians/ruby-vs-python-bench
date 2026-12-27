@@ -1,0 +1,26 @@
+total memsize 52.0 MB in 307573 objects (slot bytes 16.0 MB)
+IMEMO/iseq                                 20.68 MB  n=  40947 slots=  1.25 MB
+STRING                                      5.43 MB  n=  92213 slots=  5.21 MB
+IMEMO/ment                                  5.11 MB  n=  51506 slots=  1.96 MB
+ARRAY                                       4.14 MB  n=  20756 slots=  0.91 MB
+DATA/VM/concurrent_set                      3.13 MB  n=      3 slots=  0.00 MB
+CLASS                                       2.67 MB  n=   8464 slots=  1.31 MB
+DATA/VM/cc_table                            1.74 MB  n=   3782 slots=  0.23 MB
+HASH                                        1.46 MB  n=   4691 slots=  0.30 MB
+REGEXP                                      1.10 MB  n=   1710 slots=  0.83 MB
+IMEMO/callcache                             0.99 MB  n=  25827 slots=  0.99 MB
+OBJECT                                      0.75 MB  n=  10485 slots=  0.75 MB
+MODULE                                      0.62 MB  n=   1408 slots=  0.21 MB
+DATA/symbol_id_entry_list                   0.60 MB  n=     76 slots=  0.00 MB
+ICLASS                                      0.47 MB  n=   2717 slots=  0.41 MB
+DATA/proc                                   0.43 MB  n=   6280 slots=  0.24 MB
+IMEMO/env                                   0.42 MB  n=   5229 slots=  0.20 MB
+IMEMO/cref                                  0.40 MB  n=  10534 slots=  0.40 MB
+DATA/VM                                     0.30 MB  n=      1 slots=  0.00 MB
+DATA/set                                    0.26 MB  n=   1298 slots=  0.10 MB
+SYMBOL                                      0.15 MB  n=   3910 slots=  0.15 MB
+IMEMO/fields                                0.13 MB  n=   1809 slots=  0.13 MB
+DATA/VM/shape_tree                          0.13 MB  n=      1 slots=  0.00 MB
+IMEMO/subclasses                            0.12 MB  n=   1485 slots=  0.08 MB
+IMEMO/cdhash                                0.11 MB  n=    404 slots=  0.02 MB
+DATA/VM/marked_id_table                     0.11 MB  n=    740 slots=  0.05 MB

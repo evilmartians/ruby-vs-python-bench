@@ -1,0 +1,1624 @@
+Using local file /data/r41/opt/o3/bin/ruby.
+Using local file out/ruby-15718-jeprof-1x3-boot.heap.
+Total: 56.2 MB
+    31.7  56.5%  56.5%     31.7  56.5% rb_gc_impl_malloc
+    20.3  36.2%  92.7%     20.3  36.2% calloc1 (inline)
+     1.2   2.1%  94.8%      1.2   2.1% CRYPTO_malloc@@OPENSSL_3.0.0
+     1.0   1.8%  96.6%      1.0   1.8% rb_gc_impl_realloc.isra.0
+     0.5   0.9%  97.5%      0.5   0.9% std::sys::alloc::unix::::alloc (inline)
+     0.3   0.5%  98.0%      0.3   0.5% onig_reg_resize (inline)
+     0.2   0.4%  98.4%      0.3   0.5% Init_sqlite3_native
+     0.2   0.3%  98.7%      0.2   0.3% stack_chunk_alloc (inline)
+     0.2   0.3%  99.0%      0.2   0.3% rb_allocate_sigaltstack
+     0.1   0.2%  99.2%      0.1   0.2% rb_iseq_jit_data_alloc
+     0.1   0.2%  99.4%      0.1   0.2% std::sys::alloc::unix::::realloc (inline)
+     0.1   0.1%  99.6%      0.1   0.1% std::__to_chars_bfloat16_t@@GLIBCXX_3.4.31
+     0.1   0.1%  99.7%      0.1   0.1% _dl_rtld_di_serinfo@@GLIBC_PRIVATE
+     0.0   0.1%  99.8%      0.0   0.1% rb_darray_realloc_mul_add_without_gc (inline)
+     0.0   0.1%  99.8%      0.0   0.1% CRYPTO_aligned_alloc@@OPENSSL_3.4.0
+     0.0   0.0%  99.8%      0.0   0.0% rb_allocate_sigaltstack (inline)
+     0.0   0.0%  99.9%      0.0   0.0% rb_vm_register_global_object
+     0.0   0.0%  99.9%      0.0   0.0% _dl_fatal_printf@@GLIBC_PRIVATE
+     0.0   0.0%  99.9%      0.0   0.1% SRP_create_verifier_BN@@OPENSSL_3.0.0
+     0.0   0.0%  99.9%      0.1   0.1% OPENSSL_LH_insert@@OPENSSL_3.0.0
+     0.0   0.0%  99.9%      0.1   0.2% _dl_exception_free@@GLIBC_PRIVATE
+     0.0   0.0%  99.9%      0.0   0.0% rb_gc_register_address (inline)
+     0.0   0.0% 100.0%      0.0   0.0% entry_repeat_range (inline)
+     0.0   0.0% 100.0%      0.0   0.0% __tunable_get_val@@GLIBC_PRIVATE
+     0.0   0.0% 100.0%      0.0   0.0% __gconv_get_cache@@GLIBC_PRIVATE
+     0.0   0.0% 100.0%      0.0   0.0% name_add (inline)
+     0.0   0.0% 100.0%      0.0   0.0% __tsearch@@GLIBC_PRIVATE
+     0.0   0.0% 100.0%      0.0   0.0% onig_region_resize
+     0.0   0.0% 100.0%      0.0   0.0% onig_bbuf_init (inline)
+     0.0   0.0% 100.0%      0.0   0.0% set_optimize_exact_info (inline)
+     0.0   0.0% 100.0%      0.1   0.1% 0x0000556f7701e120
+     0.0   0.0% 100.0%      1.6   2.9% 0x0000556f7701e1dd
+     0.0   0.0% 100.0%      0.1   0.1% 0x0000556f7701e24e
+     0.0   0.0% 100.0%      0.5   0.8% 0x0000556f77020032
+     0.0   0.0% 100.0%      0.0   0.0% 0x0000556f77026719
+     0.0   0.0% 100.0%      0.0   0.0% 0x0000556f7702688e
+     0.0   0.0% 100.0%      0.0   0.0% 0x0000556f77026df3
+     0.0   0.0% 100.0%      0.0   0.0% 0x0000556f77026e81
+     0.0   0.0% 100.0%      0.0   0.0% 0x0000556f770275de
+     0.0   0.0% 100.0%      0.0   0.0% 0x0000556f7702ae82
+     0.0   0.0% 100.0%      0.0   0.1% 0x0000556f7703af7f
+     0.0   0.0% 100.0%      0.0   0.0% 0x0000556f770466d7
+     0.0   0.0% 100.0%      0.0   0.0% 0x0000556f770467a0
+     0.0   0.0% 100.0%      0.0   0.0% 0x0000556f7704a637
+     0.0   0.0% 100.0%      0.0   0.0% 0x0000556f7704a677
+     0.0   0.0% 100.0%      0.0   0.0% 0x0000556f7704a8ed
+     0.0   0.0% 100.0%      0.5   0.9% ::alloc (inline)
+     0.0   0.0% 100.0%      0.5   0.9% ::allocate (inline)
+     0.0   0.0% 100.0%      0.1   0.2% ::from_elem (inline)
+     0.0   0.0% 100.0%      0.1   0.1% ::grow (inline)
+     0.0   0.0% 100.0%      0.1   0.2% ::realloc (inline)
+     0.0   0.0% 100.0%      0.0   0.1% ::shrink (inline)
+     0.0   0.0% 100.0%      0.1   0.2% ASN1_BIT_STRING_set@@OPENSSL_3.0.0
+     0.0   0.0% 100.0%      0.0   0.0% ASN1_INTEGER_cmp@@OPENSSL_3.0.0
+     0.0   0.0% 100.0%      0.0   0.0% ASN1_STRING_set@@OPENSSL_3.0.0
+     0.0   0.0% 100.0%      0.0   0.1% ASN1_STRING_type_new@@OPENSSL_3.0.0
+     0.0   0.0% 100.0%      0.8   1.3% ASN1_item_d2i@@OPENSSL_3.0.0
+     0.0   0.0% 100.0%      0.8   1.3% ASN1_item_d2i_ex@@OPENSSL_3.0.0
+     0.0   0.0% 100.0%      0.0   0.1% ASN1_item_ex_d2i@@OPENSSL_3.0.0
+     0.0   0.0% 100.0%      0.2   0.3% ASN1_item_ex_free@@OPENSSL_3.0.0
+     0.0   0.0% 100.0%      0.0   0.0% ASN1_item_new@@OPENSSL_3.0.0
+     0.0   0.0% 100.0%      0.1   0.1% ASN1_item_new_ex@@OPENSSL_3.0.0
+     0.0   0.0% 100.0%      0.8   1.3% ASN1_tag2bit@@OPENSSL_3.0.0
+     0.0   0.0% 100.0%      0.0   0.0% ASYNC_unblock_pause@@OPENSSL_3.0.0
+     0.0   0.0% 100.0%      0.0   0.0% BIO_f_reliable@@OPENSSL_3.0.0
+     0.0   0.0% 100.0%      0.0   0.0% BIO_hex_string@@OPENSSL_3.0.0
+     0.0   0.0% 100.0%      0.0   0.0% BN_copy@@OPENSSL_3.0.0
+     0.0   0.0% 100.0%      0.1   0.1% BN_free@@OPENSSL_3.0.0
+     0.0   0.0% 100.0%      0.0   0.0% BN_new@@OPENSSL_3.0.0
+     0.0   0.0% 100.0%      0.0   0.1% BN_set_bit@@OPENSSL_3.0.0
+     0.0   0.0% 100.0%      0.0   0.1% BUF_MEM_grow@@OPENSSL_3.0.0
+     0.0   0.0% 100.0%      0.0   0.0% CALLER_SETUP_ARG
+     0.0   0.0% 100.0%      0.1   0.1% CONF_modules_load_file_ex@@OPENSSL_3.0.0
+     0.0   0.0% 100.0%      0.0   0.0% CRYPTO_THREAD_lock_new@@OPENSSL_3.0.0
+     0.0   0.0% 100.0%      0.1   0.2% CRYPTO_THREAD_run_once@@OPENSSL_3.0.0
+     0.0   0.0% 100.0%      0.0   0.0% CRYPTO_strdup@@OPENSSL_3.0.0
+     0.0   0.0% 100.0%      0.0   0.0% CRYPTO_strndup@@OPENSSL_3.0.0
+     0.0   0.0% 100.0%      0.0   0.0% CRYPTO_xts128_encrypt@@OPENSSL_3.0.0
+     0.0   0.0% 100.0%      0.7   1.3% CRYPTO_zalloc@@OPENSSL_3.0.0
+     0.0   0.0% 100.0%      0.0   0.0% DH_generate_parameters@@OPENSSL_3.0.0
+     0.0   0.0% 100.0%      0.0   0.0% DSA_generate_parameters@@OPENSSL_3.0.0
+     0.0   0.0% 100.0%      0.0   0.1% ECDSA_size@@OPENSSL_3.0.0
+     0.0   0.0% 100.0%      0.1   0.1% EC_GF2m_simple_method@@OPENSSL_3.0.0
+     0.0   0.0% 100.0%      0.0   0.0% EC_GFp_nistp521_method@@OPENSSL_3.0.0
+     0.0   0.0% 100.0%      0.0   0.0% EC_GROUP_copy@@OPENSSL_3.0.0
+     0.0   0.0% 100.0%      0.0   0.1% EC_GROUP_dup@@OPENSSL_3.0.0
+     0.0   0.0% 100.0%      0.0   0.0% EC_KEY_METHOD_get_verify@@OPENSSL_3.0.0
+     0.0   0.0% 100.0%      0.0   0.0% EC_KEY_oct2key@@OPENSSL_3.0.0
+     0.0   0.0% 100.0%      0.0   0.1% EC_KEY_set_group@@OPENSSL_3.0.0
+     0.0   0.0% 100.0%      0.0   0.0% EC_KEY_set_method@@OPENSSL_3.0.0
+     0.0   0.0% 100.0%      0.0   0.0% EC_POINT_new@@OPENSSL_3.0.0
+     0.0   0.0% 100.0%      0.1   0.1% ENGINE_set_RSA@@OPENSSL_3.0.0
+     0.0   0.0% 100.0%      0.1   0.1% ERR_add_error_data@@OPENSSL_3.0.0
+     0.0   0.0% 100.0%      0.1   0.1% ERR_load_strings_const@@OPENSSL_3.0.0
+     0.0   0.0% 100.0%      0.1   0.1% ERR_remove_state@@OPENSSL_3.0.0
+     0.0   0.0% 100.0%      0.1   0.1% ERR_set_mark@@OPENSSL_3.0.0
+     0.0   0.0% 100.0%      0.0   0.1% EVP_CIPHER_CTX_rand_key@@OPENSSL_3.0.0
+     0.0   0.0% 100.0%      0.4   0.7% EVP_CIPHER_do_all_provided@@OPENSSL_3.0.0
+     0.0   0.0% 100.0%      0.2   0.3% EVP_CIPHER_fetch@@OPENSSL_3.0.0
+     0.0   0.0% 100.0%      0.2   0.3% EVP_CipherInit_SKEY@@OPENSSL_3.5.0
+     0.0   0.0% 100.0%      0.2   0.3% EVP_CipherInit_ex@@OPENSSL_3.0.0
+     0.0   0.0% 100.0%      0.0   0.1% EVP_CipherPipelineDecryptInit@@OPENSSL_3.5.0
+     0.0   0.0% 100.0%      0.0   0.0% EVP_DigestFinal@@OPENSSL_3.0.0
+     0.0   0.0% 100.0%      0.1   0.2% EVP_DigestSignInit@@OPENSSL_3.0.0
+     0.0   0.0% 100.0%      0.0   0.0% EVP_KDF_fetch@@OPENSSL_3.0.0
+     0.0   0.0% 100.0%      0.0   0.1% EVP_KEM_settable_ctx_params@@OPENSSL_3.0.0
+     0.0   0.0% 100.0%      0.1   0.2% EVP_KEYMGMT_do_all_provided@@OPENSSL_3.0.0
+     0.0   0.0% 100.0%      0.0   0.0% EVP_KEYMGMT_names_do_all@@OPENSSL_3.0.0
+     0.0   0.0% 100.0%      0.0   0.0% EVP_MAC_CTX_new@@OPENSSL_3.0.0
+     0.0   0.0% 100.0%      0.0   0.0% EVP_MAC_fetch@@OPENSSL_3.0.0
+     0.0   0.0% 100.0%      0.0   0.0% EVP_MD_fetch@@OPENSSL_3.0.0
+     0.0   0.0% 100.0%      0.0   0.0% EVP_PKEY_asn1_set_get_pub_key@@OPENSSL_3.0.0
+     0.0   0.0% 100.0%      0.0   0.1% EVP_PKEY_new@@OPENSSL_3.0.0
+     0.0   0.0% 100.0%      0.0   0.0% EVP_RAND_fetch@@OPENSSL_3.0.0
+     0.0   0.0% 100.0%      0.0   0.0% EVP_RAND_instantiate@@OPENSSL_3.0.0
+     0.0   0.0% 100.0%      0.1   0.1% EVP_SIGNATURE_fetch@@OPENSSL_3.0.0
+     0.0   0.0% 100.0%      0.0   0.0% EVP_SIGNATURE_free@@OPENSSL_3.0.0
+     0.0   0.0% 100.0%      0.1   0.2% EVP_SKEYMGMT_get0_imp_settable_params@@OPENSSL_3.5.0
+     0.0   0.0% 100.0%      0.0   0.0% EVP_add_cipher@@OPENSSL_3.0.0
+     0.0   0.0% 100.0%      0.1   0.2% EVP_get1_default_properties@@OPENSSL_3.5.0
+     0.0   0.0% 100.0%      0.1   0.2% EVP_md_null@@OPENSSL_3.0.0
+     0.0   0.0% 100.0%      0.0   0.0% InitVM_Enumerator
+     0.0   0.0% 100.0%      0.0   0.0% InitVM_Math
+     0.0   0.0% 100.0%      0.0   0.0% InitVM_Object
+     0.0   0.0% 100.0%      0.0   0.0% InitVM_Struct
+     0.0   0.0% 100.0%      0.0   0.0% InitVM_console
+     0.0   0.0% 100.0%      0.0   0.0% InitVM_digest
+     0.0   0.0% 100.0%      0.0   0.0% InitVM_escape
+     0.0   0.0% 100.0%      0.0   0.0% InitVM_pathname
+     0.0   0.0% 100.0%      0.0   0.0% InitVM_process
+     0.0   0.0% 100.0%      0.0   0.0% InitVM_transcode
+     0.0   0.0% 100.0%      0.0   0.0% Init_Array
+     0.0   0.0% 100.0%      1.0   1.8% Init_BareVM
+     0.0   0.0% 100.0%      0.0   0.0% Init_Binding
+     0.0   0.0% 100.0%      0.0   0.0% Init_Comparable
+     0.0   0.0% 100.0%      0.0   0.0% Init_Complex
+     0.0   0.0% 100.0%      0.0   0.0% Init_Cont
+     0.0   0.0% 100.0%      0.0   0.0% Init_Enumerable
+     0.0   0.0% 100.0%      0.0   0.0% Init_Exception
+     0.0   0.0% 100.0%      0.0   0.0% Init_File
+     0.0   0.0% 100.0%      0.0   0.0% Init_GC
+     0.0   0.0% 100.0%      0.0   0.0% Init_Hash
+     0.0   0.0% 100.0%      0.0   0.0% Init_IO
+     0.0   0.0% 100.0%      0.0   0.0% Init_NIO_Monitor
+     0.0   0.0% 100.0%      0.0   0.0% Init_Proc
+     0.0   0.0% 100.0%      0.0   0.0% Init_Range
+     0.0   0.0% 100.0%      0.0   0.0% Init_Rational
+     0.0   0.0% 100.0%      0.0   0.0% Init_Regexp
+     0.0   0.0% 100.0%      0.0   0.0% Init_Set
+     0.0   0.0% 100.0%      0.0   0.1% Init_String
+     0.0   0.0% 100.0%      0.0   0.0% Init_Thread
+     0.0   0.0% 100.0%      0.0   0.0% Init_Time
+     0.0   0.0% 100.0%      0.0   0.0% Init_VM
+     0.0   0.0% 100.0%      0.0   0.0% Init_ast
+     0.0   0.0% 100.0%      0.0   0.0% Init_bigdecimal
+     0.0   0.0% 100.0%      0.0   0.0% Init_bootsnap
+     0.0   0.0% 100.0%      0.9   1.6% Init_builtin_features
+     0.0   0.0% 100.0%      0.0   0.0% Init_builtin_io
+     0.0   0.0% 100.0%      0.0   0.0% Init_class_hierarchy
+     0.0   0.0% 100.0%      0.0   0.0% Init_date_core
+     0.0   0.0% 100.0%      0.0   0.0% Init_default_shapes
+     0.0   0.0% 100.0%      0.0   0.1% Init_enc
+     0.0   0.0% 100.0%      0.0   0.1% Init_encdb
+     0.0   0.0% 100.0%      0.0   0.0% Init_encodings
+     0.0   0.0% 100.0%      0.0   0.1% Init_etc
+     0.0   0.0% 100.0%      0.0   0.0% Init_eval
+     0.0   0.0% 100.0%      0.1   0.1% Init_ffi_c
+     0.0   0.0% 100.0%      0.0   0.0% Init_fiddle
+     0.0   0.0% 100.0%      0.0   0.0% Init_fiddle_pinned
+     0.0   0.0% 100.0%      0.0   0.0% Init_generator
+     0.0   0.0% 100.0%      0.0   0.0% Init_id (inline)
+     0.0   0.0% 100.0%      0.0   0.0% Init_mini_ssl
+     0.0   0.0% 100.0%      0.3   0.5% Init_msgpack
+     0.0   0.0% 100.0%      0.0   0.0% Init_nio4r_ext
+     0.0   0.0% 100.0%      0.0   0.1% Init_nokogiri
+     0.0   0.0% 100.0%      0.0   0.0% Init_op_tbl (inline)
+     0.0   0.0% 100.0%      0.2   0.4% Init_openssl
+     0.0   0.0% 100.0%      0.0   0.0% Init_ossl_asn1
+     0.0   0.0% 100.0%      0.0   0.0% Init_ossl_bn
+     0.0   0.0% 100.0%      0.0   0.0% Init_ossl_digest
+     0.0   0.0% 100.0%      0.0   0.0% Init_ossl_ec
+     0.0   0.0% 100.0%      0.0   0.0% Init_ossl_ns_spki
+     0.0   0.0% 100.0%      0.0   0.0% Init_ossl_ocsp
+     0.0   0.0% 100.0%      0.0   0.0% Init_ossl_pkcs7
+     0.0   0.0% 100.0%      0.0   0.0% Init_ossl_ts
+     0.0   0.0% 100.0%      0.0   0.1% Init_ossl_x509
+     0.0   0.0% 100.0%      0.0   0.0% Init_ossl_x509cert
+     0.0   0.0% 100.0%      0.0   0.0% Init_ossl_x509crl
+     0.0   0.0% 100.0%      0.0   0.0% Init_ossl_x509req
+     0.0   0.0% 100.0%      0.0   0.0% Init_parser
+     0.0   0.0% 100.0%      0.0   0.0% Init_prism
+     0.0   0.0% 100.0%      0.0   0.0% Init_psych
+     0.0   0.0% 100.0%      0.0   0.0% Init_psych_parser
+     0.0   0.0% 100.0%      0.0   0.0% Init_signal
+     0.0   0.0% 100.0%      0.1   0.1% Init_socket
+     0.0   0.0% 100.0%      0.0   0.0% Init_stringio
+     0.0   0.0% 100.0%      0.0   0.0% Init_strscan
+     0.0   0.0% 100.0%      0.0   0.0% Init_sym
+     0.0   0.0% 100.0%      0.0   0.1% Init_syserr
+     0.0   0.0% 100.0%      0.0   0.0% Init_tm (inline)
+     0.0   0.0% 100.0%      0.0   0.1% Init_transdb
+     0.0   0.0% 100.0%      0.0   0.0% Init_vm_backtrace
+     0.0   0.0% 100.0%      0.0   0.0% Init_vm_eval
+     0.0   0.0% 100.0%      0.0   0.0% Init_zlib
+     0.0   0.0% 100.0%      0.1   0.2% MessagePack_Buffer_module_init
+     0.0   0.0% 100.0%      0.1   0.2% MessagePack_Unpacker_module_init
+     0.0   0.0% 100.0%      0.2   0.3% NETSCAPE_SPKI_print@@OPENSSL_3.0.0
+     0.0   0.0% 100.0%      0.0   0.0% NIO_Selector_initialize
+     0.0   0.0% 100.0%      0.0   0.0% OBJ_NAME_add@@OPENSSL_3.0.0
+     0.0   0.0% 100.0%      0.0   0.1% OBJ_NAME_do_all@@OPENSSL_3.0.0
+     0.0   0.0% 100.0%      0.0   0.0% OBJ_NAME_init@@OPENSSL_3.0.0
+     0.0   0.0% 100.0%      0.0   0.1% OPENSSL_LH_doall_arg_thunk@@OPENSSL_3.3.0
+     0.0   0.0% 100.0%      0.0   0.1% OPENSSL_LH_error@@OPENSSL_3.0.0
+     0.0   0.0% 100.0%      0.1   0.2% OPENSSL_LH_new@@OPENSSL_3.0.0
+     0.0   0.0% 100.0%      0.0   0.1% OPENSSL_LH_node_usage_stats@@OPENSSL_3.0.0
+     0.0   0.0% 100.0%      0.1   0.2% OPENSSL_config@@OPENSSL_3.0.0
+     0.0   0.0% 100.0%      0.1   0.2% OPENSSL_info@@OPENSSL_3.0.0
+     0.0   0.0% 100.0%      0.1   0.2% OPENSSL_init_crypto@@OPENSSL_3.0.0
+     0.0   0.0% 100.0%      0.1   0.2% OPENSSL_init_ssl@@OPENSSL_3.0.0
+     0.0   0.0% 100.0%      0.0   0.1% OPENSSL_sk_insert@@OPENSSL_3.0.0
+     0.0   0.0% 100.0%      0.0   0.1% OPENSSL_sk_new_reserve@@OPENSSL_3.0.0
+     0.0   0.0% 100.0%      0.0   0.0% OSSL_DECODER_CTX_add_extra@@OPENSSL_3.0.0
+     0.0   0.0% 100.0%      0.0   0.1% OSSL_DECODER_CTX_free@@OPENSSL_3.0.0
+     0.0   0.0% 100.0%      0.1   0.2% OSSL_DECODER_CTX_new_for_pkey@@OPENSSL_3.0.0
+     0.0   0.0% 100.0%      0.2   0.3% OSSL_DECODER_INSTANCE_get_input_structure@@OPENSSL_3.0.0
+     0.0   0.0% 100.0%      0.0   0.0% OSSL_DECODER_do_all_provided@@OPENSSL_3.0.0
+     0.0   0.0% 100.0%      0.0   0.0% OSSL_DECODER_free@@OPENSSL_3.0.0
+     0.0   0.0% 100.0%      0.2   0.3% OSSL_DECODER_from_bio@@OPENSSL_3.0.0
+     0.0   0.0% 100.0%      0.2   0.3% OSSL_DECODER_from_data@@OPENSSL_3.0.0
+     0.0   0.0% 100.0%      0.0   0.0% OSSL_GENERAL_NAMES_print@@OPENSSL_3.4.0
+     0.0   0.0% 100.0%      0.0   0.0% OSSL_HTTP_proxy_connect@@OPENSSL_3.0.0
+     0.0   0.0% 100.0%      0.0   0.1% OSSL_LIB_CTX_get0_global_default@@OPENSSL_3.0.0
+     0.0   0.0% 100.0%      0.4   0.8% OSSL_LIB_CTX_set_conf_diagnostics@@OPENSSL_3.4.0
+     0.0   0.0% 100.0%      0.4   0.7% OSSL_PROVIDER_get0_default_search_path@@OPENSSL_3.2.0
+     0.0   0.0% 100.0%      0.1   0.1% OSSL_sleep@@OPENSSL_3.2.0
+     0.0   0.0% 100.0%      0.8   1.5% PEM_X509_INFO_read_bio_ex@@OPENSSL_3.0.0
+     0.0   0.0% 100.0%      0.0   0.0% PKCS5_PBE_keyivgen@@OPENSSL_3.0.0
+     0.0   0.0% 100.0%      0.0   0.0% PKCS5_PBKDF2_HMAC@@OPENSSL_3.0.0
+     0.0   0.0% 100.0%      0.2   0.4% PKCS7_decrypt@@OPENSSL_3.0.0
+     0.0   0.0% 100.0%      0.0   0.0% RAND_bytes_ex@@OPENSSL_3.0.0
+     0.0   0.0% 100.0%      0.1   0.1% RIPEMD160@@OPENSSL_3.0.0
+     0.0   0.0% 100.0%      0.0   0.1% RSA_free@@OPENSSL_3.0.0
+     0.0   0.0% 100.0%      0.0   0.0% TS_CONF_set_ess_cert_id_digest@@OPENSSL_3.0.0
+     0.0   0.0% 100.0%      0.0   0.0% UTF8Toisolat1
+     0.0   0.0% 100.0%      0.1   0.1% Unpacker_full_unpack
+     0.0   0.0% 100.0%      0.0   0.1% X509_ALGOR_copy@@OPENSSL_3.0.0
+     0.0   0.0% 100.0%      0.0   0.1% X509_NAME_ENTRY_free@@OPENSSL_3.0.0
+     0.0   0.0% 100.0%      0.0   0.0% X509_NAME_ENTRY_new@@OPENSSL_3.0.0
+     0.0   0.0% 100.0%      0.2   0.3% X509_NAME_free@@OPENSSL_3.0.0
+     0.0   0.0% 100.0%      0.4   0.7% X509_NAME_get0_der@@OPENSSL_3.0.0
+     0.0   0.0% 100.0%      0.0   0.0% X509_OBJECT_retrieve_match@@OPENSSL_3.0.0
+     0.0   0.0% 100.0%      0.1   0.2% X509_PUBKEY_get@@OPENSSL_3.0.0
+     0.0   0.0% 100.0%      0.0   0.0% X509_STORE_add_cert@@OPENSSL_3.0.0
+     0.0   0.0% 100.0%      0.8   1.5% X509_STORE_set_default_paths_ex@@OPENSSL_3.0.0
+     0.0   0.0% 100.0%      0.2   0.4% X509_get0_reject_objects
+     0.0   0.0% 100.0%      0.8   1.5% X509_load_cert_crl_file_ex@@OPENSSL_3.0.0
+     0.0   0.0% 100.0%      0.1   0.1% X509_new_ex@@OPENSSL_3.0.0
+     0.0   0.0% 100.0%      0.3   0.4% __clone@@GLIBC_2.2.5
+     0.0   0.0% 100.0%      0.0   0.0% __gconv_get_alias_db@@GLIBC_PRIVATE
+     0.0   0.0% 100.0%      0.0   0.0% __gconv_open@@GLIBC_PRIVATE
+     0.0   0.0% 100.0%      0.0   0.0% __gconv_transliterate@@GLIBC_PRIVATE
+     0.0   0.0% 100.0%     38.0  67.6% __libc_init_first@@GLIBC_2.2.5
+     0.0   0.0% 100.0%     37.8  67.3% __libc_start_main@GLIBC_2.2.5
+     0.0   0.0% 100.0%      0.5   0.9% __rust_alloc (inline)
+     0.0   0.0% 100.0%      0.1   0.2% __rust_realloc (inline)
+     0.0   0.0% 100.0%      0.0   0.0% _dl_allocate_tls@@GLIBC_PRIVATE
+     0.0   0.0% 100.0%      0.1   0.1% _dl_catch_exception@@GLIBC_PRIVATE
+     0.0   0.0% 100.0%      0.0   0.0% _dl_debug_state@@GLIBC_PRIVATE
+     0.0   0.0% 100.0%      0.1   0.1% _dl_find_dso_for_object@@GLIBC_PRIVATE
+     0.0   0.0% 100.0%      0.1   0.1% _dl_mcount@@GLIBC_2.2.5
+     0.0   0.0% 100.0%     37.7  67.1% _start
+     0.0   0.0% 100.0%      0.0   0.0% add_opt_method_entry (inline)
+     0.0   0.0% 100.0%      0.0   0.0% add_opt_method_entry_bop (inline)
+     0.0   0.0% 100.0%      0.0   0.0% addv (inline)
+     0.0   0.0% 100.0%      0.0   0.0% after_fork_ruby (inline)
+     0.0   0.0% 100.0%      0.5   0.9% alloc::alloc::Global::alloc_impl (inline)
+     0.0   0.0% 100.0%      0.1   0.1% alloc::alloc::Global::grow_impl (inline)
+     0.0   0.0% 100.0%      0.5   0.9% alloc::alloc::alloc (inline)
+     0.0   0.0% 100.0%      0.3   0.6% alloc::alloc::exchange_malloc (inline)
+     0.0   0.0% 100.0%      0.1   0.2% alloc::alloc::realloc (inline)
+     0.0   0.0% 100.0%      0.3   0.6% alloc::boxed::Box::new (inline)
+     0.0   0.0% 100.0%      0.0   0.0% alloc::boxed::iter::::from_iter
+     0.0   0.0% 100.0%      0.1   0.1% alloc::raw_vec::RawVec::reserve (inline)
+     0.0   0.0% 100.0%      0.0   0.0% alloc::raw_vec::RawVec::reserve_exact (inline)
+     0.0   0.0% 100.0%      0.0   0.1% alloc::raw_vec::RawVec::shrink_to_fit (inline)
+     0.0   0.0% 100.0%      0.1   0.2% alloc::raw_vec::RawVec::with_capacity_in (inline)
+     0.0   0.0% 100.0%      0.1   0.1% alloc::raw_vec::RawVecInner::grow_amortized (inline)
+     0.0   0.0% 100.0%      0.0   0.0% alloc::raw_vec::RawVecInner::grow_exact (inline)
+     0.0   0.0% 100.0%      0.1   0.1% alloc::raw_vec::RawVecInner::reserve (inline)
+     0.0   0.0% 100.0%      0.1   0.1% alloc::raw_vec::RawVecInner::reserve::do_reserve_and_handle
+     0.0   0.0% 100.0%      0.0   0.0% alloc::raw_vec::RawVecInner::reserve_exact (inline)
+     0.0   0.0% 100.0%      0.0   0.1% alloc::raw_vec::RawVecInner::shrink (inline)
+     0.0   0.0% 100.0%      0.0   0.1% alloc::raw_vec::RawVecInner::shrink_to_fit (inline)
+     0.0   0.0% 100.0%      0.0   0.0% alloc::raw_vec::RawVecInner::shrink_unchecked
+     0.0   0.0% 100.0%      0.0   0.1% alloc::raw_vec::RawVecInner::shrink_unchecked (inline)
+     0.0   0.0% 100.0%      0.1   0.2% alloc::raw_vec::RawVecInner::try_allocate_in (inline)
+     0.0   0.0% 100.0%      0.0   0.0% alloc::raw_vec::RawVecInner::try_reserve_exact (inline)
+     0.0   0.0% 100.0%      0.1   0.2% alloc::raw_vec::RawVecInner::with_capacity_in (inline)
+     0.0   0.0% 100.0%      0.1   0.1% alloc::raw_vec::finish_grow
+     0.0   0.0% 100.0%      0.1   0.1% alloc::vec::Vec::extend_with (inline)
+     0.0   0.0% 100.0%      0.0   0.1% alloc::vec::Vec::into_boxed_slice (inline)
+     0.0   0.0% 100.0%      0.1   0.1% alloc::vec::Vec::reserve (inline)
+     0.0   0.0% 100.0%      0.0   0.0% alloc::vec::Vec::reserve_exact (inline)
+     0.0   0.0% 100.0%      0.1   0.1% alloc::vec::Vec::resize
+     0.0   0.0% 100.0%      0.0   0.1% alloc::vec::Vec::shrink_to_fit (inline)
+     0.0   0.0% 100.0%      0.1   0.2% alloc::vec::Vec::with_capacity_in (inline)
+     0.0   0.0% 100.0%      0.1   0.2% alloc::vec::from_elem (inline)
+     0.0   0.0% 100.0%      0.0   0.0% anonymous_struct (inline)
+     0.0   0.0% 100.0%      0.0   0.0% any_hash
+     0.0   0.0% 100.0%      0.0   0.1% apply_functor (inline)
+     0.0   0.0% 100.0%      0.0   0.0% ar_do_hash (inline)
+     0.0   0.0% 100.0%      0.0   0.0% ar_equal (inline)
+     0.0   0.0% 100.0%      0.0   0.0% ar_find_entry (inline)
+     0.0   0.0% 100.0%      0.0   0.0% ar_find_entry_hint_slowpath
+     0.0   0.0% 100.0%      0.0   0.0% ar_force_convert_table
+     0.0   0.0% 100.0%      0.9   1.6% ar_foreach_check (inline)
+     0.0   0.0% 100.0%      0.0   0.0% ar_lookup (inline)
+     0.0   0.0% 100.0%      0.0   0.0% ar_update (inline)
+     0.0   0.0% 100.0%      0.0   0.0% arg_rest_dup (inline)
+     0.0   0.0% 100.0%      0.0   0.0% args_copy (inline)
+     0.0   0.0% 100.0%      0.0   0.0% args_setup_block_parameter (inline)
+     0.0   0.0% 100.0%      0.0   0.0% ary_alloc_embed (inline)
+     0.0   0.0% 100.0%      0.0   0.0% ary_append (inline)
+     0.0   0.0% 100.0%      0.2   0.4% ary_ensure_room_for_push
+     0.0   0.0% 100.0%      0.0   0.1% ary_ensure_room_for_unshift (inline)
+     0.0   0.0% 100.0%      3.6   6.5% ary_heap_alloc_buffer (inline)
+     0.0   0.0% 100.0%      0.2   0.3% ary_heap_realloc (inline)
+     0.0   0.0% 100.0%      0.0   0.0% ary_join_1.isra.0
+     0.0   0.0% 100.0%      0.0   0.0% ary_join_fast (inline)
+     0.0   0.0% 100.0%      0.0   0.0% ary_merge_sort (inline)
+     0.0   0.0% 100.0%      0.0   0.1% ary_modify_for_unshift
+     0.0   0.0% 100.0%      0.0   0.0% ary_new
+     0.0   0.0% 100.0%      3.5   6.3% ary_new (inline)
+     0.0   0.0% 100.0%      0.0   0.0% ary_reject (inline)
+     0.0   0.0% 100.0%      0.3   0.5% ary_resize_capa
+     0.0   0.0% 100.0%      0.0   0.1% ary_shrink_capa (inline)
+     0.0   0.0% 100.0%      0.0   0.0% ary_splice
+     0.0   0.0% 100.0%      0.0   0.0% ary_to_set (inline)
+     0.0   0.0% 100.0%      0.0   0.1% autoload_feature_lookup_or_create (inline)
+     0.0   0.0% 100.0%     21.3  37.9% autoload_feature_require (inline)
+     0.0   0.0% 100.0%      0.0   0.0% autoload_load_needed (inline)
+     0.0   0.0% 100.0%     21.3  37.9% autoload_require_and_apply
+     0.0   0.0% 100.0%     21.3  37.9% autoload_try_load
+     0.0   0.0% 100.0%      0.0   0.1% backtrace_alloc_capa (inline)
+     0.0   0.0% 100.0%      0.1   0.1% basic_obj_respond_to (inline)
+     0.0   0.0% 100.0%      0.0   0.0% basic_obj_respond_to_missing
+     0.0   0.0% 100.0%      0.0   0.0% big_shift3
+     0.0   0.0% 100.0%      0.0   0.0% bigadd_int
+     0.0   0.0% 100.0%      0.0   0.0% bigdivmod
+     0.0   0.0% 100.0%      0.0   0.0% bigdivmod (inline)
+     0.0   0.0% 100.0%      0.0   0.0% bigdivrem.isra.0
+     0.0   0.0% 100.0%      0.0   0.1% bignew_1
+     0.0   0.0% 100.0%      0.0   0.0% bignew_1 (inline)
+     0.0   0.0% 100.0%      0.0   0.0% bigor_int (inline)
+     0.0   0.0% 100.0%      0.0   0.0% bigsub_int
+     0.0   0.0% 100.0%      0.1   0.2% bmcall
+     0.0   0.0% 100.0%      0.0   0.0% boot_defclass (inline)
+     0.0   0.0% 100.0%     22.0  39.2% bs_fetch (inline)
+     0.0   0.0% 100.0%     22.0  39.2% bs_rb_fetch_impl
+     0.0   0.0% 100.0%      0.0   0.0% bs_storage_to_output (inline)
+     0.0   0.0% 100.0%      0.0   0.0% build_const_pathname (inline)
+     0.0   0.0% 100.0%      0.0   0.0% builtin_invoker6
+     0.0   0.0% 100.0%      0.0   0.0% builtin_invoker7
+     0.0   0.0% 100.0%      0.0   0.0% builtin_type_new (inline)
+     0.0   0.0% 100.0%      0.9   1.6% cache_callable_method_entry (inline)
+     0.0   0.0% 100.0%     22.0  39.2% call_cfunc_6
+     0.0   0.0% 100.0%      0.2   0.3% call_default_proc (inline)
+     0.0   0.0% 100.0%     14.9  26.5% call_method_data (inline)
+     0.0   0.0% 100.0%      0.0   0.0% call_method_entry (inline)
+     0.0   0.0% 100.0%      0.3   0.4% call_thread_start_func_2 (inline)
+     0.0   0.0% 100.0%      0.1   0.1% callable_method_entry (inline)
+     0.0   0.0% 100.0%      0.8   1.4% callable_method_entry.constprop.0
+     0.0   0.0% 100.0%      1.0   1.7% callable_method_entry_or_negative
+     0.0   0.0% 100.0%      0.1   0.2% callable_method_entry_refinements
+     0.0   0.0% 100.0%      0.1   0.2% callable_method_entry_refinements (inline)
+     0.0   0.0% 100.0%      0.0   0.0% callable_method_entry_without_refinements (inline)
+     0.0   0.0% 100.0%      0.0   0.0% catch_i
+     0.0   0.0% 100.0%      0.1   0.2% cdhash_new (inline)
+     0.0   0.0% 100.0%      0.0   0.1% check_and_export_method (inline)
+     0.0   0.0% 100.0%      0.0   0.0% check_autoload_required
+     0.0   0.0% 100.0%      0.0   0.0% check_encoding (inline)
+     0.0   0.0% 100.0%      0.0   0.0% check_match (inline)
+     0.0   0.0% 100.0%      0.0   0.0% check_respond_to_missing (inline)
+     0.0   0.0% 100.0%      0.0   0.0% class_alloc (inline)
+     0.0   0.0% 100.0%      0.1   0.1% class_alloc0
+     0.0   0.0% 100.0%      0.1   0.3% class_associate_super.isra.0
+     0.0   0.0% 100.0%      0.3   0.6% class_boot_boxable (inline)
+     0.0   0.0% 100.0%      0.0   0.0% class_call_alloc_func (inline)
+     0.0   0.0% 100.0%      0.0   0.1% class_fields_ivar_set (inline)
+     0.0   0.0% 100.0%      0.3   0.5% class_initialize_method_table (inline)
+     0.0   0.0% 100.0%      0.0   0.0% class_instance_method_list
+     0.0   0.0% 100.0%      0.0   0.1% class_ivar_set
+     0.0   0.0% 100.0%      0.2   0.3% class_new (inline)
+     0.0   0.0% 100.0%      0.1   0.2% class_superclasses_including_self (inline)
+     0.0   0.0% 100.0%      0.0   0.1% class_switch_superclass (inline)
+     0.0   0.0% 100.0%      0.5   1.0% collect_i
+     0.0   0.0% 100.0%      0.0   0.0% compact_after_delete (inline)
+     0.0   0.0% 100.0%      0.0   0.0% compile_enclose_node
+     0.0   0.0% 100.0%      0.0   0.0% compile_option_node (inline)
+     0.0   0.0% 100.0%      0.0   0.0% compile_quantifier_node (inline)
+     0.0   0.0% 100.0%      0.0   0.0% compile_range_repeat_node (inline)
+     0.0   0.0% 100.0%      0.0   0.0% compile_tree
+     0.0   0.0% 100.0%      3.1   5.6% concurrent_set_try_resize (inline)
+     0.0   0.0% 100.0%      3.1   5.6% concurrent_set_try_resize_without_locking (inline)
+     0.0   0.0% 100.0%      0.0   0.0% condvar_alloc
+     0.0   0.0% 100.0%      0.0   0.1% const_added (inline)
+     0.0   0.0% 100.0%      0.0   0.1% const_path_tree_find_or_create (inline)
+     0.0   0.0% 100.0%      0.5   0.9% const_set
+     0.0   0.0% 100.0%      0.4   0.7% const_tbl_update
+     0.0   0.0% 100.0%      0.0   0.0% convert_type_with_id (inline)
+     0.0   0.0% 100.0%      0.0   0.0% core::iter::traits::iterator::Iterator::collect (inline)
+     0.0   0.0% 100.0%      0.0   0.1% core_hash_merge (inline)
+     0.0   0.0% 100.0%      0.1   0.1% d2i_EC_PUBKEY@@OPENSSL_3.0.0
+     0.0   0.0% 100.0%      0.1   0.1% d2i_RSA_PUBKEY@@OPENSSL_3.0.0
+     0.0   0.0% 100.0%      0.0   0.1% declare_transcoder (inline)
+     0.0   0.0% 100.0%      0.2   0.3% declare_under (inline)
+     0.0   0.0% 100.0%      0.0   0.0% default_rand (inline)
+     0.0   0.0% 100.0%      0.0   0.0% define_aref_method (inline)
+     0.0   0.0% 100.0%      0.0   0.0% define_aset_method (inline)
+     0.0   0.0% 100.0%      0.0   0.0% dir_each_entry
+     0.0   0.0% 100.0%      0.0   0.0% dir_each_entry_protected
+     0.0   0.0% 100.0%      0.0   0.0% dir_foreach
+     0.0   0.0% 100.0%      0.0   0.0% dir_open_dir (inline)
+     0.0   0.0% 100.0%      0.0   0.0% dir_s_glob
+     0.0   0.0% 100.0%      0.0   0.0% dir_s_open
+     0.0   0.0% 100.0%      0.0   0.0% divmodv
+     0.0   0.0% 100.0%      0.0   0.0% dl_iterate_phdr@@GLIBC_2.2.5
+     0.0   0.0% 100.0%      0.1   0.1% dlerror@GLIBC_2.2.5
+     0.0   0.0% 100.0%      0.1   0.1% dlmopen@@GLIBC_2.34
+     0.0   0.0% 100.0%      1.0   1.7% dln_load_and_init (inline)
+     0.0   0.0% 100.0%      1.0   1.7% dln_load_feature
+     0.0   0.0% 100.0%      0.1   0.1% dln_open
+     0.0   0.0% 100.0%      0.1   0.1% dlopen@@GLIBC_2.34
+     0.0   0.0% 100.0%      0.0   0.0% do_hash (inline)
+     0.0   0.0% 100.0%      0.0   0.1% do_include_modules_at
+     0.0   0.0% 100.0%      0.1   0.1% dup_string_for_create (inline)
+     0.0   0.0% 100.0%      0.0   0.0% each_pair_i
+     0.0   0.0% 100.0%     12.9  23.0% each_pair_i_fast
+     0.0   0.0% 100.0%      0.1   0.3% each_value_i
+     0.0   0.0% 100.0%      0.0   0.1% each_with_index_i
+     0.0   0.0% 100.0%      0.0   0.1% each_with_object_i
+     0.0   0.0% 100.0%      0.1   0.1% ec_ary_alloc_embed (inline)
+     0.0   0.0% 100.0%      0.1   0.1% ec_ary_new (inline)
+     0.0   0.0% 100.0%      0.0   0.0% empty_hash_alloc
+     0.0   0.0% 100.0%      0.0   0.0% enc_arg (inline)
+     0.0   0.0% 100.0%      0.0   0.0% enc_check_encoding (inline)
+     0.0   0.0% 100.0%      0.0   0.0% enc_list_update (inline)
+     0.0   0.0% 100.0%      0.0   0.0% enc_register (inline)
+     0.0   0.0% 100.0%      0.0   0.0% enc_register_at.constprop.1
+     0.0   0.0% 100.0%      0.0   0.0% enc_replicate_with_index (inline)
+     0.0   0.0% 100.0%      0.0   0.0% entry_equal (inline)
+     0.0   0.0% 100.0%      0.3   0.6% enum_collect
+     0.0   0.0% 100.0%      0.0   0.0% enum_each_with_index
+     0.0   0.0% 100.0%      0.0   0.0% enum_each_with_object
+     0.0   0.0% 100.0%      0.1   0.2% enum_filter_map
+     0.0   0.0% 100.0%      0.0   0.0% enum_find_all
+     0.0   0.0% 100.0%      0.3   0.5% enum_flat_map
+     0.0   0.0% 100.0%      0.0   0.0% enum_grep
+     0.0   0.0% 100.0%      0.0   0.0% enum_grep0 (inline)
+     0.0   0.0% 100.0%      0.0   0.0% enum_group_by
+     0.0   0.0% 100.0%      0.0   0.0% enum_hashify (inline)
+     0.0   0.0% 100.0%      0.0   0.0% enum_hashify_into (inline)
+     0.0   0.0% 100.0%      0.1   0.1% enum_inject
+     0.0   0.0% 100.0%      0.0   0.0% enum_none
+     0.0   0.0% 100.0%      0.0   0.0% enum_partition
+     0.0   0.0% 100.0%      0.0   0.0% enum_sort_by
+     0.0   0.0% 100.0%      0.0   0.0% enum_to_a
+     0.0   0.0% 100.0%      0.0   0.0% enum_to_set
+     0.0   0.0% 100.0%      0.0   0.0% enum_yield (inline)
+     0.0   0.0% 100.0%      0.3   0.6% enumerator_block_call
+     0.0   0.0% 100.0%      0.0   0.1% enumerator_element (inline)
+     0.0   0.0% 100.0%      0.0   0.0% env_aset
+     0.0   0.0% 100.0%      0.0   0.0% env_fetch
+     0.0   0.0% 100.0%      0.0   0.0% env_replace
+     0.0   0.0% 100.0%      0.0   0.0% env_replace_i
+     0.0   0.0% 100.0%      0.0   0.0% epoll_init (inline)
+     0.0   0.0% 100.0%      0.0   0.0% ev_loop_new
+     0.0   0.0% 100.0%      0.0   0.0% ev_realloc.constprop.0
+     0.0   0.0% 100.0%      2.5   4.4% eval_make_iseq
+     0.0   0.0% 100.0%      2.5   4.4% eval_string_with_cref
+     0.0   0.0% 100.0%     31.9  56.9% eval_string_with_scope (inline)
+     0.0   0.0% 100.0%      3.3   5.9% eval_under (inline)
+     0.0   0.0% 100.0%      0.0   0.0% exec_recursive
+     0.0   0.0% 100.0%      0.0   0.0% export_primitive_types (inline)
+     0.0   0.0% 100.0%      0.0   0.0% exsltDateRegister
+     0.0   0.0% 100.0%      0.0   0.0% exsltRegisterAll
+     0.0   0.0% 100.0%      0.0   0.0% extract_beg_len (inline)
+     0.0   0.0% 100.0%      0.0   0.0% feature_provided (inline)
+     0.0   0.0% 100.0%      2.0   3.6% features_index_add
+     0.0   0.0% 100.0%      2.0   3.6% features_index_add_single (inline)
+     0.0   0.0% 100.0%      0.0   0.1% features_index_add_single_callback
+     0.0   0.0% 100.0%     22.0  39.2% fetch_cached_data (inline)
+     0.0   0.0% 100.0%     22.0  39.1% fetch_cached_iseq (inline)
+     0.0   0.0% 100.0%      0.0   0.0% fiber_storage_get (inline)
+     0.0   0.0% 100.0%      0.0   0.0% file_expand_path_1 (inline)
+     0.0   0.0% 100.0%      0.1   0.2% filter_map_i
+     0.0   0.0% 100.0%      0.0   0.0% find_entry (inline)
+     0.0   0.0% 100.0%      0.3   0.5% flat_map_i
+     0.0   0.0% 100.0%      0.0   0.1% flatten
+     0.0   0.0% 100.0%      0.1   0.2% fstring_concurrent_set_create
+     0.0   0.0% 100.0%      0.0   0.0% gc_continue
+     0.0   0.0% 100.0%      0.0   0.0% gc_continue (inline)
+     0.0   0.0% 100.0%      0.2   0.3% gc_mark_children (inline)
+     0.0   0.0% 100.0%      0.2   0.3% gc_mark_children_ctx
+     0.0   0.0% 100.0%      0.1   0.2% gc_mark_classext_module
+     0.0   0.0% 100.0%      0.2   0.3% gc_mark_internal (inline)
+     0.0   0.0% 100.0%      0.0   0.1% gc_mark_stacked_objects (inline)
+     0.0   0.0% 100.0%      0.0   0.1% gc_mark_stacked_objects_all (inline)
+     0.0   0.0% 100.0%      0.2   0.4% gc_marks (inline)
+     0.0   0.0% 100.0%      0.0   0.1% gc_marks_finish
+     0.0   0.0% 100.0%      0.0   0.1% gc_marks_rest
+     0.0   0.0% 100.0%      0.1   0.2% gc_marks_start
+     0.0   0.0% 100.0%      0.2   0.4% gc_start.isra.0
+     0.0   0.0% 100.0%      0.0   0.0% gc_sweep_continue (inline)
+     0.0   0.0% 100.0%      0.0   0.1% gc_update_weak_references
+     0.0   0.0% 100.0%      0.1   0.1% gccct_method_search (inline)
+     0.0   0.0% 100.0%      0.1   0.1% gccct_method_search_slowpath
+     0.0   0.0% 100.0%      0.0   0.0% generic_field_set
+     0.0   0.0% 100.0%      0.0   0.0% generic_fields_tbl_insert
+     0.0   0.0% 100.0%      0.0   0.1% generic_shape_ivar (inline)
+     0.0   0.0% 100.0%      0.0   0.0% get_expanded_load_path (inline)
+     0.0   0.0% 100.0%      0.0   0.0% get_next_shape_internal
+     0.0   0.0% 100.0%      0.0   0.0% gmtimew
+     0.0   0.0% 100.0%      0.0   0.0% gmtimew_noleapsecond
+     0.0   0.0% 100.0%      0.0   0.0% grep_i
+     0.0   0.0% 100.0%      0.0   0.0% group_by_i
+     0.0   0.0% 100.0%      0.1   0.1% hash_alloc (inline)
+     0.0   0.0% 100.0%      0.1   0.1% hash_alloc_capa (inline)
+     0.0   0.0% 100.0%      0.9   1.6% hash_ar_foreach_iter (inline)
+     0.0   0.0% 100.0%      0.0   0.0% hash_aset_str_insert
+     0.0   0.0% 100.0%      0.0   0.0% hash_aset_str_insert (inline)
+     0.0   0.0% 100.0%      0.2   0.3% hash_copy
+     0.0   0.0% 100.0%      0.0   0.0% hash_dup (inline)
+     0.0   0.0% 100.0%      0.0   0.0% hash_dup_with_compare_by_id
+     0.0   0.0% 100.0%     13.0  23.1% hash_foreach_call
+     0.0   0.0% 100.0%     12.2  21.7% hash_foreach_iter
+     0.0   0.0% 100.0%      0.0   0.1% hash_init_capa (inline)
+     0.0   0.0% 100.0%      0.0   0.0% hash_new_capa
+     0.0   0.0% 100.0%      0.1   0.1% hash_new_capa (inline)
+     0.0   0.0% 100.0%      0.0   0.0% hash_new_with_bulk_insert (inline)
+     0.0   0.0% 100.0%      0.0   0.1% hash_st_table_init (inline)
+     0.0   0.0% 100.0%      0.0   0.0% hash_stlike_lookup (inline)
+     0.0   0.0% 100.0%      2.2   3.9% hash_table_extend (inline)
+     0.0   0.0% 100.0%      0.0   0.1% hashbrown::map::HashMap::find_or_find_insert_slot (inline)
+     0.0   0.0% 100.0%      0.0   0.1% hashbrown::map::HashMap::insert
+     0.0   0.0% 100.0%      0.0   0.0% hashbrown::map::HashMap::reserve (inline)
+     0.0   0.0% 100.0%      0.0   0.1% hashbrown::raw::RawTable::find_or_find_insert_slot (inline)
+     0.0   0.0% 100.0%      0.1   0.1% hashbrown::raw::RawTable::reserve (inline)
+     0.0   0.0% 100.0%      0.1   0.1% hashbrown::raw::RawTable::reserve_rehash
+     0.0   0.0% 100.0%      0.1   0.1% hashbrown::raw::RawTableInner::fallible_with_capacity (inline)
+     0.0   0.0% 100.0%      0.1   0.1% hashbrown::raw::RawTableInner::new_uninitialized (inline)
+     0.0   0.0% 100.0%      0.1   0.1% hashbrown::raw::RawTableInner::prepare_resize (inline)
+     0.0   0.0% 100.0%      0.1   0.1% hashbrown::raw::RawTableInner::reserve_rehash_inner (inline)
+     0.0   0.0% 100.0%      0.1   0.1% hashbrown::raw::RawTableInner::resize_inner (inline)
+     0.0   0.0% 100.0%      0.1   0.1% hashbrown::raw::alloc::inner::do_alloc (inline)
+     0.0   0.0% 100.0%      0.0   0.0% hashbrown::rustc_entry::::rustc_entry (inline)
+     0.0   0.0% 100.0%      0.0   0.0% hashbrown::set::HashSet::insert (inline)
+     0.0   0.0% 100.0%      1.3   2.3% heap_next_free_page (inline)
+     0.0   0.0% 100.0%      1.1   1.9% heap_page_allocate_and_initialize
+     0.0   0.0% 100.0%      1.1   1.9% heap_page_allocate_and_initialize (inline)
+     0.0   0.0% 100.0%      0.8   1.4% heap_page_allocate_and_initialize_force (inline)
+     0.0   0.0% 100.0%      1.3   2.3% heap_prepare (inline)
+     0.0   0.0% 100.0%      0.0   0.0% hidden_identity_hash_new (inline)
+     0.0   0.0% 100.0%      0.0   0.0% htmlNewDocNoDtD
+     0.0   0.0% 100.0%      0.1   0.2% i2d_ASN1_SET_ANY@@OPENSSL_3.0.0
+     0.0   0.0% 100.0%      0.8   1.4% ibf_load_catch_table (inline)
+     0.0   0.0% 100.0%      2.2   4.0% ibf_load_ci_entries (inline)
+     0.0   0.0% 100.0%     22.1  39.3% ibf_load_code.isra.0
+     0.0   0.0% 100.0%      0.1   0.2% ibf_load_const_path
+     0.0   0.0% 100.0%      0.1   0.2% ibf_load_ic_entries (inline)
+     0.0   0.0% 100.0%      1.6   2.9% ibf_load_id (inline)
+     0.0   0.0% 100.0%      0.5   0.9% ibf_load_insns_info (inline)
+     0.0   0.0% 100.0%     22.1  39.4% ibf_load_iseq
+     0.0   0.0% 100.0%     22.1  39.4% ibf_load_iseq_each
+     0.0   0.0% 100.0%      1.4   2.5% ibf_load_local_table (inline)
+     0.0   0.0% 100.0%      0.0   0.0% ibf_load_location_str (inline)
+     0.0   0.0% 100.0%      7.5  13.4% ibf_load_object (inline)
+     0.0   0.0% 100.0%      7.5  13.4% ibf_load_object.part.0
+     0.0   0.0% 100.0%      3.5   6.1% ibf_load_object_array
+     0.0   0.0% 100.0%      0.0   0.0% ibf_load_object_array (inline)
+     0.0   0.0% 100.0%      2.0   3.6% ibf_load_object_hash
+     0.0   0.0% 100.0%      2.0   3.6% ibf_load_object_hash (inline)
+     0.0   0.0% 100.0%      0.1   0.2% ibf_load_object_imemo
+     0.0   0.0% 100.0%      0.0   0.0% ibf_load_object_imemo (inline)
+     0.0   0.0% 100.0%      0.1   0.2% ibf_load_object_regexp
+     0.0   0.0% 100.0%      1.8   3.2% ibf_load_object_symbol
+     0.0   0.0% 100.0%      0.0   0.1% ibf_load_setup_bytes (inline)
+     0.0   0.0% 100.0%      0.0   0.0% iconv_open@@GLIBC_2.2.5
+     0.0   0.0% 100.0%      2.3   4.1% id_table_alloc_buf (inline)
+     0.0   0.0% 100.0%      0.0   0.0% include_module
+     0.0   0.0% 100.0%      0.0   0.0% include_module (inline)
+     0.0   0.0% 100.0%      0.0   0.0% init_builtin_io (inline)
+     0.0   0.0% 100.0%      0.0   0.1% init_constants
+     0.0   0.0% 100.0%      0.0   0.0% init_constants (inline)
+     0.0   0.0% 100.0%      0.0   0.1% inject_i
+     0.0   0.0% 100.0%      0.0   0.0% inspect_ary
+     0.0   0.0% 100.0%      0.0   0.0% inspect_ary (inline)
+     0.0   0.0% 100.0%      0.0   0.0% int_chr
+     0.0   0.0% 100.0%      0.0   0.0% invoke_bf (inline)
+     0.0   0.0% 100.0%      0.0   0.0% io_allocate_write_buffer (inline)
+     0.0   0.0% 100.0%      0.0   0.0% io_binwrite (inline)
+     0.0   0.0% 100.0%      0.0   0.0% io_close
+     0.0   0.0% 100.0%      0.0   0.1% io_fread (inline)
+     0.0   0.0% 100.0%      0.0   0.0% io_fwrite
+     0.0   0.0% 100.0%      0.1   0.2% io_read
+     0.0   0.0% 100.0%      0.0   0.1% io_setstrbuf
+     0.0   0.0% 100.0%      0.1   0.1% io_setstrbuf (inline)
+     0.0   0.0% 100.0%      0.0   0.0% io_write_m
+     0.0   0.0% 100.0%      0.0   0.0% io_write_m (inline)
+     0.0   0.0% 100.0%      1.9   3.4% iseq_alloc (inline)
+     0.0   0.0% 100.0%      0.1   0.1% iseq_buffer_acquire (inline)
+     0.0   0.0% 100.0%     22.1  39.4% iseq_ibf_load
+     0.0   0.0% 100.0%      0.0   0.0% iseq_imemo_alloc (inline)
+     0.0   0.0% 100.0%      0.7   1.2% iseq_node_ids_store (inline)
+     0.0   0.0% 100.0%      0.1   0.2% iseq_set_exception_table (inline)
+     0.0   0.0% 100.0%      0.1   0.2% iseq_set_local_table.isra.0
+     0.0   0.0% 100.0%      3.9   7.0% iseq_set_sequence
+     0.0   0.0% 100.0%      0.0   0.0% iseq_set_use_block (inline)
+     0.0   0.0% 100.0%      4.0   7.2% iseq_setup (inline)
+     0.0   0.0% 100.0%      0.1   0.2% iseq_setup.part.0
+     0.0   0.0% 100.0%      0.0   0.0% iseqw_new (inline)
+     0.0   0.0% 100.0%      0.8   1.4% iterate_method
+     0.0   0.0% 100.0%      0.0   0.1% ivar_set (inline)
+     0.0   0.0% 100.0%      0.0   0.0% jit_exec (inline)
+     0.0   0.0% 100.0%      0.0   0.0% kdf_pbkdf2_hmac
+     0.0   0.0% 100.0%      0.0   0.0% lep_svar_set (inline)
+     0.0   0.0% 100.0%      0.0   0.0% library_initialize
+     0.0   0.0% 100.0%      0.0   0.0% load_encoding
+     0.0   0.0% 100.0%      1.0   1.7% load_ext
+     0.0   0.0% 100.0%      0.0   0.0% load_iseq_eval
+     0.0   0.0% 100.0%     42.5  75.6% load_iseq_eval (inline)
+     0.0   0.0% 100.0%      4.2   7.5% load_prism_parse
+     0.0   0.0% 100.0%      0.0   0.0% load_transcoder_entry (inline)
+     0.0   0.0% 100.0%      0.0   0.0% load_transcoder_entry.part.0
+     0.0   0.0% 100.0%      0.2   0.4% load_with_builtin_functions
+     0.0   0.0% 100.0%      0.0   0.0% loop_init
+     0.0   0.0% 100.0%      0.0   0.1% m_core_hash_merge_bang_ptr
+     0.0   0.0% 100.0%      0.0   0.0% m_core_hash_merge_ptr
+     0.0   0.0% 100.0%      0.0   0.0% m_core_set_method_alias
+     0.0   0.0% 100.0%      0.0   0.0% m_core_undef_method
+     0.0   0.0% 100.0%     38.2  67.9% main
+     0.0   0.0% 100.0%      0.2   0.4% make_metaclass
+     0.0   0.0% 100.0%      0.3   0.6% make_regexp (inline)
+     0.0   0.0% 100.0%      0.0   0.0% make_shareable_check_shareable
+     0.0   0.0% 100.0%      0.0   0.0% make_shareable_check_shareable_freeze (inline)
+     0.0   0.0% 100.0%      0.0   0.0% make_singleton_class (inline)
+     0.0   0.0% 100.0%      0.0   0.0% make_singleton_class_unattached (inline)
+     0.0   0.0% 100.0%      0.0   0.1% make_transcoder_entry (inline)
+     0.0   0.0% 100.0%      0.0   0.0% mark_const_entry_i
+     0.0   0.0% 100.0%      0.0   0.0% mark_const_tbl (inline)
+     0.0   0.0% 100.0%      0.0   0.1% mark_hash (inline)
+     0.0   0.0% 100.0%      0.0   0.1% mark_keyvalue
+     0.0   0.0% 100.0%      0.1   0.2% mark_m_tbl (inline)
+     0.0   0.0% 100.0%      0.1   0.2% mark_method_entry_i
+     0.0   0.0% 100.0%      0.1   0.2% mark_method_entry_i (inline)
+     0.0   0.0% 100.0%      0.0   0.0% mark_shareable (inline)
+     0.0   0.0% 100.0%      0.0   0.0% match_alloc_n (inline)
+     0.0   0.0% 100.0%      0.0   0.0% match_alloc_or_reuse
+     0.0   0.0% 100.0%      0.1   0.1% method_added (inline)
+     0.0   0.0% 100.0%      0.1   0.1% method_boundp (inline)
+     0.0   0.0% 100.0%      0.1   0.1% method_entry_set
+     0.0   0.0% 100.0%      0.0   0.0% method_entry_set (inline)
+     0.0   0.0% 100.0%      0.0   0.0% mnew_callable (inline)
+     0.0   0.0% 100.0%      0.0   0.0% modv (inline)
+     0.0   0.0% 100.0%      0.0   0.0% msgpack_buffer_read_top_as_string (inline)
+     0.0   0.0% 100.0%      0.3   0.4% msgpack_rmem_init
+     0.0   0.0% 100.0%      0.1   0.1% msgpack_unpacker_read
+     0.0   0.0% 100.0%      0.0   0.1% mutex_alloc
+     0.0   0.0% 100.0%     10.2  18.1% native_thread_create (inline)
+     0.0   0.0% 100.0%      0.2   0.3% native_thread_create0
+     0.0   0.0% 100.0%     10.2  18.1% native_thread_create_dedicated (inline)
+     0.0   0.0% 100.0%      0.0   0.0% negative_cme (inline)
+     0.0   0.0% 100.0%      0.0   0.0% new_child_iseq_with_callback (inline)
+     0.0   0.0% 100.0%      1.3   2.3% newobj_alloc (inline)
+     0.0   0.0% 100.0%      1.3   2.3% newobj_body (inline)
+     0.0   0.0% 100.0%      1.3   2.3% newobj_refill
+     0.0   0.0% 100.0%      0.2   0.3% noko_init_gumbo
+     0.0   0.0% 100.0%      0.0   0.0% noko_init_html4_sax_parser
+     0.0   0.0% 100.0%      0.0   0.0% noko_init_html_entity_lookup
+     0.0   0.0% 100.0%      0.0   0.0% noko_init_xml_document
+     0.0   0.0% 100.0%      0.0   0.0% noko_init_xml_element_decl
+     0.0   0.0% 100.0%      0.0   0.0% noko_init_xml_reader
+     0.0   0.0% 100.0%      0.0   0.0% noko_init_xml_schema
+     0.0   0.0% 100.0%      0.0   0.0% noko_init_xml_xpath_context
+     0.0   0.0% 100.0%      0.1   0.2% noko_xml_document_wrap_with_init_args
+     0.0   0.0% 100.0%      0.0   0.0% none_iter_i
+     0.0   0.0% 100.0%      0.3   0.4% nt_start
+     0.0   0.0% 100.0%      0.3   0.4% nt_start (inline)
+     0.0   0.0% 100.0%      0.0   0.0% o2i_ECPublicKey@@OPENSSL_3.0.0
+     0.0   0.0% 100.0%      0.0   0.0% obj_any_hash
+     0.0   0.0% 100.0%      0.0   0.0% obj_get_owner_class (inline)
+     0.0   0.0% 100.0%      0.0   0.0% obj_hash_traverse_i
+     0.0   0.0% 100.0%      0.0   0.0% obj_method (inline)
+     0.0   0.0% 100.0%      0.1   0.1% obj_respond_to
+     0.0   0.0% 100.0%      0.0   0.0% obj_traverse_body
+     0.0   0.0% 100.0%      0.0   0.0% obj_traverse_i (inline)
+     0.0   0.0% 100.0%      0.0   0.0% obj_traverse_rec (inline)
+     0.0   0.0% 100.0%      0.3   0.6% onig_compile_ruby
+     0.0   0.0% 100.0%      0.0   0.0% onig_match
+     0.0   0.0% 100.0%      0.3   0.6% onig_new_with_source (inline)
+     0.0   0.0% 100.0%      0.0   0.0% onig_parse_make_tree
+     0.0   0.0% 100.0%      0.0   0.0% onig_region_resize_clear (inline)
+     0.0   0.0% 100.0%      0.0   0.0% onig_st_init_strend_table_with_size (inline)
+     0.0   0.0% 100.0%      0.0   0.0% onig_st_insert_strend (inline)
+     0.0   0.0% 100.0%      0.0   0.0% opt_equality (inline)
+     0.0   0.0% 100.0%      0.0   0.0% opt_equality_by_mid (inline)
+     0.0   0.0% 100.0%      0.0   0.0% ospath_new (inline)
+     0.0   0.0% 100.0%      0.2   0.3% ossl_cipher_initialize
+     0.0   0.0% 100.0%      0.0   0.0% ossl_digest_initialize
+     0.0   0.0% 100.0%      0.1   0.2% ossl_hmac_initialize
+     0.0   0.0% 100.0%      0.0   0.0% ossl_nogvl
+     0.0   0.0% 100.0%      0.0   0.0% ossl_rand_bytes
+     0.0   0.0% 100.0%      0.8   1.5% ossl_x509store_set_default_paths
+     0.0   0.0% 100.0%      0.0   0.1% pack_unpack_internal
+     0.0   0.0% 100.0%      0.0   0.0% parse_branch
+     0.0   0.0% 100.0%      0.0   0.0% parse_enclose.constprop.0
+     0.0   0.0% 100.0%      0.0   0.0% parse_exp
+     0.0   0.0% 100.0%      0.1   0.1% parse_regexp
+     0.0   0.0% 100.0%      0.0   0.0% parse_regexp (inline)
+     0.0   0.0% 100.0%      0.0   0.0% parse_static_literal_string (inline)
+     0.0   0.0% 100.0%      0.0   0.1% parse_string_symbol (inline)
+     0.0   0.0% 100.0%      0.0   0.0% parse_subexp
+     0.0   0.0% 100.0%      0.0   0.0% partition_i
+     0.0   0.0% 100.0%      0.0   0.0% pbkdf2_hmac_nogvl
+     0.0   0.0% 100.0%      0.0   0.1% pinned_list_new (inline)
+     0.0   0.0% 100.0%      0.0   0.0% pm_add_ensure_iseq
+     0.0   0.0% 100.0%      0.0   0.1% pm_compile_array_node
+     0.0   0.0% 100.0%      0.1   0.1% pm_compile_branch_condition
+     0.0   0.0% 100.0%      1.2   2.0% pm_compile_call
+     0.0   0.0% 100.0%      1.2   2.1% pm_compile_call_node
+     0.0   0.0% 100.0%      0.1   0.1% pm_compile_case_node.isra.0
+     0.0   0.0% 100.0%      0.3   0.5% pm_compile_conditional.isra.0
+     0.0   0.0% 100.0%      0.0   0.1% pm_compile_constant_write_node.isra.0
+     0.0   0.0% 100.0%      0.0   0.0% pm_compile_defined_expr
+     0.0   0.0% 100.0%      0.1   0.2% pm_compile_ensure
+     0.0   0.0% 100.0%      0.0   0.0% pm_compile_hash_elements
+     0.0   0.0% 100.0%      0.0   0.0% pm_compile_index_control_flow_write_node
+     0.0   0.0% 100.0%      0.0   0.0% pm_compile_logical_chain
+     0.0   0.0% 100.0%      0.1   0.1% pm_compile_loop.isra.0
+     0.0   0.0% 100.0%      6.2  11.1% pm_compile_node
+     0.0   0.0% 100.0%      0.0   0.0% pm_compile_or_node
+     0.0   0.0% 100.0%      0.0   0.0% pm_compile_regexp_once (inline)
+     0.0   0.0% 100.0%      0.8   1.5% pm_compile_rescue
+     0.0   0.0% 100.0%      0.1   0.1% pm_compile_rescue_expression (inline)
+     0.0   0.0% 100.0%      0.0   0.0% pm_compile_rescue_node
+     0.0   0.0% 100.0%      0.0   0.0% pm_compile_return_node (inline)
+     0.0   0.0% 100.0%      6.2  11.1% pm_compile_scope_node
+     0.0   0.0% 100.0%      0.0   0.0% pm_compile_string_fragments
+     0.0   0.0% 100.0%      0.0   0.0% pm_compile_super_node
+     0.0   0.0% 100.0%      0.0   0.0% pm_defined_expr (inline)
+     0.0   0.0% 100.0%      2.5   4.4% pm_eval_make_iseq
+     0.0   0.0% 100.0%      0.0   0.0% pm_interpolated_node_compile
+     0.0   0.0% 100.0%      6.3  11.2% pm_iseq_build
+     0.0   0.0% 100.0%      6.3  11.1% pm_iseq_compile_node
+     0.0   0.0% 100.0%      2.4   4.3% pm_iseq_new_eval
+     0.0   0.0% 100.0%      0.0   0.0% pm_iseq_new_main
+     0.0   0.0% 100.0%      3.8   6.8% pm_iseq_new_top
+     0.0   0.0% 100.0%      6.3  11.2% pm_iseq_new_with_opt (inline)
+     0.0   0.0% 100.0%      6.3  11.2% pm_iseq_new_with_opt_try
+     0.0   0.0% 100.0%      6.2  11.1% pm_new_child_iseq (inline)
+     0.0   0.0% 100.0%      0.0   0.0% pm_parse_constant_path
+     0.0   0.0% 100.0%      0.4   0.7% pm_parse_file
+     0.0   0.0% 100.0%      0.4   0.7% pm_parse_process
+     0.0   0.0% 100.0%      0.3   0.5% pm_setup_args.constprop.0
+     0.0   0.0% 100.0%      0.3   0.5% pm_setup_args_core.isra.0
+     0.0   0.0% 100.0%      0.0   0.1% pm_static_literal_value
+     0.0   0.0% 100.0%      0.0   0.0% pm_string_literal_value
+     0.0   0.0% 100.0%      0.0   0.1% prepare_callable_method_entry (inline)
+     0.0   0.0% 100.0%      1.2   2.1% prism_script (inline)
+     0.0   0.0% 100.0%      0.2   0.3% proc_create (inline)
+     0.0   0.0% 100.0%      0.0   0.0% proc_fork_pid (inline)
+     0.0   0.0% 100.0%      1.3   2.3% process_options
+     0.0   0.0% 100.0%      2.1   3.7% provide_feature_locked
+     0.0   0.0% 100.0%      0.3   0.4% pthread_condattr_setpshared@GLIBC_2.2.5
+     0.0   0.0% 100.0%      0.0   0.0% pthread_create@@GLIBC_2.34
+     0.0   0.0% 100.0%      0.1   0.2% pthread_mutexattr_settype@GLIBC_2.2.5
+     0.0   0.0% 100.0%      0.1   0.2% pthread_once@@GLIBC_2.34
+     0.0   0.0% 100.0%      0.0   0.0% ptr_equal_check (inline)
+     0.0   0.0% 100.0%      0.2   0.3% push_mark_stack
+     0.0   0.0% 100.0%      0.2   0.3% push_mark_stack_chunk (inline)
+     0.0   0.0% 100.0%      0.0   0.1% push_subclass_entry_to_list
+     0.0   0.0% 100.0%      0.1   0.1% rb_add_alias (inline)
+     0.0   0.0% 100.0%      0.1   0.1% rb_add_alias.part.0
+     0.0   0.0% 100.0%      4.0   7.1% rb_add_method
+     0.0   0.0% 100.0%      0.4   0.7% rb_add_method_cfunc
+     0.0   0.0% 100.0%      2.8   4.9% rb_add_method_iseq (inline)
+     0.0   0.0% 100.0%      0.0   0.0% rb_add_method_optimized
+     0.0   0.0% 100.0%      0.1   0.1% rb_alias (inline)
+     0.0   0.0% 100.0%      0.0   0.0% rb_any_cmp
+     0.0   0.0% 100.0%      0.0   0.0% rb_any_hash (inline)
+     0.0   0.0% 100.0%      0.0   0.0% rb_ary_all_p
+     0.0   0.0% 100.0%      0.0   0.0% rb_ary_any_p
+     0.0   0.0% 100.0%      0.0   0.0% rb_ary_cancel_sharing
+     0.0   0.0% 100.0%      0.0   0.0% rb_ary_cat
+     0.0   0.0% 100.0%      0.1   0.2% rb_ary_collect
+     0.0   0.0% 100.0%      0.1   0.2% rb_ary_collect_bang
+     0.0   0.0% 100.0%      0.0   0.0% rb_ary_concat
+     0.0   0.0% 100.0%      0.0   0.0% rb_ary_concat_multi
+     0.0   0.0% 100.0%      0.0   0.0% rb_ary_diff
+     0.0   0.0% 100.0%      0.0   0.0% rb_ary_dup
+     0.0   0.0% 100.0%     31.2  55.6% rb_ary_each
+     0.0   0.0% 100.0%      0.0   0.0% rb_ary_find
+     0.0   0.0% 100.0%      0.0   0.1% rb_ary_flatten
+     0.0   0.0% 100.0%      0.0   0.1% rb_ary_freeze
+     0.0   0.0% 100.0%      3.4   6.1% rb_ary_hidden_new
+     0.0   0.0% 100.0%      0.0   0.0% rb_ary_includes
+     0.0   0.0% 100.0%      0.0   0.0% rb_ary_join
+     0.0   0.0% 100.0%      0.0   0.0% rb_ary_merge_sort
+     0.0   0.0% 100.0%      0.0   0.0% rb_ary_modify_expand
+     0.0   0.0% 100.0%      0.1   0.1% rb_ary_new_capa
+     0.0   0.0% 100.0%      0.0   0.1% rb_ary_new_capa (inline)
+     0.0   0.0% 100.0%      0.0   0.0% rb_ary_new_from_values
+     0.0   0.0% 100.0%      0.0   0.0% rb_ary_new_from_values (inline)
+     0.0   0.0% 100.0%      0.0   0.0% rb_ary_or
+     0.0   0.0% 100.0%      0.0   0.0% rb_ary_plus
+     0.0   0.0% 100.0%      0.2   0.3% rb_ary_push
+     0.0   0.0% 100.0%      0.0   0.0% rb_ary_reject
+     0.0   0.0% 100.0%      0.0   0.0% rb_ary_replace
+     0.0   0.0% 100.0%      0.1   0.2% rb_ary_reverse_each
+     0.0   0.0% 100.0%      0.1   0.2% rb_ary_select
+     0.0   0.0% 100.0%      0.0   0.0% rb_ary_sort
+     0.0   0.0% 100.0%      0.0   0.0% rb_ary_sort_bang
+     0.0   0.0% 100.0%      0.0   0.0% rb_ary_splice (inline)
+     0.0   0.0% 100.0%      0.0   0.0% rb_ary_tmp_new_from_values (inline)
+     0.0   0.0% 100.0%      0.0   0.0% rb_ary_uniq
+     0.0   0.0% 100.0%      0.0   0.1% rb_ary_unshift_m
+     0.0   0.0% 100.0%      0.0   0.0% rb_assoc_new
+     0.0   0.0% 100.0%      0.2   0.3% rb_attr
+     0.0   0.0% 100.0%     21.3  37.9% rb_autoload_load
+     0.0   0.0% 100.0%      0.2   0.3% rb_autoload_str
+     0.0   0.0% 100.0%      0.0   0.0% rb_backref_set
+     0.0   0.0% 100.0%      0.0   0.0% rb_big_divmod
+     0.0   0.0% 100.0%      0.0   0.0% rb_big_lshift
+     0.0   0.0% 100.0%      0.0   0.0% rb_big_modulo
+     0.0   0.0% 100.0%      0.0   0.0% rb_big_or
+     0.0   0.0% 100.0%      0.1   0.2% rb_block_call
+     0.0   0.0% 100.0%      0.4   0.7% rb_block_call2
+     0.0   0.0% 100.0%      0.3   0.6% rb_block_call_kw
+     0.0   0.0% 100.0%      0.1   0.2% rb_block_call_kw (inline)
+     0.0   0.0% 100.0%      0.2   0.4% rb_block_lambda (inline)
+     0.0   0.0% 100.0%      0.0   0.0% rb_block_proc (inline)
+     0.0   0.0% 100.0%     15.7  27.9% rb_call (inline)
+     0.0   0.0% 100.0%     16.3  28.9% rb_call0
+     0.0   0.0% 100.0%      0.3   0.5% rb_call_builtin_inits
+     0.0   0.0% 100.0%      0.4   0.7% rb_call_inits
+     0.0   0.0% 100.0%      0.0   0.0% rb_call_proc__fork (inline)
+     0.0   0.0% 100.0%      0.0   0.0% rb_callable_method_entry
+     0.0   0.0% 100.0%      0.8   1.5% rb_callable_method_entry (inline)
+     0.0   0.0% 100.0%      0.0   0.0% rb_callable_method_entry_with_refinements
+     0.0   0.0% 100.0%      0.1   0.2% rb_callable_method_entry_with_refinements (inline)
+     0.0   0.0% 100.0%      0.0   0.0% rb_callable_method_entry_without_refinements (inline)
+     0.0   0.0% 100.0%      0.0   0.0% rb_catch_obj (inline)
+     0.0   0.0% 100.0%      0.0   0.0% rb_check_array_type (inline)
+     0.0   0.0% 100.0%      0.0   0.0% rb_check_convert_type_with_id (inline)
+     0.0   0.0% 100.0%      0.0   0.0% rb_check_convert_type_with_id_slow
+     0.0   0.0% 100.0%      0.0   0.0% rb_check_funcall (inline)
+     0.0   0.0% 100.0%     22.0  39.2% rb_check_funcall_default_kw
+     0.0   0.0% 100.0%      0.0   0.0% rb_check_realpath_internal
+     0.0   0.0% 100.0%      0.0   0.0% rb_class_alloc (inline)
+     0.0   0.0% 100.0%      0.0   0.0% rb_class_alloc_with_struct_inline_field_of
+     0.0   0.0% 100.0%      0.1   0.1% rb_class_allocate_instance
+     0.0   0.0% 100.0%      0.1   0.1% rb_class_allocate_instance_capa (inline)
+     0.0   0.0% 100.0%      0.0   0.0% rb_class_boot (inline)
+     0.0   0.0% 100.0%      0.1   0.2% rb_class_classext_foreach
+     0.0   0.0% 100.0%      1.1   1.9% rb_class_inherited
+     0.0   0.0% 100.0%      0.0   0.0% rb_class_ivar_set (inline)
+     0.0   0.0% 100.0%      0.2   0.3% rb_class_new (inline)
+     0.0   0.0% 100.0%      0.0   0.0% rb_class_new_instance_kw
+     0.0   0.0% 100.0%      3.8   6.8% rb_class_new_instance_pass_kw
+     0.0   0.0% 100.0%      0.0   0.0% rb_class_new_with_struct_inline_field
+     0.0   0.0% 100.0%      0.1   0.2% rb_class_s_new
+     0.0   0.0% 100.0%      0.0   0.1% rb_class_subclass_add (inline)
+     0.0   0.0% 100.0%      0.1   0.2% rb_class_update_superclasses (inline)
+     0.0   0.0% 100.0%      4.5   8.1% rb_concurrent_set_find_or_insert
+     0.0   0.0% 100.0%      3.1   5.6% rb_concurrent_set_new (inline)
+     0.0   0.0% 100.0%      1.7   3.1% rb_const_get
+     0.0   0.0% 100.0%     16.1  28.7% rb_const_get_0 (inline)
+     0.0   0.0% 100.0%     10.5  18.7% rb_const_get_at
+     0.0   0.0% 100.0%      0.1   0.2% rb_const_get_from
+     0.0   0.0% 100.0%      0.0   0.0% rb_const_missing (inline)
+     0.0   0.0% 100.0%      0.0   0.1% rb_const_path_from_ids
+     0.0   0.0% 100.0%      0.0   0.1% rb_const_path_from_ids (inline)
+     0.0   0.0% 100.0%     16.1  28.6% rb_const_search (inline)
+     0.0   0.0% 100.0%     16.1  28.6% rb_const_search_from
+     0.0   0.0% 100.0%      0.3   0.6% rb_const_set
+     0.0   0.0% 100.0%      0.1   0.2% rb_const_set (inline)
+     0.0   0.0% 100.0%      0.0   0.0% rb_construct_expanded_load_path.constprop.0
+     0.0   0.0% 100.0%      0.0   0.0% rb_cvar_set
+     0.0   0.0% 100.0%      0.7   1.3% rb_darray_calloc_mul_add (inline)
+     0.0   0.0% 100.0%      0.0   0.0% rb_darray_ensure_space (inline)
+     0.0   0.0% 100.0%      0.7   1.3% rb_darray_make_impl (inline)
+     0.0   0.0% 100.0%      0.0   0.0% rb_darray_realloc_mul_add (inline)
+     0.0   0.0% 100.0%      0.1   0.1% rb_darray_resize_capa_impl (inline)
+     0.0   0.0% 100.0%      0.0   0.0% rb_data_s_def
+     0.0   0.0% 100.0%      0.0   0.0% rb_data_typed_object_wrap
+     0.0   0.0% 100.0%      0.5   0.9% rb_data_typed_object_zalloc
+     0.0   0.0% 100.0%      0.0   0.0% rb_data_typed_object_zalloc_in_objspace
+     0.0   0.0% 100.0%      0.0   0.1% rb_declare_transcoder
+     0.0   0.0% 100.0%      0.2   0.4% rb_define_class_id
+     0.0   0.0% 100.0%      0.1   0.3% rb_define_class_id_under
+     0.0   0.0% 100.0%      0.1   0.2% rb_define_class_id_under_no_pin
+     0.0   0.0% 100.0%      0.1   0.2% rb_define_class_id_under_no_pin (inline)
+     0.0   0.0% 100.0%      0.1   0.3% rb_define_const
+     0.0   0.0% 100.0%      0.0   0.0% rb_define_const (inline)
+     0.0   0.0% 100.0%      0.0   0.0% rb_define_global_const
+     0.0   0.0% 100.0%      0.0   0.0% rb_define_global_function
+     0.0   0.0% 100.0%      0.0   0.0% rb_define_method (inline)
+     0.0   0.0% 100.0%      0.0   0.0% rb_define_module_function
+     0.0   0.0% 100.0%      0.0   0.0% rb_define_module_function (inline)
+     0.0   0.0% 100.0%      0.0   0.1% rb_define_private_method (inline)
+     0.0   0.0% 100.0%      0.0   0.0% rb_define_singleton_method
+     0.0   0.0% 100.0%      0.1   0.1% rb_ec_ary_new_from_values
+     0.0   0.0% 100.0%     32.6  57.9% rb_ec_ensure
+     0.0   0.0% 100.0%     38.1  67.7% rb_ec_exec_node
+     0.0   0.0% 100.0%      0.5   1.0% rb_ec_newobj_of
+     0.0   0.0% 100.0%      0.0   0.1% rb_ec_partial_backtrace_object
+     0.0   0.0% 100.0%     34.7  61.7% rb_ec_yield
+     0.0   0.0% 100.0%      0.0   0.0% rb_econv_open
+     0.0   0.0% 100.0%      0.0   0.0% rb_econv_open0 (inline)
+     0.0   0.0% 100.0%      0.0   0.0% rb_econv_open_by_transcoder_entries (inline)
+     0.0   0.0% 100.0%      0.0   0.0% rb_enc_cr_str_buf_cat.constprop.0
+     0.0   0.0% 100.0%      0.0   0.0% rb_enc_init (inline)
+     0.0   0.0% 100.0%      0.0   0.0% rb_enc_interned_str
+     0.0   0.0% 100.0%      0.0   0.0% rb_enc_literal_str
+     0.0   0.0% 100.0%      2.0   3.6% rb_enc_literal_str_cr
+     0.0   0.0% 100.0%      0.0   0.0% rb_enc_literal_str_cr (inline)
+     0.0   0.0% 100.0%      0.0   0.0% rb_enc_str_new (inline)
+     0.0   0.0% 100.0%      0.0   0.0% rb_enc_vsprintf (inline)
+     0.0   0.0% 100.0%      0.0   0.0% rb_encdb_declare
+     0.0   0.0% 100.0%      0.0   0.0% rb_encdb_replicate
+     0.0   0.0% 100.0%      0.0   0.0% rb_eql_inline (inline)
+     0.0   0.0% 100.0%      0.0   0.0% rb_eql_opt
+     0.0   0.0% 100.0%      0.0   0.0% rb_equal_inline (inline)
+     0.0   0.0% 100.0%      0.0   0.0% rb_equal_opt
+     0.0   0.0% 100.0%      1.0   1.8% rb_eval_cmd_call_kw
+     0.0   0.0% 100.0%      0.0   0.1% rb_exc_exception
+     0.0   0.0% 100.0%      0.0   0.1% rb_exc_raise
+     0.0   0.0% 100.0%      0.0   0.0% rb_f_catch
+     0.0   0.0% 100.0%     32.0  56.9% rb_f_eval
+     0.0   0.0% 100.0%     38.3  68.1% rb_f_fork
+     0.0   0.0% 100.0%     38.3  68.1% rb_f_fork (inline)
+     0.0   0.0% 100.0%     40.9  72.9% rb_f_require
+     0.0   0.0% 100.0%      0.0   0.0% rb_f_require_relative
+     0.0   0.0% 100.0%      0.0   0.0% rb_feature_p
+     0.0   0.0% 100.0%      0.0   0.0% rb_feature_provided
+     0.0   0.0% 100.0%      0.0   0.0% rb_fiber_storage_aset
+     0.0   0.0% 100.0%      0.0   0.0% rb_file_absolute_path
+     0.0   0.0% 100.0%      0.0   0.1% rb_file_expand_path (inline)
+     0.0   0.0% 100.0%      0.0   0.1% rb_file_expand_path_generic
+     0.0   0.0% 100.0%      0.0   0.1% rb_file_expand_path_internal (inline)
+     0.0   0.0% 100.0%      0.0   0.0% rb_file_initialize
+     0.0   0.0% 100.0%      0.0   0.0% rb_file_join (inline)
+     0.0   0.0% 100.0%      0.0   0.0% rb_file_join_fastpath (inline)
+     0.0   0.0% 100.0%      0.0   0.0% rb_file_open_generic
+     0.0   0.0% 100.0%      0.0   0.1% rb_file_s_expand_path (inline)
+     0.0   0.0% 100.0%      0.0   0.0% rb_file_s_join
+     0.0   0.0% 100.0%      0.0   0.0% rb_find_file
+     0.0   0.0% 100.0%      0.0   0.0% rb_find_file_ext
+     0.0   0.0% 100.0%      0.0   0.0% rb_fix2str
+     0.0   0.0% 100.0%      0.0   0.0% rb_fork_ruby.constprop.0
+     0.0   0.0% 100.0%      0.1   0.1% rb_fstring
+     0.0   0.0% 100.0%      0.0   0.0% rb_funcall
+     0.0   0.0% 100.0%      0.0   0.0% rb_funcall_passing_block
+     0.0   0.0% 100.0%      4.4   7.9% rb_funcall_with_block_kw
+     0.0   0.0% 100.0%      0.0   0.0% rb_funcallv (inline)
+     0.0   0.0% 100.0%     11.0  19.5% rb_funcallv_kw
+     0.0   0.0% 100.0%      1.0   1.8% rb_funcallv_kw (inline)
+     0.0   0.0% 100.0%      0.0   0.0% rb_funcallv_public (inline)
+     0.0   0.0% 100.0%      0.0   0.0% rb_funcallv_scope (inline)
+     0.0   0.0% 100.0%     21.5  38.2% rb_funcallv_scope.constprop.0
+     0.0   0.0% 100.0%      2.5   4.5% rb_funcallv_uncached
+     0.0   0.0% 100.0%     19.2  34.2% rb_gc_impl_calloc (inline)
+     0.0   0.0% 100.0%      0.0   0.0% rb_gc_impl_init (inline)
+     0.0   0.0% 100.0%      0.2   0.3% rb_gc_impl_mark (inline)
+     0.0   0.0% 100.0%      1.3   2.3% rb_gc_impl_new_obj (inline)
+     0.0   0.0% 100.0%      0.0   0.0% rb_gc_impl_objspace_alloc (inline)
+     0.0   0.0% 100.0%      0.0   0.0% rb_gc_init_objspaces
+     0.0   0.0% 100.0%      0.2   0.3% rb_gc_mark_children (inline)
+     0.0   0.0% 100.0%      0.0   0.0% rb_get_path (inline)
+     0.0   0.0% 100.0%      0.0   0.0% rb_global_variable
+     0.0   0.0% 100.0%      0.0   0.0% rb_hash_alloc_fixed_size
+     0.0   0.0% 100.0%      0.2   0.3% rb_hash_aref
+     0.0   0.0% 100.0%      1.0   1.8% rb_hash_aset
+     0.0   0.0% 100.0%      0.0   0.1% rb_hash_bulk_insert (inline)
+     0.0   0.0% 100.0%      0.0   0.1% rb_hash_bulk_insert_into_st_table
+     0.0   0.0% 100.0%      0.0   0.0% rb_hash_clear
+     0.0   0.0% 100.0%      0.2   0.3% rb_hash_default_value
+     0.0   0.0% 100.0%      0.0   0.0% rb_hash_delete_m
+     0.0   0.0% 100.0%      0.0   0.0% rb_hash_dup_capa (inline)
+     0.0   0.0% 100.0%     12.8  22.8% rb_hash_each_pair
+     0.0   0.0% 100.0%      0.1   0.3% rb_hash_each_value
+     0.0   0.0% 100.0%      0.2   0.4% rb_hash_fetch_m
+     0.0   0.0% 100.0%     13.0  23.1% rb_hash_foreach
+     0.0   0.0% 100.0%      0.0   0.0% rb_hash_init
+     0.0   0.0% 100.0%      0.0   0.0% rb_hash_keys
+     0.0   0.0% 100.0%      0.0   0.0% rb_hash_merge
+     0.0   0.0% 100.0%      0.0   0.1% rb_hash_merge2_bulk
+     0.0   0.0% 100.0%      0.0   0.0% rb_hash_new
+     0.0   0.0% 100.0%      0.0   0.1% rb_hash_new_capa
+     0.0   0.0% 100.0%      0.0   0.0% rb_hash_new_capa (inline)
+     0.0   0.0% 100.0%      0.0   0.0% rb_hash_new_with_bulk_insert
+     0.0   0.0% 100.0%      0.0   0.0% rb_hash_replace
+     0.0   0.0% 100.0%      0.0   0.0% rb_hash_s_create
+     0.0   0.0% 100.0%      0.0   0.0% rb_hash_select
+     0.0   0.0% 100.0%      1.0   1.8% rb_hash_stlike_update (inline)
+     0.0   0.0% 100.0%      0.0   0.0% rb_hash_transform_values
+     0.0   0.0% 100.0%      0.0   0.0% rb_hash_update
+     0.0   0.0% 100.0%      0.0   0.0% rb_hash_update_call
+     0.0   0.0% 100.0%      0.0   0.0% rb_hash_update_i
+     0.0   0.0% 100.0%      0.0   0.0% rb_hash_values
+     0.0   0.0% 100.0%     22.1  39.4% rb_ibf_load_iseq_complete (inline)
+     0.0   0.0% 100.0%      0.0   0.0% rb_id_attrset
+     0.0   0.0% 100.0%      0.3   0.6% rb_id_table_create
+     0.0   0.0% 100.0%      0.1   0.2% rb_id_table_foreach_values
+     0.0   0.0% 100.0%      0.1   0.2% rb_id_table_init (inline)
+     0.0   0.0% 100.0%      1.4   2.6% rb_id_table_insert
+     0.0   0.0% 100.0%      2.2   3.9% rb_id_table_insert_key (inline)
+     0.0   0.0% 100.0%      2.2   3.9% rb_id_table_insert_key.part.0
+     0.0   0.0% 100.0%      0.0   0.0% rb_ident_hash_new
+     0.0   0.0% 100.0%      0.1   0.2% rb_imemo_cdhash_new
+     0.0   0.0% 100.0%      0.0   0.0% rb_imemo_new (inline)
+     0.0   0.0% 100.0%      0.0   0.1% rb_imemo_subclasses_new
+     0.0   0.0% 100.0%      0.0   0.1% rb_include_class_new
+     0.0   0.0% 100.0%      0.0   0.0% rb_include_module
+     0.0   0.0% 100.0%      0.0   0.0% rb_include_module (inline)
+     0.0   0.0% 100.0%      0.0   0.0% rb_insns_name_array
+     0.0   0.0% 100.0%      0.0   0.0% rb_inspect
+     0.0   0.0% 100.0%      0.0   0.0% rb_int2big (inline)
+     0.0   0.0% 100.0%      0.1   0.1% rb_intern
+     0.0   0.0% 100.0%      0.1   0.1% rb_intern2
+     0.0   0.0% 100.0%      0.1   0.1% rb_intern2 (inline)
+     0.0   0.0% 100.0%      0.4   0.8% rb_intern3
+     0.0   0.0% 100.0%      0.1   0.3% rb_intern3 (inline)
+     0.0   0.0% 100.0%      1.8   3.2% rb_intern3_cr
+     0.0   0.0% 100.0%      0.6   1.1% rb_intern3_cr (inline)
+     0.0   0.0% 100.0%      0.1   0.1% rb_intern_const (inline)
+     0.0   0.0% 100.0%      0.0   0.0% rb_io_addstr
+     0.0   0.0% 100.0%      0.0   0.0% rb_io_each_line
+     0.0   0.0% 100.0%      0.0   0.0% rb_io_fptr_new (inline)
+     0.0   0.0% 100.0%      0.0   0.0% rb_io_make_open_file
+     0.0   0.0% 100.0%      0.0   0.0% rb_io_s_binread
+     0.0   0.0% 100.0%      0.0   0.0% rb_io_s_open
+     0.0   0.0% 100.0%      0.0   0.0% rb_io_s_read
+     0.0   0.0% 100.0%      0.0   0.0% rb_io_write (inline)
+     0.0   0.0% 100.0%      0.0   0.0% rb_iseq_alloc_with_dummy_path
+     0.0   0.0% 100.0%      4.4   7.9% rb_iseq_constant_body_alloc
+     0.0   0.0% 100.0%      1.9   3.4% rb_iseq_constant_body_alloc (inline)
+     0.0   0.0% 100.0%      9.6  17.1% rb_iseq_encoded_alloc
+     0.0   0.0% 100.0%      0.0   0.0% rb_iseq_eval
+     0.0   0.0% 100.0%     22.2  39.4% rb_iseq_ibf_load_bytes
+     0.0   0.0% 100.0%      0.7   1.2% rb_iseq_insn_info_setup
+     0.0   0.0% 100.0%      0.1   0.2% rb_iseq_jit_data_ensure (inline)
+     0.0   0.0% 100.0%     21.9  39.0% rb_iseq_load_from_binary
+     0.0   0.0% 100.0%     22.0  39.1% rb_iseq_load_iseq
+     0.0   0.0% 100.0%      0.5   0.8% rb_iseq_local_table_alloc
+     0.0   0.0% 100.0%      0.0   0.0% rb_iseq_new_with_callback
+     0.0   0.0% 100.0%      0.0   0.0% rb_iseq_parameters
+     0.0   0.0% 100.0%      0.8   1.4% rb_iterate0
+     0.0   0.0% 100.0%      0.4   0.8% rb_iterate_internal (inline)
+     0.0   0.0% 100.0%      0.0   0.1% rb_ivar_set_index
+     0.0   0.0% 100.0%      0.3   0.6% rb_lambda_call
+     0.0   0.0% 100.0%     41.9  74.6% rb_load_entrypoint
+     0.0   0.0% 100.0%      0.9   1.6% rb_load_gem_prelude (inline)
+     0.0   0.0% 100.0%     42.1  74.9% rb_load_internal
+     0.0   0.0% 100.0%      0.0   0.1% rb_longjmp
+     0.0   0.0% 100.0%     38.2  67.9% rb_main (inline)
+     0.0   0.0% 100.0%      0.1   0.2% rb_make_metaclass (inline)
+     0.0   0.0% 100.0%      0.1   0.2% rb_managed_id_table_create
+     0.0   0.0% 100.0%      0.7   1.2% rb_managed_id_table_insert
+     0.0   0.0% 100.0%      0.1   0.1% rb_managed_id_table_insert (inline)
+     0.0   0.0% 100.0%      0.0   0.0% rb_managed_id_table_insert_serial
+     0.0   0.0% 100.0%      0.7   1.3% rb_managed_id_table_insert_serial (inline)
+     0.0   0.0% 100.0%      0.1   0.1% rb_marked_id_table_insert
+     0.0   0.0% 100.0%     14.8  26.3% rb_method_call_kw (inline)
+     0.0   0.0% 100.0%     14.8  26.3% rb_method_call_pass_called_kw
+     0.0   0.0% 100.0%     14.9  26.5% rb_method_call_with_block_kw (inline)
+     0.0   0.0% 100.0%      2.7   4.9% rb_method_definition_create (inline)
+     0.0   0.0% 100.0%      0.0   0.0% rb_method_definition_set
+     0.0   0.0% 100.0%      0.2   0.3% rb_method_entry_alloc (inline)
+     0.0   0.0% 100.0%      0.0   0.0% rb_method_entry_complement_defined_class
+     0.0   0.0% 100.0%      0.2   0.3% rb_method_entry_create
+     0.0   0.0% 100.0%      4.1   7.2% rb_method_entry_make
+     0.0   0.0% 100.0%      0.0   0.0% rb_method_entry_set
+     0.0   0.0% 100.0%      0.0   0.0% rb_method_entry_set (inline)
+     0.0   0.0% 100.0%      1.1   2.0% rb_method_table_insert
+     0.0   0.0% 100.0%      1.1   2.0% rb_method_table_insert0 (inline)
+     0.0   0.0% 100.0%      0.0   0.1% rb_mod_alias_method
+     0.0   0.0% 100.0%      0.0   0.0% rb_mod_append_features
+     0.0   0.0% 100.0%      0.1   0.2% rb_mod_attr_accessor
+     0.0   0.0% 100.0%      0.1   0.2% rb_mod_attr_reader
+     0.0   0.0% 100.0%      0.0   0.0% rb_mod_attr_writer
+     0.0   0.0% 100.0%      0.2   0.3% rb_mod_autoload
+     0.0   0.0% 100.0%     12.0  21.3% rb_mod_const_get
+     0.0   0.0% 100.0%      0.0   0.0% rb_mod_const_missing
+     0.0   0.0% 100.0%      0.0   0.0% rb_mod_const_set
+     0.0   0.0% 100.0%      0.0   0.0% rb_mod_cvar_set
+     0.0   0.0% 100.0%      0.9   1.6% rb_mod_define_method
+     0.0   0.0% 100.0%      0.9   1.6% rb_mod_define_method_with_visibility
+     0.0   0.0% 100.0%      0.0   0.1% rb_mod_extend_object
+     0.0   0.0% 100.0%      1.3   2.4% rb_mod_include
+     0.0   0.0% 100.0%      0.0   0.0% rb_mod_initialize
+     0.0   0.0% 100.0%      0.1   0.2% rb_mod_initialize_exec (inline)
+     0.0   0.0% 100.0%      0.0   0.0% rb_mod_modfunc
+     0.0   0.0% 100.0%      0.0   0.0% rb_mod_modfunc (inline)
+     0.0   0.0% 100.0%      0.0   0.1% rb_mod_public
+     0.0   0.0% 100.0%      0.0   0.0% rb_mod_refine
+     0.0   0.0% 100.0%      0.0   0.1% rb_mod_undef_method
+     0.0   0.0% 100.0%      0.0   0.1% rb_module_add_to_subclasses_list (inline)
+     0.0   0.0% 100.0%      0.0   0.1% rb_module_new
+     0.0   0.0% 100.0%      0.0   0.0% rb_module_s_alloc
+     0.0   0.0% 100.0%      0.0   0.1% rb_module_s_alloc (inline)
+     0.0   0.0% 100.0%      1.5   2.6% rb_monitor_synchronize
+     0.0   0.0% 100.0%     14.0  24.8% rb_mut_synchronize
+     0.0   0.0% 100.0%     21.3  37.9% rb_mutex_synchronize
+     0.0   0.0% 100.0%      0.0   0.0% rb_name_err_raise
+     0.0   0.0% 100.0%      0.0   0.0% rb_name_err_raise_str
+     0.0   0.0% 100.0%      0.1   0.1% rb_newobj
+     0.0   0.0% 100.0%      0.1   0.1% rb_newobj (inline)
+     0.0   0.0% 100.0%      0.2   0.3% rb_newobj_in_objspace (inline)
+     0.0   0.0% 100.0%      0.5   0.8% rb_newobj_of
+     0.0   0.0% 100.0%      0.5   0.8% rb_newobj_of (inline)
+     0.0   0.0% 100.0%      0.1   0.1% rb_newobj_of_with_shape (inline)
+     0.0   0.0% 100.0%      0.0   0.0% rb_nogvl.constprop.0
+     0.0   0.0% 100.0%      0.0   0.0% rb_obj_as_string
+     0.0   0.0% 100.0%      0.0   0.0% rb_obj_clone_setup
+     0.0   0.0% 100.0%      0.0   0.0% rb_obj_define_method
+     0.0   0.0% 100.0%      0.1   0.2% rb_obj_dup
+     0.0   0.0% 100.0%      0.0   0.0% rb_obj_dup_setup
+     0.0   0.0% 100.0%      0.1   0.2% rb_obj_dup_setup (inline)
+     0.0   0.0% 100.0%      0.1   0.2% rb_obj_extend
+     0.0   0.0% 100.0%      0.0   0.0% rb_obj_init_clone
+     0.0   0.0% 100.0%      0.1   0.2% rb_obj_init_dup_clone
+     0.0   0.0% 100.0%      0.0   0.0% rb_obj_method
+     0.0   0.0% 100.0%      0.0   0.0% rb_obj_set_fields.isra.0
+     0.0   0.0% 100.0%      0.0   0.1% rb_obj_shape_transition_add_ivar
+     0.0   0.0% 100.0%      0.0   0.0% rb_obj_traverse (inline)
+     0.0   0.0% 100.0%      0.0   0.0% rb_obj_traverse.constprop.0
+     0.0   0.0% 100.0%      0.0   0.0% rb_open_file (inline)
+     0.0   0.0% 100.0%      0.0   0.0% rb_pat_search (inline)
+     0.0   0.0% 100.0%      0.2   0.4% rb_proc_call_with_block
+     0.0   0.0% 100.0%      0.2   0.4% rb_proc_call_with_block_kw (inline)
+     0.0   0.0% 100.0%      0.2   0.3% rb_proc_dup
+     0.0   0.0% 100.0%      0.2   0.3% rb_proc_dup_0 (inline)
+     0.0   0.0% 100.0%     46.8  83.3% rb_protect
+     0.0   0.0% 100.0%      2.1   3.7% rb_provide_feature (inline)
+     0.0   0.0% 100.0%     12.0  21.4% rb_public_const_get_from
+     0.0   0.0% 100.0%      0.0   0.0% rb_ractor_make_shareable
+     0.0   0.0% 100.0%      0.0   0.0% rb_ractor_shareable_p (inline)
+     0.0   0.0% 100.0%      0.0   0.0% rb_ractor_shareable_p_chain_continue (inline)
+     0.0   0.0% 100.0%      0.0   0.0% rb_ractor_shareable_p_continue
+     0.0   0.0% 100.0%      0.0   0.0% rb_ractor_shareable_p_continue (inline)
+     0.0   0.0% 100.0%      0.0   0.0% rb_raise
+     0.0   0.0% 100.0%      0.0   0.0% rb_refinement_setup
+     0.0   0.0% 100.0%      0.0   0.0% rb_reg_alloc (inline)
+     0.0   0.0% 100.0%      0.2   0.4% rb_reg_compile
+     0.0   0.0% 100.0%      0.2   0.3% rb_reg_init_str (inline)
+     0.0   0.0% 100.0%      0.3   0.6% rb_reg_initialize
+     0.0   0.0% 100.0%      0.1   0.1% rb_reg_initialize_m
+     0.0   0.0% 100.0%      0.2   0.3% rb_reg_initialize_str
+     0.0   0.0% 100.0%      0.2   0.3% rb_reg_initialize_str (inline)
+     0.0   0.0% 100.0%      0.0   0.0% rb_reg_match
+     0.0   0.0% 100.0%      0.1   0.2% rb_reg_new_from_values
+     0.0   0.0% 100.0%      0.1   0.2% rb_reg_new_str (inline)
+     0.0   0.0% 100.0%      0.0   0.0% rb_reg_onig_match
+     0.0   0.0% 100.0%      0.0   0.0% rb_reg_onig_match (inline)
+     0.0   0.0% 100.0%      0.0   0.1% rb_reg_preprocess
+     0.0   0.0% 100.0%      0.0   0.0% rb_reg_preprocess_dregexp (inline)
+     0.0   0.0% 100.0%      0.0   0.0% rb_reg_s_alloc (inline)
+     0.0   0.0% 100.0%      0.1   0.1% rb_reg_search_set_match
+     0.0   0.0% 100.0%      0.0   0.1% rb_require
+     0.0   0.0% 100.0%      0.0   0.0% rb_require_internal_silent
+     0.0   0.0% 100.0%      0.0   0.0% rb_require_relative_entrypoint (inline)
+     0.0   0.0% 100.0%     40.9  72.9% rb_require_string (inline)
+     0.0   0.0% 100.0%     38.6  68.7% rb_require_string_internal
+     0.0   0.0% 100.0%     40.9  72.9% rb_require_string_internal (inline)
+     0.0   0.0% 100.0%      0.0   0.0% rb_rescue2
+     0.0   0.0% 100.0%      0.0   0.0% rb_reset_random_seed
+     0.0   0.0% 100.0%      0.0   0.0% rb_search_method_entry (inline)
+     0.0   0.0% 100.0%      0.0   0.0% rb_set_class_path_string
+     0.0   0.0% 100.0%      0.1   0.1% rb_set_copy
+     0.0   0.0% 100.0%      0.0   0.1% rb_set_init_numtable_with_size
+     0.0   0.0% 100.0%      0.1   0.2% rb_set_init_table_with_size
+     0.0   0.0% 100.0%      0.0   0.1% rb_set_init_table_with_size (inline)
+     0.0   0.0% 100.0%      0.2   0.4% rb_set_insert
+     0.0   0.0% 100.0%      0.0   0.0% rb_set_lookup
+     0.0   0.0% 100.0%      0.0   0.0% rb_set_new_capa
+     0.0   0.0% 100.0%      0.0   0.0% rb_set_table_lookup
+     0.0   0.0% 100.0%      0.0   0.0% rb_sprintf
+     0.0   0.0% 100.0%      0.0   0.1% rb_st_add_direct
+     0.0   0.0% 100.0%      0.0   0.0% rb_st_compact_table
+     0.0   0.0% 100.0%      0.0   0.1% rb_st_foreach
+     0.0   0.0% 100.0%      3.3   5.9% rb_st_init_existing_table_with_size
+     0.0   0.0% 100.0%      0.2   0.3% rb_st_init_existing_table_with_size (inline)
+     0.0   0.0% 100.0%      0.1   0.2% rb_st_init_numtable_with_size
+     0.0   0.0% 100.0%      0.0   0.0% rb_st_init_strcasetable
+     0.0   0.0% 100.0%      0.0   0.0% rb_st_init_strcasetable_with_size
+     0.0   0.0% 100.0%      0.0   0.0% rb_st_init_table (inline)
+     0.0   0.0% 100.0%      0.0   0.0% rb_st_init_table_with_size
+     0.0   0.0% 100.0%      0.2   0.3% rb_st_init_table_with_size (inline)
+     0.0   0.0% 100.0%      0.0   0.1% rb_st_insert
+     0.0   0.0% 100.0%      0.0   0.0% rb_st_lookup
+     0.0   0.0% 100.0%      0.2   0.3% rb_st_replace
+     0.0   0.0% 100.0%      3.1   5.5% rb_st_update
+     0.0   0.0% 100.0%      0.0   0.0% rb_str_aref_m
+     0.0   0.0% 100.0%      0.0   0.0% rb_str_aref_m (inline)
+     0.0   0.0% 100.0%      0.0   0.0% rb_str_b
+     0.0   0.0% 100.0%      0.1   0.1% rb_str_buf_append
+     0.0   0.0% 100.0%      0.2   0.3% rb_str_buf_new
+     0.0   0.0% 100.0%      0.0   0.1% rb_str_buf_new (inline)
+     0.0   0.0% 100.0%      0.1   0.1% rb_str_concat_literals
+     0.0   0.0% 100.0%      0.0   0.0% rb_str_downcase
+     0.0   0.0% 100.0%      0.0   0.1% rb_str_enumerate_lines
+     0.0   0.0% 100.0%      0.0   0.0% rb_str_format_ary
+     0.0   0.0% 100.0%      0.0   0.0% rb_str_format_m
+     0.0   0.0% 100.0%      0.0   0.0% rb_str_freeze
+     0.0   0.0% 100.0%      0.0   0.0% rb_str_intern
+     0.0   0.0% 100.0%      0.0   0.0% rb_str_modify
+     0.0   0.0% 100.0%      0.0   0.0% rb_str_new (inline)
+     0.0   0.0% 100.0%      0.0   0.0% rb_str_plus
+     0.0   0.0% 100.0%      0.0   0.1% rb_str_resize
+     0.0   0.0% 100.0%      0.0   0.0% rb_str_scan
+     0.0   0.0% 100.0%      0.1   0.2% rb_str_split_m
+     0.0   0.0% 100.0%      0.0   0.0% rb_str_sub
+     0.0   0.0% 100.0%      0.0   0.0% rb_str_sub_bang
+     0.0   0.0% 100.0%      0.0   0.0% rb_str_subseq
+     0.0   0.0% 100.0%      0.0   0.0% rb_str_subseq (inline)
+     0.0   0.0% 100.0%      0.0   0.0% rb_struct_define_under
+     0.0   0.0% 100.0%      0.0   0.0% rb_struct_define_without_accessor
+     0.0   0.0% 100.0%      0.1   0.2% rb_struct_s_def
+     0.0   0.0% 100.0%      0.0   0.0% rb_sym2id (inline)
+     0.0   0.0% 100.0%      0.0   0.1% rb_sym2id.part.0
+     0.0   0.0% 100.0%      0.0   0.0% rb_thread_alloc
+     0.0   0.0% 100.0%      0.0   0.0% rb_thread_alloc_in_objspace (inline)
+     0.0   0.0% 100.0%      0.0   0.0% rb_thread_create_timer_thread
+     0.0   0.0% 100.0%      1.0   1.8% rb_threadptr_execute_interrupts
+     0.0   0.0% 100.0%      0.0   0.0% rb_threadptr_root_fiber_setup
+     0.0   0.0% 100.0%      0.0   0.0% rb_time_utc_offset
+     0.0   0.0% 100.0%      0.0   0.0% rb_to_encoding_index
+     0.0   0.0% 100.0%      0.0   0.0% rb_uint2big
+     0.0   0.0% 100.0%      0.0   0.1% rb_undef
+     0.0   0.0% 100.0%      0.0   0.1% rb_vm_bh_to_procval
+     0.0   0.0% 100.0%      0.0   0.1% rb_vm_bh_to_procval (inline)
+     0.0   0.0% 100.0%     30.8  54.8% rb_vm_call0 (inline)
+     0.0   0.0% 100.0%      1.0   1.7% rb_vm_call_cfunc_in_box
+     0.0   0.0% 100.0%     15.0  26.7% rb_vm_call_kw
+     0.0   0.0% 100.0%     23.7  42.3% rb_vm_call_kw (inline)
+     0.0   0.0% 100.0%      0.0   0.0% rb_vm_call_with_refinements
+     0.0   0.0% 100.0%      0.1   0.2% rb_vm_cc_table_create (inline)
+     0.0   0.0% 100.0%      0.1   0.1% rb_vm_ci_lookup
+     0.0   0.0% 100.0%      0.0   0.0% rb_vm_encoded_insn_data_table_init
+     0.0   0.0% 100.0%     53.8  95.7% rb_vm_exec
+     0.0   0.0% 100.0%      0.0   0.0% rb_vm_ifunc_new
+     0.0   0.0% 100.0%      0.0   0.0% rb_vm_ifunc_proc_new (inline)
+     0.0   0.0% 100.0%      1.5   2.6% rb_vm_invoke_proc
+     0.0   0.0% 100.0%      0.0   0.1% rb_vm_make_proc (inline)
+     0.0   0.0% 100.0%      0.3   0.5% rb_vm_make_proc_lambda
+     0.0   0.0% 100.0%      0.0   0.1% rb_vm_make_proc_lambda (inline)
+     0.0   0.0% 100.0%     15.6  27.8% rb_vm_opt_getconstant_path
+     0.0   0.0% 100.0%      0.0   0.0% rb_vm_opt_send_without_block
+     0.0   0.0% 100.0%      1.5   2.6% rb_vm_search_method_slowpath
+     0.0   0.0% 100.0%      0.1   0.1% rb_vm_yield_with_cfunc
+     0.0   0.0% 100.0%      0.0   0.0% rb_vrescue2
+     0.0   0.0% 100.0%      0.0   0.0% rb_vsprintf (inline)
+     0.0   0.0% 100.0%      0.0   0.1% rb_xmalloc_mul_add
+     0.0   0.0% 100.0%      0.3   0.6% rb_xmalloc_mul_add_mul
+     0.0   0.0% 100.0%      0.1   0.2% rb_xml_node_data_ptr_eh
+     0.0   0.0% 100.0%     39.3  69.9% rb_yield
+     0.0   0.0% 100.0%     45.2  80.4% rb_yield_0 (inline)
+     0.0   0.0% 100.0%     13.8  24.5% rb_yield_values2
+     0.0   0.0% 100.0%      0.1   0.3% rb_yjit_compile_iseq
+     0.0   0.0% 100.0%      0.0   0.0% rb_yjit_enable
+     0.0   0.0% 100.0%      0.0   0.0% rb_yjit_init_builtin_cmes
+     0.0   0.0% 100.0%      0.1   0.3% rb_yjit_iseq_gen_entry_point
+     0.0   0.0% 100.0%      0.0   0.0% rb_zjit_init_builtin_cmes
+     0.0   0.0% 100.0%      0.0   0.1% rbffi_AbstractMemory_Init
+     0.0   0.0% 100.0%      0.0   0.0% rbffi_Buffer_Init
+     0.0   0.0% 100.0%      0.0   0.0% rbffi_Function_Init
+     0.0   0.0% 100.0%      0.0   0.0% rbffi_Platform_Init
+     0.0   0.0% 100.0%      0.0   0.0% rbffi_StructLayout_Init
+     0.0   0.0% 100.0%      0.0   0.0% rbffi_Struct_Init
+     0.0   0.0% 100.0%      0.0   0.0% rbffi_Type_Init
+     0.0   0.0% 100.0%      0.1   0.1% read_all
+     0.0   0.0% 100.0%      0.1   0.1% read_primitive
+     0.0   0.0% 100.0%      0.0   0.0% read_raw_body_begin
+     0.0   0.0% 100.0%      0.1   0.2% realpath_internal_cached (inline)
+     0.0   0.0% 100.0%      0.0   0.0% rebuild_expanded_load_path
+     0.0   0.0% 100.0%      3.1   5.5% rebuild_table
+     0.0   0.0% 100.0%      3.1   5.5% rebuild_table_if_necessary (inline)
+     0.0   0.0% 100.0%      0.0   0.0% recursive_list_access (inline)
+     0.0   0.0% 100.0%      0.1   0.1% reg_init_args
+     0.0   0.0% 100.0%      0.0   0.0% reg_match_pos (inline)
+     0.0   0.0% 100.0%      0.0   0.0% reg_onig_match_call
+     0.0   0.0% 100.0%      0.0   0.0% reg_prepare_re
+     0.0   0.0% 100.0%      0.0   0.0% reg_set_source (inline)
+     0.0   0.0% 100.0%      2.1   3.8% register_fstring (inline)
+     0.0   0.0% 100.0%      0.0   0.0% register_static_symid.isra.0
+     0.0   0.0% 100.0%     42.6  75.8% require_internal
+     0.0   0.0% 100.0%      0.0   0.0% require_libraries (inline)
+     0.0   0.0% 100.0%      0.1   0.2% rgengc_rememberset_mark (inline)
+     0.0   0.0% 100.0%      0.1   0.2% rgengc_rememberset_mark_plane (inline)
+     0.0   0.0% 100.0%      0.0   0.0% rsock_init_ancdata
+     0.0   0.0% 100.0%      0.1   0.1% rsock_init_socket_init
+     0.0   0.0% 100.0%      0.0   0.0% rsock_init_tcpserver
+     0.0   0.0% 100.0%      0.1   0.1% rsock_read_nonblock
+     0.0   0.0% 100.0%      0.1   0.1% rsock_strbuf (inline)
+     0.0   0.0% 100.0%      1.4   2.6% ruby_init
+     0.0   0.0% 100.0%      0.9   1.6% ruby_init_prelude (inline)
+     0.0   0.0% 100.0%      1.2   2.1% ruby_opt_init (inline)
+     0.0   0.0% 100.0%      1.2   2.1% ruby_opt_init.part.0
+     0.0   0.0% 100.0%      1.3   2.3% ruby_options
+     0.0   0.0% 100.0%      1.3   2.3% ruby_process_options
+     0.0   0.0% 100.0%      0.0   0.0% ruby_prog_init
+     0.0   0.0% 100.0%      0.1   0.2% ruby_require_internal
+     0.0   0.0% 100.0%     37.8  67.3% ruby_run_node
+     0.0   0.0% 100.0%      0.0   0.0% ruby_setenv (inline)
+     0.0   0.0% 100.0%      1.4   2.6% ruby_setup
+     0.0   0.0% 100.0%     18.9  33.6% ruby_xcalloc
+     0.0   0.0% 100.0%      0.3   0.6% ruby_xcalloc (inline)
+     0.0   0.0% 100.0%     19.2  34.2% ruby_xcalloc_body
+     0.0   0.0% 100.0%     16.4  29.2% ruby_xmalloc
+     0.0   0.0% 100.0%      0.4   0.7% ruby_xmalloc (inline)
+     0.0   0.0% 100.0%     15.0  26.7% ruby_xmalloc2
+     0.0   0.0% 100.0%     15.0  26.7% ruby_xmalloc2_body (inline)
+     0.0   0.0% 100.0%     16.8  29.8% ruby_xmalloc_body (inline)
+     0.0   0.0% 100.0%      0.6   1.1% ruby_xrealloc
+     0.0   0.0% 100.0%      0.2   0.3% ruby_xrealloc2_sized
+     0.0   0.0% 100.0%      0.2   0.3% ruby_xrealloc2_sized_body (inline)
+     0.0   0.0% 100.0%      0.2   0.3% ruby_xrealloc_sized
+     0.0   0.0% 100.0%      0.6   1.1% ruby_xrealloc_sized (inline)
+     0.0   0.0% 100.0%      0.8   1.4% ruby_xrealloc_sized_body (inline)
+     0.0   0.0% 100.0%      0.0   0.1% s_expand_path
+     0.0   0.0% 100.0%      0.0   0.0% scan_once
+     0.0   0.0% 100.0%      0.0   0.0% search_required (inline)
+     0.0   0.0% 100.0%      0.7   1.3% send_internal
+     0.0   0.0% 100.0%      0.1   0.2% set_alloc_with_size (inline)
+     0.0   0.0% 100.0%      0.1   0.2% set_alloc_with_size_and_type (inline)
+     0.0   0.0% 100.0%      0.1   0.2% set_each_i
+     0.0   0.0% 100.0%      0.0   0.0% set_encoding_const
+     0.0   0.0% 100.0%      0.0   0.0% set_find_table_entry_ind
+     0.0   0.0% 100.0%      0.1   0.2% set_foreach_call
+     0.0   0.0% 100.0%      0.1   0.2% set_foreach_iter
+     0.0   0.0% 100.0%      0.1   0.2% set_general_foreach
+     0.0   0.0% 100.0%      0.0   0.0% set_i_difference
+     0.0   0.0% 100.0%      0.1   0.2% set_i_each
+     0.0   0.0% 100.0%      0.1   0.1% set_i_initialize
+     0.0   0.0% 100.0%      0.1   0.1% set_i_initialize (inline)
+     0.0   0.0% 100.0%      0.1   0.1% set_i_initialize_copy
+     0.0   0.0% 100.0%      0.0   0.0% set_i_merge
+     0.0   0.0% 100.0%      0.0   0.0% set_i_to_a
+     0.0   0.0% 100.0%      0.0   0.1% set_i_union
+     0.0   0.0% 100.0%      0.7   1.3% set_id_entry.constprop.0
+     0.0   0.0% 100.0%      0.2   0.4% set_init_existing_table_with_size
+     0.0   0.0% 100.0%      0.1   0.2% set_init_existing_table_with_size (inline)
+     0.0   0.0% 100.0%      0.1   0.2% set_iter
+     0.0   0.0% 100.0%      0.1   0.2% set_iter (inline)
+     0.0   0.0% 100.0%      0.0   0.0% set_merge_enum_into (inline)
+     0.0   0.0% 100.0%      0.0   0.0% set_merge_i
+     0.0   0.0% 100.0%      0.0   0.1% set_method_visibility
+     0.0   0.0% 100.0%      0.0   0.0% set_optimize_info_from_tree (inline)
+     0.0   0.0% 100.0%      0.0   0.0% set_ptr_equal_check (inline)
+     0.0   0.0% 100.0%      0.2   0.4% set_rebuild_table (inline)
+     0.0   0.0% 100.0%      0.2   0.4% set_rebuild_table_if_necessary (inline)
+     0.0   0.0% 100.0%      0.1   0.1% set_replace (inline)
+     0.0   0.0% 100.0%      0.1   0.2% set_s_alloc
+     0.0   0.0% 100.0%      0.0   0.0% set_s_inherited
+     0.0   0.0% 100.0%      0.0   0.0% set_s_inherited (inline)
+     0.0   0.0% 100.0%      0.0   0.0% set_syserr (inline)
+     0.0   0.0% 100.0%      0.0   0.0% set_syserr.isra.0
+     0.0   0.0% 100.0%      0.1   0.1% set_table_insert_wb
+     0.0   0.0% 100.0%      0.0   0.0% set_table_insert_wb (inline)
+     0.0   0.0% 100.0%      0.0   0.1% set_visibility (inline)
+     0.0   0.0% 100.0%      0.0   0.0% setcontext@@GLIBC_2.2.5
+     0.0   0.0% 100.0%      0.0   0.0% setup_data
+     0.0   0.0% 100.0%      0.0   0.1% setup_exception
+     0.0   0.0% 100.0%      0.0   0.0% setup_parameters_complex
+     0.0   0.0% 100.0%      0.1   0.1% setup_struct.isra.0
+     0.0   0.0% 100.0%      0.0   0.0% setup_syserr
+     0.0   0.0% 100.0%      0.0   0.0% setup_syserr (inline)
+     0.0   0.0% 100.0%      0.0   0.0% shape_get_next (inline)
+     0.0   0.0% 100.0%      1.0   1.8% signal_exec
+     0.0   0.0% 100.0%      0.1   0.2% singleton_class_of
+     0.0   0.0% 100.0%      0.0   0.0% sort_2
+     0.0   0.0% 100.0%      0.0   0.0% sort_by_i
+     0.0   0.0% 100.0%      6.2  11.1% specific_eval
+     0.0   0.0% 100.0%      0.0   0.0% split_second (inline)
+     0.0   0.0% 100.0%      0.1   0.1% split_string (inline)
+     0.0   0.0% 100.0%      0.1   0.1% split_string.part.0
+     0.0   0.0% 100.0%      3.1   5.5% st_add_direct_with_hash (inline)
+     0.0   0.0% 100.0%      0.0   0.1% st_expand_table (inline)
+     0.0   0.0% 100.0%     12.2  21.7% st_general_foreach
+     0.0   0.0% 100.0%      0.0   0.1% st_general_foreach (inline)
+     0.0   0.0% 100.0%      0.0   0.0% std::collections::hash::map::HashMap::entry (inline)
+     0.0   0.0% 100.0%      0.0   0.0% std::collections::hash::map::HashMap::insert (inline)
+     0.0   0.0% 100.0%      0.0   0.0% std::collections::hash::set::HashSet::insert (inline)
+     0.0   0.0% 100.0%      0.5   0.9% std::panic::catch_unwind (inline)
+     0.0   0.0% 100.0%      0.5   0.9% std::panicking::try (inline)
+     0.0   0.0% 100.0%      0.5   0.9% std::panicking::try::do_call (inline)
+     0.0   0.0% 100.0%      0.4   0.7% str_alloc_embed (inline)
+     0.0   0.0% 100.0%      0.1   0.1% str_buf_cat4 (inline)
+     0.0   0.0% 100.0%      0.1   0.2% str_buf_cat4.part.0
+     0.0   0.0% 100.0%      0.0   0.0% str_duplicate
+     0.0   0.0% 100.0%      0.4   0.7% str_enc_new
+     0.0   0.0% 100.0%      0.0   0.0% str_encode
+     0.0   0.0% 100.0%      0.1   0.1% str_gsub
+     0.0   0.0% 100.0%      0.3   0.6% str_heap_alloc_buffer (inline)
+     0.0   0.0% 100.0%      0.1   0.2% str_heap_realloc
+     0.0   0.0% 100.0%      0.1   0.2% str_heap_realloc_ptr (inline)
+     0.0   0.0% 100.0%      0.0   0.0% str_make_independent (inline)
+     0.0   0.0% 100.0%      0.1   0.1% str_make_independent_expand
+     0.0   0.0% 100.0%      0.0   0.0% str_new (inline)
+     0.0   0.0% 100.0%      0.0   0.1% str_new_frozen (inline)
+     0.0   0.0% 100.0%      0.1   0.2% str_new_frozen_buffer
+     0.0   0.0% 100.0%      0.0   0.0% str_subseq
+     0.0   0.0% 100.0%      0.0   0.0% str_substr (inline)
+     0.0   0.0% 100.0%      0.0   0.0% str_transcode0
+     0.0   0.0% 100.0%      0.0   0.0% str_transcode_enc_args (inline)
+     0.0   0.0% 100.0%      0.0   0.0% strio_write
+     0.0   0.0% 100.0%      0.0   0.0% strio_write_m
+     0.0   0.0% 100.0%      0.0   0.0% strscan_do_scan
+     0.0   0.0% 100.0%      0.0   0.0% struct_define_without_accessor (inline)
+     0.0   0.0% 100.0%      0.0   0.0% struct_set_members
+     0.0   0.0% 100.0%      0.0   0.0% svar_new (inline)
+     0.0   0.0% 100.0%      0.0   0.0% sym_find_or_insert_dynamic_symbol (inline)
+     0.0   0.0% 100.0%      2.4   4.3% sym_find_or_insert_static_symbol (inline)
+     0.0   0.0% 100.0%      0.0   0.0% sym_find_or_insert_static_symbol_id (inline)
+     0.0   0.0% 100.0%      1.3   2.3% sym_set_create
+     0.0   0.0% 100.0%      1.0   1.8% tbl_update (inline)
+     0.0   0.0% 100.0%      0.0   0.0% tbl_update_modify
+     0.0   0.0% 100.0%      1.0   1.8% th_init
+     0.0   0.0% 100.0%      0.0   0.0% thread_alloc (inline)
+     0.0   0.0% 100.0%     10.2  18.1% thread_create_core
+     0.0   0.0% 100.0%      0.3   0.4% thread_do_start (inline)
+     0.0   0.0% 100.0%      0.3   0.4% thread_do_start_proc
+     0.0   0.0% 100.0%     10.2  18.1% thread_initialize
+     0.0   0.0% 100.0%      1.0   1.8% thread_join_m
+     0.0   0.0% 100.0%      1.0   1.8% thread_join_m (inline)
+     0.0   0.0% 100.0%      1.0   1.8% thread_join_sleep
+     0.0   0.0% 100.0%     10.2  18.1% thread_s_new
+     0.0   0.0% 100.0%      0.3   0.4% thread_start_func_2
+     0.0   0.0% 100.0%      0.1   0.1% time_add0.isra.0
+     0.0   0.0% 100.0%      0.0   0.0% time_fixoff
+     0.0   0.0% 100.0%      0.0   0.0% time_init_args
+     0.0   0.0% 100.0%      0.0   0.0% time_init_vtm
+     0.0   0.0% 100.0%      0.1   0.2% time_new_timew (inline)
+     0.0   0.0% 100.0%      0.0   0.0% time_s_alloc
+     0.0   0.0% 100.0%      0.1   0.2% time_s_alloc (inline)
+     0.0   0.0% 100.0%      0.0   0.0% time_s_mkutc
+     0.0   0.0% 100.0%      0.0   0.0% time_subsec
+     0.0   0.0% 100.0%      0.0   0.0% time_wday
+     0.0   0.0% 100.0%      0.0   0.0% timegmw
+     0.0   0.0% 100.0%      0.0   0.0% timegmw_noleapsecond
+     0.0   0.0% 100.0%      0.0   0.0% transcode_loop (inline)
+     0.0   0.0% 100.0%      0.0   0.0% try_freeze
+     0.0   0.0% 100.0%      0.0   0.0% try_freeze (inline)
+     0.0   0.0% 100.0%      0.0   0.0% try_storage_to_output
+     0.0   0.0% 100.0%      0.2   0.3% typed_data_alloc_in
+     0.0   0.0% 100.0%      0.0   0.0% typed_data_alloc_in (inline)
+     0.0   0.0% 100.0%      0.0   0.0% typed_data_wrap_in (inline)
+     0.0   0.0% 100.0%      0.5   0.9% typed_data_zalloc_in (inline)
+     0.0   0.0% 100.0%      0.0   0.0% unescape_nonascii (inline)
+     0.0   0.0% 100.0%      0.0   0.0% unescape_nonascii0
+     0.0   0.0% 100.0%      0.0   0.0% uninitialized_constant (inline)
+     0.0   0.0% 100.0%      0.0   0.0% vm_block_handler_escape (inline)
+     0.0   0.0% 100.0%     11.3  20.0% vm_call0_body
+     0.0   0.0% 100.0%     43.1  76.7% vm_call0_cc
+     0.0   0.0% 100.0%     15.0  26.7% vm_call0_cc (inline)
+     0.0   0.0% 100.0%     11.2  20.0% vm_call0_cfunc (inline)
+     0.0   0.0% 100.0%     11.2  20.0% vm_call0_cfunc_with_frame (inline)
+     0.0   0.0% 100.0%      3.9   7.0% vm_call_alias
+     0.0   0.0% 100.0%      0.0   0.0% vm_call_bmethod (inline)
+     0.0   0.0% 100.0%     53.5  95.2% vm_call_cfunc_with_frame_
+     0.0   0.0% 100.0%      1.7   3.0% vm_call_general (inline)
+     0.0   0.0% 100.0%      0.0   0.0% vm_call_iseq_bmethod
+     0.0   0.0% 100.0%      0.0   0.1% vm_call_iseq_setup
+     0.0   0.0% 100.0%      0.1   0.1% vm_call_method_each_type
+     0.0   0.0% 100.0%      0.0   0.0% vm_call_method_missing_body
+     0.0   0.0% 100.0%     37.8  67.2% vm_call_symbol
+     0.0   0.0% 100.0%      1.7   3.0% vm_call_uncached
+     0.0   0.0% 100.0%      0.1   0.1% vm_call_zsuper (inline)
+     0.0   0.0% 100.0%      0.0   0.1% vm_callee_setup_arg
+     0.0   0.0% 100.0%      0.0   0.0% vm_caller_setup_arg_kw (inline)
+     0.0   0.0% 100.0%      0.0   0.0% vm_catch_protect
+     0.0   0.0% 100.0%      0.0   0.0% vm_cc_new (inline)
+     0.0   0.0% 100.0%      0.8   1.4% vm_ccs_create (inline)
+     0.0   0.0% 100.0%      0.6   1.1% vm_ccs_push (inline)
+     0.0   0.0% 100.0%      0.0   0.0% vm_cfp_svar_set (inline)
+     0.0   0.0% 100.0%      1.0   1.8% vm_check_ints_blocking
+     0.0   0.0% 100.0%      0.0   0.0% vm_check_match
+     0.0   0.0% 100.0%      0.1   0.1% vm_ci_new_ (inline)
+     0.0   0.0% 100.0%      0.2   0.3% vm_const_get_under (inline)
+     0.0   0.0% 100.0%      0.0   0.0% vm_cref_new (inline)
+     0.0   0.0% 100.0%      0.0   0.0% vm_cref_new0 (inline)
+     0.0   0.0% 100.0%      0.0   0.0% vm_cref_new0.constprop.0
+     0.0   0.0% 100.0%      0.0   0.0% vm_cref_new_toplevel (inline)
+     0.0   0.0% 100.0%      0.0   0.0% vm_cref_push (inline)
+     0.0   0.0% 100.0%      1.4   2.4% vm_declare_class (inline)
+     0.0   0.0% 100.0%      0.1   0.2% vm_declare_module (inline)
+     0.0   0.0% 100.0%      0.0   0.0% vm_default_params (inline)
+     0.0   0.0% 100.0%      3.8   6.8% vm_define_class (inline)
+     0.0   0.0% 100.0%      2.8   5.0% vm_define_method
+     0.0   0.0% 100.0%      0.3   0.5% vm_define_module (inline)
+     0.0   0.0% 100.0%      0.0   0.0% vm_defined
+     0.0   0.0% 100.0%     53.8  95.7% vm_exec_core
+     0.0   0.0% 100.0%     53.8  95.7% vm_exec_loop (inline)
+     0.0   0.0% 100.0%      4.1   7.3% vm_find_or_create_class_by_id (inline)
+     0.0   0.0% 100.0%     15.5  27.5% vm_get_ev_const (inline)
+     0.0   0.0% 100.0%     15.5  27.5% vm_get_ev_const_chain (inline)
+     0.0   0.0% 100.0%      0.0   0.0% vm_getspecial (inline)
+     0.0   0.0% 100.0%      0.2   0.4% vm_ic_update (inline)
+     0.0   0.0% 100.0%      0.7   1.2% vm_invoke_block (inline)
+     0.0   0.0% 100.0%      0.0   0.0% vm_invoke_builtin (inline)
+     0.0   0.0% 100.0%      0.7   1.2% vm_invoke_ifunc_block
+     0.0   0.0% 100.0%      0.7   1.2% vm_invokeblock_i (inline)
+     0.0   0.0% 100.0%      0.3   0.5% vm_make_env_each
+     0.0   0.0% 100.0%      0.3   0.5% vm_make_env_object (inline)
+     0.0   0.0% 100.0%      0.0   0.0% vm_method_cfunc_is (inline)
+     0.0   0.0% 100.0%      0.0   0.0% vm_once_dispatch
+     0.0   0.0% 100.0%      0.2   0.3% vm_opt_aref (inline)
+     0.0   0.0% 100.0%      0.7   1.3% vm_opt_aset (inline)
+     0.0   0.0% 100.0%      0.1   0.1% vm_opt_ltlt (inline)
+     0.0   0.0% 100.0%      0.0   0.0% vm_opt_neq (inline)
+     0.0   0.0% 100.0%      0.0   0.0% vm_opt_nil_p (inline)
+     0.0   0.0% 100.0%      0.0   0.1% vm_opt_plus (inline)
+     0.0   0.0% 100.0%      0.0   0.0% vm_opt_regexpmatch2 (inline)
+     0.0   0.0% 100.0%      1.5   2.6% vm_populate_cc (inline)
+     0.0   0.0% 100.0%      0.1   0.1% vm_proc_create_from_captured (inline)
+     0.0   0.0% 100.0%      1.5   2.6% vm_search_cc (inline)
+     0.0   0.0% 100.0%      0.1   0.1% vm_search_method
+     0.0   0.0% 100.0%      1.4   2.5% vm_search_method_fastpath (inline)
+     0.0   0.0% 100.0%      0.1   0.3% vm_search_method_slowpath0
+     0.0   0.0% 100.0%      1.3   2.3% vm_search_method_slowpath0 (inline)
+     0.0   0.0% 100.0%      0.0   0.1% vm_search_super_method
+     0.0   0.0% 100.0%     53.6  95.4% vm_sendish (inline)
+     0.0   0.0% 100.0%      0.0   0.0% vm_set_top_stack (inline)
+     0.0   0.0% 100.0%      0.0   0.0% vm_setclassvariable (inline)
+     0.0   0.0% 100.0%      0.0   0.1% vm_setivar_slowpath_ivar.isra.0
+     0.0   0.0% 100.0%      0.0   0.1% vm_setivar_slowpath_ivar.isra.0 (inline)
+     0.0   0.0% 100.0%      0.0   0.0% vm_svar_set (inline)
+     0.0   0.0% 100.0%      0.2   0.3% vm_track_constant_cache (inline)
+     0.0   0.0% 100.0%     46.5  82.8% vm_yield (inline)
+     0.0   0.0% 100.0%      1.1   2.0% vm_yield_with_cfunc
+     0.0   0.0% 100.0%      0.1   0.1% vm_yield_with_cfunc (inline)
+     0.0   0.0% 100.0%     47.2  84.0% vm_yield_with_cref (inline)
+     0.0   0.0% 100.0%      4.4   7.9% vm_yield_with_symbol
+     0.0   0.0% 100.0%      0.0   0.0% wadd
+     0.0   0.0% 100.0%      0.0   0.0% wdivmod (inline)
+     0.0   0.0% 100.0%      0.0   0.0% wmod (inline)
+     0.0   0.0% 100.0%      0.0   0.0% xmlCreateIntSubset
+     0.0   0.0% 100.0%      0.0   0.0% xmlFindCharEncodingHandler
+     0.0   0.0% 100.0%      0.0   0.0% xmlHashUpdateEntry2
+     0.0   0.0% 100.0%      0.0   0.0% xmlNewDocFragment
+     0.0   0.0% 100.0%      0.0   0.0% xmlNewDocText
+     0.0   0.0% 100.0%      0.0   0.0% xmlNewText
+     0.0   0.0% 100.0%      0.0   0.0% xmlOpenCharEncodingHandler
+     0.0   0.0% 100.0%      0.0   0.0% xmlStrndup
+     0.0   0.0% 100.0%      0.0   0.0% xmlThrDefOutputBufferCreateFilenameDefault
+     0.0   0.0% 100.0%      0.0   0.0% xmlXPathNodeSetCreate
+     0.0   0.0% 100.0%      0.0   0.0% xsltRegisterExtModuleFunction
+     0.0   0.0% 100.0%     17.6  31.4% yield_under
+     0.0   0.0% 100.0%      0.0   0.1% yjit::codegen::JITState::defer_compilation (inline)
+     0.0   0.0% 100.0%      0.2   0.4% yjit::codegen::JITState::gen_branch (inline)
+     0.0   0.0% 100.0%      0.0   0.0% yjit::codegen::end_block_with_jump
+     0.0   0.0% 100.0%      0.0   0.0% yjit::codegen::gen_branchif
+     0.0   0.0% 100.0%      0.1   0.2% yjit::codegen::gen_branchunless
+     0.0   0.0% 100.0%      0.0   0.0% yjit::codegen::gen_entry_prologue
+     0.0   0.0% 100.0%      0.0   0.0% yjit::codegen::gen_get_ivar
+     0.0   0.0% 100.0%      0.0   0.0% yjit::codegen::gen_getinstancevariable
+     0.0   0.0% 100.0%      0.0   0.0% yjit::codegen::gen_getlocal_generic
+     0.0   0.0% 100.0%      0.0   0.0% yjit::codegen::gen_objtostring
+     0.0   0.0% 100.0%      0.0   0.0% yjit::codegen::gen_opt_aref
+     0.0   0.0% 100.0%      0.0   0.0% yjit::codegen::gen_opt_aset
+     0.0   0.0% 100.0%      0.1   0.1% yjit::codegen::gen_opt_send_without_block
+     0.0   0.0% 100.0%      0.0   0.0% yjit::codegen::gen_send
+     0.0   0.0% 100.0%      0.0   0.0% yjit::codegen::gen_send_cfunc
+     0.0   0.0% 100.0%      0.1   0.1% yjit::codegen::gen_send_general
+     0.0   0.0% 100.0%      0.0   0.0% yjit::codegen::gen_send_iseq
+     0.0   0.0% 100.0%      0.5   0.9% yjit::codegen::gen_single_block
+     0.0   0.0% 100.0%      0.1   0.1% yjit::codegen::jit_chain_guard
+     0.0   0.0% 100.0%      0.0   0.1% yjit::codegen::jit_guard_known_klass
+     0.0   0.0% 100.0%      0.0   0.0% yjit::codegen::yjit_reg_method_codegen_fns
+     0.0   0.0% 100.0%      0.2   0.4% yjit::core::::into_block
+     0.0   0.0% 100.0%      0.0   0.0% yjit::core::BitVector::push_u1 (inline)
+     0.0   0.0% 100.0%      0.0   0.0% yjit::core::BitVector::push_uint
+     0.0   0.0% 100.0%      0.0   0.0% yjit::core::Block::push_incoming (inline)
+     0.0   0.0% 100.0%      0.1   0.1% yjit::core::Context::decode_cache_set
+     0.0   0.0% 100.0%      0.1   0.2% yjit::core::Context::encode
+     0.0   0.0% 100.0%      0.1   0.1% yjit::core::Context::encode_cache_set
+     0.0   0.0% 100.0%      0.0   0.0% yjit::core::Context::encode_into (inline)
+     0.0   0.0% 100.0%      0.1   0.1% yjit::core::IseqPayload::get_or_create_version_list (inline)
+     0.0   0.0% 100.0%      0.0   0.0% yjit::core::MutableBranchList::for_each (inline)
+     0.0   0.0% 100.0%      0.0   0.0% yjit::core::MutableBranchList::push
+     0.0   0.0% 100.0%      0.2   0.3% yjit::core::PendingBranch::set_target
+     0.0   0.0% 100.0%      0.1   0.2% yjit::core::add_block_version
+     0.0   0.0% 100.0%      0.5   0.8% yjit::core::branch_stub_hit
+     0.0   0.0% 100.0%      0.5   0.8% yjit::core::branch_stub_hit::{{closure}} (inline)
+     0.0   0.0% 100.0%      0.5   0.8% yjit::core::branch_stub_hit::{{closure}}::{{closure}} (inline)
+     0.0   0.0% 100.0%      0.5   0.8% yjit::core::branch_stub_hit_body
+     0.0   0.0% 100.0%      0.0   0.1% yjit::core::defer_compilation
+     0.0   0.0% 100.0%      0.0   0.0% yjit::core::delete_empty_defer_block (inline)
+     0.0   0.0% 100.0%      0.0   0.0% yjit::core::delete_empty_defer_block::{{closure}} (inline)
+     0.0   0.0% 100.0%      0.6   1.1% yjit::core::gen_block_series
+     0.0   0.0% 100.0%      0.6   1.1% yjit::core::gen_block_series_body (inline)
+     0.0   0.0% 100.0%      0.2   0.4% yjit::core::gen_branch
+     0.0   0.0% 100.0%      0.0   0.0% yjit::core::gen_direct_jump
+     0.0   0.0% 100.0%      0.1   0.3% yjit::core::gen_entry_point
+     0.0   0.0% 100.0%      0.1   0.3% yjit::core::gen_entry_point_body (inline)
+     0.0   0.0% 100.0%      0.0   0.0% yjit::core::get_or_create_iseq_payload
+     0.0   0.0% 100.0%      0.1   0.2% yjit::core::new_pending_branch
+     0.0   0.0% 100.0%      0.5   0.8% yjit::cruby::with_vm_lock@3e05a0
+     0.0   0.0% 100.0%      0.0   0.0% yjit::cruby::with_vm_lock@3e06c0
+     0.0   0.0% 100.0%      0.0   0.0% yjit::invariants::track_method_lookup_stability_assumption
+     0.0   0.0% 100.0%      0.0   0.0% yjit::invariants::track_no_ep_escape_assumption
+     0.0   0.0% 100.0%      0.5   0.8% yjit::stats::with_compile_time@3c1020
+     0.0   0.0% 100.0%      0.1   0.3% yjit::stats::with_compile_time@3c10f0
+     0.0   0.0% 100.0%      0.0   0.0% yjit::yjit::rb_yjit_enable::{{closure}} (inline)
+     0.0   0.0% 100.0%      0.1   0.3% yjit::yjit::rb_yjit_iseq_gen_entry_point::{{closure}} (inline)
+     0.0   0.0% 100.0%      0.0   0.0% yjit::yjit::yjit_init
+     0.0   0.0% 100.0%      0.1   0.2% yjit_compile (inline)
+     0.0   0.0% 100.0%      0.3   0.5% yjit_compile_slowpath
+     0.0   0.0% 100.0%      0.0   0.0% zjit::cruby_methods::annotate_c_method (inline)
+     0.0   0.0% 100.0%      0.0   0.0% zjit::cruby_methods::init

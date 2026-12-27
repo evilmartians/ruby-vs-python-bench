@@ -1,0 +1,16 @@
+## smaps pid 13825 r1-djjinja-sync-1 boot
+class                                                             n   SizeMB   RssMB   PssMB  PrivMB   ShrMB  AnonMB
+anon: other mmap (GC heap pages / malloc mmap / pymalloc arenas)   25     29.6    27.6    26.0    24.4     3.2    27.6
+[heap] (brk: main malloc arena)                                   2     12.0    11.5    11.0    10.4     1.1    11.5
+file: python binary (static libpython)                            5      6.1     4.6     2.0     0.3     4.3     0.8
+file: system shared libs (ssl/crypto)                            10      7.3     3.6     2.7     1.8     1.8     0.6
+file: system shared libs (libc/ld/libm)                          15      3.1     2.2     0.5     0.0     2.2     0.0
+file: python stdlib C extensions                                165      2.7     1.5     1.2     0.8     0.7     0.3
+file: system shared libs (other)                                 40      2.8     1.5     1.4     1.4     0.1     0.1
+file: sqlite database (mmap)                                      2      7.3     0.5     0.5     0.5     0.0     0.0
+[stack] main thread                                               1      0.1     0.1     0.1     0.1     0.0     0.1
+file: other (LC_CTYPE)                                            1      0.4     0.1     0.0     0.0     0.1     0.0
+file: python site-packages C extensions                           5      0.0     0.0     0.0     0.0     0.0     0.0
+kernel vdso/vvar                                                  3      0.0     0.0     0.0     0.0     0.0     0.0
+file: other (gconv-modules.cache)                                 1      0.0     0.0     0.0     0.0     0.0     0.0
+TOTAL                                                           275     71.5    53.3    45.5    39.8    13.5    41.1

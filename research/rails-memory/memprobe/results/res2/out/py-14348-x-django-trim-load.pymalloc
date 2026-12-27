@@ -1,0 +1,84 @@
+Small block threshold = 512, in 32 size classes.
+
+class   size   num pools   blocks in use  avail blocks
+-----   ----   ---------   -------------  ------------
+    0     16           1             648           373
+    1     32          44           21095          1345
+    2     48         107           35309          1071
+    3     64         414           99528          6042
+    4     80         176           35734           170
+    5     96          79           13425             5
+    6    112          84           11346           834
+    7    128          96           12109            83
+    8    144          28            3064           100
+    9    160          41            4181             1
+   10    176         210           19252            68
+   11    192          20            1627            73
+   12    208          38            2923            41
+   13    224          48            3393            63
+   14    240          31            2088            20
+   15    256          35            2147            58
+   16    272          37            2171            49
+   17    288          46            2544            32
+   18    304          33            1729            20
+   19    320          34            1696            38
+   20    336          37            1754            22
+   21    352          21             939            27
+   22    368          20             867            13
+   23    384          19             788            10
+   24    400          63            2461            59
+   25    416          16             592            32
+   26    432          15             553             2
+   27    448          15             525            15
+   28    464          15             492            33
+   29    480          15             502             8
+   30    496          13             395            21
+   31    512          16             495             1
+
+# arenas allocated total           =                   30
+# arenas reclaimed                 =                    0
+# arenas highwater mark            =                   30
+# arenas allocated current         =                   30
+30 arenas * 1048576 bytes/arena    =           31,457,280
+
+# bytes in allocated blocks        =           29,504,352
+# bytes in available blocks        =              828,928
+33 unused pools * 16384 bytes      =              540,672
+# bytes lost to pool headers       =               89,616
+# bytes lost to quantization       =              166,032
+# bytes lost to arena alignment    =              327,680
+Total                              =           31,457,280
+
+arena map counts
+# arena map mid nodes              =                    1
+# arena map bot nodes              =                    1
+
+# bytes lost to arena map root     =              262,144
+# bytes lost to arena map mid      =              262,144
+# bytes lost to arena map bot      =              131,072
+Total                              =              655,360
+
+           65 free PyDictObjects * 64 bytes each =                4,160
+       73 free PyDictKeysObjects * 32 bytes each =                2,336
+           4 free PyFloatObjects * 24 bytes each =                   96
+           80 free PyListObjects * 56 bytes each =                4,480
+  36 free 1-sized PyTupleObjects * 56 bytes each =                2,016
+ 245 free 2-sized PyTupleObjects * 64 bytes each =               15,680
+ 172 free 3-sized PyTupleObjects * 72 bytes each =               12,384
+  10 free 4-sized PyTupleObjects * 80 bytes each =                  800
+  11 free 5-sized PyTupleObjects * 88 bytes each =                  968
+   1 free 6-sized PyTupleObjects * 96 bytes each =                   96
+  1 free 7-sized PyTupleObjects * 104 bytes each =                  104
+  1 free 8-sized PyTupleObjects * 112 bytes each =                  112
+  0 free 9-sized PyTupleObjects * 120 bytes each =                    0
+ 3 free 10-sized PyTupleObjects * 128 bytes each =                  384
+26 free 11-sized PyTupleObjects * 136 bytes each =                3,536
+ 1 free 12-sized PyTupleObjects * 144 bytes each =                  144
+ 1 free 13-sized PyTupleObjects * 152 bytes each =                  152
+ 2 free 14-sized PyTupleObjects * 160 bytes each =                  320
+ 0 free 15-sized PyTupleObjects * 168 bytes each =                    0
+ 2 free 16-sized PyTupleObjects * 176 bytes each =                  352
+ 2 free 17-sized PyTupleObjects * 184 bytes each =                  368
+ 0 free 18-sized PyTupleObjects * 192 bytes each =                    0
+ 0 free 19-sized PyTupleObjects * 200 bytes each =                    0
+ 1 free 20-sized PyTupleObjects * 208 bytes each =                  208

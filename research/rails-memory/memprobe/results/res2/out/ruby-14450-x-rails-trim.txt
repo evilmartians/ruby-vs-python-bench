@@ -1,0 +1,1 @@
+malloc_trim 1 VmRSS:	  149592 kB | RssAnon:	  123924 kB | RssFile:	   25668 kB | RssShmem:	       0 kB | VmData:	  450220 kB | Threads:	12

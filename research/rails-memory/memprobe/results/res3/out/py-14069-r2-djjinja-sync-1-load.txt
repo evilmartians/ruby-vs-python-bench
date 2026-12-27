@@ -1,0 +1,11 @@
+pid 14069 3.15.3 (main, Dec 27 2026, 01:46:42) [GCC 14.2.0]
+status_before VmRSS:	   72604 kB | RssAnon:	   52888 kB | RssFile:	   19716 kB | RssShmem:	       0 kB | VmData:	   54244 kB | Threads:	1
+allocated_blocks 308126
+gc_count (1633, 5, 0) gc_stats [{'collections': 1292, 'collected': 1474542, 'uncollectable': 0, 'candidates': 2936075, 'duration': 0.5930684719999997}, {'collections': 117, 'collected': 1047538, 'uncollectable': 0, 'candidates': 1303279, 'duration': 0.4464102660000001}, {'collections': 7, 'collected': 96238, 'uncollectable': 0, 'candidates': 584168, 'duration': 0.182572637}]
+gc_tracked_objects 74864
+top_types [('function', 19017), ('dict', 14848), ('tuple', 12346), ('ReferenceType', 3485), ('list', 2992), ('cell', 2465), ('type', 2451), ('builtin_function_or_method', 1332), ('wrapper_descriptor', 1314), ('method_descriptor', 1183), ('ModelState', 1000), ('property', 735), ('module', 714), ('ModuleSpec', 711), ('SourceFileLoader', 627), ('member_descriptor', 601), ('Tag', 600), ('set', 590), ('staticmethod', 393), ('getset_descriptor', 349)]
+functions 19017 code_objects_reachable 15263 code_getsizeof_sum 6777456 co_code_bytes 3558594
+classes 2975
+modules 719
+threads 1
+status_after VmRSS:	   72716 kB | RssAnon:	   53000 kB | RssFile:	   19716 kB | RssShmem:	       0 kB | VmData:	   54116 kB | Threads:	1

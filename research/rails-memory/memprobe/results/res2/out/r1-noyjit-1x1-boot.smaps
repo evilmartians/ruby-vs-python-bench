@@ -1,0 +1,18 @@
+## smaps pid 12785 r1-noyjit-1x1 boot
+class                                                             n   SizeMB   RssMB   PssMB  PrivMB   ShrMB  AnonMB
+[heap] (brk: main malloc arena)                                   2     48.0    41.6    40.3    39.1     2.5    41.6
+anon: other mmap (GC heap pages / malloc mmap / pymalloc arenas)   26    302.2    30.5    30.4    30.2     0.2    30.5
+file: ruby binary (static libruby)                                5      9.3     5.3     2.7     0.0     5.3     0.2
+file: ruby C extensions (gems + stdlib)                         176      6.7     4.8     4.7     4.5     0.4     0.4
+file: system shared libs (ssl/crypto)                            10      7.3     4.4     3.8     3.1     1.4     0.6
+file: system shared libs (libc/ld/libm)                          15      3.1     2.1     0.5     0.0     2.1     0.0
+anon: glibc thread arena (64MB heap)                             12    384.0     1.9     1.9     1.9     0.0     1.9
+file: system shared libs (other)                                 60      2.4     0.6     0.5     0.4     0.2     0.1
+file: sqlite database (mmap)                                      2      7.9     0.5     0.5     0.5     0.0     0.0
+anon: thread stack (after guard page)                            40     35.1     0.2     0.2     0.1     0.1     0.2
+file: other (LC_CTYPE)                                            1      0.4     0.1     0.0     0.0     0.1     0.0
+[stack] main thread                                               1      0.1     0.1     0.1     0.1     0.0     0.1
+file: other (gconv-modules.cache)                                 1      0.0     0.0     0.0     0.0     0.0     0.0
+kernel vdso/vvar                                                  3      0.0     0.0     0.0     0.0     0.0     0.0
+anon: ---p reservation/guard                                     41     64.0     0.0     0.0     0.0     0.0     0.0
+TOTAL                                                           395    870.6    92.2    85.5    79.9    12.3    75.5

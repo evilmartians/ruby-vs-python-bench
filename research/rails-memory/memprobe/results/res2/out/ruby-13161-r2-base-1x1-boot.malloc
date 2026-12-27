@@ -1,0 +1,32 @@
+Arena 0:
+system bytes     =   51449856
+in use bytes     =   49739984
+Arena 1:
+system bytes     =    3141632
+in use bytes     =    3079296
+Arena 2:
+system bytes     =     135168
+in use bytes     =       5344
+Arena 3:
+system bytes     =     135168
+in use bytes     =      11360
+Arena 4:
+system bytes     =     135168
+in use bytes     =       7744
+Arena 5:
+system bytes     =     135168
+in use bytes     =       3600
+Arena 6:
+system bytes     =    2936832
+in use bytes     =    2899520
+Arena 7:
+system bytes     =     135168
+in use bytes     =       3808
+Arena 8:
+system bytes     =     135168
+in use bytes     =       3456
+Total (incl. mmap):
+system bytes     =   66486272
+in use bytes     =   63901056
+max mmap regions =          7
+max mmap bytes   =    8146944

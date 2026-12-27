@@ -1,0 +1,45 @@
+## smaps pid 14171 r1-django-gthread-1x3 after load
+class                                                             n   SizeMB   RssMB   PssMB  PrivMB   ShrMB  AnonMB
+anon: other mmap (GC heap pages / malloc mmap / pymalloc arenas)   25     36.8    35.2    34.5    33.8     1.4    35.2
+[heap] (brk: main malloc arena)                                   2     13.3    12.8    12.5    12.3     0.5    12.8
+anon: glibc thread arena (64MB heap)                              6    192.0     5.4     5.4     5.4     0.0     5.4
+file: sqlite database (mmap)                                      4     21.9     4.7     4.3     4.0     0.6     0.0
+file: python binary (static libpython)                            5      6.1     4.6     2.0     0.3     4.2     0.8
+file: system shared libs (ssl/crypto)                            10      7.3     3.6     2.7     1.8     1.7     0.6
+file: system shared libs (libc/ld/libm)                          15      3.1     2.0     0.5     0.0     2.0     0.0
+file: python stdlib C extensions                                165      2.7     1.8     1.4     1.0     0.8     0.3
+file: system shared libs (other)                                 35      2.8     1.4     1.4     1.3     0.1     0.1
+anon: thread stack (after guard page)                             3     24.0     0.1     0.1     0.1     0.0     0.1
+[stack] main thread                                               1      0.1     0.1     0.1     0.1     0.0     0.1
+file: other (LC_CTYPE)                                            1      0.4     0.1     0.0     0.0     0.1     0.0
+kernel vdso/vvar                                                  3      0.0     0.0     0.0     0.0     0.0     0.0
+anon: ---p reservation/guard                                      3      0.0     0.0     0.0     0.0     0.0     0.0
+file: other (gconv-modules.cache)                                 1      0.0     0.0     0.0     0.0     0.0     0.0
+TOTAL                                                           279    310.5    71.6    64.8    60.1    11.5    55.4
+  558b0c2d2000-558b0c5c0000 r-xp size=3000k rss=2936k pss=1185k anon=0k file: python binary (static libpython) /data/fw/py/bin/python3.15
+  558b0c5c0000-558b0c750000 r--p size=1600k rss=640k pss=228k anon=0k file: python binary (static libpython) /data/fw/py/bin/python3.15
+  558b0c7af000-558b0c84d000 rw-p size=632k rss=632k pss=449k anon=624k file: python binary (static libpython) /data/fw/py/bin/python3.15
+  558b46531000-558b469d8000 rw-p size=4764k rss=4392k pss=4150k anon=4392k [heap] (brk: main malloc arena) [heap]
+  558b469d8000-558b47282000 rw-p size=8872k rss=8664k pss=8664k anon=8664k [heap] (brk: main malloc arena) [heap]
+  7fab40000000-7fab401c6000 rw-p size=1816k rss=1780k pss=1780k anon=1780k anon: glibc thread arena (64MB heap) 
+  7fab44000000-7fab441bd000 rw-p size=1780k rss=1752k pss=1752k anon=1752k anon: glibc thread arena (64MB heap) 
+  7fab49000000-7fab4974c000 r--s size=7472k rss=4352k pss=4202k anon=0k file: sqlite database (mmap) /data/fw/apps/django_blog/db.sqlite3
+  7fab4c000000-7fab4c1ff000 rw-p size=2044k rss=2008k pss=2008k anon=2008k anon: glibc thread arena (64MB heap) 
+  7fab50a00000-7fab50e00000 rw-p size=4096k rss=4096k pss=4096k anon=4096k anon: other mmap (GC heap pages / malloc mmap / pymalloc arenas) 
+  7fab50f03000-7fab51603000 rw-p size=7168k rss=6448k pss=6448k anon=6448k anon: other mmap (GC heap pages / malloc mmap / pymalloc arenas) 
+  7fab51e04000-7fab52004000 rw-p size=2048k rss=2048k pss=2048k anon=2048k anon: other mmap (GC heap pages / malloc mmap / pymalloc arenas) 
+  7fab5202b000-7fab5213b000 r-xp size=1088k rss=1024k pss=1024k anon=0k file: system shared libs (other) /usr/lib/x86_64-linux-gnu/libsqlite3.so.0.8.6
+  7fab52184000-7fab52b84000 rw-p size=10240k rss=10240k pss=10240k anon=10240k anon: other mmap (GC heap pages / malloc mmap / pymalloc arenas) 
+  7fab52c3d000-7fab52d28000 rw-p size=940k rss=940k pss=940k anon=940k anon: other mmap (GC heap pages / malloc mmap / pymalloc arenas) 
+  7fab52da6000-7fab52faa000 rw-p size=2064k rss=2032k pss=2032k anon=2032k anon: other mmap (GC heap pages / malloc mmap / pymalloc arenas) 
+  7fab52fb2000-7fab530b2000 rw-p size=1024k rss=1008k pss=1008k anon=1008k anon: other mmap (GC heap pages / malloc mmap / pymalloc arenas) 
+  7fab530f2000-7fab531f2000 rw-p size=1024k rss=1008k pss=988k anon=1008k anon: other mmap (GC heap pages / malloc mmap / pymalloc arenas) 
+  7fab5322d000-7fab5332d000 rw-p size=1024k rss=1008k pss=916k anon=1008k anon: other mmap (GC heap pages / malloc mmap / pymalloc arenas) 
+  7fab53445000-7fab537cb000 r-xp size=3608k rss=2196k pss=1940k anon=0k file: system shared libs (ssl/crypto) /usr/lib/x86_64-linux-gnu/libcrypto.so.3
+  7fab53903000-7fab53986000 r--p size=524k rss=524k pss=262k anon=524k file: system shared libs (ssl/crypto) /usr/lib/x86_64-linux-gnu/libcrypto.so.3
+  7fab53bf1000-7fab53cf1000 rw-p size=1024k rss=1008k pss=848k anon=1008k anon: other mmap (GC heap pages / malloc mmap / pymalloc arenas) 
+  7fab53daa000-7fab53faa000 rw-p size=2048k rss=2016k pss=1846k anon=2016k anon: other mmap (GC heap pages / malloc mmap / pymalloc arenas) 
+  7fab53fc1000-7fab540c1000 rw-p size=1024k rss=1008k pss=898k anon=1008k anon: other mmap (GC heap pages / malloc mmap / pymalloc arenas) 
+  7fab54102000-7fab54306000 rw-p size=2064k rss=2032k pss=1920k anon=2032k anon: other mmap (GC heap pages / malloc mmap / pymalloc arenas) 
+  7fab54368000-7fab54468000 rw-p size=1024k rss=1020k pss=964k anon=1020k anon: other mmap (GC heap pages / malloc mmap / pymalloc arenas) 
+  7fab544ed000-7fab54650000 r-xp size=1420k rss=1032k pss=199k anon=0k file: system shared libs (libc/ld/libm) /usr/lib/x86_64-linux-gnu/libc.so.6

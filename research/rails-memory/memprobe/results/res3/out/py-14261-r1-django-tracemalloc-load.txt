@@ -1,0 +1,29 @@
+pid 14261 3.15.3 (main, Dec 27 2026, 01:46:42) [GCC 14.2.0]
+status_before VmRSS:	  132428 kB | RssAnon:	  112684 kB | RssFile:	   19744 kB | RssShmem:	       0 kB | VmData:	  115272 kB | Threads:	1
+allocated_blocks 290936
+gc_count (343, 7, 4) gc_stats [{'collections': 370, 'collected': 350031, 'uncollectable': 0, 'candidates': 1126202, 'duration': 0.36462601300000014}, {'collections': 33, 'collected': 221062, 'uncollectable': 0, 'candidates': 671012, 'duration': 0.22981946}, {'collections': 2, 'collected': 17181, 'uncollectable': 0, 'candidates': 148226, 'duration': 0.055696627}]
+gc_tracked_objects 72285
+top_types [('function', 17290), ('dict', 14883), ('tuple', 11286), ('ReferenceType', 3340), ('list', 3157), ('type', 2372), ('cell', 2222), ('builtin_function_or_method', 1330), ('wrapper_descriptor', 1314), ('method_descriptor', 1183), ('ModelState', 1089), ('property', 711), ('module', 695), ('ModuleSpec', 692), ('Tag', 612), ('SourceFileLoader', 609), ('set', 599), ('member_descriptor', 594), ('staticmethod', 379), ('getset_descriptor', 349)]
+functions 17290 code_objects_reachable 13783 code_getsizeof_sum 6224600 co_code_bytes 3317936
+classes 2824
+modules 700
+threads 1
+tracemalloc_current 41503271 peak 44052696 overhead 20608912
+tracemalloc_by_origin [('frozen/other', 27464186), ('django', 8380130), ('stdlib', 4911855), ('gunicorn', 730228), ('app', 17115)]
+tm_top <frozen importlib._bootstrap_external>:0: size=17.3 MiB, count=142383, average=127 B
+tm_top /data/fw/memprobe/gconf.py:0: size=6024 KiB, count=41357, average=149 B
+tm_top <frozen importlib._bootstrap>:0: size=1826 KiB, count=17434, average=107 B
+tm_top /data/fw/venv/lib/python3.15/site-packages/django/utils/functional.py:0: size=1103 KiB, count=9623, average=117 B
+tm_top /data/fw/py/lib/python3.15/enum.py:0: size=443 KiB, count=2460, average=184 B
+tm_top /data/fw/venv/lib/python3.15/site-packages/django/db/utils.py:0: size=439 KiB, count=2887, average=156 B
+tm_top /data/fw/venv/lib/python3.15/site-packages/gunicorn/config.py:0: size=435 KiB, count=2057, average=217 B
+tm_top /data/fw/venv/lib/python3.15/site-packages/django/db/models/base.py:0: size=415 KiB, count=3331, average=128 B
+tm_top <frozen abc>:0: size=408 KiB, count=2065, average=202 B
+tm_top <unknown>:0: size=408 KiB, count=88, average=4745 B
+tm_top /data/fw/venv/lib/python3.15/site-packages/django/db/models/fields/__init__.py:0: size=320 KiB, count=1435, average=228 B
+tm_top /data/fw/venv/lib/python3.15/site-packages/django/db/models/sql/query.py:0: size=313 KiB, count=2751, average=116 B
+tm_top /data/fw/venv/lib/python3.15/site-packages/django/forms/widgets.py:0: size=263 KiB, count=1305, average=206 B
+tm_top /data/fw/py/lib/python3.15/collections/__init__.py:0: size=258 KiB, count=2235, average=118 B
+tm_top /data/fw/venv/lib/python3.15/site-packages/django/db/models/query.py:0: size=255 KiB, count=2272, average=115 B
+sqlite_memory_used 820744 highwater 987552 lib /data/fw/py/lib/python3.15/lib-dynload/_sqlite3.cpython-315-x86_64-linux-gnu.so
+status_after VmRSS:	  171624 kB | RssAnon:	  151880 kB | RssFile:	   19744 kB | RssShmem:	       0 kB | VmData:	  153908 kB | Threads:	1
