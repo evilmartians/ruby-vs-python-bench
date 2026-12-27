@@ -7,7 +7,7 @@ Ruby master against CPython main, both built from source with the same clang on 
 ## Studies in this repo
 
 - **Ruby with PGO on Rails benchmarks** ([`research/pgo-gist/`](research/pgo-gist/README.md)): building Ruby with profile-guided optimization makes five Rails benchmarks 8 to 9% faster on Linux, with and without YJIT, on master and on the 4.1.0 release, with no change in memory.
-- **Rails against Django** ([`research/frameworks/`](research/frameworks/PLAN.md)): the same blog app built each framework's default way, Ruby 4.1.0 against Python 3.15.3 on Linux. Running now.
+- **Rails against Django** ([`research/frameworks/`](research/frameworks/PLAN.md)): the same blog app built each framework's default way, Ruby 4.1.0 against Python 3.15.3 on an 8 vCPU Linux machine. Rails serves 1.34x the requests of Django's fastest setup (Django with Jinja2) on the same CPUs, 1.48x with a PGO build of Ruby, at a lower median latency. A Rails worker takes about 110 MB to Django's 45 MB, so at equal memory Django serves more. Tables: `ruby research/frameworks/fly/summarize.rb` and `summarize_whole.rb`.
 - **Iteration with agents** ([`research/iteration/`](research/iteration/SPEC.md)): how fast an agent changes the same app in Rails, Django, Next.js and Go. The spec is published before any run.
 - **Stdlib web workloads and Are We Fast Yet**, below: the first study, run on an M2 Pro.
 
@@ -60,3 +60,7 @@ Claude Code agents wrote most of this code, and a second agent reviewed each pat
 - **Rerun a comparison:** `python3 bench/run_candidates.py web --only pgo-zjit,python-3.16a --round mine`. The interpreters aren't in the repo; build them from the commits and recipes in `research/build.md`.
 
 The earlier, longer write-up is [`docs/report.md`](docs/report.md): concurrency, memory, tokens, the Benchmarks Game, and the Ractor garbage-collection bug we filed as [#22798](https://bugs.ruby-lang.org/issues/22798).
+
+## License
+
+MIT, see [LICENSE](LICENSE). The Benchmarks Game programs keep their own 3-Clause BSD license ([`benchmarksgame/programs/LICENSE.md`](benchmarksgame/programs/LICENSE.md)).
