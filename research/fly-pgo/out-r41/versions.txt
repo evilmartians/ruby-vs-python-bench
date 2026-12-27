@@ -1,0 +1,8 @@
+Linux 8d2d27bee09938 6.12.123-fly #1 SMP PREEMPT_DYNAMIC Thu Dec 24 16:15:30 UTC 2026 x86_64 GNU/Linux
+8
+model name	: AMD EPYC
+gcc (Debian 14.2.0-19) 14.2.0
+rustc 1.85.1 (4eb161250 2025-03-15) (built from a source tarball)
+ruby 4.0.10 (2026-11-19 revision a704b7cd95) +PRISM [x86_64-linux]
+149c31e378308005379fb8ccaf649426ebb7a5e1
+ad736c2140ac3baa10b7fab4ed18f760f27a47d9

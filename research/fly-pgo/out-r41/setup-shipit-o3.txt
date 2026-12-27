@@ -1,0 +1,223 @@
+ruby 4.1.0 (2026-12-25 revision 149c31e378) +PRISM [x86_64-linux]
+Command: bundle check 2> /dev/null || bundle install
+Fetching gem metadata from https://rubygems.org/........
+Fetching rake 13.3.1
+Installing rake 13.3.1
+Fetching bigdecimal 4.0.1
+Fetching concurrent-ruby 1.3.6
+Fetching json 2.19.1
+Fetching rack 2.2.22
+Fetching erb 6.0.2
+Fetching i18n 1.14.8
+Fetching date 3.5.1
+Fetching pp 0.6.3
+Fetching stringio 3.2.0
+Installing bigdecimal 4.0.1 with native extensions
+Fetching psych 5.3.1
+Installing erb 6.0.2 with native extensions
+Fetching rdoc 7.2.0
+Installing json 2.19.1 with native extensions
+Installing stringio 3.2.0 with native extensions
+Installing date 3.5.1 with native extensions
+Fetching io-console 0.8.2
+Fetching reline 0.6.3
+Fetching irb 1.17.0
+Fetching webrick 1.9.2
+Installing io-console 0.8.2 with native extensions
+Fetching thor 1.5.0
+Fetching zeitwerk 2.7.5
+Fetching action_text-trix 2.1.17
+Fetching nio4r 2.7.5
+Fetching websocket-extensions 0.1.5
+Fetching websocket-driver 0.8.0
+Installing nio4r 2.7.5 with native extensions
+Fetching actioncable 8.1.4.1
+Fetching globalid 1.3.0
+Fetching timeout 0.6.1
+Fetching marcel 1.1.0
+Fetching net-imap 0.6.3
+Fetching mail 2.9.0
+Fetching active_model_serializers 0.9.13
+Fetching public_suffix 7.0.5
+Fetching addressable 2.8.9
+Fetching ansi_stream 0.0.6
+Fetching execjs 2.10.0
+Fetching autoprefixer-rails 6.4.1.1
+Fetching thread_safe 0.3.6
+Fetching descendants_tracker 0.0.4
+Fetching ice_nine 0.11.2
+Fetching axiom-types 0.1.1
+Fetching coercible 1.0.0
+Fetching coffee-script-source 1.12.2
+Fetching coffee-script 2.4.1
+Fetching coffee-rails 5.0.0
+Fetching equalizer 0.0.11
+Fetching virtus 1.0.5
+Fetching explicit-parameters 0.4.2
+Fetching faraday-em_http 1.0.0
+Fetching faraday-em_synchrony 1.0.1
+Fetching faraday-excon 1.1.0
+Fetching faraday-httpclient 1.0.1
+Fetching multipart-post 2.4.1
+Fetching faraday-multipart 1.2.0
+Fetching faraday-net_http 1.0.2
+Fetching faraday-net_http_persistent 1.2.0
+Fetching faraday-patron 1.0.0
+Fetching faraday-rack 1.0.0
+Fetching faraday-retry 1.0.4
+Fetching ruby2_keywords 0.0.5
+Fetching faraday 1.10.5
+Fetching faraday-http-cache 2.6.1
+Fetching gemoji 2.1.0
+Fetching hashie 5.1.0
+Fetching jquery-rails 4.6.1
+Fetching jwt 3.1.2
+Fetching lodash-rails 4.17.21
+Fetching msgpack 1.8.0
+Fetching multi_xml 0.8.1
+Installing msgpack 1.8.0 with native extensions
+Fetching version_gem 1.1.9
+Fetching oauth2 2.0.18
+Fetching sawyer 0.9.3
+Fetching octokit 5.6.1
+Fetching omniauth 1.9.2
+Fetching omniauth-oauth2 1.7.3
+Fetching omniauth-github 1.4.0
+Fetching paquito 1.0.1
+Fetching redis 4.8.1
+Fetching pubsubstub 0.3.1
+Fetching puma 6.6.1
+Fetching rails 8.1.4.1
+Fetching rails-timeago 2.13.0
+Fetching rails_autolink 1.1.8
+Fetching redis-objects 1.7.0
+Fetching responders 3.2.0
+Fetching safe_yaml 1.0.5
+Fetching securecompare 1.0.0
+Fetching sprockets-rails 3.5.2
+Fetching state_machines 0.100.4
+Fetching state_machines-activemodel 0.101.0
+Fetching state_machines-activerecord 0.8.0
+Fetching validate_url 1.0.15
+Fetching shipit-engine 0.45.0
+Installing pp 0.6.3
+Installing i18n 1.14.8
+Installing concurrent-ruby 1.3.6
+Installing rack 2.2.22
+Installing rdoc 7.2.0
+Installing reline 0.6.3
+Installing irb 1.17.0
+Installing webrick 1.9.2
+Installing thor 1.5.0
+Installing zeitwerk 2.7.5
+Installing action_text-trix 2.1.17
+Installing websocket-extensions 0.1.5
+Installing actioncable 8.1.4.1
+Installing websocket-driver 0.8.0 with native extensions
+Installing globalid 1.3.0
+Installing timeout 0.6.1
+Installing marcel 1.1.0
+Installing net-imap 0.6.3
+Installing mail 2.9.0
+Installing active_model_serializers 0.9.13
+Installing public_suffix 7.0.5
+Installing addressable 2.8.9
+Installing ansi_stream 0.0.6
+Installing execjs 2.10.0
+Installing autoprefixer-rails 6.4.1.1
+Installing thread_safe 0.3.6
+Installing descendants_tracker 0.0.4
+Installing ice_nine 0.11.2
+Installing axiom-types 0.1.1
+Installing coercible 1.0.0
+Installing coffee-script-source 1.12.2
+Installing coffee-script 2.4.1
+Installing coffee-rails 5.0.0
+Installing equalizer 0.0.11
+Installing virtus 1.0.5
+Installing explicit-parameters 0.4.2
+Installing faraday-em_http 1.0.0
+Installing faraday-em_synchrony 1.0.1
+Installing faraday-excon 1.1.0
+Installing faraday-httpclient 1.0.1
+Installing multipart-post 2.4.1
+Installing faraday-multipart 1.2.0
+Installing faraday-net_http_persistent 1.2.0
+Installing faraday-net_http 1.0.2
+Installing faraday-rack 1.0.0
+Installing faraday-retry 1.0.4
+Installing faraday-patron 1.0.0
+Installing ruby2_keywords 0.0.5
+Installing faraday-http-cache 2.6.1
+Installing faraday 1.10.5
+Installing hashie 5.1.0
+Installing gemoji 2.1.0
+Installing jquery-rails 4.6.1
+Installing jwt 3.1.2
+Installing lodash-rails 4.17.21
+Installing multi_xml 0.8.1
+Installing version_gem 1.1.9
+Installing oauth2 2.0.18
+Installing sawyer 0.9.3
+Installing octokit 5.6.1
+Installing omniauth 1.9.2
+Installing omniauth-oauth2 1.7.3
+Installing omniauth-github 1.4.0
+Installing paquito 1.0.1
+Installing redis 4.8.1
+Installing pubsubstub 0.3.1
+Installing rails 8.1.4.1
+Installing rails-timeago 2.13.0
+Installing rails_autolink 1.1.8
+Installing redis-objects 1.7.0
+Installing responders 3.2.0
+Installing safe_yaml 1.0.5
+Installing securecompare 1.0.0
+Installing sprockets-rails 3.5.2
+Installing state_machines 0.100.4
+Installing state_machines-activemodel 0.101.0
+Installing state_machines-activerecord 0.8.0
+Installing validate_url 1.0.15
+Installing shipit-engine 0.45.0
+Installing puma 6.6.1 with native extensions
+Installing psych 5.3.1 with native extensions
+Bundle complete! 7 Gemfile dependencies, 134 gems now installed.
+Use `bundle info [gemname]` to see where a bundled gem is installed.
+Post-install message from oauth2:
+
+---+++--- oauth2 v2.0.18 ---+++---
+
+(minor) ⚠️ BREAKING CHANGES ⚠️ when upgrading from < v2
+• Summary of breaking changes: https://gitlab.com/ruby-oauth/oauth2#what-is-new-for-v20
+• Changes in this patch: https://gitlab.com/ruby-oauth/oauth2/-/blob/v2.0.18/CHANGELOG.md#2015-2025-09-08
+
+News:
+1. New documentation website, including for OAuth 2.1 and OIDC: https://oauth2.galtzo.com
+2. New official Discord for discussion and support: https://discord.gg/3qme4XHNKN
+3. New org name "ruby-oauth" on Open Source Collective, GitHub, GitLab, Codeberg (update git remotes!)
+4. Non-commercial support for the 2.x series will end by April, 2026. Please make a plan to upgrade to the next version prior to that date.
+Support will be dropped for Ruby 2.2, 2.3, 2.4, 2.5, 2.6, 2.7, 3.0, 3.1 and any other Ruby versions which will also have reached EOL by then.
+5. Gem releases are cryptographically signed with a 20-year cert; SHA-256 & SHA-512 checksums by stone_checksums.
+6. Please consider supporting this project:
+   • https://opencollective.com/ruby-oauth (new!)
+   • https://liberapay.com/pboling
+   • https://github.com/sponsors/pboling
+   • https://www.paypal.com/paypalme/peterboling
+   • https://ko-fi.com/pboling
+   • https://www.buymeacoffee.com/pboling
+   • https://tidelift.com/funding/github/rubygems/oauth
+   • Hire me - I can build anything
+   • Report issues, and star the project
+Thanks, @pboling / @galtzo
+Post-install message from paquito:
+Warning: Paquito 1.0 includes potentially breaking changes to ActiveRecordCoder.
+Before upgrading to 1.0 from an earlier version, ensure you have first upgraded
+to 0.11.3 and deployed your application before upgrading to 1.0. Also ensure you
+rescue either all `ActiveRecordCoder::Error` errors, or that you explicitly
+rescue the new `ActiveRecord::ColumnsDigestError`.
+itr:   time
+ #1: 2750ms
+RSS: 105.8MiB
+MAXRSS: 105.8MiB
+RSS sampled (n=1): median 105.5MiB ± 0.0MiB (MAD), range [105.5, 105.5]MiB
+Writing file /data/ruby-bench/data/results-ruby-4.1.0-2026-12-26-233222.json

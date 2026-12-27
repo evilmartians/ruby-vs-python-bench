@@ -1,0 +1,13 @@
+<article id="<%= dom_id post %>" class="post">
+  <h2><%= link_to post.title, post %></h2>
+  <p class="meta">
+    By <%= post.author.name %> on <%= post.published_at.to_fs(:long) %>
+    · <%= pluralize(post.comments_count, "comment") %>
+  </p>
+  <p><%= post.excerpt %></p>
+  <ul class="tags">
+    <% post.tags.sort_by(&:name).each do |tag| %>
+      <li><%= tag.name %></li>
+    <% end %>
+  </ul>
+</article>

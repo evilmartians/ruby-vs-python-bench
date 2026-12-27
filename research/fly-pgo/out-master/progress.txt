@@ -1,0 +1,210 @@
+2026-12-26 19:47:11 setup done
+2026-12-26 19:50:36 built o3: ruby 4.1.0dev (2026-12-22T03:49:49Z HEAD 8b26712bad) +PRISM [x86_64-linux]
+2026-12-26 19:54:02 built pgo-gen: ruby 4.1.0dev (2026-12-22T03:49:49Z HEAD 8b26712bad) +PRISM [x86_64-linux]
+2026-12-26 19:54:48 train: 5214 tests, 1064098 assertions, 0 failures, 0 errors, 4 skips ; gcda files: 311
+2026-12-26 19:56:14 make pgo FAILED
+2026-12-26 19:59:07 built pgo: ruby 4.1.0dev (2026-12-22T03:49:49Z HEAD 8b26712bad) +PRISM [x86_64-linux]
+2026-12-26 20:18:20 built lto: ruby 4.1.0dev (2026-12-22T03:49:49Z HEAD 8b26712bad) +PRISM [x86_64-linux]
+2026-12-26 20:32:34 built pgo-lto: ruby 4.1.0dev (2026-12-22T03:49:49Z HEAD 8b26712bad) +PRISM [x86_64-linux]
+2026-12-26 20:34:14 setup railsbench o3: 0 itr, Writing file /data/ruby-bench/data/results-ruby-4.1.0-2026-12-26-203234.json
+2026-12-26 20:34:20 setup railsbench lto: 0 itr, Writing file /data/ruby-bench/data/results-ruby-4.1.0-2026-12-26-203414.json
+2026-12-26 20:34:26 setup railsbench pgo: 0 itr, Writing file /data/ruby-bench/data/results-ruby-4.1.0-2026-12-26-203420.json
+2026-12-26 20:34:32 setup railsbench pgo-lto: 0 itr, Writing file /data/ruby-bench/data/results-ruby-4.1.0-2026-12-26-203426.json
+2026-12-26 20:34:57 setup lobsters o3: 0 itr, Writing file /data/ruby-bench/data/results-ruby-4.1.0-2026-12-26-203432.json
+2026-12-26 20:35:06 setup lobsters lto: 0 itr, Writing file /data/ruby-bench/data/results-ruby-4.1.0-2026-12-26-203457.json
+2026-12-26 20:35:15 setup lobsters pgo: 0 itr, Writing file /data/ruby-bench/data/results-ruby-4.1.0-2026-12-26-203506.json
+2026-12-26 20:35:23 setup lobsters pgo-lto: 0 itr, Writing file /data/ruby-bench/data/results-ruby-4.1.0-2026-12-26-203515.json
+2026-12-26 20:35:48 setup erubi-rails o3: 0 itr, Writing file /data/ruby-bench/data/results-ruby-4.1.0-2026-12-26-203523.json
+2026-12-26 20:35:52 setup erubi-rails lto: 0 itr, Writing file /data/ruby-bench/data/results-ruby-4.1.0-2026-12-26-203548.json
+2026-12-26 20:35:55 setup erubi-rails pgo: 0 itr, Writing file /data/ruby-bench/data/results-ruby-4.1.0-2026-12-26-203552.json
+2026-12-26 20:35:59 setup erubi-rails pgo-lto: 0 itr, Writing file /data/ruby-bench/data/results-ruby-4.1.0-2026-12-26-203555.json
+2026-12-26 20:36:22 setup shipit o3: 0 itr, Writing file /data/ruby-bench/data/results-ruby-4.1.0-2026-12-26-203559.json
+2026-12-26 20:36:27 setup shipit lto: 0 itr, Writing file /data/ruby-bench/data/results-ruby-4.1.0-2026-12-26-203622.json
+2026-12-26 20:36:32 setup shipit pgo: 0 itr, Writing file /data/ruby-bench/data/results-ruby-4.1.0-2026-12-26-203628.json
+2026-12-26 20:36:37 setup shipit pgo-lto: 0 itr, Writing file /data/ruby-bench/data/results-ruby-4.1.0-2026-12-26-203632.json
+2026-12-26 20:36:40 setup activerecord o3: 0 itr, Writing file /data/ruby-bench/data/results-ruby-4.1.0-2026-12-26-203638.json
+2026-12-26 20:36:42 setup activerecord lto: 0 itr, Writing file /data/ruby-bench/data/results-ruby-4.1.0-2026-12-26-203640.json
+2026-12-26 20:36:45 setup activerecord pgo: 0 itr, Writing file /data/ruby-bench/data/results-ruby-4.1.0-2026-12-26-203643.json
+2026-12-26 20:36:47 setup activerecord pgo-lto: 0 itr, Writing file /data/ruby-bench/data/results-ruby-4.1.0-2026-12-26-203645.json
+2026-12-26 20:36:47 run start
+2026-12-26 20:39:10 load 1.14 3.82 5.38 2/142 24041 | railsbench o3 interp r1: Average of last 20, non-warmup iters: 3295ms
+2026-12-26 20:40:48 load 1.02 2.98 4.91 1/142 24060 | railsbench lto interp r1: Average of last 20, non-warmup iters: 3191ms
+2026-12-26 20:42:24 load 1.00 2.41 4.50 1/141 24081 | railsbench pgo interp r1: Average of last 20, non-warmup iters: 3111ms
+2026-12-26 20:43:56 load 1.00 2.02 4.16 1/140 24100 | railsbench pgo-lto interp r1: Average of last 20, non-warmup iters: 2941ms
+2026-12-26 20:44:52 load 1.06 1.77 3.87 1/140 24119 | railsbench o3 yjit r1: Average of last 20, non-warmup iters: 1706ms
+2026-12-26 20:45:48 load 1.02 1.64 3.70 1/140 24138 | railsbench lto yjit r1: Average of last 20, non-warmup iters: 1743ms
+2026-12-26 20:46:42 load 1.01 1.52 3.53 1/140 24157 | railsbench pgo yjit r1: Average of last 20, non-warmup iters: 1623ms
+2026-12-26 20:47:34 load 1.00 1.44 3.39 1/141 24177 | railsbench pgo-lto yjit r1: Average of last 20, non-warmup iters: 1583ms
+2026-12-26 20:48:35 load 1.00 1.36 3.25 1/141 24196 | railsbench o3 zjit r1: Average of last 20, non-warmup iters: 1855ms
+2026-12-26 20:49:34 load 1.00 1.29 3.11 1/141 24215 | railsbench lto zjit r1: Average of last 20, non-warmup iters: 1819ms
+2026-12-26 20:50:30 load 1.00 1.24 2.97 1/141 24234 | railsbench pgo zjit r1: Average of last 20, non-warmup iters: 1710ms
+2026-12-26 20:51:25 load 1.00 1.20 2.86 1/141 24253 | railsbench pgo-lto zjit r1: Average of last 20, non-warmup iters: 1684ms
+2026-12-26 20:52:15 load 1.00 1.16 2.75 1/140 24273 | lobsters o3 interp r1: Average of last 20, non-warmup iters: 1386ms
+2026-12-26 20:53:06 load 1.00 1.13 2.65 1/140 24289 | lobsters lto interp r1: Average of last 20, non-warmup iters: 1415ms
+2026-12-26 20:53:53 load 1.00 1.11 2.56 1/140 24305 | lobsters pgo interp r1: Average of last 20, non-warmup iters: 1311ms
+2026-12-26 20:54:41 load 1.00 1.09 2.49 1/140 24321 | lobsters pgo-lto interp r1: Average of last 20, non-warmup iters: 1358ms
+2026-12-26 20:55:14 load 0.96 1.06 2.40 1/141 24338 | lobsters o3 yjit r1: Average of last 20, non-warmup iters: 783ms
+2026-12-26 20:55:47 load 0.98 1.05 2.35 1/141 24354 | lobsters lto yjit r1: Average of last 20, non-warmup iters: 790ms
+2026-12-26 20:56:18 load 0.99 1.05 2.31 1/141 24370 | lobsters pgo yjit r1: Average of last 20, non-warmup iters: 731ms
+2026-12-26 20:56:49 load 1.00 1.04 2.26 1/141 24386 | lobsters pgo-lto yjit r1: Average of last 20, non-warmup iters: 744ms
+2026-12-26 20:57:28 load 1.00 1.03 2.21 1/142 24403 | lobsters o3 zjit r1: Average of last 20, non-warmup iters: 883ms
+2026-12-26 20:58:05 load 1.00 1.03 2.17 1/142 24419 | lobsters lto zjit r1: Average of last 20, non-warmup iters: 833ms
+2026-12-26 20:58:41 load 1.00 1.02 2.12 1/142 24435 | lobsters pgo zjit r1: Average of last 20, non-warmup iters: 824ms
+2026-12-26 20:59:17 load 1.00 1.02 2.07 1/142 24451 | lobsters pgo-lto zjit r1: Average of last 20, non-warmup iters: 847ms
+2026-12-26 21:00:17 load 1.00 1.02 2.03 1/142 24467 | erubi-rails o3 interp r1: Average of last 20, non-warmup iters: 1934ms
+2026-12-26 21:01:20 load 1.00 1.01 1.96 1/141 24482 | erubi-rails lto interp r1: Average of last 20, non-warmup iters: 2069ms
+2026-12-26 21:02:13 load 1.00 1.01 1.90 1/141 24498 | erubi-rails pgo interp r1: Average of last 20, non-warmup iters: 1691ms
+2026-12-26 21:03:05 load 1.00 1.00 1.85 1/140 24513 | erubi-rails pgo-lto interp r1: Average of last 20, non-warmup iters: 1675ms
+2026-12-26 21:03:37 load 1.00 1.00 1.80 1/140 24528 | erubi-rails o3 yjit r1: Average of last 20, non-warmup iters: 988ms
+2026-12-26 21:04:07 load 1.00 1.00 1.77 1/140 24543 | erubi-rails lto yjit r1: Average of last 20, non-warmup iters: 920ms
+2026-12-26 21:04:36 load 1.00 1.00 1.74 1/140 24558 | erubi-rails pgo yjit r1: Average of last 20, non-warmup iters: 906ms
+2026-12-26 21:05:05 load 1.00 1.00 1.72 1/140 24573 | erubi-rails pgo-lto yjit r1: Average of last 20, non-warmup iters: 882ms
+2026-12-26 21:05:35 load 1.00 1.00 1.69 1/140 24588 | erubi-rails o3 zjit r1: Average of last 20, non-warmup iters: 922ms
+2026-12-26 21:06:04 load 1.00 1.00 1.67 1/140 24603 | erubi-rails lto zjit r1: Average of last 20, non-warmup iters: 900ms
+2026-12-26 21:06:32 load 1.00 1.00 1.65 1/140 24618 | erubi-rails pgo zjit r1: Average of last 20, non-warmup iters: 870ms
+2026-12-26 21:06:58 load 1.00 1.00 1.63 1/140 24633 | erubi-rails pgo-lto zjit r1: Average of last 20, non-warmup iters: 774ms
+2026-12-26 21:08:16 load 1.00 1.00 1.61 1/140 24648 | shipit o3 interp r1: Average of last 20, non-warmup iters: 2533ms
+2026-12-26 21:09:36 load 1.00 1.00 1.56 1/140 24664 | shipit lto interp r1: Average of last 20, non-warmup iters: 2537ms
+2026-12-26 21:10:47 load 1.00 1.00 1.51 1/140 24680 | shipit pgo interp r1: Average of last 20, non-warmup iters: 2298ms
+2026-12-26 21:12:04 load 1.00 1.00 1.47 1/140 24697 | shipit pgo-lto interp r1: Average of last 20, non-warmup iters: 2483ms
+2026-12-26 21:12:48 load 1.00 1.00 1.43 1/140 24713 | shipit o3 yjit r1: Average of last 20, non-warmup iters: 1261ms
+2026-12-26 21:13:33 load 1.00 1.00 1.41 1/140 24729 | shipit lto yjit r1: Average of last 20, non-warmup iters: 1266ms
+2026-12-26 21:14:15 load 1.00 1.00 1.38 1/140 24745 | shipit pgo yjit r1: Average of last 20, non-warmup iters: 1205ms
+2026-12-26 21:14:58 load 1.00 1.00 1.36 1/141 24762 | shipit pgo-lto yjit r1: Average of last 20, non-warmup iters: 1231ms
+2026-12-26 21:15:50 load 1.00 1.00 1.35 1/141 24778 | shipit o3 zjit r1: Average of last 20, non-warmup iters: 1474ms
+2026-12-26 21:16:40 load 1.00 1.00 1.33 1/141 24794 | shipit lto zjit r1: Average of last 20, non-warmup iters: 1392ms
+2026-12-26 21:17:28 load 1.00 1.00 1.31 1/141 24810 | shipit pgo zjit r1: Average of last 20, non-warmup iters: 1383ms
+2026-12-26 21:18:16 load 1.00 1.00 1.29 1/141 24826 | shipit pgo-lto zjit r1: Average of last 20, non-warmup iters: 1349ms
+2026-12-26 21:18:29 load 1.00 1.00 1.27 1/141 24842 | activerecord o3 interp r1: Average of last 20, non-warmup iters: 342ms
+2026-12-26 21:18:41 load 1.00 1.00 1.27 1/141 24858 | activerecord lto interp r1: Average of last 20, non-warmup iters: 332ms
+2026-12-26 21:18:52 load 1.00 1.00 1.26 1/141 24874 | activerecord pgo interp r1: Average of last 20, non-warmup iters: 308ms
+2026-12-26 21:19:03 load 1.00 1.00 1.26 1/140 24890 | activerecord pgo-lto interp r1: Average of last 20, non-warmup iters: 306ms
+2026-12-26 21:19:09 load 1.00 1.00 1.26 1/140 24906 | activerecord o3 yjit r1: Average of last 20, non-warmup iters: 126ms
+2026-12-26 21:19:15 load 1.00 1.00 1.25 1/140 24922 | activerecord lto yjit r1: Average of last 20, non-warmup iters: 124ms
+2026-12-26 21:19:20 load 1.00 1.00 1.25 1/140 24938 | activerecord pgo yjit r1: Average of last 20, non-warmup iters: 122ms
+2026-12-26 21:19:26 load 1.00 1.00 1.25 1/140 24954 | activerecord pgo-lto yjit r1: Average of last 20, non-warmup iters: 118ms
+2026-12-26 21:19:32 load 1.00 1.00 1.25 1/140 24970 | activerecord o3 zjit r1: Average of last 20, non-warmup iters: 122ms
+2026-12-26 21:19:39 load 1.00 1.00 1.25 2/140 24986 | activerecord lto zjit r1: Average of last 20, non-warmup iters: 124ms
+2026-12-26 21:19:45 load 1.00 1.00 1.25 1/140 25002 | activerecord pgo zjit r1: Average of last 20, non-warmup iters: 113ms
+2026-12-26 21:19:51 load 1.00 1.00 1.24 1/140 25018 | activerecord pgo-lto zjit r1: Average of last 20, non-warmup iters: 120ms
+2026-12-26 21:21:22 load 1.00 1.00 1.24 1/140 25034 | railsbench pgo-lto interp r2: Average of last 20, non-warmup iters: 2911ms
+2026-12-26 21:22:53 load 1.00 1.00 1.22 1/140 25054 | railsbench pgo interp r2: Average of last 20, non-warmup iters: 2927ms
+2026-12-26 21:24:33 load 1.00 1.00 1.19 1/140 25073 | railsbench lto interp r2: Average of last 20, non-warmup iters: 3206ms
+2026-12-26 21:26:13 load 1.00 1.00 1.17 1/140 25092 | railsbench o3 interp r2: Average of last 20, non-warmup iters: 3239ms
+2026-12-26 21:27:07 load 1.00 1.00 1.15 1/140 25111 | railsbench pgo-lto yjit r2: Average of last 20, non-warmup iters: 1638ms
+2026-12-26 21:27:59 load 1.00 1.00 1.14 1/140 25130 | railsbench pgo yjit r2: Average of last 20, non-warmup iters: 1569ms
+2026-12-26 21:28:55 load 1.00 1.00 1.13 1/141 25150 | railsbench lto yjit r2: Average of last 20, non-warmup iters: 1680ms
+2026-12-26 21:29:51 load 1.00 1.00 1.12 1/141 25169 | railsbench o3 yjit r2: Average of last 20, non-warmup iters: 1715ms
+2026-12-26 21:30:47 load 1.00 1.00 1.10 1/141 25188 | railsbench pgo-lto zjit r2: Average of last 20, non-warmup iters: 1741ms
+2026-12-26 21:31:44 load 1.00 1.00 1.09 1/141 25208 | railsbench pgo zjit r2: Average of last 20, non-warmup iters: 1740ms
+2026-12-26 21:32:44 load 1.00 1.00 1.09 1/141 25227 | railsbench lto zjit r2: Average of last 20, non-warmup iters: 1809ms
+2026-12-26 21:33:44 load 1.00 1.00 1.08 1/140 25246 | railsbench o3 zjit r2: Average of last 20, non-warmup iters: 1820ms
+2026-12-26 21:34:31 load 1.00 1.00 1.08 1/140 25265 | lobsters pgo-lto interp r2: Average of last 20, non-warmup iters: 1336ms
+2026-12-26 21:35:18 load 1.00 1.00 1.07 1/140 25281 | lobsters pgo interp r2: Average of last 20, non-warmup iters: 1310ms
+2026-12-26 21:36:08 load 1.00 1.00 1.07 1/140 25297 | lobsters lto interp r2: Average of last 20, non-warmup iters: 1379ms
+2026-12-26 21:36:57 load 1.00 1.00 1.06 1/140 25313 | lobsters o3 interp r2: Average of last 20, non-warmup iters: 1358ms
+2026-12-26 21:37:28 load 1.00 1.00 1.06 1/140 25329 | lobsters pgo-lto yjit r2: Average of last 20, non-warmup iters: 728ms
+2026-12-26 21:38:00 load 1.00 1.00 1.05 1/140 25345 | lobsters pgo yjit r2: Average of last 20, non-warmup iters: 772ms
+2026-12-26 21:38:34 load 1.00 1.00 1.05 1/140 25361 | lobsters lto yjit r2: Average of last 20, non-warmup iters: 821ms
+2026-12-26 21:39:08 load 1.00 1.00 1.05 1/140 25377 | lobsters o3 yjit r2: Average of last 20, non-warmup iters: 800ms
+2026-12-26 21:39:43 load 1.00 1.00 1.04 1/140 25393 | lobsters pgo-lto zjit r2: Average of last 20, non-warmup iters: 801ms
+2026-12-26 21:40:19 load 1.00 1.00 1.04 1/140 25409 | lobsters pgo zjit r2: Average of last 20, non-warmup iters: 800ms
+2026-12-26 21:40:55 load 1.06 1.01 1.04 1/140 25425 | lobsters lto zjit r2: Average of last 20, non-warmup iters: 799ms
+2026-12-26 21:41:32 load 1.10 1.03 1.04 1/140 25442 | lobsters o3 zjit r2: Average of last 20, non-warmup iters: 862ms
+2026-12-26 21:42:29 load 1.05 1.02 1.04 1/141 25459 | erubi-rails pgo-lto interp r2: Average of last 20, non-warmup iters: 1809ms
+2026-12-26 21:43:22 load 1.02 1.02 1.04 1/141 25474 | erubi-rails pgo interp r2: Average of last 20, non-warmup iters: 1734ms
+2026-12-26 21:44:24 load 1.00 1.01 1.03 1/141 25489 | erubi-rails lto interp r2: Average of last 20, non-warmup iters: 1982ms
+2026-12-26 21:45:24 load 1.00 1.01 1.02 1/141 25504 | erubi-rails o3 interp r2: Average of last 20, non-warmup iters: 1959ms
+2026-12-26 21:45:52 load 1.00 1.00 1.02 1/141 25519 | erubi-rails pgo-lto yjit r2: Average of last 20, non-warmup iters: 862ms
+2026-12-26 21:46:20 load 1.00 1.00 1.02 1/141 25534 | erubi-rails pgo yjit r2: Average of last 20, non-warmup iters: 854ms
+2026-12-26 21:46:52 load 1.00 1.00 1.01 1/141 25549 | erubi-rails lto yjit r2: Average of last 20, non-warmup iters: 973ms
+2026-12-26 21:47:24 load 1.00 1.00 1.01 1/141 25564 | erubi-rails o3 yjit r2: Average of last 20, non-warmup iters: 997ms
+2026-12-26 21:47:50 load 1.00 1.00 1.01 1/141 25579 | erubi-rails pgo-lto zjit r2: Average of last 20, non-warmup iters: 774ms
+2026-12-26 21:48:17 load 1.00 1.00 1.00 1/141 25594 | erubi-rails pgo zjit r2: Average of last 20, non-warmup iters: 829ms
+2026-12-26 21:48:46 load 1.00 1.00 1.00 1/141 25609 | erubi-rails lto zjit r2: Average of last 20, non-warmup iters: 891ms
+2026-12-26 21:49:17 load 1.00 1.00 1.00 1/141 25624 | erubi-rails o3 zjit r2: Average of last 20, non-warmup iters: 936ms
+2026-12-26 21:50:30 load 1.00 1.00 1.00 1/141 25639 | shipit pgo-lto interp r2: Average of last 20, non-warmup iters: 2322ms
+2026-12-26 21:51:41 load 1.00 1.00 1.00 1/141 25655 | shipit pgo interp r2: Average of last 20, non-warmup iters: 2296ms
+2026-12-26 21:52:57 load 1.00 1.00 1.00 1/141 25672 | shipit lto interp r2: Average of last 20, non-warmup iters: 2438ms
+2026-12-26 21:54:19 load 1.00 1.00 1.00 1/141 25688 | shipit o3 interp r2: Average of last 20, non-warmup iters: 2592ms
+2026-12-26 21:55:01 load 1.00 1.00 1.00 1/141 25704 | shipit pgo-lto yjit r2: Average of last 20, non-warmup iters: 1206ms
+2026-12-26 21:55:44 load 1.00 1.00 1.00 1/141 25720 | shipit pgo yjit r2: Average of last 20, non-warmup iters: 1238ms
+2026-12-26 21:56:29 load 1.00 1.00 1.00 1/141 25736 | shipit lto yjit r2: Average of last 20, non-warmup iters: 1312ms
+2026-12-26 21:57:14 load 1.00 1.00 1.00 1/141 25752 | shipit o3 yjit r2: Average of last 20, non-warmup iters: 1303ms
+2026-12-26 21:58:02 load 1.00 1.00 1.00 1/141 25768 | shipit pgo-lto zjit r2: Average of last 20, non-warmup iters: 1327ms
+2026-12-26 21:58:51 load 1.00 1.00 1.00 1/141 25784 | shipit pgo zjit r2: Average of last 20, non-warmup iters: 1368ms
+2026-12-26 21:59:41 load 1.00 1.00 1.00 1/141 25800 | shipit lto zjit r2: Average of last 20, non-warmup iters: 1421ms
+2026-12-26 22:00:34 load 1.00 1.00 1.00 1/141 25817 | shipit o3 zjit r2: Average of last 20, non-warmup iters: 1513ms
+2026-12-26 22:00:46 load 1.00 1.00 1.00 1/141 25833 | activerecord pgo-lto interp r2: Average of last 20, non-warmup iters: 329ms
+2026-12-26 22:00:57 load 1.00 1.00 1.00 1/141 25849 | activerecord pgo interp r2: Average of last 20, non-warmup iters: 309ms
+2026-12-26 22:01:10 load 1.00 1.00 1.00 1/141 25866 | activerecord lto interp r2: Average of last 20, non-warmup iters: 361ms
+2026-12-26 22:01:23 load 1.00 1.00 1.00 1/141 25882 | activerecord o3 interp r2: Average of last 20, non-warmup iters: 347ms
+2026-12-26 22:01:28 load 1.00 1.00 1.00 1/141 25898 | activerecord pgo-lto yjit r2: Average of last 20, non-warmup iters: 118ms
+2026-12-26 22:01:34 load 1.00 1.00 1.00 1/142 25915 | activerecord pgo yjit r2: Average of last 20, non-warmup iters: 121ms
+2026-12-26 22:01:40 load 1.00 1.00 1.00 1/142 25931 | activerecord lto yjit r2: Average of last 20, non-warmup iters: 119ms
+2026-12-26 22:01:46 load 1.00 1.00 1.00 1/142 25947 | activerecord o3 yjit r2: Average of last 20, non-warmup iters: 123ms
+2026-12-26 22:01:51 load 1.00 1.00 1.00 1/142 25963 | activerecord pgo-lto zjit r2: Average of last 20, non-warmup iters: 110ms
+2026-12-26 22:01:57 load 1.00 1.00 1.00 1/142 25979 | activerecord pgo zjit r2: Average of last 20, non-warmup iters: 117ms
+2026-12-26 22:02:03 load 1.00 1.00 1.00 1/142 25995 | activerecord lto zjit r2: Average of last 20, non-warmup iters: 121ms
+2026-12-26 22:02:09 load 1.00 1.00 1.00 1/142 26011 | activerecord o3 zjit r2: Average of last 20, non-warmup iters: 119ms
+2026-12-26 22:03:52 load 1.00 1.00 1.00 1/142 26027 | railsbench o3 interp r3: Average of last 20, non-warmup iters: 3309ms
+2026-12-26 22:05:35 load 1.00 1.00 1.00 1/142 26046 | railsbench lto interp r3: Average of last 20, non-warmup iters: 3305ms
+2026-12-26 22:07:09 load 1.00 1.00 1.00 1/142 26065 | railsbench pgo interp r3: Average of last 20, non-warmup iters: 3036ms
+2026-12-26 22:08:40 load 1.00 1.00 1.00 1/141 26084 | railsbench pgo-lto interp r3: Average of last 20, non-warmup iters: 2964ms
+2026-12-26 22:09:36 load 1.00 1.00 1.00 1/141 26103 | railsbench o3 yjit r3: Average of last 20, non-warmup iters: 1681ms
+2026-12-26 22:10:31 load 1.00 1.00 1.00 1/141 26122 | railsbench lto yjit r3: Average of last 20, non-warmup iters: 1665ms
+2026-12-26 22:11:22 load 1.00 1.00 1.00 1/142 26142 | railsbench pgo yjit r3: Average of last 20, non-warmup iters: 1559ms
+2026-12-26 22:12:16 load 1.00 1.00 1.00 1/142 26162 | railsbench pgo-lto yjit r3: Average of last 20, non-warmup iters: 1636ms
+2026-12-26 22:13:16 load 1.00 1.00 1.00 1/142 26181 | railsbench o3 zjit r3: Average of last 20, non-warmup iters: 1845ms
+2026-12-26 22:14:14 load 1.00 1.00 1.00 1/142 26200 | railsbench lto zjit r3: Average of last 20, non-warmup iters: 1748ms
+2026-12-26 22:15:09 load 1.00 1.00 1.00 1/142 26219 | railsbench pgo zjit r3: Average of last 20, non-warmup iters: 1671ms
+2026-12-26 22:16:06 load 1.07 1.02 1.00 1/141 26238 | railsbench pgo-lto zjit r3: Average of last 20, non-warmup iters: 1764ms
+2026-12-26 22:16:56 load 1.03 1.01 1.00 2/141 26257 | lobsters o3 interp r3: Average of last 20, non-warmup iters: 1378ms
+2026-12-26 22:17:46 load 1.01 1.01 1.00 1/141 26273 | lobsters lto interp r3: Average of last 20, non-warmup iters: 1412ms
+2026-12-26 22:18:33 load 1.00 1.00 1.00 1/141 26289 | lobsters pgo interp r3: Average of last 20, non-warmup iters: 1286ms
+2026-12-26 22:19:20 load 1.00 1.00 1.00 1/141 26305 | lobsters pgo-lto interp r3: Average of last 20, non-warmup iters: 1301ms
+2026-12-26 22:19:55 load 1.00 1.00 1.00 1/141 26321 | lobsters o3 yjit r3: Average of last 20, non-warmup iters: 827ms
+2026-12-26 22:20:27 load 1.00 1.00 1.00 1/141 26342 | lobsters lto yjit r3: Average of last 20, non-warmup iters: 767ms
+2026-12-26 22:20:59 load 1.00 1.00 1.00 1/141 26358 | lobsters pgo yjit r3: Average of last 20, non-warmup iters: 736ms
+2026-12-26 22:21:29 load 1.00 1.00 1.00 1/141 26375 | lobsters pgo-lto yjit r3: Average of last 20, non-warmup iters: 735ms
+2026-12-26 22:22:06 load 1.00 1.00 1.00 1/141 26391 | lobsters o3 zjit r3: Average of last 20, non-warmup iters: 833ms
+2026-12-26 22:22:43 load 1.00 1.00 1.00 1/141 26407 | lobsters lto zjit r3: Average of last 20, non-warmup iters: 817ms
+2026-12-26 22:23:20 load 1.00 1.00 1.00 1/141 26423 | lobsters pgo zjit r3: Average of last 20, non-warmup iters: 836ms
+2026-12-26 22:23:55 load 1.00 1.00 1.00 1/141 26442 | lobsters pgo-lto zjit r3: Average of last 20, non-warmup iters: 776ms
+2026-12-26 22:24:56 load 1.00 1.00 1.00 1/141 26458 | erubi-rails o3 interp r3: Average of last 20, non-warmup iters: 1986ms
+2026-12-26 22:25:57 load 1.00 1.00 1.00 1/141 26473 | erubi-rails lto interp r3: Average of last 20, non-warmup iters: 1981ms
+2026-12-26 22:26:52 load 1.00 1.00 1.00 1/142 26489 | erubi-rails pgo interp r3: Average of last 20, non-warmup iters: 1785ms
+2026-12-26 22:27:48 load 1.00 1.00 1.00 1/142 26504 | erubi-rails pgo-lto interp r3: Average of last 20, non-warmup iters: 1804ms
+2026-12-26 22:28:19 load 1.00 1.00 1.00 1/142 26519 | erubi-rails o3 yjit r3: Average of last 20, non-warmup iters: 960ms
+2026-12-26 22:28:51 load 1.00 1.00 1.00 1/142 26534 | erubi-rails lto yjit r3: Average of last 20, non-warmup iters: 970ms
+2026-12-26 22:29:18 load 1.00 1.00 1.00 1/142 26549 | erubi-rails pgo yjit r3: Average of last 20, non-warmup iters: 849ms
+2026-12-26 22:29:46 load 1.00 1.00 1.00 1/142 26564 | erubi-rails pgo-lto yjit r3: Average of last 20, non-warmup iters: 867ms
+2026-12-26 22:30:17 load 1.07 1.02 1.00 1/144 26597 | erubi-rails o3 zjit r3: Average of last 20, non-warmup iters: 931ms
+2026-12-26 22:30:48 load 1.04 1.01 1.00 1/143 26616 | erubi-rails lto zjit r3: Average of last 20, non-warmup iters: 934ms
+2026-12-26 22:31:15 load 1.02 1.01 1.00 1/143 26633 | erubi-rails pgo zjit r3: Average of last 20, non-warmup iters: 836ms
+2026-12-26 22:31:42 load 1.01 1.01 1.00 1/143 26651 | erubi-rails pgo-lto zjit r3: Average of last 20, non-warmup iters: 830ms
+2026-12-26 22:32:59 load 1.01 1.00 1.00 1/143 26666 | shipit o3 interp r3: Average of last 20, non-warmup iters: 2480ms
+2026-12-26 22:34:17 load 1.00 1.00 1.00 1/143 26688 | shipit lto interp r3: Average of last 20, non-warmup iters: 2490ms
+2026-12-26 22:35:30 load 1.00 1.00 1.00 1/143 26710 | shipit pgo interp r3: Average of last 20, non-warmup iters: 2322ms
+2026-12-26 22:36:47 load 1.00 1.00 1.00 1/143 26730 | shipit pgo-lto interp r3: Average of last 20, non-warmup iters: 2477ms
+2026-12-26 22:37:33 load 1.00 1.00 1.00 1/143 26752 | shipit o3 yjit r3: Average of last 20, non-warmup iters: 1294ms
+2026-12-26 22:38:18 load 1.00 1.00 1.00 1/143 26770 | shipit lto yjit r3: Average of last 20, non-warmup iters: 1325ms
+2026-12-26 22:39:02 load 1.00 1.00 1.00 1/143 26790 | shipit pgo yjit r3: Average of last 20, non-warmup iters: 1253ms
+2026-12-26 22:39:44 load 1.00 1.00 1.00 1/143 26808 | shipit pgo-lto yjit r3: Average of last 20, non-warmup iters: 1205ms
+2026-12-26 22:40:35 load 1.00 1.00 1.00 1/143 26828 | shipit o3 zjit r3: Average of last 20, non-warmup iters: 1422ms
+2026-12-26 22:41:25 load 1.00 1.00 1.00 1/143 26848 | shipit lto zjit r3: Average of last 20, non-warmup iters: 1409ms
+2026-12-26 22:42:16 load 1.00 1.00 1.00 1/143 26869 | shipit pgo zjit r3: Average of last 20, non-warmup iters: 1456ms
+2026-12-26 22:43:05 load 1.00 1.00 1.00 1/143 26889 | shipit pgo-lto zjit r3: Average of last 20, non-warmup iters: 1376ms
+2026-12-26 22:43:18 load 1.00 1.00 1.00 1/143 26907 | activerecord o3 interp r3: Average of last 20, non-warmup iters: 346ms
+2026-12-26 22:43:30 load 1.00 1.00 1.00 1/143 26925 | activerecord lto interp r3: Average of last 20, non-warmup iters: 343ms
+2026-12-26 22:43:42 load 1.00 1.00 1.00 1/143 26941 | activerecord pgo interp r3: Average of last 20, non-warmup iters: 315ms
+2026-12-26 22:43:53 load 1.00 1.00 1.00 1/143 26962 | activerecord pgo-lto interp r3: Average of last 20, non-warmup iters: 311ms
+2026-12-26 22:43:59 load 1.00 1.00 1.00 1/143 26980 | activerecord o3 yjit r3: Average of last 20, non-warmup iters: 126ms
+2026-12-26 22:44:05 load 1.00 1.00 1.00 1/143 26996 | activerecord lto yjit r3: Average of last 20, non-warmup iters: 123ms
+2026-12-26 22:44:11 load 1.00 1.00 1.00 1/143 27012 | activerecord pgo yjit r3: Average of last 20, non-warmup iters: 119ms
+2026-12-26 22:44:16 load 1.00 1.00 1.00 1/143 27028 | activerecord pgo-lto yjit r3: Average of last 20, non-warmup iters: 119ms
+2026-12-26 22:44:22 load 1.00 1.00 1.00 1/143 27046 | activerecord o3 zjit r3: Average of last 20, non-warmup iters: 126ms
+2026-12-26 22:44:29 load 1.00 1.00 1.00 1/143 27062 | activerecord lto zjit r3: Average of last 20, non-warmup iters: 122ms
+2026-12-26 22:44:35 load 1.00 1.00 1.00 1/143 27078 | activerecord pgo zjit r3: Average of last 20, non-warmup iters: 119ms
+2026-12-26 22:44:41 load 1.00 1.00 1.00 1/143 27094 | activerecord pgo-lto zjit r3: Average of last 20, non-warmup iters: 110ms
+2026-12-26 22:44:41 run done

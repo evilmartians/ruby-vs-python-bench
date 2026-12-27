@@ -1,0 +1,4 @@
+<div id="<%= dom_id comment %>" class="comment">
+  <p class="meta"><%= comment.author_name %>, <%= comment.created_at.to_fs(:long) %></p>
+  <%= simple_format comment.body %>
+</div>

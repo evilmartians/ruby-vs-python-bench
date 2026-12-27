@@ -1,0 +1,43 @@
+ruby 4.1.0dev (2026-12-22T03:49:49Z HEAD 8b26712bad) +PRISM [x86_64-linux]
+Command: bundle check 2> /dev/null || bundle install
+The Gemfile's dependencies are satisfied
+-- create_table(:posts, {force: true})
+   -> 0.0037s
+-- create_table(:comments, {force: true})
+   -> 0.0004s
+itr:   time
+ #1:  330ms
+ #2:  322ms
+ #3:  334ms
+ #4:  331ms
+ #5:  345ms
+ #6:  318ms
+ #7:  333ms
+ #8:  324ms
+ #9:  336ms
+#10:  329ms
+#11:  323ms
+#12:  358ms
+#13:  322ms
+#14:  308ms
+#15:  322ms
+#16:  337ms
+#17:  326ms
+#18:  319ms
+#19:  333ms
+#20:  330ms
+#21:  317ms
+#22:  318ms
+#23:  328ms
+#24:  314ms
+#25:  334ms
+#26:  335ms
+#27:  344ms
+#28:  348ms
+#29:  326ms
+#30:  339ms
+RSS: 52.9MiB
+MAXRSS: 52.9MiB
+RSS sampled (n=20): median 52.9MiB ± 0.0MiB (MAD), range [52.9, 52.9]MiB
+Writing file /data/ruby-bench/data/results-ruby-4.1.0-2026-12-26-220034.json
+Average of last 20, non-warmup iters: 329ms

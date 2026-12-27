@@ -1,0 +1,49 @@
+ruby 4.1.0 (2026-12-25 revision 149c31e378) +YJIT +PRISM [x86_64-linux]
+Command: bundle check 2> /dev/null || bundle install
+The Gemfile's dependencies are satisfied
+-- create_table(:posts, {force: true})
+   -> 0.0048s
+-- create_table(:comments, {force: true})
+   -> 0.0013s
+itr:   time
+ #1:  229ms
+ #2:  178ms
+ #3:  174ms
+ #4:  127ms
+ #5:  132ms
+ #6:  138ms
+ #7:  130ms
+ #8:  133ms
+ #9:  124ms
+#10:  126ms
+#11:  122ms
+#12:  124ms
+#13:  124ms
+#14:  124ms
+#15:  123ms
+#16:  127ms
+#17:  137ms
+#18:  118ms
+#19:  124ms
+#20:  129ms
+#21:  122ms
+#22:  129ms
+#23:  122ms
+#24:  118ms
+#25:  119ms
+#26:  129ms
+#27:  117ms
+#28:  126ms
+#29:  137ms
+#30:  135ms
+YJIT stats:
+inline_code_size:       914,188
+outlined_code_size:     979,661
+code_region_size:     2,605,056
+yjit_alloc_size:      6,333,353
+compile_time           109.58ms
+RSS: 69.5MiB
+MAXRSS: 69.5MiB
+RSS sampled (n=20): median 69.5MiB ± 0.0MiB (MAD), range [69.5, 69.5]MiB
+Writing file /data/ruby-bench/data/results-ruby-4.1.0-2026-12-27-001535.json
+Average of last 20, non-warmup iters: 125ms

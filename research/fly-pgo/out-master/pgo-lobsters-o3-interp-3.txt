@@ -1,0 +1,42 @@
+ruby 4.1.0dev (2026-12-22T03:49:49Z HEAD 8b26712bad) +PRISM [x86_64-linux]
+Command: bundle check 2> /dev/null || bundle install
+The Gemfile's dependencies are satisfied
+/data/gems/gems/actionview-8.1.4.1/lib/action_view/render_parser.rb:30: warning: prism used to be loaded from the standard library, but is not part of the default gems since Ruby 4.1.0.
+You can add prism to your Gemfile or gemspec to fix this error.
+Also please contact the author of actionview-8.1.4.1 to request adding prism into its gemspec.
+itr:   time
+ #1: 1744ms
+ #2: 1373ms
+ #3: 1339ms
+ #4: 1369ms
+ #5: 1396ms
+ #6: 1389ms
+ #7: 1415ms
+ #8: 1481ms
+ #9: 1513ms
+#10: 1426ms
+#11: 1426ms
+#12: 1392ms
+#13: 1394ms
+#14: 1343ms
+#15: 1410ms
+#16: 1390ms
+#17: 1359ms
+#18: 1323ms
+#19: 1354ms
+#20: 1308ms
+#21: 1358ms
+#22: 1371ms
+#23: 1387ms
+#24: 1375ms
+#25: 1330ms
+#26: 1374ms
+#27: 1392ms
+#28: 1402ms
+#29: 1464ms
+#30: 1405ms
+RSS: 244.9MiB
+MAXRSS: 246.8MiB
+RSS sampled (n=20): median 246.6MiB ± 0.1MiB (MAD), range [246.4, 246.9]MiB
+Writing file /data/ruby-bench/data/results-ruby-4.1.0-2026-12-26-221606.json
+Average of last 20, non-warmup iters: 1378ms

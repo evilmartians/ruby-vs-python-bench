@@ -82,3 +82,29 @@ Quiet gate before each run (1-min load below 4.5 on three checks 20 s apart), `u
 
 Postgres, a proxy, async Django (ASGI), Falcon or Roda or other smaller frameworks, Python's
 free-threaded build. Each is worth a follow-up row once the base comparison stands.
+
+## Changes made while building (December 26, 2026)
+
+- **Everything timed runs on Fly.io, not the Mac.** The bench machine is the performance-8x from the
+  PGO runs (AMD EPYC, 8 vCPU, Debian trixie, GCC 14.2). Ruby 4.1.0 is the `o3` and `pgo-lto` builds
+  of `research/fly-pgo/vm.sh` (`RUN=r41`). Python 3.15.3 is built on the same machine with
+  `--enable-optimizations --with-lto`. Scripts: `fly/fw.sh` (on the machine), `fly/whole.sh` (driver),
+  `fly/load.lua` (wrk).
+- **Load generator:** `wrk` with `fly/load.lua`, which mixes endpoints and sends the POST with a CSRF
+  token. The cost-per-request runs use wrk on the bench machine (server on CPUs 0-3, wrk on CPU 6).
+  The whole-machine runs use wrk on a second Fly machine (performance-4x) over the private network.
+- **Python gets extra server configs:** Gunicorn sync with 8 workers (one per vCPU), with 17 (its docs'
+  2 x CPUs + 1), and gthread with 8 x 3 (the same shape as Puma's 8 workers x 3 threads). The best one counts.
+- **Django gets the SQLite settings Rails 8 applies by default**, written as Django's SQLite notes
+  describe them: WAL, `synchronous=NORMAL`, mmap, `IMMEDIATE` transactions, and persistent connections
+  (`CONN_MAX_AGE = None`). Without them each Django request opens a new SQLite connection.
+- **Query counts differ, against Rails.** Rails `includes` loads authors and the post-tag join in
+  separate queries; Django joins them. Index: Rails 5, Django 3. Show: 5 and 3. JSON: 4 and 2. We kept
+  each framework's own preloading.
+- **Redirects:** both apps answer a comment with each framework's default redirect (302).
+- **JSON:** both return the same parsed JSON for every page (checked on pages 1, 2, 40, 80, 81). The
+  bytes differ in whitespace and escaping, each framework's default encoder.
+- **Seed:** 50 authors, 2,000 posts, 20,306 comments, 30 tags, 6,000 post-tag links (`seed/make_seed.py`).
+- **Rails app generated with `--skip-kamal --skip-thruster`** (no proxy in front), so the production
+  database paths are set to the `storage/` defaults by hand. `force_ssl` and `assume_ssl` stay as
+  generated; with `assume_ssl`, plain HTTP is served without a redirect.

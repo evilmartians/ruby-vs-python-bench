@@ -1,0 +1,8 @@
+rails_blog/storage/*.sqlite3*
+rails_blog/log/*
+rails_blog/tmp/*
+rails_blog/public/assets/
+django_blog/db.sqlite3*
+django_blog/pristine.sqlite3
+django_blog/staticfiles/
+rails_blog/config/master.key

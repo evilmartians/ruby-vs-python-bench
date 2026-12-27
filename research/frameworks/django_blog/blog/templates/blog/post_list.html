@@ -1,0 +1,16 @@
+{% extends "blog/base.html" %}
+{% block content %}
+<h1>Posts</h1>
+
+<div id="posts">
+  {% for post in page %}
+    {% include "blog/_post.html" %}
+  {% endfor %}
+</div>
+
+<nav class="pagination">
+  {% if page.has_previous %}<a href="{% url 'post_list' %}?page={{ page.previous_page_number }}">Newer</a>{% endif %}
+  <span>Page {{ page.number }} of {{ page.paginator.num_pages }}</span>
+  {% if page.has_next %}<a href="{% url 'post_list' %}?page={{ page.next_page_number }}">Older</a>{% endif %}
+</nav>
+{% endblock %}

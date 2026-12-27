@@ -1,0 +1,26 @@
+railsbench interp r1 o3 MEMPROBE hwm=85.5 rss=85.5 anon=68.0 file=17.5 binary=6.3
+railsbench interp r1 pgo-lto MEMPROBE hwm=86.1 rss=86.1 anon=69.5 file=16.6 binary=5.4
+railsbench interp r2 o3 MEMPROBE hwm=86.9 rss=86.9 anon=69.4 file=17.5 binary=6.3
+railsbench interp r2 pgo-lto MEMPROBE hwm=85.1 rss=85.1 anon=68.6 file=16.5 binary=5.3
+railsbench yjit r1 o3 MEMPROBE hwm=112.4 rss=112.4 anon=94.3 file=18.0 binary=6.8
+railsbench yjit r1 pgo-lto MEMPROBE hwm=110.5 rss=110.5 anon=93.5 file=17.0 binary=5.8
+railsbench yjit r2 o3 MEMPROBE hwm=112.4 rss=112.4 anon=94.2 file=18.2 binary=6.8
+railsbench yjit r2 pgo-lto MEMPROBE hwm=111.2 rss=111.2 anon=94.5 file=16.7 binary=5.7
+lobsters interp r1 o3 MEMPROBE hwm=263.2 rss=253.0 anon=234.9 file=18.1 binary=6.3
+lobsters interp r1 pgo-lto MEMPROBE hwm=256.7 rss=251.0 anon=234.1 file=16.9 binary=5.4
+lobsters interp r2 o3 MEMPROBE hwm=246.7 rss=245.0 anon=226.6 file=18.4 binary=6.3
+lobsters interp r2 pgo-lto MEMPROBE hwm=256.9 rss=251.1 anon=233.8 file=17.3 binary=5.4
+lobsters yjit r1 o3 MEMPROBE hwm=283.1 rss=282.7 anon=263.9 file=18.8 binary=6.9
+lobsters yjit r1 pgo-lto MEMPROBE hwm=290.4 rss=287.9 anon=270.4 file=17.5 binary=5.7
+lobsters yjit r2 o3 MEMPROBE hwm=275.5 rss=275.5 anon=256.7 file=18.8 binary=6.7
+lobsters yjit r2 pgo-lto MEMPROBE hwm=284.1 rss=282.8 anon=265.3 file=17.5 binary=5.8
+shipit interp r1 o3 MEMPROBE hwm=116.4 rss=116.4 anon=97.6 file=18.8 binary=6.3
+shipit interp r1 pgo-lto MEMPROBE hwm=116.4 rss=116.4 anon=98.8 file=17.6 binary=5.2
+shipit interp r2 o3 MEMPROBE hwm=116.9 rss=116.9 anon=98.2 file=18.7 binary=6.3
+shipit interp r2 pgo-lto MEMPROBE hwm=116.9 rss=116.9 anon=99.3 file=17.6 binary=5.2
+shipit yjit r1 o3 MEMPROBE hwm=165.0 rss=165.0 anon=145.9 file=19.1 binary=6.7
+shipit yjit r1 pgo-lto MEMPROBE hwm=164.1 rss=164.1 anon=145.9 file=18.3 binary=5.9
+shipit yjit r2 o3 MEMPROBE hwm=167.1 rss=167.1 anon=148.0 file=19.1 binary=6.6
+shipit yjit r2 pgo-lto MEMPROBE hwm=162.8 rss=162.8 anon=144.6 file=18.2 binary=5.8
+empty o3 MEMPROBE hwm=13.7 rss=13.7 anon=5.3 file=8.4 binary=6.1
+empty pgo-lto MEMPROBE hwm=11.5 rss=11.5 anon=5.3 file=6.3 binary=4.0

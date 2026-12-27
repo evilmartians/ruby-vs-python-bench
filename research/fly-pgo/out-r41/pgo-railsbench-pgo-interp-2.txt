@@ -1,0 +1,47 @@
+ruby 4.1.0 (2026-12-25 revision 149c31e378) +PRISM [x86_64-linux]
+Command: bundle check 2> /dev/null || bundle install
+The Gemfile's dependencies are satisfied
+Command: ruby bin/rails db:migrate db:seed
+/data/r41/gems/gems/actionview-8.1.4.1/lib/action_view/render_parser.rb:30: warning: prism used to be loaded from the standard library, but is not part of the default gems since Ruby 4.1.0.
+You can add prism to your Gemfile or gemspec to fix this error.
+Also please contact the author of actionview-8.1.4.1 to request adding prism into its gemspec.
+Using 100 posts in the database
+/data/r41/gems/gems/actionview-8.1.4.1/lib/action_view/render_parser.rb:30: warning: prism used to be loaded from the standard library, but is not part of the default gems since Ruby 4.1.0.
+You can add prism to your Gemfile or gemspec to fix this error.
+Also please contact the author of actionview-8.1.4.1 to request adding prism into its gemspec.
+itr:   time
+ #1: 2924ms
+ #2: 2891ms
+ #3: 2888ms
+ #4: 2944ms
+ #5: 2957ms
+ #6: 3021ms
+ #7: 3062ms
+ #8: 2908ms
+ #9: 2908ms
+#10: 2914ms
+#11: 2821ms
+#12: 2923ms
+#13: 2905ms
+#14: 2982ms
+#15: 2988ms
+#16: 2901ms
+#17: 2853ms
+#18: 2969ms
+#19: 3052ms
+#20: 2907ms
+#21: 2838ms
+#22: 2854ms
+#23: 2846ms
+#24: 2883ms
+#25: 2792ms
+#26: 2859ms
+#27: 2982ms
+#28: 3070ms
+#29: 3103ms
+#30: 2910ms
+RSS: 87.6MiB
+MAXRSS: 87.6MiB
+RSS sampled (n=20): median 86.3MiB ± 0.9MiB (MAD), range [84.5, 87.6]MiB
+Writing file /data/ruby-bench/data/results-ruby-4.1.0-2026-12-27-001737.json
+Average of last 20, non-warmup iters: 2922ms

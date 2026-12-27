@@ -1,0 +1,43 @@
+2026-12-27 01:41:23 setup: wrk debian/4.1.0-4+b1 [epoll] Copyright (C) 2012 Will Glozer; gcc (Debian 14.2.0-19) 14.2.0; sqlite 3.46.1
+2026-12-27 01:47:55 python: Python 3.15.3 (main, Dec 27 2026, 01:46:42) [GCC 14.2.0]
+2026-12-27 01:48:38 rails: Using vips to process variants requires the libvips library. Please install libvips using the instructions on the libvips website.
+ruby 4.1.0 (2026-12-25 revision 149c31e378) +YJIT +PRISM [x86_64-linux]; Rails 8.1.4.1; YJIT true; sqlite 3.55.0; puma 8.2.1; 2000 posts 20306 comments
+2026-12-27 01:48:46 django: 3.15.3 Django 6.1.4 gunicorn 27.0.1 sqlite 3.46.1
+PREPARE-EXIT 0
+2026-12-27 02:02:49 single rails-o3-0x1 index r1 load 0.59 0.54 1.07 | RESULT rps=178.1 p50=5.378 p90=6.626 p99=8.135 requests=5347 sock_errors=0 http_errors=0
+2026-12-27 02:03:39 single rails-o3-0x1 show r1 load 0.82 0.61 1.07 | RESULT rps=224.5 p50=4.304 p90=5.906 p99=7.913 requests=6740 sock_errors=0 http_errors=0
+2026-12-27 02:04:29 single rails-o3-0x1 api r1 load 0.92 0.67 1.06 | RESULT rps=270.0 p50=3.515 p90=4.418 p99=5.851 requests=8104 sock_errors=0 http_errors=0
+2026-12-27 02:05:19 single rails-o3-0x1 post r1 load 1.00 0.74 1.06 | RESULT rps=534.0 p50=1.760 p90=2.172 p99=3.571 requests=16026 sock_errors=0 http_errors=0
+2026-12-27 02:06:16 single rails-pgo-lto-0x1 index r1 load 0.94 0.77 1.05 | RESULT rps=198.5 p50=4.830 p90=5.923 p99=7.438 requests=5958 sock_errors=0 http_errors=0
+2026-12-27 02:07:06 single rails-pgo-lto-0x1 show r1 load 0.98 0.81 1.05 | RESULT rps=255.7 p50=3.770 p90=5.075 p99=6.992 requests=7676 sock_errors=0 http_errors=0
+2026-12-27 02:07:56 single rails-pgo-lto-0x1 api r1 load 0.99 0.84 1.04 | RESULT rps=315.5 p50=2.995 p90=3.724 p99=4.908 requests=9471 sock_errors=0 http_errors=0
+2026-12-27 02:08:46 single rails-pgo-lto-0x1 post r1 load 1.00 0.87 1.04 | RESULT rps=575.1 p50=1.617 p90=2.059 p99=3.345 requests=17259 sock_errors=0 http_errors=0
+2026-12-27 02:09:41 single django-sync-1 index r1 load 0.94 0.88 1.03 | RESULT rps=87.5 p50=11.017 p90=12.583 p99=16.261 requests=2627 sock_errors=0 http_errors=0
+2026-12-27 02:10:31 single django-sync-1 show r1 load 0.98 0.90 1.02 | RESULT rps=197.2 p50=4.909 p90=5.970 p99=7.437 requests=5920 sock_errors=0 http_errors=0
+2026-12-27 02:11:21 single django-sync-1 api r1 load 1.05 0.93 1.02 | RESULT rps=186.1 p50=5.067 p90=5.984 p99=9.421 requests=5587 sock_errors=0 http_errors=0
+2026-12-27 02:12:11 single django-sync-1 post r1 load 1.02 0.94 1.02 | RESULT rps=521.5 p50=1.733 p90=2.121 p99=3.402 requests=15655 sock_errors=0 http_errors=0
+2026-12-27 02:13:07 single django-sync-1 index r2 load 0.95 0.94 1.01 | RESULT rps=86.7 p50=11.090 p90=12.790 p99=16.382 requests=2604 sock_errors=0 http_errors=0
+2026-12-27 02:13:57 single django-sync-1 show r2 load 1.04 0.97 1.01 | RESULT rps=197.0 p50=4.914 p90=6.022 p99=7.269 requests=5914 sock_errors=0 http_errors=0
+2026-12-27 02:14:47 single django-sync-1 api r2 load 1.01 0.97 1.00 | RESULT rps=184.0 p50=5.125 p90=6.122 p99=9.254 requests=5522 sock_errors=0 http_errors=0
+2026-12-27 02:15:37 single django-sync-1 post r2 load 1.00 0.98 1.00 | RESULT rps=528.5 p50=1.707 p90=2.081 p99=3.318 requests=15860 sock_errors=0 http_errors=0
+2026-12-27 02:16:33 single rails-pgo-lto-0x1 index r2 load 0.94 0.97 1.00 | RESULT rps=208.1 p50=4.602 p90=5.576 p99=6.981 requests=6247 sock_errors=0 http_errors=0
+2026-12-27 02:17:23 single rails-pgo-lto-0x1 show r2 load 0.98 0.97 1.00 | RESULT rps=262.9 p50=3.689 p90=4.873 p99=6.644 requests=7894 sock_errors=0 http_errors=0
+2026-12-27 02:18:13 single rails-pgo-lto-0x1 api r2 load 0.99 0.98 1.00 | RESULT rps=305.4 p50=3.073 p90=3.926 p99=5.263 requests=9171 sock_errors=0 http_errors=0
+2026-12-27 02:19:03 single rails-pgo-lto-0x1 post r2 load 1.00 0.98 1.00 | RESULT rps=571.2 p50=1.621 p90=2.081 p99=3.617 requests=17144 sock_errors=0 http_errors=0
+2026-12-27 02:20:00 single rails-o3-0x1 index r2 load 0.89 0.96 0.99 | RESULT rps=171.9 p50=5.569 p90=6.896 p99=8.488 requests=5159 sock_errors=0 http_errors=0
+2026-12-27 02:20:50 single rails-o3-0x1 show r2 load 0.95 0.97 1.00 | RESULT rps=236.2 p50=4.146 p90=5.430 p99=7.120 requests=7088 sock_errors=0 http_errors=0
+2026-12-27 02:21:40 single rails-o3-0x1 api r2 load 0.98 0.97 1.00 | RESULT rps=288.9 p50=3.332 p90=3.866 p99=5.122 requests=8672 sock_errors=0 http_errors=0
+2026-12-27 02:22:30 single rails-o3-0x1 post r2 load 1.10 1.01 1.01 | RESULT rps=535.7 p50=1.741 p90=2.195 p99=3.456 requests=16079 sock_errors=0 http_errors=0
+2026-12-27 02:23:26 single rails-o3-0x1 index r3 load 1.04 1.00 1.00 | RESULT rps=175.8 p50=5.434 p90=6.814 p99=8.541 requests=5279 sock_errors=0 http_errors=0
+2026-12-27 02:24:17 single rails-o3-0x1 show r3 load 1.06 1.01 1.00 | RESULT rps=237.6 p50=4.084 p90=5.468 p99=7.326 requests=7131 sock_errors=0 http_errors=0
+2026-12-27 02:25:07 single rails-o3-0x1 api r3 load 1.09 1.03 1.00 | RESULT rps=291.7 p50=3.290 p90=3.888 p99=5.145 requests=8753 sock_errors=0 http_errors=0
+2026-12-27 02:25:57 single rails-o3-0x1 post r3 load 1.04 1.02 1.00 | RESULT rps=528.5 p50=1.757 p90=2.260 p99=3.578 requests=15860 sock_errors=0 http_errors=0
+2026-12-27 02:26:53 single rails-pgo-lto-0x1 index r3 load 1.00 1.02 1.00 | RESULT rps=196.1 p50=4.852 p90=6.074 p99=7.833 requests=5887 sock_errors=0 http_errors=0
+2026-12-27 02:27:43 single rails-pgo-lto-0x1 show r3 load 1.00 1.01 1.00 | RESULT rps=251.0 p50=3.856 p90=5.133 p99=6.995 requests=7534 sock_errors=0 http_errors=0
+2026-12-27 02:28:33 single rails-pgo-lto-0x1 api r3 load 1.00 1.01 1.00 | RESULT rps=306.7 p50=3.112 p90=3.721 p99=5.253 requests=9207 sock_errors=0 http_errors=0
+2026-12-27 02:29:23 single rails-pgo-lto-0x1 post r3 load 1.00 1.00 1.00 | RESULT rps=564.8 p50=1.648 p90=2.100 p99=3.743 requests=16954 sock_errors=0 http_errors=0
+2026-12-27 02:30:19 single django-sync-1 index r3 load 0.94 0.99 1.00 | RESULT rps=84.1 p50=11.398 p90=13.241 p99=17.764 requests=2525 sock_errors=0 http_errors=0
+2026-12-27 02:31:09 single django-sync-1 show r3 load 0.98 0.99 1.00 | RESULT rps=189.6 p50=5.096 p90=6.286 p99=7.755 requests=5691 sock_errors=0 http_errors=0
+2026-12-27 02:31:59 single django-sync-1 api r3 load 0.99 1.00 1.00 | RESULT rps=183.6 p50=5.122 p90=6.140 p99=9.661 requests=5511 sock_errors=0 http_errors=0
+2026-12-27 02:32:49 single django-sync-1 post r3 load 1.00 1.00 1.00 | RESULT rps=535.2 p50=1.684 p90=2.058 p99=3.402 requests=16064 sock_errors=0 http_errors=0
+2026-12-27 02:32:51 single done

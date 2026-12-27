@@ -2,7 +2,14 @@
 
 Ruby master against CPython main, both built from source with the same clang on one M2 Pro. We wrote every workload in both languages: same algorithm, same output (checked by checksum), standard library only. Python gets every variant Ruby gets, and we count its fastest config for each benchmark: PGO+LTO, JIT on or off, free-threaded, tail-call interpreter, mimalloc.
 
-**Status, December 24, 2026: under review, nothing filed upstream.** Results that need a patch are labelled "proposed patch".
+**Status, December 26, 2026: under review.** Results that need a patch are labelled "proposed patch". Filed upstream so far: [Bug #22798](https://bugs.ruby-lang.org/issues/22798) (Ractor GC heap), [ruby/openssl#1205](https://github.com/ruby/openssl/issues/1205) (HMAC one-shot) and [Bug #22830](https://bugs.ruby-lang.org/issues/22830) (macOS LTO configure).
+
+## Studies in this repo
+
+- **Ruby with PGO on Rails benchmarks** ([`research/pgo-gist/`](research/pgo-gist/README.md)): building Ruby with profile-guided optimization makes five Rails benchmarks 8 to 9% faster on Linux, with and without YJIT, on master and on the 4.1.0 release, with no change in memory.
+- **Rails against Django** ([`research/frameworks/`](research/frameworks/PLAN.md)): the same blog app built each framework's default way, Ruby 4.1.0 against Python 3.15.3 on Linux. Running now.
+- **Iteration with agents** ([`research/iteration/`](research/iteration/SPEC.md)): how fast an agent changes the same app in Rails, Django, Next.js and Go. The spec is published before any run.
+- **Stdlib web workloads and Are We Fast Yet**, below: the first study, run on an M2 Pro.
 
 ## Results
 
@@ -21,7 +28,7 @@ Ruby master against CPython main, both built from source with the same clang on 
 | TextProcessing | 122 | 207 (0.59x) | 167 (0.73x) | 133 (0.94x), `gsub`, PGO build |
 | SessionSign | 186 | 259 (0.72x) | 253 (0.74x) | 110 (1.74x), openssl gem, PGO build |
 
-Both sides run the code an experienced developer in each language would write first: same algorithm, same data shapes, the obvious standard-library call. We chose each line for idiom, never for speed, and `research/idiomatic/` explains every choice. Ruby's figure is the faster of YJIT and ZJIT. Python's is the fastest of eight CPython main builds. CPython ships with PGO+LTO; Ruby's PGO recipe is `research/build.md`, and the default build is master at -O3.
+Both sides run the code an experienced developer in each language would write first: same algorithm, same data shapes, the obvious standard-library call. We chose each line for idiom, never for speed, and `research/idiomatic/` explains every choice. Ruby's figure is the faster of YJIT and ZJIT. Python's is the fastest of eight CPython main builds. The official Python Docker image and python.org builds use PGO+LTO (CPython's `--enable-optimizations --with-lto`); Ruby's PGO recipe is `research/build.md`, and the default build is master at -O3.
 
 - **Router** finds the route with `find { |r| r.regexp.match?(path) }`, then calls `match` on the winner for its params, so a hit runs the winning regexp twice; Python's loop runs it once. A Ruby `match` method that returns at the first hit, the same work as Python, runs 113 ms on the PGO build.
 - **The patch column** ran in separate rounds under heavier load (5 to 7), and its ratio is against Python's fastest in the same rounds. The unpatched ratios in those rounds match the table within 0.02. The `Array#<=>` patch is on the default build, since we have no PGO build with it.

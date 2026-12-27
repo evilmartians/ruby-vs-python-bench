@@ -1,0 +1,36 @@
+<article id="<%= dom_id @post %>" class="post">
+  <h1><%= @post.title %></h1>
+  <p class="meta">By <%= @post.author.name %> on <%= @post.published_at.to_fs(:long) %></p>
+  <ul class="tags">
+    <% @post.tags.sort_by(&:name).each do |tag| %>
+      <li><%= tag.name %></li>
+    <% end %>
+  </ul>
+  <%= simple_format @post.body %>
+</article>
+
+<section id="comments">
+  <h2><%= pluralize(@post.comments_count, "comment") %></h2>
+  <%= render @comments %>
+</section>
+
+<%= form_with model: [ @post, @comment ] do |form| %>
+  <% if @comment.errors.any? %>
+    <ul class="errors">
+      <% @comment.errors.each do |error| %>
+        <li><%= error.full_message %></li>
+      <% end %>
+    </ul>
+  <% end %>
+  <div>
+    <%= form.label :author_name, "Name" %>
+    <%= form.text_field :author_name %>
+  </div>
+  <div>
+    <%= form.label :body, "Comment" %>
+    <%= form.textarea :body %>
+  </div>
+  <%= form.submit "Post comment" %>
+<% end %>
+
+<%= link_to "Back to posts", posts_path %>

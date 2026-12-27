@@ -1,7 +1,7 @@
 #!/bin/zsh
 # Does a PGO+LTO Ruby run Rails faster? ruby-bench's Rails and web benchmarks on three builds of the
 # same commit (master 8b26712bad): ruby-master-fresh (default -O3), ruby-master-lto (ThinLTO only)
-# and ruby-master-pgo (PGO+ThinLTO, trained on btest + test-all; research/build.md).
+# and ruby-master-pgo (PGO+ThinLTO, trained on 5,213 test-all tests chosen like CPython's PGO set; train.sh).
 # Same method as headline_rest.sh: each benchmark's own harness, 10 warm-up + 20 measured
 # iterations per process, builds alternated within each mode, their order reversed on even rounds. Quiet gate: 1-min load < 4.5 on 3
 # checks 20 s apart (the machine's idle load was 3.5 to 4 on December 25; uptime is recorded).

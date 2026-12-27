@@ -1,0 +1,208 @@
+ruby 4.1.0dev (2026-12-22T03:49:49Z HEAD 8b26712bad) +PRISM [x86_64-linux]
+Command: bundle check 2> /dev/null || bundle install
+Fetching gem metadata from https://rubygems.org/..........
+Fetching Ascii85 2.0.1
+Fetching json 2.13.2
+Fetching stringio 3.1.7
+Fetching rack 2.2.19
+Fetching psych 5.2.6
+Fetching erb 5.0.2
+Fetching date 3.4.1
+Fetching rack-session 1.0.2
+Fetching rdoc 6.14.2
+Fetching rackup 1.0.1
+Fetching webrick 1.9.1
+Installing date 3.4.1 with native extensions
+Installing erb 5.0.2 with native extensions
+Installing json 2.13.2 with native extensions
+Fetching timeout 0.5.0
+Installing stringio 3.1.7 with native extensions
+Fetching net-imap 0.6.2
+Fetching net-smtp 0.5.1
+Fetching actionpack-page_caching 1.2.4
+Fetching activerecord-typedstore 1.6.0
+Fetching public_suffix 6.0.2
+Fetching addressable 2.8.7
+Fetching afm 0.2.2
+Fetching ast 2.4.3
+Fetching bcrypt 3.1.20
+Fetching matrix 0.4.3
+Fetching regexp_parser 2.10.0
+Fetching xpath 3.2.0
+Fetching chunky_png 1.4.0
+Fetching capybara 3.40.0
+Installing bcrypt 3.1.20 with native extensions
+Fetching rexml 3.4.2
+Fetching crack 1.0.0
+Fetching database_cleaner-core 2.0.1
+Fetching database_cleaner-active_record 2.2.2
+Fetching database_cleaner 2.1.0
+Fetching diff-lcs 1.6.2
+Fetching docile 1.4.1
+Fetching factory_bot_rails 6.5.0
+Fetching factory_bot 6.5.4
+Fetching faker 3.5.2
+Fetching flamegraph 0.9.5
+Fetching hashdiff 1.2.0
+Fetching hashery 2.1.2
+Fetching hashie 5.0.0
+Fetching jquery-rails 4.6.0
+Fetching htmlentities 4.3.4
+Fetching jaro_winkler 1.5.6
+Fetching markly 0.15.2
+Installing jaro_winkler 1.5.6 with native extensions
+Fetching memory_profiler 1.1.0
+Fetching version_gem 1.1.8
+Fetching oauth-tty 1.0.5
+Installing markly 0.15.2 with native extensions
+Fetching snaky_hash 2.0.3
+Fetching oauth 1.1.0
+Fetching ostruct 0.6.3
+Fetching parallel 1.27.0
+Fetching parser 3.3.9.0
+Fetching ruby-rc4 0.1.5
+Fetching ttfunk 1.8.0
+Fetching pdf-reader 2.14.1
+Fetching rack-attack 6.7.0
+Fetching rack-mini-profiler 4.0.1
+Fetching rainbow 3.1.1
+Fetching rb-readline 0.5.5
+Fetching rotp 6.3.0
+Fetching rqrcode_core 2.1.0
+Fetching rqrcode 3.2.0
+Fetching rspec-support 3.13.4
+Fetching rspec-core 3.13.5
+Fetching rspec-expectations 3.13.5
+Fetching rspec-mocks 3.13.5
+Fetching rspec-rails 6.0.4
+Fetching ruby-progressbar 1.13.0
+Fetching unicode-display_width 1.8.0
+Fetching rubocop 0.81.0
+Fetching rubocop-rails 2.5.2
+Fetching rubocop-rspec 1.41.0
+Fetching ruumba 0.1.17
+Fetching scenic 1.9.0
+Fetching simplecov-html 0.13.2
+Fetching simplecov_json_formatter 0.1.4
+Fetching simplecov 0.22.0
+Fetching sitemap_generator 6.3.0
+Fetching sprockets 3.7.5
+Fetching sprockets-rails 2.3.3
+Fetching svg-graph 2.2.2
+Fetching vcr 6.3.1
+Installing Ascii85 2.0.1
+Fetching webmock 3.25.1
+Installing rack-session 1.0.2
+Installing rack 2.2.19
+Installing rackup 1.0.1
+Installing webrick 1.9.1
+Installing timeout 0.5.0
+Installing net-smtp 0.5.1
+Installing actionpack-page_caching 1.2.4
+Installing net-imap 0.6.2
+Installing rdoc 6.14.2
+Installing activerecord-typedstore 1.6.0
+Installing ast 2.4.3
+Installing afm 0.2.2
+Installing addressable 2.8.7
+Installing public_suffix 6.0.2
+Installing matrix 0.4.3
+Installing regexp_parser 2.10.0
+Installing xpath 3.2.0
+Installing capybara 3.40.0
+Installing crack 1.0.0
+Installing rexml 3.4.2
+Installing chunky_png 1.4.0
+Installing database_cleaner-core 2.0.1
+Installing database_cleaner-active_record 2.2.2
+Installing database_cleaner 2.1.0
+Installing diff-lcs 1.6.2
+Installing docile 1.4.1
+Installing factory_bot_rails 6.5.0
+Installing factory_bot 6.5.4
+Installing hashdiff 1.2.0
+Installing hashery 2.1.2
+Installing flamegraph 0.9.5
+Installing hashie 5.0.0
+Installing htmlentities 4.3.4
+Installing faker 3.5.2
+Installing memory_profiler 1.1.0
+Installing version_gem 1.1.8
+Installing jquery-rails 4.6.0
+Installing oauth-tty 1.0.5
+Installing snaky_hash 2.0.3
+Installing oauth 1.1.0
+Installing ostruct 0.6.3
+Installing parallel 1.27.0
+Installing parser 3.3.9.0
+Installing ruby-rc4 0.1.5
+Installing ttfunk 1.8.0
+Installing pdf-reader 2.14.1
+Installing rack-attack 6.7.0
+Installing rainbow 3.1.1
+Installing rack-mini-profiler 4.0.1
+Installing rb-readline 0.5.5
+Installing rotp 6.3.0
+Installing rqrcode_core 2.1.0
+Installing rqrcode 3.2.0
+Installing rspec-support 3.13.4
+Installing rspec-core 3.13.5
+Installing rspec-expectations 3.13.5
+Installing rspec-mocks 3.13.5
+Installing rspec-rails 6.0.4
+Installing ruby-progressbar 1.13.0
+Installing unicode-display_width 1.8.0
+Installing rubocop 0.81.0
+Installing rubocop-rails 2.5.2
+Installing ruumba 0.1.17
+Installing scenic 1.9.0
+Installing rubocop-rspec 1.41.0
+Installing simplecov-html 0.13.2
+Installing simplecov_json_formatter 0.1.4
+Installing simplecov 0.22.0
+Installing sitemap_generator 6.3.0
+Installing sprockets 3.7.5
+Installing sprockets-rails 2.3.3
+Installing svg-graph 2.2.2
+Installing vcr 6.3.1
+Installing webmock 3.25.1
+Installing psych 5.2.6 with native extensions
+Bundle complete! 51 Gemfile dependencies, 135 gems now installed.
+Use `bundle info [gemname]` to see where a bundled gem is installed.
+Post-install message from oauth:
+
+You have installed oauth version 1.1.0, congratulations!
+
+Non-commercial support for the 1.x series will end by April, 2025. Please make a plan to upgrade to the next version prior to that date.
+The only breaking change will be dropped support for Ruby 2.7 and any other versions which will also have reached EOL by then.
+
+Please see:
+• https://github.com/oauth-xx/oauth-ruby/blob/main/SECURITY.md
+
+Note also that I am, and this project is, in the process of leaving Github.
+I wrote about some of the reasons here:
+• https://dev.to/galtzo/im-leaving-github-50ba
+
+If you are a human, please consider a donation as I move toward supporting myself with Open Source work:
+• https://liberapay.com/pboling
+• https://ko-fi.com/pboling
+• https://patreon.com/galtzo
+
+If you are a corporation, please consider supporting this project, and open source work generally, with a TideLift subscription.
+• https://tidelift.com/funding/github/rubygems/oauth
+• Or hire me. I am looking for a job!
+
+Please report issues, and support the project!
+
+Thanks, |7eter l-|. l3oling
+1 installed gem you directly depend on is looking for funding.
+  Run `bundle fund` for details
+/data/gems/gems/actionview-8.1.4.1/lib/action_view/render_parser.rb:30: warning: prism used to be loaded from the standard library, but is not part of the default gems since Ruby 4.1.0.
+You can add prism to your Gemfile or gemspec to fix this error.
+Also please contact the author of actionview-8.1.4.1 to request adding prism into its gemspec.
+itr:   time
+ #1: 1632ms
+RSS: 244.8MiB
+MAXRSS: 246.0MiB
+RSS sampled (n=1): median 246.0MiB ± 0.0MiB (MAD), range [246.0, 246.0]MiB
+Writing file /data/ruby-bench/data/results-ruby-4.1.0-2026-12-26-203432.json

@@ -1,0 +1,39 @@
+ruby 4.1.0dev (2026-12-22T03:49:49Z HEAD 8b26712bad) +PRISM [x86_64-linux]
+Command: bundle check 2> /dev/null || bundle install
+The Gemfile's dependencies are satisfied
+itr:   time
+ #1: 1979ms
+ #2: 2007ms
+ #3: 2013ms
+ #4: 2009ms
+ #5: 2008ms
+ #6: 2015ms
+ #7: 2006ms
+ #8: 2074ms
+ #9: 2032ms
+#10: 2033ms
+#11: 2094ms
+#12: 2051ms
+#13: 2014ms
+#14: 2009ms
+#15: 2035ms
+#16: 2121ms
+#17: 2097ms
+#18: 2108ms
+#19: 2091ms
+#20: 2202ms
+#21: 2106ms
+#22: 2027ms
+#23: 2071ms
+#24: 2094ms
+#25: 2050ms
+#26: 2094ms
+#27: 2058ms
+#28: 2076ms
+#29: 2008ms
+#30: 1975ms
+RSS: 71.1MiB
+MAXRSS: 74.3MiB
+RSS sampled (n=20): median 71.1MiB ± 0.0MiB (MAD), range [71.1, 71.1]MiB
+Writing file /data/ruby-bench/data/results-ruby-4.1.0-2026-12-26-210017.json
+Average of last 20, non-warmup iters: 2069ms

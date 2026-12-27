@@ -1,0 +1,193 @@
+/usr/local/bin/ruby --disable=gems "/data/r41/ruby/tool/mkdepend.rb" --root="/data/r41/ruby" \
+     --scope=core --output=.deps
+generating x86_64-linux-fake.rb
+x86_64-linux-fake.rb updated
+	BASERUBY = /usr/local/bin/ruby --disable=gems
+	CC = gcc -fprofile-generate -fprofile-update=atomic
+	LD = ld
+	LDSHARED = gcc -fprofile-generate -fprofile-update=atomic -shared
+	CFLAGS = -fstack-protector-strong -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=2  -O3 -fno-fast-math -ggdb3 -Wall -Wextra -Wdeprecated-declarations -Wdiv-by-zero -Wduplicated-cond -Wimplicit-function-declaration -Wimplicit-int -Wpointer-arith -Wwrite-strings -Wold-style-definition -Wimplicit-fallthrough=0 -Wmissing-noreturn -Wno-cast-function-type -Wno-long-long -Wno-missing-field-initializers -Wno-overlength-strings -Wno-packed-bitfield-compat -Wno-tautological-compare -Wno-unused-parameter -Wno-unused-value -Wsuggest-attribute=format -Wsuggest-attribute=noreturn -Wunused-variable -Wmisleading-indentation -Wundef  
+	XCFLAGS = -fno-strict-overflow -fvisibility=hidden -fexcess-precision=standard -DRUBY_EXPORT -fPIE -DPRISM_XALLOCATOR -I. -I.ext/include/x86_64-linux -I.ext/include -I/data/r41/ruby/include -I/data/r41/ruby -I/data/r41/ruby/prism -I/data/r41/ruby/enc/unicode/18.0.0   -Dmodular_gc_dir=
+	CPPFLAGS =   
+	DLDFLAGS = -Wl,--compress-debug-sections=zlib -fstack-protector-strong -pie  
+	SOLIBS = -lz -lrt -lrt -lgmp -ldl -lcrypt -lm -lpthread 
+	LANG = C.UTF-8
+	LC_ALL = 
+	LC_CTYPE = 
+	MFLAGS = 
+	RUSTC = rustc
+	YJIT_RUSTC_ARGS = --crate-name=yjit --crate-type=rlib -g -C lto=thin -C opt-level=3 -C overflow-checks=on --edition=2021 '--out-dir=/data/r41/b-pgo/target/release/' '/data/r41/ruby/yjit/src/lib.rs'
+	ZJIT_RUSTC_ARGS = --crate-name=zjit --crate-type=rlib -g -C lto=thin -C opt-level=3 -C overflow-checks=on --edition=2024 '--out-dir=/data/r41/b-pgo/target/release/' '/data/r41/ruby/zjit/src/lib.rs'
+gcc (Debian 14.2.0-19) 14.2.0
+Copyright (C) 2024 Free Software Foundation, Inc.
+This is free software; see the source for copying conditions.  There is NO
+warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+
+generating enc.mk
+making enc
+make[1]: Entering directory '/data/r41/b-pgo'
+make[1]: Nothing to be done for 'enc'.
+make[1]: Leaving directory '/data/r41/b-pgo'
+making srcs under enc
+make[1]: Entering directory '/data/r41/b-pgo'
+make[1]: Nothing to be done for 'srcs'.
+make[1]: Leaving directory '/data/r41/b-pgo'
+generating transdb.h
+transdb.h unchanged
+making trans
+make[1]: Entering directory '/data/r41/b-pgo'
+make[1]: Nothing to be done for 'trans'.
+make[1]: Leaving directory '/data/r41/b-pgo'
+making encs
+make[1]: Entering directory '/data/r41/b-pgo'
+make[1]: Nothing to be done for 'encs'.
+make[1]: Leaving directory '/data/r41/b-pgo'
+rm -rf .bundle/gems/win32ole-1.9.3/
+Update prism to 7ff20e7095fc78a5aaec89b007885295c77c1f7e
+echo 7ff20e7095fc78a5aaec89b007885295c77c1f7e | /bin/sh /data/r41/ruby/tool/ifchange /data/r41/ruby/.bundle/.timestamp/prism.revision -
+/data/r41/ruby/.bundle/.timestamp/prism.revision unchanged
+generating makefiles ext/configure-ext.mk
+ext/configure-ext.mk updated
+make[1]: Entering directory '/data/r41/b-pgo'
+make[1]: Leaving directory '/data/r41/b-pgo'
+generating makefile exts.mk
+exts.mk unchanged
+make[1]: Entering directory '/data/r41/b-pgo'
+make[2]: Entering directory '/data/r41/b-pgo/ext/coverage'
+make[2]: Leaving directory '/data/r41/b-pgo/ext/coverage'
+make[2]: Entering directory '/data/r41/b-pgo/ext/date'
+make[2]: Leaving directory '/data/r41/b-pgo/ext/date'
+make[2]: Entering directory '/data/r41/b-pgo/ext/digest'
+make[2]: Leaving directory '/data/r41/b-pgo/ext/digest'
+make[2]: Entering directory '/data/r41/b-pgo/ext/digest/sha2'
+make[2]: Leaving directory '/data/r41/b-pgo/ext/digest/sha2'
+make[2]: Entering directory '/data/r41/b-pgo/ext/io/console'
+make[2]: Leaving directory '/data/r41/b-pgo/ext/io/console'
+make[2]: Entering directory '/data/r41/b-pgo/ext/json'
+make[2]: Leaving directory '/data/r41/b-pgo/ext/json'
+make[2]: Entering directory '/data/r41/b-pgo/ext/objspace'
+make[2]: Leaving directory '/data/r41/b-pgo/ext/objspace'
+make[2]: Entering directory '/data/r41/b-pgo/ext/openssl'
+make[2]: Leaving directory '/data/r41/b-pgo/ext/openssl'
+make[2]: Entering directory '/data/r41/b-pgo/ext/psych'
+make[2]: Leaving directory '/data/r41/b-pgo/ext/psych'
+make[2]: Entering directory '/data/r41/b-pgo/ext/pty'
+make[2]: Leaving directory '/data/r41/b-pgo/ext/pty'
+make[2]: Entering directory '/data/r41/b-pgo/ext/ripper'
+make[2]: Leaving directory '/data/r41/b-pgo/ext/ripper'
+make[2]: Entering directory '/data/r41/b-pgo/ext/rubyvm'
+make[2]: Leaving directory '/data/r41/b-pgo/ext/rubyvm'
+make[2]: Entering directory '/data/r41/b-pgo/ext/socket'
+make[2]: Leaving directory '/data/r41/b-pgo/ext/socket'
+make[2]: Entering directory '/data/r41/b-pgo/ext/strscan'
+make[2]: Leaving directory '/data/r41/b-pgo/ext/strscan'
+make[2]: Entering directory '/data/r41/b-pgo/.bundle/gems/bigdecimal-4.1.4/ext/bigdecimal'
+make[2]: Leaving directory '/data/r41/b-pgo/.bundle/gems/bigdecimal-4.1.4/ext/bigdecimal'
+make[2]: Entering directory '/data/r41/b-pgo/.bundle/gems/debug-1.13.3/ext/debug'
+make[2]: Leaving directory '/data/r41/b-pgo/.bundle/gems/debug-1.13.3/ext/debug'
+make[2]: Entering directory '/data/r41/b-pgo/.bundle/gems/fiddle-1.1.9/ext/fiddle'
+make[2]: Leaving directory '/data/r41/b-pgo/.bundle/gems/fiddle-1.1.9/ext/fiddle'
+make[2]: Entering directory '/data/r41/b-pgo/.bundle/gems/nkf-0.3.0/ext/nkf'
+make[2]: Leaving directory '/data/r41/b-pgo/.bundle/gems/nkf-0.3.0/ext/nkf'
+make[2]: Entering directory '/data/r41/b-pgo/.bundle/gems/prism-2.3.0/ext/prism'
+make[2]: Leaving directory '/data/r41/b-pgo/.bundle/gems/prism-2.3.0/ext/prism'
+make[2]: Entering directory '/data/r41/b-pgo/.bundle/gems/racc-1.8.1/ext/racc/cparse'
+make[2]: Leaving directory '/data/r41/b-pgo/.bundle/gems/racc-1.8.1/ext/racc/cparse'
+make[2]: Entering directory '/data/r41/b-pgo/.bundle/gems/rbs-4.4.0/ext/rbs_extension'
+make[2]: Leaving directory '/data/r41/b-pgo/.bundle/gems/rbs-4.4.0/ext/rbs_extension'
+make[2]: Entering directory '/data/r41/b-pgo/.bundle/gems/syslog-0.4.0/ext/syslog'
+make[2]: Leaving directory '/data/r41/b-pgo/.bundle/gems/syslog-0.4.0/ext/syslog'
+make[2]: Entering directory '/data/r41/b-pgo'
+/usr/local/bin/ruby --disable=gems "/data/r41/ruby/tool/mkdepend.rb" --root="/data/r41/ruby" \
+     --scope=core --output=.deps
+make[2]: 'ruby' is up to date.
+make[2]: Leaving directory '/data/r41/b-pgo'
+make[1]: Leaving directory '/data/r41/b-pgo'
+make[1]: Entering directory '/data/r41/b-pgo'
+make[1]: Nothing to be done for 'note'.
+make[1]: Leaving directory '/data/r41/b-pgo'
+Run options: 
+  --seed=65159
+  "--ruby=./miniruby -I/data/r41/ruby/lib -I. -I.ext/common  /data/r41/ruby/tool/runruby.rb --extout=.ext  -- --disable-gems"
+  --excludes-dir=/data/r41/ruby/test/.excludes
+  --name=!/memory_leak/
+  -j4
+
+# Running tests:
+
+[ 1/62] 2981=json/json_encoding_test
+[ 2/62] 2982=ruby/test_integer
+[ 3/62] 2984=date/test_date_ractor
+[ 4/62] 2986=ruby/test_regexp
+[ 5/62] 2981=ruby/test_marshal
+[ 6/62] 2984=date/test_date_parse
+[ 7/62] 2984=json/test_helper
+[ 8/62] 2984=ruby/test_time_tz
+[ 9/62] 2984=strscan/test_ractor
+[10/62] 2984=ruby/test_data
+[11/62] 2984=ruby/test_pack
+[12/62] 2981=stringio/test_stringio
+[13/62] 2981=ruby/test_transcode
+[14/62] 2984=json/json_coder_test
+[15/62] 2984=ruby/test_bignum
+[16/62] 2984=json/ractor_test
+[17/62] 2984=date/test_date
+[18/62] 2984=json/json_ext_parser_test
+[19/62] 2984=json/json_common_interface_test
+[20/62] 2984=ruby/test_enumerator
+[21/62] 2981=ruby/test_pattern_matching
+[22/62] 2981=ruby/test_rational
+[23/62] 2982=ruby/test_time
+[24/62] 2982=ruby/test_proc
+[25/62] 2981=zlib/test_zlib
+[26/62] 2984=stringio/test_ractor
+[27/62] 2984=ruby/test_lazy_enumerator
+[28/62] 2984=date/test_date_compat
+[29/62] 2984=test_pp
+[30/62] 2984=ruby/test_struct
+[31/62] 2984=strscan/test_stringscanner
+[32/62] 2984=json/resumable_parser_test
+[33/62] 2984=ruby/test_math
+[34/62] 2984=ruby/test_set
+[35/62] 2981=openssl/test_digest
+[36/62] 2981=ruby/test_hash
+[37/62] 2984=digest/test_digest_extend
+[38/62] 2984=ruby/test_m17n
+[39/62] 2984=json/json_parser_test
+[40/62] 2984=date/test_date_strptime
+[41/62] 2984=date/test_date_marshal
+[42/62] 2984=json/json_generator_test
+[43/62] 2984=json/json_minefield_parser_test
+[44/62] 2984=ruby/test_method
+[45/62] 2982=json/json_float_parser_fallback_test
+[46/62] 2982=ruby/test_complex
+[47/62] 2982=ruby/test_sprintf
+[48/62] 2982=date/test_date_new
+[49/62] 2982=date/test_switch_hitter
+[50/62] 2982=date/test_date_attr
+[51/62] 2982=ruby/test_array
+[52/62] 2984=date/test_date_strftime
+[53/62] 2984=digest/test_digest
+[54/62] 2981=digest/test_ractor
+[55/62] 2981=json/json_fixtures_test
+[56/62] 2981=ruby/test_float
+[57/62] 2984=openssl/test_hmac
+[58/62] 2984=date/test_date_conv
+[59/62] 2984=ruby/test_fiber
+[60/62] 2981=date/test_date_arith
+[61/62] 2981=ruby/test_enum
+[62/62] 2982=ruby/test_string
+
+  1) Error:
+TestRegexp#test_match_thread_switch_in_ractors:
+Test::Unit::ProxyError: execution of Test::Unit::CoreAssertions#assert_separately expired timeout (60 sec)
+pid 6969 killed by SIGTERM (signal 15)
+| 
+
+    /data/r41/ruby/test/ruby/test_regexp.rb:1314:in 'TestRegexp#test_match_thread_switch_in_ractors'
+
+Finished tests in 83.657534s, 63.1742 tests/s, 12726.8633 assertions/s.
+5285 tests, 1064698 assertions, 0 failures, 1 errors, 4 skips
+
+ruby -v: ruby 4.1.0 (2026-12-25 revision 149c31e378) +PRISM [x86_64-linux]
+make: *** [uncommon.mk:958: yes-test-all] Error 1
