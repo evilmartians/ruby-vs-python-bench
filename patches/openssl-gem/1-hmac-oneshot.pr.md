@@ -1,39 +1,43 @@
 # hmac: compute HMAC.digest and HMAC.hexdigest with HMAC()
 
-`OpenSSL::HMAC.hexdigest(digest, key, data)` builds a full HMAC instance for every call: an `EVP_PKEY`, `EVP_DigestSignInit()`, and on OpenSSL 3 one more `EVP_PKEY_CTX` copy at the end. For a short message that setup is most of the cost. This PR implements `.digest` and `.hexdigest` in C with the one-shot `HMAC()`. The instance API does not change.
+Closes #1205.
 
-Some callers can't keep a keyed instance, because the key changes from call to call: CSRF tokens in rack-protection, Roda's `route_csrf` and Rails 8.1 (a per-session secret), aws-sigv4 (four chained HMACs, each keyed with the previous result) and rotp (one secret per user). Others keep the same key but call the class methods, such as rack-session's `Encryptor` and Roda's `sessions` plugin. Rails 8.1 calls them for `MessageVerifier` and CSRF tokens.
+Callers that run on every request, such as CSRF tokens, session cookies and AWS request signing, spend most of each `OpenSSL::HMAC.hexdigest` call on OpenSSL 3 and 4 setting up an `OpenSSL::HMAC` instance. This PR computes `.digest` and `.hexdigest` with the one-shot `HMAC()` instead, so they run 3.3x faster on OpenSSL 4.1.1 and 3.6.5, and 1.4x on LibreSSL 4.2.1. `.base64digest` calls `.digest`, so it speeds up too. Output doesn't change.
 
-### Why `HMAC()` again (#371, #1133)
+### For review
 
-#371 moved these methods off `HMAC()` because OpenSSL 3.0 was deprecating the low-level HMAC API. In the end 3.0 deprecated everything in `<openssl/hmac.h>` except `HMAC()` (HMAC(3), HISTORY), and it compiles with `OPENSSL_NO_DEPRECATED_3_0`. Unlike `EVP_MAC` (#1133), it exists in every library this gem supports: OpenSSL 1.1.1 and 3.x, LibreSSL and AWS-LC. There is no `#ifdef`.
+1. **Fallback or raise?** If `HMAC()` fails, the class methods take the `HMAC.new` path, so they accept the same keys and raise the same errors as `HMAC.new`. This matters in two cases:
+   - **FIPS providers without openssl/openssl#30150** (versions in the comment above `ossl_hmac_oneshot()`) reject keys under 14 bytes in `HMAC()` but not in `HMAC.new`. Providers with the fix reject them on both paths. The 3.4.6, 3.5.7, 3.6.2 and 4.0.1 FIPS jobs here run this case, because `make install_fips` turns `hmac-key-check` on.
+   - **Digests `HMAC()` rejects, such as SHAKE256:** the fallback raises `HMAC.new`'s exact error.
 
-The code removed in #371 wrote into `HMAC()`'s static buffer and ignored failure. This version uses a stack buffer. If `HMAC()` fails, it falls back to the `HMAC.new` path, so the class methods accept and raise what they did before.
+   Raising instead saves about 20 lines, at the cost of both differences.
+2. **Subclasses:** overriding `HMAC.new`, `#initialize`, `#<<`, `#digest` or `#hexdigest` no longer affects the class methods. That was also true before #371.
 
-The fallback matters under FIPS. On OpenSSL 3, `HMAC()` is `EVP_Q_mac()`, which reaches the FIPS provider's public HMAC and its 112-bit key check (`-hmac_key_check`). The `EVP_PKEY` path skips that check in providers before 3.5.9, 3.6.5, 4.0.3 and 4.1.0, as czj noted in #1133. With the 3.6.4 provider and the check on, `HMAC()` alone rejects short keys that `HMAC.new` accepts. With the fallback the two agree. The CI FIPS job doesn't set `-hmac_key_check`, so the new `test_singleton_methods_accept_what_new_accepts` covers it.
+### For callers
 
-### Cost per call
+- **Output, encodings, exception classes and messages stay the same,** except for the order described below.
+- **`HMAC.new`, `#initialize`, `#<<`, `#digest` and `#hexdigest` are no longer called**, so overrides in subclasses or prepended modules, and test stubs on them, don't see these calls.
+- **Non-String data raises `TypeError` before the HMAC is set up**, so it comes before an `HMACError` that `HMAC.new` would have raised, for example with SHAKE256. An unknown digest name still raises `DigestError` first.
+- **`Method#parameters` returns `[[:req], [:req], [:req]]`** (it was `[[:req, :digest], [:req, :key], [:req, :data]]`).
 
-Microseconds per call for HMAC-SHA256 of a 144-byte message with a 50-byte key. Ruby master (`-O3`), macOS arm64, benchmark-driver, median of 5 runs. The benchmark files are attached.
+### Evidence
 
-| | OpenSSL 4.1.1 | this PR | OpenSSL 3.6.5 | this PR | LibreSSL 4.2.1 | this PR |
-|---|---:|---:|---:|---:|---:|---:|
-| `HMAC.hexdigest("SHA256", key, data)` | 2.51 | 0.76 | 3.22 | 0.98 | 1.79 | 1.25 |
-| `HMAC.digest("SHA256", key, data)` | 2.53 | 0.76 | 3.17 | 1.03 | 1.75 | 1.24 |
-| `HMAC.hexdigest`, 1,024 different keys and messages | 2.70 | 0.85 | 3.31 | 1.08 | 1.84 | 1.32 |
-| `hmac.dup.update(data).hexdigest`, keyed instance | 1.23 | 1.22 | 1.33 | 1.34 | 1.23 | 1.23 |
+Microseconds per `HMAC.hexdigest("SHA256", key, data)` call. The message is 144 bytes and the key 50 bytes, on Ruby master on macOS arm64. Each figure is the median of 5 benchmark-driver runs. #1205 has the scripts and more cases.
 
-YJIT and ZJIT give the same ratios (3.2x to 3.3x on 4.1.1), because the time is spent inside the library. With OpenSSL the one-shot now costs less than copying a keyed instance; with LibreSSL it costs about the same. Each call allocates one Ruby object instead of three.
+| | OpenSSL 4.1.1 | OpenSSL 3.6.5 | LibreSSL 4.2.1 |
+|---|---:|---:|---:|
+| master | 2.51 | 3.22 | 1.79 |
+| this PR | 0.76 | 0.98 | 1.25 |
 
-With 8 worker processes on OpenSSL 4.1.1, both versions scale alike (about 80% per worker) and this PR stays 3.2x faster. With 8 Ractors in one process it stays 2.7x faster but scales a little worse (47% per worker against 54%); on 3.6.5 neither version scales well across Ractors. Not measured: OpenSSL 1.1.1 and 3.0, and Linux.
+Each call allocates two fewer Ruby objects, one instead of three for a digest name like `"SHA256"`. With 8 Ractors on 4.1.1, this PR stays 2.7x faster, though it scales a little worse per Ractor than master: 47% against 54%.
 
-### Behaviour changes
+**Compared with master, the class methods gave the same results and raised the same errors in every case run, all with String arguments:**
+- 37 digest forms, 6 keys and 3 data sizes on OpenSSL 3.6.5, 4.1.1 and LibreSSL 4.2.1;
+- 66 cases under the 3.6.4 and 3.6.5 FIPS providers, each with `hmac-key-check` on and off.
 
-- Output is identical to `HMAC.new(key, md).update(data).digest` on 11,400 random cases on OpenSSL 3.6.5 and 4.1.1, and 10,200 on LibreSSL 4.2.1: digests given as a name, an OID and an `OpenSSL::Digest`, keys of 0 to 400 bytes, data of 0 to 2,000 bytes.
-- Exceptions, and the order of the checks (key, digest, data), are the same.
-- A subclass that overrides `#initialize` or `#update` no longer affects the class methods, as before #371.
-- `HMAC.base64digest` calls `.digest`, so it gets the same speedup.
+**The full test suite passes locally, with 0 failures:**
+- OpenSSL 3.6.5 and 4.1.1: 744 tests;
+- LibreSSL 4.2.1: 724 tests;
+- FIPS, with the 3.6.4 provider (check on) and the 3.6.5 provider (check on and off): 732 tests.
 
-### Tests
-
-New assertions in `test_singleton_methods` (an `OpenSSL::Digest` argument, empty data, a `data#to_str` that modifies the key, the exceptions) and the new FIPS test. The full suite passes on OpenSSL 3.6.5 and 4.1.1 (744 tests), LibreSSL 4.2.1 (724), and in FIPS mode with the 3.6.5 and 3.6.4 providers (732), with 0 failures. Not run locally: OpenSSL 1.1.1, 3.0 and AWS-LC.
+Not run locally: OpenSSL 1.1.1, OpenSSL 3.0 to 3.5, and AWS-LC.

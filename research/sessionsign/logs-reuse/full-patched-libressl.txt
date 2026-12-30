@@ -1,0 +1,10 @@
+bundle: /Users/irinanazarova/Projects/ruby-vs-python-bench/research/sessionsign/build/patched-libressl/openssl.bundle (LibreSSL 4.2.1)
+Run options: 
+  --seed=36420
+
+# Running tests:
+
+Finished tests in 150.172518s, 4.8211 tests/s, 40.6399 assertions/s.
+724 tests, 6103 assertions, 0 failures, 0 errors, 47 skips
+
+ruby -v: ruby 4.1.0dev (2026-12-21T19:49:49Z master 8b26712bad) +PRISM [arm64-darwin25]

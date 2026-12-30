@@ -1,65 +1,78 @@
-From dc54f08e1bb975002ee760f235b494ea52600eba Mon Sep 17 00:00:00 2001
+From 6abb0b5708a070eea50a9a050a5615772b9a7259 Mon Sep 17 00:00:00 2001
 From: Irina Nazarova <inazarova@evilmartians.com>
 Date: Wed, 23 Dec 2026 11:55:20 -0800
 Subject: [PATCH] hmac: compute HMAC.digest and HMAC.hexdigest with HMAC()
 
 OpenSSL::HMAC.digest and .hexdigest created an OpenSSL::HMAC instance
 for every call: an EVP_PKEY built from the key, an EVP_MD_CTX, and
-EVP_DigestSignInit(). On OpenSSL 3 that path goes through the legacy
-EVP_PKEY-to-provider bridge, and EVP_DigestSignFinal() duplicates the
-EVP_PKEY_CTX once more, so most of the time goes to setup rather than
-hashing.
+EVP_DigestSignInit(). On OpenSSL 3 that path goes through the MAC
+legacy bridge, which wraps EVP_MAC as a signature algorithm, and
+EVP_DigestSignFinal() duplicates the EVP_PKEY_CTX once more, so most
+of the time goes to setup rather than hashing.
 
 Implement both in C with the one-shot HMAC() function instead. It is
-available in every library we support: OpenSSL 1.1.1, OpenSSL 3.x
-(where it is EVP_Q_mac()), LibreSSL and AWS-LC. OpenSSL 3.0 deprecated
-every other function in <openssl/hmac.h> but not HMAC(), and it carries
-no deprecation marker in the 3.6 or 4.1 headers. It needs no EVP_PKEY,
-and the only Ruby object allocated is the result.
+available in every library we support: OpenSSL 1.1.1, OpenSSL 3.x and
+4.x (where it wraps EVP_Q_mac()), LibreSSL and AWS-LC. Every other
+function in <openssl/hmac.h> is deprecated as of OpenSSL 3.0; HMAC()
+is not. It needs no EVP_PKEY, and each call allocates two fewer Ruby
+objects (one instead of three for a digest name like "SHA256").
 
-This partly reverts commit 0317e2f ("hmac: migrate from the low-level
-HMAC API to the EVP API"), which moved these methods to Ruby when the
-HMAC_CTX API was deprecated. Unlike the code removed there, the result
-is written to a buffer on the stack, not to HMAC()'s static buffer.
+This partly reverts commit 0317e2fc028be40a7d64d0e4337d3e21539613ce
+("hmac: migrate from the low-level HMAC API to the EVP API").
+.hexdigest is close to the version removed there. .digest used
+HMAC()'s static buffer and ignored failure; it now writes to a stack
+buffer and checks the result.
 
-If HMAC() fails, the HMAC.new code path runs instead, so the class
-methods accept the same inputs as before and raise the same
-OpenSSL::HMACError. The two paths can disagree under a FIPS provider
-configured with hmac-key-check: up to OpenSSL 3.5.8, 3.6.4 and 4.0.2,
-it rejected keys shorter than 112 bits in EVP_MAC, which HMAC() uses
-on OpenSSL 3, but not in EVP_DigestSign*().
+If HMAC() fails, the class methods run the HMAC.new path, moved into
+ossl_hmac_ctx_new() and shared with #initialize, so they accept the
+same inputs and raise the same errors as before. The two paths
+disagree in FIPS providers 3.4.x, 3.5.0 to 3.5.8, 3.6.0 to 3.6.4 and
+4.0.0 to 4.0.2 when hmac-key-check is on: EVP_MAC, which HMAC() uses,
+rejects keys shorter than 112 bits there, and the EVP_PKEY path
+doesn't (fixed in https://github.com/openssl/openssl/pull/30150).
+HMAC() also fails for digests it rejects, such as SHAKE256, where the
+fallback raises the same HMACError as HMAC.new. A digest larger than
+EVP_MAX_MD_SIZE takes the same path, since HMAC() doesn't know the
+size of the output buffer.
 
-The output and the exceptions raised for a bad digest name or a
-non-String key or data are unchanged. The key bytes are the ones read
-before data is converted, as with HMAC.new(key, digest) << data, even
-if data#to_str modifies the key string. HMAC.base64digest is built on
-HMAC.digest and gets the same speedup.
+A subclass or a prepended module that overrides HMAC.new, #initialize,
+#<<, #digest or #hexdigest no longer affects the two class methods, as
+before commit 0317e2fc028be40a7d64d0e4337d3e21539613ce.
+Non-String data is converted before the HMAC is set up, so it raises
+TypeError where HMAC.new would have raised HMACError first, for
+example with SHAKE256 or a key a FIPS provider rejects. An unknown
+digest still raises DigestError first. The key is read after
+data#to_str returns.
 
-A subclass or a prepended module that overrides #initialize or #update
-no longer affects the two class methods, as before 0317e2f.
+See https://github.com/ruby/openssl/issues/1205 for the discussion.
 ---
- ext/openssl/ossl_hmac.c   | 120 ++++++++++++++++++++++++++++++++++++++
- lib/openssl/hmac.rb       |  38 ------------
- test/openssl/test_hmac.rb |  40 +++++++++++++
- 3 files changed, 160 insertions(+), 38 deletions(-)
+ ext/openssl/ossl_hmac.c   | 157 +++++++++++++++++++++++++++++++++-----
+ lib/openssl/hmac.rb       |  41 ----------
+ test/openssl/test_hmac.rb |  36 +++++++++
+ 3 files changed, 175 insertions(+), 59 deletions(-)
 
 diff --git a/ext/openssl/ossl_hmac.c b/ext/openssl/ossl_hmac.c
-index daead02..afd916a 100644
+index da8c7bd..d434714 100644
 --- a/ext/openssl/ossl_hmac.c
 +++ b/ext/openssl/ossl_hmac.c
-@@ -251,6 +251,124 @@ ossl_hmac_reset(VALUE self)
-     return self;
+@@ -8,6 +8,7 @@
+  * (See the file 'COPYING'.)
+  */
+ #include "ossl.h"
++#include <openssl/hmac.h>
+ 
+ #define GetHMAC(obj, ctx) do { \
+     TypedData_Get_Struct((obj), EVP_MD_CTX, &ossl_hmac_type, (ctx)); \
+@@ -51,6 +52,34 @@ ossl_hmac_alloc(VALUE klass)
  }
  
-+/* HMAC.new(key, md).update(data).digest, with the same errors */
-+static unsigned int
-+ossl_hmac_oneshot_evp(const EVP_MD *md, VALUE key, VALUE data,
-+                      unsigned char *buf)
+ 
++/* Raises HMACError on failure; the caller frees the returned context */
++static EVP_MD_CTX *
++ossl_hmac_ctx_new(const EVP_MD *md, VALUE key)
 +{
 +    EVP_MD_CTX *ctx;
 +    EVP_PKEY *pkey;
-+    size_t buf_len = EVP_MAX_MD_SIZE;
-+    const char *failed = NULL;
 +
 +    pkey = EVP_PKEY_new_raw_private_key(EVP_PKEY_HMAC, NULL,
 +                                        (unsigned char *)RSTRING_PTR(key),
@@ -71,15 +84,72 @@ index daead02..afd916a 100644
 +        EVP_PKEY_free(pkey);
 +        ossl_raise(eHMACError, "EVP_MD_CTX_new");
 +    }
-+    if (EVP_DigestSignInit(ctx, NULL, md, NULL, pkey) != 1)
-+        failed = "EVP_DigestSignInit";
-+    else if (EVP_DigestSignUpdate(ctx, RSTRING_PTR(data),
-+                                  RSTRING_LEN(data)) != 1)
++    if (EVP_DigestSignInit(ctx, NULL, md, NULL, pkey) != 1) {
++        EVP_MD_CTX_free(ctx);
++        EVP_PKEY_free(pkey);
++        ossl_raise(eHMACError, "EVP_DigestSignInit");
++    }
++    /* Decrement reference counter; EVP_MD_CTX still keeps it */
++    EVP_PKEY_free(pkey);
++
++    return ctx;
++}
++
+ /*
+  *  call-seq:
+  *     HMAC.new(key, digest) -> hmac
+@@ -83,32 +112,15 @@ static VALUE
+ ossl_hmac_initialize(VALUE self, VALUE key, VALUE digest)
+ {
+     EVP_MD_CTX *ctx;
+-    EVP_PKEY *pkey;
+     const EVP_MD *md;
+     VALUE md_holder;
+ 
+     ossl_want_uninitialized(self, &ossl_hmac_type);
+     StringValue(key);
+     md = ossl_evp_md_fetch(digest, &md_holder);
+-    pkey = EVP_PKEY_new_raw_private_key(EVP_PKEY_HMAC, NULL,
+-                                        (unsigned char *)RSTRING_PTR(key),
+-                                        RSTRING_LENINT(key));
+-    if (!pkey)
+-        ossl_raise(eHMACError, "EVP_PKEY_new_raw_private_key");
+-    ctx = EVP_MD_CTX_new();
+-    if (!ctx) {
+-        EVP_PKEY_free(pkey);
+-        ossl_raise(eHMACError, "EVP_MD_CTX_new");
+-    }
+-    if (EVP_DigestSignInit(ctx, NULL, md, NULL, pkey) != 1) {
+-        EVP_MD_CTX_free(ctx);
+-        EVP_PKEY_free(pkey);
+-        ossl_raise(eHMACError, "EVP_DigestSignInit");
+-    }
++    ctx = ossl_hmac_ctx_new(md, key);
+     RTYPEDDATA_DATA(self) = ctx;
+     rb_ivar_set(self, id_md_holder, md_holder);
+-    /* Decrement reference counter; EVP_MD_CTX still keeps it */
+-    EVP_PKEY_free(pkey);
+ 
+     return self;
+ }
+@@ -252,6 +264,113 @@ ossl_hmac_reset(VALUE self)
+     return self;
+ }
+ 
++/* HMAC.new(key, md).update(data).digest, with the same errors */
++static unsigned int
++ossl_hmac_oneshot_evp(const EVP_MD *md, VALUE key, VALUE data,
++                      unsigned char *buf)
++{
++    EVP_MD_CTX *ctx = ossl_hmac_ctx_new(md, key);
++    size_t buf_len = EVP_MAX_MD_SIZE;
++    const char *failed = NULL;
++
++    if (EVP_DigestSignUpdate(ctx, RSTRING_PTR(data), RSTRING_LEN(data)) != 1)
 +        failed = "EVP_DigestSignUpdate";
 +    else if (EVP_DigestSignFinal(ctx, buf, &buf_len) != 1)
 +        failed = "EVP_DigestSignFinal";
 +    EVP_MD_CTX_free(ctx);
-+    EVP_PKEY_free(pkey);
 +    if (failed)
 +        ossl_raise(eHMACError, "%s", failed);
 +
@@ -88,8 +158,12 @@ index daead02..afd916a 100644
 +
 +/*
 + * Falls back to the HMAC.new path if HMAC() fails, so both accept the same
-+ * keys: with hmac-key-check, FIPS providers up to 3.5.8, 3.6.4 and 4.0.2
-+ * reject keys under 112 bits in EVP_MAC (used by HMAC()) only.
++ * keys and raise the same errors. With hmac-key-check, FIPS providers 3.4.x,
++ * 3.5.0 to 3.5.8, 3.6.0 to 3.6.4 and 4.0.0 to 4.0.2 reject keys under 112 bits
++ * in EVP_MAC, which HMAC() uses, but not in the EVP_PKEY path.
++ *
++ * HMAC() writes EVP_MD_size() bytes to buf, so a digest larger than
++ * EVP_MAX_MD_SIZE goes to the EVP_PKEY path, which checks the size.
 + */
 +static unsigned int
 +ossl_hmac_oneshot(VALUE digest, VALUE key, VALUE data, unsigned char *buf)
@@ -100,12 +174,9 @@ index daead02..afd916a 100644
 +
 +    StringValue(key);
 +    md = ossl_evp_md_fetch(digest, &md_holder);
-+    if (!RB_TYPE_P(data, T_STRING)) {
-+        /* data#to_str may modify key; HMAC.new would have read it first */
-+        key = rb_str_new_frozen(key);
-+        StringValue(data);
-+    }
-+    if (!HMAC(md, RSTRING_PTR(key), RSTRING_LENINT(key),
++    StringValue(data);
++    if (EVP_MD_size(md) > EVP_MAX_MD_SIZE ||
++        !HMAC(md, RSTRING_PTR(key), RSTRING_LENINT(key),
 +              (const unsigned char *)RSTRING_PTR(data), RSTRING_LEN(data),
 +              buf, &buf_len)) {
 +        ossl_clear_error();
@@ -126,7 +197,8 @@ index daead02..afd916a 100644
 + * specifies the digest algorithm to use. This may be a String representing
 + * the algorithm name or an instance of OpenSSL::Digest.
 + *
-+ * === Example
++ * Example:
++ *
 + *  key = 'key'
 + *  data = 'The quick brown fox jumps over the lazy dog'
 + *
@@ -150,12 +222,14 @@ index daead02..afd916a 100644
 + * parameter specifies the digest algorithm to use. This may be a String
 + * representing the algorithm name or an instance of OpenSSL::Digest.
 + *
-+ * === Example
-+ *  key = 'key'
-+ *  data = 'The quick brown fox jumps over the lazy dog'
++ * Example:
 + *
-+ *  hmac = OpenSSL::HMAC.hexdigest('SHA1', key, data)
-+ *  #=> "de7c9b85b8b78aa6bc8a7a36f70a90701c9db4d9"
++ *   key = 'key'
++ *   data = 'The quick brown fox jumps over the lazy dog'
++ *
++ *   hmac = OpenSSL::HMAC.hexdigest('SHA1', key, data)
++ *   #=> "de7c9b85b8b78aa6bc8a7a36f70a90701c9db4d9"
++ *
 + */
 +static VALUE
 +ossl_hmac_s_hexdigest(VALUE klass, VALUE digest, VALUE key, VALUE data)
@@ -172,7 +246,7 @@ index daead02..afd916a 100644
  /*
   * INIT
   */
-@@ -289,6 +407,8 @@ Init_ossl_hmac(void)
+@@ -290,6 +409,8 @@ Init_ossl_hmac(void)
      cHMAC = rb_define_class_under(mOSSL, "HMAC", rb_cObject);
  
      rb_define_alloc_func(cHMAC, ossl_hmac_alloc);
@@ -182,10 +256,10 @@ index daead02..afd916a 100644
      rb_define_method(cHMAC, "initialize", ossl_hmac_initialize, 2);
      rb_define_method(cHMAC, "initialize_copy", ossl_hmac_copy, 1);
 diff --git a/lib/openssl/hmac.rb b/lib/openssl/hmac.rb
-index c8c844d..b20efc3 100644
+index 76af77b..62e1b84 100644
 --- a/lib/openssl/hmac.rb
 +++ b/lib/openssl/hmac.rb
-@@ -19,44 +19,6 @@ module OpenSSL
+@@ -19,47 +19,6 @@ module OpenSSL
      end
  
      class << self
@@ -196,7 +270,8 @@ index c8c844d..b20efc3 100644
 -      # specifies the digest algorithm to use. This may be a String representing
 -      # the algorithm name or an instance of OpenSSL::Digest.
 -      #
--      # === Example
+-      # Example:
+-      #
 -      #  key = 'key'
 -      #  data = 'The quick brown fox jumps over the lazy dog'
 -      #
@@ -215,12 +290,14 @@ index c8c844d..b20efc3 100644
 -      # parameter specifies the digest algorithm to use. This may be a String
 -      # representing the algorithm name or an instance of OpenSSL::Digest.
 -      #
--      # === Example
--      #  key = 'key'
--      #  data = 'The quick brown fox jumps over the lazy dog'
+-      # Example:
 -      #
--      #  hmac = OpenSSL::HMAC.hexdigest('SHA1', key, data)
--      #  #=> "de7c9b85b8b78aa6bc8a7a36f70a90701c9db4d9"
+-      #   key = 'key'
+-      #   data = 'The quick brown fox jumps over the lazy dog'
+-      #
+-      #   hmac = OpenSSL::HMAC.hexdigest('SHA1', key, data)
+-      #   #=> "de7c9b85b8b78aa6bc8a7a36f70a90701c9db4d9"
+-      #
 -      def hexdigest(digest, key, data)
 -        hmac = new(key, digest)
 -        hmac << data
@@ -231,10 +308,10 @@ index c8c844d..b20efc3 100644
        #    HMAC.base64digest(digest, key, data) -> aString
        #
 diff --git a/test/openssl/test_hmac.rb b/test/openssl/test_hmac.rb
-index a34783d..fb53115 100644
+index a34783d..cc4b671 100644
 --- a/test/openssl/test_hmac.rb
 +++ b/test/openssl/test_hmac.rb
-@@ -71,6 +71,46 @@ class OpenSSL::TestHMAC < OpenSSL::TestCase
+@@ -71,6 +71,42 @@ class OpenSSL::TestHMAC < OpenSSL::TestCase
      assert_equal "b0344c61d8db38535ca8afceaf0bf12b881dc200c9833da726e9376c2e32cff7", hexdigest
      b64digest = OpenSSL::HMAC.base64digest("SHA256", key, "Hi There")
      assert_equal "sDRMYdjbOFNcqK/OrwvxK4gdwgDJgz2nJuk3bC4yz/c=", b64digest
@@ -254,29 +331,25 @@ index a34783d..fb53115 100644
 +    }
 +    assert_raise(TypeError) { OpenSSL::HMAC.digest("SHA256", nil, "Hi There") }
 +    assert_raise(TypeError) { OpenSSL::HMAC.hexdigest("SHA256", key, nil) }
-+
-+    # The key is read before data#to_str runs, as in HMAC.new(key, md) << data
-+    %i[digest hexdigest].each do |m|
-+      k = key.dup
-+      data = Object.new
-+      data.define_singleton_method(:to_str) { k.replace("x" * 100); "Hi There" }
-+      assert_equal OpenSSL::HMAC.public_send(m, "SHA256", key, "Hi There"),
-+                   OpenSSL::HMAC.public_send(m, "SHA256", k, data)
-+    end
 +  end
 +
-+  def test_singleton_methods_accept_what_new_accepts
-+    # Short keys under a FIPS provider with hmac-key-check (see ossl_hmac_oneshot)
-+    ["", "k", "k" * 13, "k" * 14, "k" * 32].each do |key|
++  def test_singleton_methods_match_new
++    # When HMAC() fails, the class methods take the HMAC.new path: for short
++    # keys under some FIPS providers with hmac-key-check, and for digests
++    # HMAC() rejects, such as SHAKE256
++    [["SHA256", ""], ["SHA256", "k"], ["SHA256", "k" * 13],
++     ["SHA256", "k" * 14], ["SHA256", "k" * 32], ["SHAKE256", "key"]].each do |md, key|
 +      begin
-+        expected = OpenSSL::HMAC.new(key, "SHA256").update("data").digest
-+      rescue OpenSSL::HMACError
-+        assert_raise(OpenSSL::HMACError) { OpenSSL::HMAC.digest("SHA256", key, "data") }
-+        assert_raise(OpenSSL::HMACError) { OpenSSL::HMAC.hexdigest("SHA256", key, "data") }
++        expected = OpenSSL::HMAC.new(key, md).update("data").digest
++      rescue OpenSSL::HMACError, OpenSSL::Digest::DigestError => e
++        e1 = assert_raise(e.class) { OpenSSL::HMAC.digest(md, key, "data") }
++        e2 = assert_raise(e.class) { OpenSSL::HMAC.hexdigest(md, key, "data") }
++        assert_equal e.message, e1.message
++        assert_equal e.message, e2.message
 +        next
 +      end
-+      assert_equal expected, OpenSSL::HMAC.digest("SHA256", key, "data")
-+      assert_equal expected.unpack1("H*"), OpenSSL::HMAC.hexdigest("SHA256", key, "data")
++      assert_equal expected, OpenSSL::HMAC.digest(md, key, "data")
++      assert_equal expected.unpack1("H*"), OpenSSL::HMAC.hexdigest(md, key, "data")
 +    end
    end
  
