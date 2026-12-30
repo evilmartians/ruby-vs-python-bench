@@ -1,0 +1,14 @@
+source 'https://rubygems.org'
+
+# The roda-sequel-stack Gemfile, less what this app does not use: sassc and
+# the assets plugin (one static stylesheet instead), sequel_pg (SQLite here),
+# refrigerator (off by default in the template), and the test gems.
+gem 'roda', '>= 3.111.0'
+gem 'sequel', '>= 5.111.1'
+gem 'sqlite3', '>= 2.12.0'
+gem 'tilt', '>= 2.10.0'
+gem 'erubi', '>= 1.13.1'
+gem 'rack-unreloader', '>= 2.1'
+gem 'puma', '>= 8.2.1'
+gem 'rake'
+gem 'logger'

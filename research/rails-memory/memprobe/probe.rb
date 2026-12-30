@@ -66,6 +66,21 @@ module MemProbe
       io.puts "YJIT #{s.slice(*keys).inspect}"
       io.puts "YJIT_all_keys #{s.keys.grep(/size|bytes|count_?$|page/).inspect}"
     end
+    if defined?(RubyVM::ZJIT) && RubyVM::ZJIT.enabled?
+      z = RubyVM::ZJIT.stats
+      io.puts "ZJIT #{z.select { |k, _| k.to_s =~ /bytes|compiled|jit_frame|count/ }.inspect}"
+    end
+    io.puts "zjit_enabled #{defined?(RubyVM::ZJIT) && RubyVM::ZJIT.enabled?}"
+    if defined?(Coverage) && Coverage.respond_to?(:running?) && Coverage.running?
+      res = Coverage.peek_result
+      total = called = 0; files = 0
+      res.each_value do |h|
+        next unless h.is_a?(Hash) && h[:methods]
+        files += 1
+        h[:methods].each_value { |n| total += 1; called += 1 if n > 0 }
+      end
+      io.puts "coverage_methods files=#{files} defined=#{total} called=#{called}"
+    end
     begin
       libc
       so = $LOADED_FEATURES.grep(/sqlite3_native\.so/).first

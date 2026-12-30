@@ -1,0 +1,136 @@
+2026-12-29 16:22:46 whole rails-o3-8x3 c32 r1 load-before 3.56 2.11 3.88 | RESULT rps=1003.1 p50=28.723 p90=61.009 p99=119.133 requests=30122 sock_errors=0 http_errors=0
+2026-12-29 16:23:20 whole rails-o3-8x3 c64 r1 load-before 6.21 2.98 4.12 | RESULT rps=897.6 p50=65.711 p90=108.520 p99=192.091 requests=26973 sock_errors=0 http_errors=0
+2026-12-29 16:23:22 whole rails-o3-8x3 r1 rss 91/55 150/111 148/109 147/110 149/109 146/107 149/110 150/111 151/112 | rss 1280 MB pss 935 MB in 9 processes
+2026-12-29 16:24:34 whole rails-pgo-lto-8x3 c32 r1 load-before 8.72 4.46 4.55 | RESULT rps=1109.9 p50=25.659 p90=57.243 p99=118.885 requests=33330 sock_errors=0 http_errors=0
+2026-12-29 16:25:08 whole rails-pgo-lto-8x3 c64 r1 load-before 10.97 5.46 4.88 | RESULT rps=1075.8 p50=55.146 p90=92.570 p99=163.882 requests=32322 sock_errors=0 http_errors=0
+2026-12-29 16:25:10 whole rails-pgo-lto-8x3 r1 rss 88/52 144/106 141/104 148/108 146/106 144/105 145/106 145/107 146/107 | rss 1247 MB pss 900 MB in 9 processes
+2026-12-29 16:26:22 whole rails-o3-8x3-slim c32 r1 load-before 9.76 6.32 5.23 | RESULT rps=1032.0 p50=27.024 p90=60.676 p99=126.346 requests=30990 sock_errors=0 http_errors=0
+2026-12-29 16:26:59 whole rails-o3-8x3-slim c64 r1 load-before 11.14 7.01 5.50 | RESULT rps=1060.1 p50=56.238 p90=90.961 p99=163.804 requests=31840 sock_errors=0 http_errors=0
+2026-12-29 16:27:01 whole rails-o3-8x3-slim r1 rss 74/46 137/105 136/105 135/104 133/103 135/104 135/104 137/105 137/105 | rss 1160 MB pss 881 MB in 9 processes
+2026-12-29 16:28:16 whole rails-pgo-lto-8x3-slim c32 r1 load-before 8.64 7.16 5.68 | RESULT rps=1182.3 p50=24.201 p90=53.857 p99=116.263 requests=35498 sock_errors=0 http_errors=0
+2026-12-29 16:28:50 whole rails-pgo-lto-8x3-slim c64 r1 load-before 10.73 7.91 5.99 | RESULT rps=1220.4 p50=47.148 p90=83.333 p99=145.879 requests=36664 sock_errors=0 http_errors=0
+2026-12-29 16:28:53 whole rails-pgo-lto-8x3-slim r1 rss 73/45 136/105 137/106 134/104 138/106 133/103 137/105 136/104 134/105 | rss 1158 MB pss 884 MB in 9 processes
+2026-12-29 16:30:03 whole django-jinja-sync-17 c32 r1 load-before 11.36 8.65 6.38 | RESULT rps=787.6 p50=38.875 p90=52.114 p99=71.663 requests=23649 sock_errors=0 http_errors=0
+2026-12-29 16:30:37 whole django-jinja-sync-17 c64 r1 load-before 12.83 9.27 6.67 | RESULT rps=741.8 p50=83.563 p90=101.249 p99=126.499 requests=22283 sock_errors=0 http_errors=0
+2026-12-29 16:30:39 whole django-jinja-sync-17 r1 rss 27/16 60/43 59/43 62/44 59/43 60/43 62/44 62/44 59/43 61/44 59/43 61/44 59/43 59/43 58/43 60/43 61/43 60/43 | rss 1048 MB pss 753 MB in 18 processes
+2026-12-29 16:31:53 whole django-jinja-sync-17-pyplain c32 r1 load-before 11.41 9.68 7.02 | RESULT rps=675.7 p50=45.539 p90=61.155 p99=82.362 requests=20290 sock_errors=0 http_errors=0
+2026-12-29 16:32:26 whole django-jinja-sync-17-pyplain c64 r1 load-before 12.98 10.22 7.30 | RESULT rps=661.4 p50=93.662 p90=113.811 p99=140.479 requests=19872 sock_errors=0 http_errors=0
+2026-12-29 16:32:29 whole django-jinja-sync-17-pyplain r1 rss 27/16 61/43 58/43 58/43 59/43 60/43 59/43 60/44 59/43 62/44 59/44 59/43 59/43 61/44 62/44 59/43 62/44 58/43 | rss 1043 MB pss 753 MB in 18 processes
+2026-12-29 16:33:37 whole django-sync-17 c32 r1 load-before 12.30 10.60 7.65 | RESULT rps=592.1 p50=52.266 p90=71.571 p99=97.451 requests=17777 sock_errors=0 http_errors=0
+2026-12-29 16:34:11 whole django-sync-17 c64 r1 load-before 12.79 10.96 7.88 | RESULT rps=604.6 p50=103.988 p90=124.467 p99=146.258 requests=18162 sock_errors=0 http_errors=0
+2026-12-29 16:34:13 whole django-sync-17 r1 rss 27/16 55/40 57/40 54/40 56/40 56/40 56/40 55/40 57/40 57/40 57/40 57/40 56/40 57/40 58/40 58/40 58/40 57/40 | rss 989 MB pss 692 MB in 18 processes
+2026-12-29 16:35:22 whole django-sync-17-pyplain c32 r1 load-before 12.10 11.15 8.18 | RESULT rps=536.4 p50=58.411 p90=78.628 p99=103.601 requests=16107 sock_errors=0 http_errors=0
+2026-12-29 16:35:56 whole django-sync-17-pyplain c64 r1 load-before 12.91 11.52 8.41 | RESULT rps=478.7 p50=131.037 p90=160.523 p99=192.168 requests=14381 sock_errors=0 http_errors=0
+2026-12-29 16:35:58 whole django-sync-17-pyplain r1 rss 27/16 57/40 57/40 57/40 56/40 58/40 55/40 58/40 55/40 59/41 56/40 58/40 56/40 57/40 56/40 57/40 55/40 56/40 | rss 992 MB pss 694 MB in 18 processes
+2026-12-29 16:37:08 whole django-jinja-sync-8 c32 r1 load-before 9.46 10.99 8.47 | RESULT rps=694.8 p50=44.353 p90=54.535 p99=66.487 requests=20859 sock_errors=0 http_errors=0
+2026-12-29 16:37:44 whole django-jinja-sync-8 c64 r1 load-before 8.14 10.47 8.39 | RESULT rps=644.8 p50=96.983 p90=110.584 p99=127.586 requests=19381 sock_errors=0 http_errors=0
+2026-12-29 16:37:46 whole django-jinja-sync-8 r1 rss 27/16 59/44 59/44 59/44 59/44 59/44 59/44 62/48 59/44 | rss 499 MB pss 374 MB in 9 processes
+2026-12-29 16:38:55 whole django-jinja-sync-8-pyplain c32 r1 load-before 6.33 9.43 8.17 | RESULT rps=666.5 p50=46.519 p90=55.816 p99=67.299 requests=20008 sock_errors=0 http_errors=0
+2026-12-29 16:39:28 whole django-jinja-sync-8-pyplain c64 r1 load-before 6.49 9.10 8.11 | RESULT rps=660.8 p50=94.676 p90=107.361 p99=124.801 requests=19850 sock_errors=0 http_errors=0
+2026-12-29 16:39:31 whole django-jinja-sync-8-pyplain r1 rss 28/16 62/46 61/45 59/44 60/44 59/44 60/44 59/44 60/44 | rss 508 MB pss 372 MB in 9 processes
+2026-12-29 16:40:39 whole roda-o3-8x3 c32 r1 load-before 6.70 8.53 7.98 | RESULT rps=2841.9 p50=10.377 p90=19.680 p99=33.077 requests=85314 sock_errors=0 http_errors=0
+2026-12-29 16:41:13 whole roda-o3-8x3 c64 r1 load-before 9.56 9.02 8.16 | RESULT rps=2940.3 p50=20.283 p90=36.148 p99=58.716 requests=88337 sock_errors=0 http_errors=0
+2026-12-29 16:41:16 whole roda-o3-8x3 r1 rss 42/25 84/66 87/69 87/69 87/68 87/69 84/66 86/68 86/68 | rss 730 MB pss 568 MB in 9 processes
+2026-12-29 16:42:26 whole roda-pgo-lto-8x3 c32 r1 load-before 11.52 9.87 8.53 | RESULT rps=3297.6 p50=8.888 p90=16.842 p99=28.177 requests=98989 sock_errors=0 http_errors=0
+2026-12-29 16:43:01 whole roda-pgo-lto-8x3 c64 r1 load-before 11.02 9.96 8.62 | RESULT rps=3669.6 p50=16.302 p90=29.274 p99=46.756 requests=110257 sock_errors=0 http_errors=0
+2026-12-29 16:43:04 whole roda-pgo-lto-8x3 r1 rss 40/25 87/70 86/69 86/69 85/69 85/68 84/69 87/70 86/70 | rss 727 MB pss 579 MB in 9 processes
+2026-12-29 16:44:19 whole fastapi-8 c32 r1 load-before 13.83 10.85 9.02 | RESULT rps=813.4 p50=37.345 p90=64.966 p99=103.768 requests=24426 sock_errors=0 http_errors=0
+2026-12-29 16:44:53 whole fastapi-8 c64 r1 load-before 18.79 12.32 9.58 | RESULT rps=833.6 p50=72.203 p90=120.728 p99=189.067 requests=25053 sock_errors=0 http_errors=0
+2026-12-29 16:44:55 whole fastapi-8 r1 rss 100/82 13/7 120/96 128/102 125/100 134/104 130/103 126/99 124/98 129/100 | rss 1129 MB pss 892 MB in 10 processes
+2026-12-29 16:46:08 whole fastapi-8-pyplain c32 r1 load-before 20.39 14.75 10.68 | RESULT rps=758.7 p50=40.340 p90=67.580 p99=110.173 requests=22781 sock_errors=0 http_errors=0
+2026-12-29 16:46:43 whole fastapi-8-pyplain c64 r1 load-before 21.88 15.65 11.12 | RESULT rps=738.2 p50=82.652 p90=129.602 p99=192.881 requests=22191 sock_errors=0 http_errors=0
+2026-12-29 16:46:46 whole fastapi-8-pyplain r1 rss 100/82 15/7 122/101 127/102 127/100 123/101 126/101 123/97 126/99 125/100 | rss 1113 MB pss 891 MB in 10 processes
+2026-12-29 16:47:58 whole fastapi-16 c32 r1 load-before 20.80 16.81 11.89 | RESULT rps=868.3 p50=34.328 p90=64.751 p99=114.816 requests=26075 sock_errors=0 http_errors=0
+2026-12-29 16:48:32 whole fastapi-16 c64 r1 load-before 21.39 17.50 12.31 | RESULT rps=844.3 p50=70.597 p90=128.947 p99=287.344 requests=25384 sock_errors=0 http_errors=0
+2026-12-29 16:48:34 whole fastapi-16 r1 rss 100/81 13/7 114/90 118/94 114/90 120/93 123/94 112/87 125/97 120/94 116/87 113/88 131/98 117/89 119/93 115/88 119/94 115/92 | rss 2003 MB pss 1558 MB in 18 processes
+2026-12-29 16:49:47 whole fastapi-16 c32 r2 load-before 22.60 19.47 13.45 | RESULT rps=719.9 p50=42.306 p90=71.169 p99=114.061 requests=21616 sock_errors=0 http_errors=0
+2026-12-29 16:50:22 whole fastapi-16 c64 r2 load-before 21.82 19.69 13.75 | RESULT rps=755.7 p50=79.116 p90=140.920 p99=278.508 requests=22718 sock_errors=0 http_errors=0
+2026-12-29 16:50:24 whole fastapi-16 r2 rss 100/81 13/7 109/87 102/82 115/90 124/98 115/88 117/89 121/96 121/95 123/93 115/94 115/89 128/100 115/93 117/91 115/90 117/94 | rss 1981 MB pss 1557 MB in 18 processes
+2026-12-29 16:51:37 whole fastapi-8-pyplain c32 r2 load-before 24.65 21.48 14.84 | RESULT rps=664.3 p50=45.811 p90=80.340 p99=126.818 requests=19950 sock_errors=0 http_errors=0
+2026-12-29 16:52:11 whole fastapi-8-pyplain c64 r2 load-before 21.30 21.04 14.98 | RESULT rps=659.1 p50=92.718 p90=154.639 p99=229.111 requests=19813 sock_errors=0 http_errors=0
+2026-12-29 16:52:13 whole fastapi-8-pyplain r2 rss 100/82 15/7 126/97 122/94 127/102 129/103 123/96 128/104 128/102 126/101 | rss 1123 MB pss 888 MB in 10 processes
+2026-12-29 16:53:26 whole fastapi-8 c32 r2 load-before 19.78 21.33 15.60 | RESULT rps=765.4 p50=39.670 p90=69.672 p99=110.089 requests=22984 sock_errors=0 http_errors=0
+2026-12-29 16:54:00 whole fastapi-8 c64 r2 load-before 22.56 21.88 15.97 | RESULT rps=841.8 p50=71.855 p90=116.972 p99=177.089 requests=25299 sock_errors=0 http_errors=0
+2026-12-29 16:54:02 whole fastapi-8 r2 rss 99/82 13/7 125/99 119/98 130/104 131/105 125/99 125/100 128/102 126/102 | rss 1120 MB pss 898 MB in 10 processes
+2026-12-29 16:55:11 whole roda-pgo-lto-8x3 c32 r2 load-before 17.53 21.08 16.18 | RESULT rps=3161.9 p50=9.296 p90=17.498 p99=29.004 requests=94915 sock_errors=0 http_errors=0
+2026-12-29 16:55:48 whole roda-pgo-lto-8x3 c64 r2 load-before 14.25 19.90 15.97 | RESULT rps=3367.9 p50=17.743 p90=32.511 p99=52.480 requests=101131 sock_errors=0 http_errors=0
+2026-12-29 16:55:50 whole roda-pgo-lto-8x3 r2 rss 41/25 84/69 86/69 85/69 84/68 86/69 84/67 86/69 84/67 | rss 721 MB pss 571 MB in 9 processes
+2026-12-29 16:57:02 whole roda-o3-8x3 c32 r2 load-before 11.52 17.99 15.62 | RESULT rps=2958.8 p50=9.905 p90=19.376 p99=32.271 requests=88813 sock_errors=0 http_errors=0
+2026-12-29 16:57:37 whole roda-o3-8x3 c64 r2 load-before 11.87 17.42 15.52 | RESULT rps=3267.4 p50=18.273 p90=33.500 p99=53.359 requests=98169 sock_errors=0 http_errors=0
+2026-12-29 16:57:39 whole roda-o3-8x3 r2 rss 42/25 85/67 85/66 86/68 83/65 87/69 84/65 88/70 86/68 | rss 725 MB pss 563 MB in 9 processes
+2026-12-29 16:58:49 whole django-jinja-sync-8-pyplain c32 r2 load-before 8.53 15.45 14.99 | RESULT rps=627.0 p50=48.533 p90=58.694 p99=78.887 requests=18828 sock_errors=0 http_errors=0
+2026-12-29 16:59:24 whole django-jinja-sync-8-pyplain c64 r2 load-before 7.59 14.42 14.66 | RESULT rps=648.6 p50=96.518 p90=110.465 p99=133.003 requests=19490 sock_errors=0 http_errors=0
+2026-12-29 16:59:27 whole django-jinja-sync-8-pyplain r2 rss 28/16 62/45 61/45 62/45 62/45 62/45 62/45 62/45 61/45 | rss 524 MB pss 375 MB in 9 processes
+2026-12-29 17:00:38 whole django-jinja-sync-8 c32 r2 load-before 5.65 12.34 13.91 | RESULT rps=652.6 p50=47.118 p90=56.729 p99=71.988 requests=19590 sock_errors=0 http_errors=0
+2026-12-29 17:01:13 whole django-jinja-sync-8 c64 r2 load-before 5.50 11.58 13.60 | RESULT rps=690.9 p50=90.830 p90=103.362 p99=115.219 requests=20760 sock_errors=0 http_errors=0
+2026-12-29 17:01:15 whole django-jinja-sync-8 r2 rss 27/16 61/45 61/45 59/44 62/46 59/44 60/45 59/44 59/44 | rss 505 MB pss 374 MB in 9 processes
+2026-12-29 17:02:24 whole django-sync-17-pyplain c32 r2 load-before 8.31 10.96 13.23 | RESULT rps=530.6 p50=59.054 p90=79.329 p99=105.682 requests=15933 sock_errors=0 http_errors=0
+2026-12-29 17:02:58 whole django-sync-17-pyplain c64 r2 load-before 11.07 11.31 13.26 | RESULT rps=527.2 p50=119.171 p90=143.479 p99=169.439 requests=15844 sock_errors=0 http_errors=0
+2026-12-29 17:03:00 whole django-sync-17-pyplain r2 rss 27/16 58/40 58/40 58/40 57/40 58/40 59/41 58/40 59/40 57/40 55/40 57/40 56/40 59/41 57/40 55/40 58/40 56/40 | rss 1001 MB pss 698 MB in 18 processes
+2026-12-29 17:04:10 whole django-sync-17 c32 r2 load-before 11.76 11.49 13.18 | RESULT rps=607.8 p50=50.428 p90=68.719 p99=94.600 requests=18254 sock_errors=0 http_errors=0
+2026-12-29 17:04:44 whole django-sync-17 c64 r2 load-before 13.04 11.80 13.22 | RESULT rps=553.4 p50=109.487 p90=135.300 p99=166.298 requests=16632 sock_errors=0 http_errors=0
+2026-12-29 17:04:46 whole django-sync-17 r2 rss 27/16 55/40 57/40 58/40 55/40 56/40 58/41 58/40 57/40 59/41 58/41 58/40 57/40 55/40 55/40 56/40 57/40 58/40 | rss 994 MB pss 697 MB in 18 processes
+2026-12-29 17:05:55 whole django-jinja-sync-17-pyplain c32 r2 load-before 12.67 11.89 13.15 | RESULT rps=691.7 p50=44.382 p90=59.722 p99=80.233 requests=20773 sock_errors=0 http_errors=0
+2026-12-29 17:06:29 whole django-jinja-sync-17-pyplain c64 r2 load-before 13.64 12.17 13.19 | RESULT rps=674.6 p50=92.286 p90=111.143 p99=140.065 requests=20259 sock_errors=0 http_errors=0
+2026-12-29 17:06:31 whole django-jinja-sync-17-pyplain r2 rss 27/16 61/43 61/43 62/43 61/43 61/43 61/43 62/43 62/44 62/43 61/43 60/43 61/43 62/43 62/44 62/43 61/43 61/43 | rss 1072 MB pss 752 MB in 18 processes
+2026-12-29 17:07:41 whole django-jinja-sync-17 c32 r2 load-before 12.53 12.17 13.12 | RESULT rps=733.6 p50=41.693 p90=56.362 p99=76.749 requests=22027 sock_errors=0 http_errors=0
+2026-12-29 17:08:16 whole django-jinja-sync-17 c64 r2 load-before 13.47 12.40 13.16 | RESULT rps=744.9 p50=83.250 p90=102.451 p99=124.915 requests=22376 sock_errors=0 http_errors=0
+2026-12-29 17:08:18 whole django-jinja-sync-17 r2 rss 27/16 60/43 58/43 59/43 60/44 62/45 59/43 61/44 59/43 59/43 60/44 60/44 59/43 58/43 59/43 58/43 58/43 58/43 | rss 1033 MB pss 753 MB in 18 processes
+2026-12-29 17:09:30 whole rails-pgo-lto-8x3-slim c32 r2 load-before 11.43 11.97 12.95 | RESULT rps=1106.6 p50=23.953 p90=62.347 p99=117.149 requests=33230 sock_errors=0 http_errors=0
+2026-12-29 17:10:05 whole rails-pgo-lto-8x3-slim c64 r2 load-before 10.86 11.74 12.84 | RESULT rps=1108.7 p50=52.405 p90=95.208 p99=170.049 requests=33332 sock_errors=0 http_errors=0
+2026-12-29 17:10:08 whole rails-pgo-lto-8x3-slim r2 rss 73/46 136/106 136/105 135/105 136/106 137/106 135/105 135/104 135/105 | rss 1156 MB pss 888 MB in 9 processes
+2026-12-29 17:11:24 whole rails-o3-8x3-slim c32 r2 load-before 9.13 11.23 12.58 | RESULT rps=966.4 p50=29.167 p90=64.634 p99=134.646 requests=29020 sock_errors=0 http_errors=0
+2026-12-29 17:11:58 whole rails-o3-8x3-slim c64 r2 load-before 9.46 11.11 12.49 | RESULT rps=1012.8 p50=57.266 p90=97.148 p99=179.078 requests=30447 sock_errors=0 http_errors=0
+2026-12-29 17:12:00 whole rails-o3-8x3-slim r2 rss 74/46 134/103 134/102 132/102 136/104 134/103 135/103 134/102 138/105 | rss 1152 MB pss 869 MB in 9 processes
+2026-12-29 17:13:11 whole rails-pgo-lto-8x3 c32 r2 load-before 9.60 10.86 12.31 | RESULT rps=1126.1 p50=24.798 p90=55.599 p99=120.907 requests=33818 sock_errors=0 http_errors=0
+2026-12-29 17:13:45 whole rails-pgo-lto-8x3 c64 r2 load-before 9.72 10.74 12.21 | RESULT rps=1106.0 p50=53.477 p90=89.471 p99=157.841 requests=33245 sock_errors=0 http_errors=0
+2026-12-29 17:13:47 whole rails-pgo-lto-8x3 r2 rss 88/52 146/107 146/108 143/105 143/104 144/105 146/108 147/107 147/107 | rss 1250 MB pss 903 MB in 9 processes
+2026-12-29 17:14:57 whole rails-o3-8x3 c32 r2 load-before 9.21 10.41 11.99 | RESULT rps=996.9 p50=28.695 p90=63.091 p99=135.600 requests=29934 sock_errors=0 http_errors=0
+2026-12-29 17:15:32 whole rails-o3-8x3 c64 r2 load-before 10.96 10.74 12.05 | RESULT rps=1032.0 p50=56.644 p90=93.351 p99=171.519 requests=31009 sock_errors=0 http_errors=0
+2026-12-29 17:15:34 whole rails-o3-8x3 r2 rss 91/54 145/106 149/108 150/109 146/107 150/108 148/109 147/106 148/109 | rss 1275 MB pss 915 MB in 9 processes
+2026-12-29 17:16:44 whole rails-o3-8x3 c32 r3 load-before 9.16 10.22 11.76 | RESULT rps=988.8 p50=28.593 p90=65.656 p99=132.045 requests=29691 sock_errors=0 http_errors=0
+2026-12-29 17:17:18 whole rails-o3-8x3 c64 r3 load-before 9.62 10.26 11.72 | RESULT rps=962.1 p50=60.964 p90=100.557 p99=184.117 requests=28922 sock_errors=0 http_errors=0
+2026-12-29 17:17:20 whole rails-o3-8x3 r3 rss 91/54 148/108 150/108 147/108 148/108 147/108 150/110 148/108 147/107 | rss 1276 MB pss 918 MB in 9 processes
+2026-12-29 17:18:30 whole rails-pgo-lto-8x3 c32 r3 load-before 9.59 10.16 11.59 | RESULT rps=1056.0 p50=27.886 p90=58.108 p99=109.193 requests=31714 sock_errors=0 http_errors=0
+2026-12-29 17:19:04 whole rails-pgo-lto-8x3 c64 r3 load-before 10.26 10.22 11.55 | RESULT rps=1092.5 p50=56.712 p90=91.462 p99=163.793 requests=32820 sock_errors=0 http_errors=0
+2026-12-29 17:19:07 whole rails-pgo-lto-8x3 r3 rss 88/52 145/105 146/106 144/105 146/107 145/106 146/106 148/109 142/104 | rss 1249 MB pss 900 MB in 9 processes
+2026-12-29 17:20:18 whole rails-o3-8x3-slim c32 r3 load-before 8.33 9.75 11.29 | RESULT rps=967.4 p50=28.087 p90=67.017 p99=151.716 requests=29053 sock_errors=0 http_errors=0
+2026-12-29 17:20:52 whole rails-o3-8x3-slim c64 r3 load-before 9.56 9.94 11.30 | RESULT rps=938.4 p50=63.403 p90=104.415 p99=192.462 requests=28195 sock_errors=0 http_errors=0
+2026-12-29 17:20:55 whole rails-o3-8x3-slim r3 rss 74/46 132/100 136/104 135/102 138/106 133/103 138/105 137/106 137/104 | rss 1160 MB pss 876 MB in 9 processes
+2026-12-29 17:22:08 whole rails-pgo-lto-8x3-slim c32 r3 load-before 9.03 9.83 11.17 | RESULT rps=1002.0 p50=28.226 p90=65.013 p99=140.870 requests=30087 sock_errors=0 http_errors=0
+2026-12-29 17:22:44 whole rails-pgo-lto-8x3-slim c64 r3 load-before 10.16 10.10 11.21 | RESULT rps=1072.9 p50=54.861 p90=88.640 p99=164.001 requests=32242 sock_errors=0 http_errors=0
+2026-12-29 17:22:47 whole rails-pgo-lto-8x3-slim r3 rss 73/46 134/105 133/102 135/103 136/105 134/102 133/103 136/105 134/104 | rss 1149 MB pss 875 MB in 9 processes
+2026-12-29 17:23:55 whole django-jinja-sync-17 c32 r3 load-before 10.49 10.16 11.15 | RESULT rps=826.9 p50=36.945 p90=49.713 p99=68.103 requests=24825 sock_errors=0 http_errors=0
+2026-12-29 17:24:31 whole django-jinja-sync-17 c64 r3 load-before 12.47 10.65 11.28 | RESULT rps=818.1 p50=76.005 p90=91.612 p99=110.543 requests=24577 sock_errors=0 http_errors=0
+2026-12-29 17:24:33 whole django-jinja-sync-17 r3 rss 27/16 61/44 61/44 62/44 61/44 62/44 62/44 62/44 62/44 62/44 62/44 61/44 62/44 62/43 62/43 62/43 61/43 61/43 | rss 1075 MB pss 755 MB in 18 processes
+2026-12-29 17:25:43 whole django-jinja-sync-17-pyplain c32 r3 load-before 11.29 10.73 11.26 | RESULT rps=717.6 p50=42.699 p90=57.435 p99=79.027 requests=21551 sock_errors=0 http_errors=0
+2026-12-29 17:26:17 whole django-jinja-sync-17-pyplain c64 r3 load-before 13.49 11.32 11.44 | RESULT rps=737.2 p50=84.570 p90=100.044 p99=123.477 requests=22142 sock_errors=0 http_errors=0
+2026-12-29 17:26:19 whole django-jinja-sync-17-pyplain r3 rss 27/16 61/44 59/43 61/44 59/43 61/44 58/43 58/43 59/43 59/43 61/44 59/43 62/44 59/43 59/43 58/43 60/43 61/44 | rss 1042 MB pss 753 MB in 18 processes
+2026-12-29 17:27:28 whole django-sync-17 c32 r3 load-before 11.51 11.22 11.40 | RESULT rps=649.6 p50=48.169 p90=64.702 p99=85.027 requests=19501 sock_errors=0 http_errors=0
+2026-12-29 17:28:03 whole django-sync-17 c64 r3 load-before 12.50 11.57 11.51 | RESULT rps=680.6 p50=92.448 p90=110.286 p99=131.451 requests=20444 sock_errors=0 http_errors=0
+2026-12-29 17:28:06 whole django-sync-17 r3 rss 27/16 58/40 58/40 59/41 56/40 57/40 58/40 55/40 57/40 56/40 58/40 57/40 56/40 56/40 56/40 56/40 56/40 56/40 | rss 994 MB pss 697 MB in 18 processes
+2026-12-29 17:29:19 whole django-sync-17-pyplain c32 r3 load-before 11.73 11.54 11.51 | RESULT rps=558.8 p50=56.474 p90=74.842 p99=96.895 requests=16780 sock_errors=0 http_errors=0
+2026-12-29 17:29:53 whole django-sync-17-pyplain c64 r3 load-before 12.12 11.68 11.56 | RESULT rps=554.4 p50=113.837 p90=134.782 p99=156.487 requests=16654 sock_errors=0 http_errors=0
+2026-12-29 17:29:56 whole django-sync-17-pyplain r3 rss 27/16 56/40 56/40 56/40 56/40 57/40 57/40 58/40 56/40 55/40 56/40 58/41 57/40 55/40 56/41 56/40 56/40 55/40 | rss 985 MB pss 698 MB in 18 processes
+2026-12-29 17:31:05 whole django-jinja-sync-8 c32 r3 load-before 9.13 11.10 11.38 | RESULT rps=705.8 p50=43.944 p90=52.383 p99=61.865 requests=21195 sock_errors=0 http_errors=0
+2026-12-29 17:31:39 whole django-jinja-sync-8 c64 r3 load-before 7.50 10.49 11.17 | RESULT rps=736.1 p50=85.079 p90=98.208 p99=113.287 requests=22123 sock_errors=0 http_errors=0
+2026-12-29 17:31:43 whole django-jinja-sync-8 r3 rss 27/16 61/45 61/44 62/45 61/45 62/45 61/45 62/45 61/45 | rss 518 MB pss 374 MB in 9 processes
+2026-12-29 17:32:53 whole django-jinja-sync-8-pyplain c32 r3 load-before 5.37 9.22 10.67 | RESULT rps=676.3 p50=45.813 p90=55.311 p99=65.309 requests=20307 sock_errors=0 http_errors=0
+2026-12-29 17:33:27 whole django-jinja-sync-8-pyplain c64 r3 load-before 5.76 8.93 10.53 | RESULT rps=672.1 p50=92.966 p90=106.074 p99=126.123 requests=20200 sock_errors=0 http_errors=0
+2026-12-29 17:33:30 whole django-jinja-sync-8-pyplain r3 rss 27/16 60/45 61/45 61/45 60/45 62/45 62/45 61/45 62/45 | rss 517 MB pss 375 MB in 9 processes
+2026-12-29 17:34:41 whole roda-o3-8x3 c32 r3 load-before 6.37 8.36 10.20 | RESULT rps=3072.4 p50=9.559 p90=18.092 p99=29.728 requests=92240 sock_errors=0 http_errors=0
+2026-12-29 17:35:15 whole roda-o3-8x3 c64 r3 load-before 7.84 8.44 10.15 | RESULT rps=3228.3 p50=18.296 p90=33.536 p99=63.213 requests=96935 sock_errors=0 http_errors=0
+2026-12-29 17:35:18 whole roda-o3-8x3 r3 rss 42/25 87/69 85/67 85/68 86/68 87/69 86/68 85/68 88/70 | rss 730 MB pss 573 MB in 9 processes
+2026-12-29 17:36:27 whole roda-pgo-lto-8x3 c32 r3 load-before 10.43 9.09 10.25 | RESULT rps=3327.4 p50=8.847 p90=16.655 p99=27.526 requests=99877 sock_errors=0 http_errors=0
+2026-12-29 17:37:00 whole roda-pgo-lto-8x3 c64 r3 load-before 11.31 9.41 10.31 | RESULT rps=3707.1 p50=16.194 p90=29.422 p99=47.825 requests=111407 sock_errors=0 http_errors=0
+2026-12-29 17:37:03 whole roda-pgo-lto-8x3 r3 rss 41/25 86/69 85/68 86/69 84/67 85/68 85/68 86/69 83/67 | rss 721 MB pss 570 MB in 9 processes
+2026-12-29 17:38:18 whole fastapi-8 c32 r3 load-before 12.14 10.14 10.50 | RESULT rps=803.5 p50=34.821 p90=82.583 p99=148.012 requests=24127 sock_errors=0 http_errors=0
+2026-12-29 17:38:52 whole fastapi-8 c64 r3 load-before 17.09 11.53 10.95 | RESULT rps=821.0 p50=73.096 p90=124.928 p99=193.659 requests=24663 sock_errors=0 http_errors=0
+2026-12-29 17:38:54 whole fastapi-8 r3 rss 100/82 13/7 130/105 127/104 118/97 124/101 127/101 116/94 120/96 125/102 | rss 1099 MB pss 888 MB in 10 processes
+2026-12-29 17:40:06 whole fastapi-8-pyplain c32 r3 load-before 19.47 13.87 11.83 | RESULT rps=692.0 p50=44.518 p90=77.002 p99=122.148 requests=20777 sock_errors=0 http_errors=0
+2026-12-29 17:40:42 whole fastapi-8-pyplain c64 r3 load-before 20.51 14.69 12.18 | RESULT rps=697.0 p50=87.356 p90=147.111 p99=224.472 requests=20954 sock_errors=0 http_errors=0
+2026-12-29 17:40:44 whole fastapi-8-pyplain r3 rss 100/82 14/7 129/101 128/98 123/101 128/100 130/103 123/98 120/92 124/99 | rss 1118 MB pss 882 MB in 10 processes
+2026-12-29 17:41:55 whole fastapi-16 c32 r3 load-before 22.40 16.58 13.04 | RESULT rps=849.1 p50=34.933 p90=66.693 p99=111.776 requests=25499 sock_errors=0 http_errors=0
+2026-12-29 17:42:29 whole fastapi-16 c64 r3 load-before 22.54 17.35 13.43 | RESULT rps=822.1 p50=71.530 p90=140.528 p99=296.479 requests=24718 sock_errors=0 http_errors=0
+2026-12-29 17:42:31 whole fastapi-16 r3 rss 100/81 13/7 119/90 130/100 113/90 113/89 119/92 109/86 117/89 124/95 117/90 119/89 124/93 116/91 120/91 121/89 122/100 113/88 | rss 2009 MB pss 1551 MB in 18 processes
+2026-12-29 17:42:35 whole done

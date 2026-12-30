@@ -1,0 +1,88 @@
+--- a/vm_method.c
++++ b/vm_method.c
+@@ -3477,12 +3477,12 @@
+         if (module == defined_class || origin_class == defined_class) {
+             switch (me->def->type) {
+               case VM_METHOD_TYPE_ISEQ: {
+-                const struct rb_iseq_param_flags flags = iseq_param_flags(ISEQ_BODY(me->def->body.iseq.iseqptr));
++                const struct rb_iseq_param_flags flags = iseq_param_flags(ISEQ_BODY(def_iseq_ptr(me->def)));
+                 if (flags.has_rest &&
+                         !flags.has_post &&
+                         !flags.has_kw &&
+                         !flags.has_kwrest) {
+-                    iseq_param_flags_ptr(ISEQ_BODY(me->def->body.iseq.iseqptr))->ruby2_keywords = true;
++                    iseq_param_flags_ptr(ISEQ_BODY(def_iseq_ptr(me->def)))->ruby2_keywords = true;
+                     rb_clear_method_cache(module, name);
+                 }
+                 else {
+--- a/vm.c
++++ b/vm.c
+@@ -3754,7 +3754,7 @@
+         VM_BOX_ASSERT(cme, "cme should be valid");
+         VM_BOX_ASSERT(cme->def, "cme->def shold be valid");
+         if (cme->def->type == VM_METHOD_TYPE_ISEQ &&
+-            (ISEQ_BODY(cme->def->body.iseq.iseqptr)->builtin_attrs & BUILTIN_ATTR_CALLER_USER_BOX)) {
++            (ISEQ_BODY(def_iseq_ptr(cme->def))->builtin_attrs & BUILTIN_ATTR_CALLER_USER_BOX)) {
+             const rb_control_frame_t *owner_cfp = rb_vm_search_cf_from_ep(ec, cfp, lep);
+             if (owner_cfp) {
+                 box = caller_user_box_on_cfp(ec, RUBY_VM_PREVIOUS_CONTROL_FRAME(owner_cfp));
+--- a/proc.c
++++ b/proc.c
+@@ -26,6 +26,12 @@
+ #include "ractor_core.h"
+ #include "yjit.h"
+ 
++#if USE_LAZY_LOAD
++/* Lazy ISeq loading: reflection methods here read bodies of blocks and methods that may not be loaded yet. */
++#undef ISEQ_BODY
++#define ISEQ_BODY(iseq) (rb_iseq_check((const rb_iseq_t *)(iseq))->body)
++#endif
++
+ const rb_cref_t *rb_vm_cref_in_context(VALUE self, VALUE cbase);
+ 
+ struct METHOD {
+--- a/jit.c
++++ b/jit.c
+@@ -27,6 +27,12 @@
+ 
+ #ifndef _WIN32
+ #include <sys/mman.h>
++
++#if USE_LAZY_LOAD
++/* Lazy ISeq loading: JIT accessors read bodies of iseqs that may not be loaded yet. */
++#undef ISEQ_BODY
++#define ISEQ_BODY(iseq) (rb_iseq_check((const rb_iseq_t *)(iseq))->body)
++#endif
+ #endif
+ 
+ enum jit_bindgen_constants {
+--- a/yjit.c
++++ b/yjit.c
+@@ -39,6 +39,12 @@
+ 
+ #include <errno.h>
+ 
++#if USE_LAZY_LOAD
++/* Lazy ISeq loading: JIT accessors read bodies of iseqs that may not be loaded yet. */
++#undef ISEQ_BODY
++#define ISEQ_BODY(iseq) (rb_iseq_check((const rb_iseq_t *)(iseq))->body)
++#endif
++
+ // We need size_t to have a known size to simplify code generation and FFI.
+ // TODO(alan): check this in configure.ac to fail fast on 32 bit platforms.
+ STATIC_ASSERT(64b_size_t, SIZE_MAX == UINT64_MAX);
+--- a/zjit.c
++++ b/zjit.c
+@@ -31,6 +31,12 @@
+ 
+ #ifndef _WIN32
+ #include <sys/mman.h>
++
++#if USE_LAZY_LOAD
++/* Lazy ISeq loading: JIT accessors read bodies of iseqs that may not be loaded yet. */
++#undef ISEQ_BODY
++#define ISEQ_BODY(iseq) (rb_iseq_check((const rb_iseq_t *)(iseq))->body)
++#endif
+ #endif
+ 
+ // This build config impacts the pointer tagging scheme and we only want to

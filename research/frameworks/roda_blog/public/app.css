@@ -1,0 +1,4 @@
+body { font-family: system-ui, sans-serif; max-width: 48rem; margin: 2rem auto; padding: 0 1rem; }
+.meta { color: #666; }
+.tags { list-style: none; padding: 0; display: flex; gap: .5rem; }
+.errors { color: #b00; }

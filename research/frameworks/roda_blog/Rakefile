@@ -1,0 +1,38 @@
+# Migrate (as in roda-sequel-stack)
+
+migrate = lambda do |env, version|
+  sh({'RACK_ENV' => env}, FileUtils::RUBY, "-r", "./db", "-r", "logger", "-e", <<~RUBY)
+    Sequel.extension :migration
+    DB.loggers << Logger.new($stdout) if DB.loggers.empty?
+    Sequel::Migrator.apply(DB, 'migrate', #{version.inspect})
+  RUBY
+end
+
+desc "Migrate development database to latest version"
+task :dev_up do
+  migrate.call('development', nil)
+end
+
+desc "Migrate production database to latest version"
+task :prod_up do
+  migrate.call('production', nil)
+end
+
+# Seed
+
+desc "Load ../seed/seed.json into the production database"
+task :prod_seed do
+  sh({'RACK_ENV' => 'production'}, FileUtils::RUBY, "seed.rb")
+end
+
+desc "Load ../seed/seed.json into the development database"
+task :dev_seed do
+  sh({'RACK_ENV' => 'development'}, FileUtils::RUBY, "seed.rb")
+end
+
+desc "Recreate the production database: delete it, migrate, seed"
+task :prod_reset do
+  rm_f Dir["db/production.sqlite3*"]
+  Rake::Task[:prod_up].invoke
+  Rake::Task[:prod_seed].invoke
+end

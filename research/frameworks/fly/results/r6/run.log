@@ -1,0 +1,46 @@
+2026-12-29 23:46:15 whole rails-o3-8x3-slim-jemalloc-warmup-refork c32 r1 load-before 7.64 9.40 9.44 | RESULT rps=1101.0 p50=26.376 p90=52.445 p99=86.205 requests=33051 sock_errors=0 http_errors=0
+2026-12-29 23:46:49 whole rails-o3-8x3-slim-jemalloc-warmup-refork c64 r1 load-before 8.73 9.44 9.45 | RESULT rps=1171.6 p50=51.406 p90=84.860 p99=119.576 requests=35204 sock_errors=0 http_errors=0
+2026-12-29 23:46:51 whole rails-o3-8x3-slim-jemalloc-warmup-refork r1 rss 68/48 145/78 154/89 152/87 151/87 152/87 153/88 154/88 152/87 | rss 1281 MB pss 738 MB in 9 processes
+2026-12-29 23:48:02 whole rails-o3-8x3-jemalloc c32 r1 load-before 8.71 9.26 9.39 | RESULT rps=1276.2 p50=21.344 p90=49.464 p99=101.401 requests=38317 sock_errors=0 http_errors=0
+2026-12-29 23:48:36 whole rails-o3-8x3-jemalloc c64 r1 load-before 10.76 9.68 9.52 | RESULT rps=1255.0 p50=46.177 p90=78.926 p99=135.776 requests=37721 sock_errors=0 http_errors=0
+2026-12-29 23:48:39 whole rails-o3-8x3-jemalloc r1 rss 91/50 144/100 144/101 147/104 147/102 145/99 148/105 145/102 148/105 | rss 1259 MB pss 867 MB in 9 processes
+2026-12-29 23:49:49 whole fastapi-8 c32 r1 load-before 13.73 10.61 9.85 | RESULT rps=888.6 p50=34.472 p90=58.336 p99=96.286 requests=26680 sock_errors=0 http_errors=0
+2026-12-29 23:50:23 whole fastapi-8 c64 r1 load-before 18.01 12.09 10.37 | RESULT rps=873.9 p50=69.243 p90=130.072 p99=206.128 requests=26255 sock_errors=0 http_errors=0
+2026-12-29 23:50:25 whole fastapi-8 r1 rss 99/82 13/7 128/101 121/94 132/106 123/97 127/100 129/104 115/92 127/105 | rss 1115 MB pss 888 MB in 10 processes
+2026-12-29 23:51:39 whole fastapi-16 c32 r1 load-before 20.91 14.73 11.46 | RESULT rps=1002.3 p50=30.134 p90=54.885 p99=91.101 requests=30103 sock_errors=0 http_errors=0
+2026-12-29 23:52:15 whole fastapi-16 c64 r1 load-before 21.14 15.58 11.87 | RESULT rps=1060.9 p50=55.940 p90=105.156 p99=229.511 requests=31884 sock_errors=0 http_errors=0
+2026-12-29 23:52:17 whole fastapi-16 r1 rss 99/81 13/7 114/92 122/93 125/96 124/96 120/88 115/91 115/88 115/88 121/93 118/92 111/87 115/90 121/97 131/99 117/92 116/91 | rss 2013 MB pss 1562 MB in 18 processes
+2026-12-29 23:53:27 whole django-jinja-sync-17 c32 r1 load-before 20.68 17.42 12.85 | RESULT rps=930.4 p50=32.803 p90=44.212 p99=60.113 requests=27942 sock_errors=0 http_errors=0
+2026-12-29 23:54:02 whole django-jinja-sync-17 c64 r1 load-before 19.16 17.36 12.98 | RESULT rps=929.5 p50=66.710 p90=80.135 p99=99.905 requests=27931 sock_errors=0 http_errors=0
+2026-12-29 23:54:04 whole django-jinja-sync-17 r1 rss 27/16 61/43 59/43 60/43 61/43 62/44 62/44 60/43 60/43 60/43 61/43 60/43 61/44 61/44 61/44 61/43 62/44 60/43 | rss 1059 MB pss 753 MB in 18 processes
+2026-12-29 23:55:13 whole django-jinja-sync-17 c32 r2 load-before 13.19 15.96 12.83 | RESULT rps=932.6 p50=32.737 p90=43.536 p99=59.217 requests=28002 sock_errors=0 http_errors=0
+2026-12-29 23:55:47 whole django-jinja-sync-17 c64 r2 load-before 14.49 16.02 12.95 | RESULT rps=921.1 p50=67.358 p90=79.731 p99=99.499 requests=27666 sock_errors=0 http_errors=0
+2026-12-29 23:55:49 whole django-jinja-sync-17 r2 rss 27/16 58/43 61/44 60/44 60/44 59/43 59/43 62/44 61/44 61/44 61/44 59/43 58/43 58/43 58/43 60/43 58/43 58/43 | rss 1037 MB pss 753 MB in 18 processes
+2026-12-29 23:57:01 whole fastapi-16 c32 r2 load-before 14.22 15.39 12.96 | RESULT rps=910.3 p50=34.307 p90=62.308 p99=98.024 requests=27341 sock_errors=0 http_errors=0
+2026-12-29 23:57:35 whole fastapi-16 c64 r2 load-before 17.89 16.11 13.29 | RESULT rps=965.0 p50=61.434 p90=117.017 p99=271.186 requests=28997 sock_errors=0 http_errors=0
+2026-12-29 23:57:37 whole fastapi-16 r2 rss 100/81 13/7 111/88 107/86 115/89 116/92 111/87 111/86 118/92 121/97 128/99 131/98 121/94 116/88 122/96 114/88 125/98 122/95 | rss 2002 MB pss 1562 MB in 18 processes
+2026-12-29 23:58:49 whole fastapi-8 c32 r2 load-before 19.74 17.91 14.19 | RESULT rps=935.4 p50=32.669 p90=56.246 p99=90.391 requests=28092 sock_errors=0 http_errors=0
+2026-12-29 23:59:23 whole fastapi-8 c64 r2 load-before 20.44 18.39 14.50 | RESULT rps=881.1 p50=67.585 p90=122.574 p99=191.561 requests=26491 sock_errors=0 http_errors=0
+2026-12-29 23:59:25 whole fastapi-8 r2 rss 100/82 13/7 128/105 133/105 126/99 132/103 122/98 127/100 123/94 124/98 | rss 1128 MB pss 891 MB in 10 processes
+2026-12-30 00:00:35 whole rails-o3-8x3-jemalloc c32 r2 load-before 18.55 18.88 14.99 | RESULT rps=1192.9 p50=23.228 p90=57.081 p99=110.315 requests=35817 sock_errors=0 http_errors=0
+2026-12-30 00:01:09 whole rails-o3-8x3-jemalloc c64 r2 load-before 15.38 18.10 14.88 | RESULT rps=1193.1 p50=50.790 p90=87.985 p99=150.786 requests=35845 sock_errors=0 http_errors=0
+2026-12-30 00:01:11 whole rails-o3-8x3-jemalloc r2 rss 92/51 145/101 146/102 148/102 144/100 145/100 148/103 147/101 145/99 | rss 1260 MB pss 857 MB in 9 processes
+2026-12-30 00:02:24 whole rails-o3-8x3-slim-jemalloc-warmup-refork c32 r2 load-before 10.93 16.30 14.51 | RESULT rps=1072.9 p50=27.344 p90=52.629 p99=88.191 requests=32224 sock_errors=0 http_errors=0
+2026-12-30 00:02:57 whole rails-o3-8x3-slim-jemalloc-warmup-refork c64 r2 load-before 10.47 15.66 14.35 | RESULT rps=1064.2 p50=59.618 p90=90.676 p99=133.603 requests=31960 sock_errors=0 http_errors=0
+2026-12-30 00:03:00 whole rails-o3-8x3-slim-jemalloc-warmup-refork r2 rss 69/46 130/66 149/84 147/83 148/84 149/86 149/86 149/84 149/84 | rss 1238 MB pss 704 MB in 9 processes
+2026-12-30 00:04:10 whole rails-o3-8x3-slim-jemalloc-warmup-refork c32 r3 load-before 8.02 13.72 13.78 | RESULT rps=1060.5 p50=27.553 p90=52.188 p99=89.840 requests=31845 sock_errors=0 http_errors=0
+2026-12-30 00:04:44 whole rails-o3-8x3-slim-jemalloc-warmup-refork c64 r3 load-before 7.96 13.11 13.57 | RESULT rps=1069.8 p50=57.527 p90=88.926 p99=130.464 requests=32133 sock_errors=0 http_errors=0
+2026-12-30 00:04:46 whole rails-o3-8x3-slim-jemalloc-warmup-refork r3 rss 69/47 139/76 152/87 150/85 150/87 149/84 148/84 150/86 149/85 | rss 1255 MB pss 721 MB in 9 processes
+2026-12-30 00:05:57 whole rails-o3-8x3-jemalloc c32 r3 load-before 8.88 12.25 13.23 | RESULT rps=1240.4 p50=22.327 p90=51.857 p99=112.675 requests=37248 sock_errors=0 http_errors=0
+2026-12-30 00:06:31 whole rails-o3-8x3-jemalloc c64 r3 load-before 11.36 12.45 13.26 | RESULT rps=1274.5 p50=45.771 p90=80.178 p99=139.607 requests=38308 sock_errors=0 http_errors=0
+2026-12-30 00:06:34 whole rails-o3-8x3-jemalloc r3 rss 92/50 146/102 146/102 147/101 148/103 146/101 145/101 146/102 147/102 | rss 1263 MB pss 865 MB in 9 processes
+2026-12-30 00:07:44 whole fastapi-8 c32 r3 load-before 13.18 12.70 13.28 | RESULT rps=919.4 p50=32.619 p90=60.926 p99=106.981 requests=27610 sock_errors=0 http_errors=0
+2026-12-30 00:08:18 whole fastapi-8 c64 r3 load-before 17.65 13.84 13.64 | RESULT rps=891.9 p50=67.189 p90=116.556 p99=189.324 requests=26800 sock_errors=0 http_errors=0
+2026-12-30 00:08:22 whole fastapi-8 r3 rss 99/82 13/7 124/98 128/102 127/104 125/100 124/99 128/103 122/97 122/98 | rss 1111 MB pss 890 MB in 10 processes
+2026-12-30 00:09:33 whole fastapi-16 c32 r3 load-before 22.37 16.35 14.55 | RESULT rps=984.3 p50=30.667 p90=54.923 p99=90.135 requests=29552 sock_errors=0 http_errors=0
+2026-12-30 00:10:06 whole fastapi-16 c64 r3 load-before 24.17 17.41 14.97 | RESULT rps=1060.5 p50=56.203 p90=103.570 p99=257.728 requests=31874 sock_errors=0 http_errors=0
+2026-12-30 00:10:09 whole fastapi-16 r3 rss 100/81 13/7 122/92 108/86 111/87 116/91 117/89 122/95 113/89 114/90 118/93 122/98 120/93 121/96 113/89 120/93 113/87 124/96 | rss 1987 MB pss 1552 MB in 18 processes
+2026-12-30 00:11:18 whole django-jinja-sync-17 c32 r3 load-before 23.68 19.26 15.83 | RESULT rps=909.1 p50=33.721 p90=45.063 p99=61.260 requests=27293 sock_errors=0 http_errors=0
+2026-12-30 00:11:52 whole django-jinja-sync-17 c64 r3 load-before 19.83 18.74 15.78 | RESULT rps=887.5 p50=70.090 p90=83.306 p99=104.749 requests=26670 sock_errors=0 http_errors=0
+2026-12-30 00:11:55 whole django-jinja-sync-17 r3 rss 27/16 59/43 58/43 59/43 60/44 58/43 59/43 59/43 60/43 58/43 62/44 60/44 58/43 58/43 61/43 61/44 61/43 59/43 | rss 1037 MB pss 753 MB in 18 processes
+2026-12-30 00:11:59 whole done

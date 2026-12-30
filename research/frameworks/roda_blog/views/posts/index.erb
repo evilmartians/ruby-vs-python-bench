@@ -1,0 +1,11 @@
+<h1>Posts</h1>
+
+<div id="posts">
+  <%== render_each(@posts, :post) %>
+</div>
+
+<nav class="pagination">
+  <% if @page > 1 %><a href="/posts?page=<%= @page - 1 %>">Newer</a><% end %>
+  <span>Page <%= @page %> of <%= @total_pages %></span>
+  <% if @page < @total_pages %><a href="/posts?page=<%= @page + 1 %>">Older</a><% end %>
+</nav>

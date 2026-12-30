@@ -3,7 +3,7 @@
 # Same Ruby commit (master 8b26712bad), same training list (src/ruby-variants/train.sh) and same
 # ruby-bench commit and method as research/patch-bench/headline_pgo.sh on the Mac.
 # Runs inside the machine (image ruby:4.0-trixie, volume at /data). Usage:
-#   vm.sh setup | build <o3|lto|pgo-gen|pgo|pgo-lto> | train | bench-setup | run [rounds] | all [rounds]
+#   vm.sh setup | build <o3|lazy|lto|pgo-gen|pgo|pgo-lto> | train | bench-setup | run [rounds] | all [rounds]
 set -u
 # RUN=<name> keeps a second Ruby (RUBY_SHA=...) in /data/<name>, with its own builds, gems and results.
 D=/data; W=$D${RUN:+/$RUN}; SRC=$W/ruby; RB=$D/ruby-bench; OPT=$W/opt; OUT=$W/out; GEMS=$W/gems
@@ -29,9 +29,10 @@ setup() {
 # .text.unlikely, and vm.c's computed-goto label table then fails to assemble ("can't resolve
 # .text.hot - .L46").
 build() {
-  local v=$1; local b=$W/b-$1 cc=gcc
+  local v=$1; local b=$W/b-$1 cc=gcc extra=""
   case $v in
     o3)      ;;
+    lazy)    extra="cppflags=-DUSE_LAZY_LOAD=1" ;;   # -O3 plus lazy ISeq loading from binary (off by default in vm_core.h)
     lto)     cc="gcc -flto=auto -ffat-lto-objects" ;;   # the form of Ruby's GCC LTO CI job
     pgo-gen) b=$W/b-pgo; cc="gcc -fprofile-generate -fprofile-update=atomic" ;;
     pgo)     b=$W/b-pgo; cc="gcc -fprofile-use -fprofile-correction -Wno-missing-profile -fno-reorder-blocks-and-partition" ;;
@@ -46,7 +47,7 @@ build() {
   fi
   mkdir -p $b && cd $b
   $SRC/configure --prefix=$OPT/$v --enable-yjit --enable-zjit --disable-install-doc \
-    --with-gcc="$cc" > configure-$v.log 2>&1 || { log "configure $v FAILED"; return 1; }
+    --with-gcc="$cc" ${extra:+"$extra"} > configure-$v.log 2>&1 || { log "configure $v FAILED"; return 1; }
   make -j8 > make-$v.log 2>&1 || { log "make $v FAILED"; return 1; }
   make install > install-$v.log 2>&1 || { log "install $v FAILED"; return 1; }
   log "built $v: $($OPT/$v/bin/ruby -v)"

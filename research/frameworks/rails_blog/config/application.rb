@@ -1,10 +1,23 @@
 require_relative "boot"
 
-require "rails/all"
+# BLOG_SLIM=1 loads only the frameworks and gems the blog uses. Every gem stays in the bundle
+# (on the load path), but only the ones required here are loaded.
+SLIM = ENV["BLOG_SLIM"] == "1"
+if SLIM
+  require "rails"
+  require "active_record/railtie"
+  require "action_controller/railtie"
+  require "action_view/railtie"
+  require "propshaft"
+  require "importmap-rails"
+  require "jbuilder"
+else
+  require "rails/all"
 
-# Require the gems listed in Gemfile, including any gems
-# you've limited to :test, :development, or :production.
-Bundler.require(*Rails.groups)
+  # Require the gems listed in Gemfile, including any gems
+  # you've limited to :test, :development, or :production.
+  Bundler.require(*Rails.groups)
+end
 
 module RailsBlog
   class Application < Rails::Application
@@ -15,6 +28,9 @@ module RailsBlog
     # not contain `.rb` files, or that should not be reloaded or eager loaded.
     # Common ones are `templates`, `generators`, or `middleware`, for example.
     config.autoload_lib(ignore: %w[assets tasks])
+
+    # ApplicationJob and ApplicationMailer need the railties slim mode leaves out.
+    Rails.autoloaders.main.ignore(Rails.root.join("app/jobs"), Rails.root.join("app/mailers")) if SLIM
 
     # Configuration for the application, engines, and railties goes here.
     #

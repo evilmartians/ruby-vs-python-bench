@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Posts</h1>
+
+<div id="posts">
+  {% for post in posts %}
+    {% include "posts/_post.html" %}
+  {% endfor %}
+</div>
+
+<nav class="pagination">
+  {% if page > 1 %}<a href="{{ url_for('list_posts') }}?page={{ page - 1 }}">Newer</a>{% endif %}
+  <span>Page {{ page }} of {{ total_pages }}</span>
+  {% if page < total_pages %}<a href="{{ url_for('list_posts') }}?page={{ page + 1 }}">Older</a>{% endif %}
+</nav>
+{% endblock %}

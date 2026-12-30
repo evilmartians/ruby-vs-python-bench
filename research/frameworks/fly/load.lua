@@ -13,8 +13,14 @@ end
 function init(args) math.randomseed(1000 + id) end
 
 local function comment_body()
+  if kind == "roda" then
+    return "_csrf=" .. token .. "&author_name=Bench&body=Hello+from+the+benchmark"
+  end
   if kind == "rails" then
     return "authenticity_token=" .. token .. "&comment%5Bauthor_name%5D=Bench&comment%5Bbody%5D=Hello+from+the+benchmark"
+  end
+  if kind == "fastapi" then
+    return "csrf_token=" .. token .. "&author_name=Bench&body=Hello+from+the+benchmark"
   end
   return "csrfmiddlewaretoken=" .. token .. "&author_name=Bench&body=Hello+from+the+benchmark"
 end

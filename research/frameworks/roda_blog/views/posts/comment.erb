@@ -1,0 +1,5 @@
+<%# locals: (comment:) %>
+<div id="comment_<%= comment.id %>" class="comment">
+  <p class="meta"><%= comment.author_name %>, <%= long_time(comment.created_at) %></p>
+  <%== simple_format(comment.body) %>
+</div>

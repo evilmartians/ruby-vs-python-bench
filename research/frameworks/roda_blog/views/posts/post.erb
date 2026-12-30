@@ -1,0 +1,14 @@
+<%# locals: (post:) %>
+<article id="post_<%= post.id %>" class="post">
+  <h2><a href="/posts/<%= post.id %>"><%= post.title %></a></h2>
+  <p class="meta">
+    By <%= post.author.name %> on <%= long_time(post.published_at) %>
+    · <%= pluralize(post.comments_count, "comment") %>
+  </p>
+  <p><%= post.excerpt %></p>
+  <ul class="tags">
+    <% post.tag_names.each do |name| %>
+      <li><%= name %></li>
+    <% end %>
+  </ul>
+</article>

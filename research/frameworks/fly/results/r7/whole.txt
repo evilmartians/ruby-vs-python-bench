@@ -1,0 +1,55 @@
+2026-12-30 00:14:06 whole rails-o3-8x1-jemalloc c32 r1 load-before 5.84 13.64 14.31 | RESULT rps=1371.7 p50=22.714 p90=33.502 p99=46.289 requests=41185 sock_errors=0 http_errors=0
+2026-12-30 00:14:40 whole rails-o3-8x1-jemalloc c64 r1 load-before 6.66 12.96 14.05 | RESULT rps=1396.1 p50=44.389 p90=58.441 p99=74.383 requests=41967 sock_errors=0 http_errors=0
+2026-12-30 00:14:43 whole rails-o3-8x1-jemalloc r1 rss 92/50 140/97 140/97 140/97 141/98 137/94 138/95 142/99 140/97 | rss 1210 MB pss 824 MB in 9 processes
+2026-12-30 00:15:54 whole rails-o3-8x1-pitchfork-jemalloc c32 r1 load-before 6.02 11.45 13.45 | RESULT rps=1321.6 p50=22.694 p90=28.462 p99=36.412 requests=39677 sock_errors=0 http_errors=0
+2026-12-30 00:16:28 whole rails-o3-8x1-pitchfork-jemalloc c64 r1 load-before 7.00 11.17 13.29 | RESULT rps=1347.1 p50=45.673 p90=54.573 p99=65.004 requests=40458 sock_errors=0 http_errors=0
+2026-12-30 00:16:30 whole rails-o3-8x1-pitchfork-jemalloc r1 rss 32/24 125/44 153/71 153/72 152/71 152/70 150/66 151/69 152/70 151/70 | rss 1370 MB pss 627 MB in 10 processes
+2026-12-30 00:17:41 whole rails-o3-8x1-pitchfork-slim-jemalloc c32 r1 load-before 6.05 9.93 12.69 | RESULT rps=1361.4 p50=21.872 p90=27.569 p99=37.283 requests=40862 sock_errors=0 http_errors=0
+2026-12-30 00:18:15 whole rails-o3-8x1-pitchfork-slim-jemalloc c64 r1 load-before 6.27 9.58 12.47 | RESULT rps=1286.9 p50=47.668 p90=56.706 p99=68.392 requests=38663 sock_errors=0 http_errors=0
+2026-12-30 00:18:18 whole rails-o3-8x1-pitchfork-slim-jemalloc r1 rss 32/24 111/39 136/64 135/61 136/65 137/66 135/63 135/63 136/64 135/63 | rss 1228 MB pss 573 MB in 10 processes
+2026-12-30 00:19:27 whole rails-o3-8x3-jemalloc c32 r1 load-before 7.44 9.15 12.10 | RESULT rps=1163.5 p50=24.715 p90=52.432 p99=97.477 requests=34930 sock_errors=0 http_errors=0
+2026-12-30 00:20:01 whole rails-o3-8x3-jemalloc c64 r1 load-before 9.25 9.40 12.08 | RESULT rps=1269.3 p50=46.489 p90=79.131 p99=138.221 requests=38126 sock_errors=0 http_errors=0
+2026-12-30 00:20:04 whole rails-o3-8x3-jemalloc r1 rss 92/51 146/102 146/101 146/101 146/101 146/101 144/100 146/101 145/102 | rss 1258 MB pss 859 MB in 9 processes
+2026-12-30 00:21:14 whole fastapi-8 c32 r1 load-before 11.20 9.87 12.02 | RESULT rps=903.0 p50=33.623 p90=61.636 p99=98.655 requests=27113 sock_errors=0 http_errors=0
+2026-12-30 00:21:48 whole fastapi-8 c64 r1 load-before 18.12 11.68 12.56 | RESULT rps=908.8 p50=65.739 p90=113.240 p99=181.900 requests=27318 sock_errors=0 http_errors=0
+2026-12-30 00:21:51 whole fastapi-8 r1 rss 100/82 13/7 119/97 121/101 123/98 122/99 125/103 123/101 125/102 121/99 | rss 1093 MB pss 889 MB in 10 processes
+2026-12-30 00:23:04 whole django-jinja-sync-17 c32 r1 load-before 17.12 13.51 13.17 | RESULT rps=912.4 p50=33.389 p90=45.495 p99=61.816 requests=27396 sock_errors=0 http_errors=0
+2026-12-30 00:23:38 whole django-jinja-sync-17 c64 r1 load-before 16.95 13.82 13.28 | RESULT rps=937.9 p50=66.545 p90=78.920 p99=94.903 requests=28185 sock_errors=0 http_errors=0
+2026-12-30 00:23:40 whole django-jinja-sync-17 r1 rss 27/16 60/43 58/43 60/43 61/44 59/43 59/43 61/44 61/44 58/43 62/44 58/43 58/43 60/43 61/43 58/43 61/43 61/43 | rss 1043 MB pss 753 MB in 18 processes
+2026-12-30 00:24:51 whole django-jinja-sync-17 c32 r2 load-before 12.81 13.19 13.11 | RESULT rps=925.9 p50=33.225 p90=44.131 p99=61.592 requests=27802 sock_errors=0 http_errors=0
+2026-12-30 00:25:25 whole django-jinja-sync-17 c64 r2 load-before 13.15 13.29 13.15 | RESULT rps=912.6 p50=68.432 p90=81.174 p99=98.366 requests=27406 sock_errors=0 http_errors=0
+2026-12-30 00:25:27 whole django-jinja-sync-17 r2 rss 27/16 62/44 59/43 59/43 59/44 61/44 61/44 62/44 61/44 60/44 62/44 61/44 60/43 61/43 61/43 60/43 61/43 60/43 | rss 1058 MB pss 754 MB in 18 processes
+2026-12-30 00:26:37 whole fastapi-8 c32 r2 load-before 12.85 13.16 13.12 | RESULT rps=900.5 p50=31.541 p90=70.758 p99=124.256 requests=27037 sock_errors=0 http_errors=0
+2026-12-30 00:27:10 whole fastapi-8 c64 r2 load-before 17.26 14.19 13.46 | RESULT rps=851.4 p50=70.110 p90=133.268 p99=237.743 requests=25585 sock_errors=0 http_errors=0
+2026-12-30 00:27:13 whole fastapi-8 r2 rss 99/82 13/7 123/100 114/92 118/94 127/100 128/100 121/100 126/102 128/107 | rss 1097 MB pss 884 MB in 10 processes
+2026-12-30 00:28:23 whole rails-o3-8x3-jemalloc c32 r2 load-before 16.95 15.35 13.95 | RESULT rps=1294.2 p50=21.042 p90=50.170 p99=102.057 requests=38853 sock_errors=0 http_errors=0
+2026-12-30 00:28:57 whole rails-o3-8x3-jemalloc c64 r2 load-before 14.64 14.92 13.86 | RESULT rps=1313.0 p50=45.900 p90=75.990 p99=129.749 requests=39459 sock_errors=0 http_errors=0
+2026-12-30 00:28:59 whole rails-o3-8x3-jemalloc r2 rss 92/50 147/103 149/103 146/102 146/103 146/102 148/104 148/104 147/104 | rss 1270 MB pss 874 MB in 9 processes
+2026-12-30 00:30:09 whole rails-o3-8x1-pitchfork-slim-jemalloc c32 r2 load-before 9.19 13.29 13.38 | RESULT rps=1338.8 p50=22.146 p90=28.275 p99=37.292 requests=40190 sock_errors=0 http_errors=0
+2026-12-30 00:30:44 whole rails-o3-8x1-pitchfork-slim-jemalloc c64 r2 load-before 8.09 12.59 13.14 | RESULT rps=1392.3 p50=44.051 p90=52.018 p99=63.559 requests=41826 sock_errors=0 http_errors=0
+2026-12-30 00:30:46 whole rails-o3-8x1-pitchfork-slim-jemalloc r2 rss 32/24 108/40 131/62 131/62 131/61 133/63 132/63 133/63 131/62 131/62 | rss 1193 MB pss 561 MB in 10 processes
+2026-12-30 00:31:56 whole rails-o3-8x1-pitchfork-jemalloc c32 r2 load-before 6.44 11.16 12.60 | RESULT rps=1403.9 p50=21.118 p90=26.971 p99=34.946 requests=42141 sock_errors=0 http_errors=0
+2026-12-30 00:32:30 whole rails-o3-8x1-pitchfork-jemalloc c64 r2 load-before 6.59 10.70 12.40 | RESULT rps=1288.5 p50=47.522 p90=57.321 p99=67.529 requests=38701 sock_errors=0 http_errors=0
+2026-12-30 00:32:32 whole rails-o3-8x1-pitchfork-jemalloc r2 rss 32/24 120/37 149/69 149/68 149/68 147/67 146/65 144/62 136/51 145/63 | rss 1316 MB pss 573 MB in 10 processes
+2026-12-30 00:33:42 whole rails-o3-8x1-jemalloc c32 r2 load-before 6.15 9.71 11.93 | RESULT rps=1277.2 p50=25.545 p90=37.045 p99=53.829 requests=38348 sock_errors=0 http_errors=0
+2026-12-30 00:34:16 whole rails-o3-8x1-jemalloc c64 r2 load-before 6.83 9.46 11.76 | RESULT rps=1367.8 p50=46.908 p90=62.996 p99=82.153 requests=41095 sock_errors=0 http_errors=0
+2026-12-30 00:34:19 whole rails-o3-8x1-jemalloc r2 rss 92/51 139/96 139/97 140/98 138/95 138/96 137/95 140/98 139/96 | rss 1202 MB pss 821 MB in 9 processes
+2026-12-30 00:35:28 whole rails-o3-8x1-jemalloc c32 r3 load-before 6.30 8.77 11.36 | RESULT rps=1371.2 p50=23.333 p90=36.202 p99=47.640 requests=41175 sock_errors=0 http_errors=0
+2026-12-30 00:36:02 whole rails-o3-8x1-jemalloc c64 r3 load-before 7.01 8.65 11.21 | RESULT rps=1338.1 p50=45.878 p90=63.039 p99=86.273 requests=40183 sock_errors=0 http_errors=0
+2026-12-30 00:36:05 whole rails-o3-8x1-jemalloc r3 rss 90/48 136/93 139/96 137/95 137/94 137/94 140/96 137/94 138/95 | rss 1191 MB pss 805 MB in 9 processes
+2026-12-30 00:37:14 whole rails-o3-8x1-pitchfork-jemalloc c32 r3 load-before 6.76 8.22 10.87 | RESULT rps=1341.2 p50=22.291 p90=28.164 p99=35.680 requests=40255 sock_errors=0 http_errors=0
+2026-12-30 00:37:47 whole rails-o3-8x1-pitchfork-jemalloc c64 r3 load-before 7.13 8.12 10.74 | RESULT rps=1332.4 p50=45.643 p90=55.559 p99=68.635 requests=40014 sock_errors=0 http_errors=0
+2026-12-30 00:37:50 whole rails-o3-8x1-pitchfork-jemalloc r3 rss 32/24 126/44 154/73 154/72 152/71 154/72 152/70 153/69 152/71 153/72 | rss 1382 MB pss 636 MB in 10 processes
+2026-12-30 10:00:14 whole rails-o3-8x1-pitchfork-slim-jemalloc c32 r3 load-before  | 
+2026-12-30 10:00:15 whole rails-o3-8x1-pitchfork-slim-jemalloc c64 r3 load-before  | 
+2026-12-30 10:00:15 whole rails-o3-8x1-pitchfork-slim-jemalloc r3 rss 
+2026-12-30 10:00:15 whole rails-o3-8x3-jemalloc c32 r3 load-before  | 
+2026-12-30 10:00:15 whole rails-o3-8x3-jemalloc c64 r3 load-before  | 
+2026-12-30 10:00:15 whole rails-o3-8x3-jemalloc r3 rss 
+2026-12-30 10:00:15 whole fastapi-8 c32 r3 load-before  | 
+2026-12-30 10:00:15 whole fastapi-8 c64 r3 load-before  | 
+2026-12-30 10:00:15 whole fastapi-8 r3 rss 
+2026-12-30 10:00:16 whole django-jinja-sync-17 c32 r3 load-before  | 
+2026-12-30 10:00:16 whole django-jinja-sync-17 c64 r3 load-before  | 
+2026-12-30 10:00:16 whole django-jinja-sync-17 r3 rss 
+2026-12-30 10:00:16 whole done

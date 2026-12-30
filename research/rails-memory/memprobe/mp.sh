@@ -9,6 +9,7 @@ pids() { # worker pids: puma cluster workers, else puma single, else gunicorn ch
   local w; w=$(pgrep -f "puma: cluster worker" | tr '\n' ' ')
   [ -z "$w" ] && w=$(pgrep -f "^puma [0-9]" | tr '\n' ' ')
   [ -z "$w" ] && { local m; m=$(pgrep -of "gunicorn blogsite.wsgi"); [ -n "$m" ] && w=$(pgrep -P $m | tr '\n' ' '); }
+  [ -z "$w" ] && { local m; m=$(pgrep -of "[b]in/fastapi run"); [ -n "$m" ] && { w=$(pgrep -f "[m]ultiprocessing.spawn import spawn_main" | tr '\n' ' '); [ -z "$w" ] && w=$m; }; }
   echo $w
 }
 master() { pgrep -f "^puma [0-9]" | head -1; pgrep -of "gunicorn blogsite.wsgi"; }
@@ -21,7 +22,7 @@ probe() { # pid mode tag
 
 load() { # port kind seconds
   eval "$(bash $F/fw.sh tokens $1 $2)"
-  MIX=mix APPKIND=$2 COOKIE=$COOKIE TOKEN=$TOKEN taskset -c 6,7 wrk -t2 -c${WRK_C:-8} -d${3}s -s $F/load.lua http://localhost:$1 | grep RESULT
+  MIX=mix APPKIND=$2 COOKIE=$COOKIE TOKEN=$TOKEN taskset -c 6,7 wrk -t2 -c${WRK_C:-8} -d${3}s -s $F/load.lua http://[::1]:$1 | grep RESULT
 }
 
 run() { # label config [seconds]

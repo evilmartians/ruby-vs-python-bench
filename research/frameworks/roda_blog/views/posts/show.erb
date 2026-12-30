@@ -1,0 +1,37 @@
+<article id="post_<%= @post.id %>" class="post">
+  <h1><%= @post.title %></h1>
+  <p class="meta">By <%= @post.author.name %> on <%= long_time(@post.published_at) %></p>
+  <ul class="tags">
+    <% @post.tag_names.each do |name| %>
+      <li><%= name %></li>
+    <% end %>
+  </ul>
+  <%== simple_format(@post.body) %>
+</article>
+
+<section id="comments">
+  <h2><%= pluralize(@post.comments_count, "comment") %></h2>
+  <%== render_each(@comments, :comment) %>
+</section>
+
+<form action="/posts/<%= @post.id %>/comments" method="post">
+  <%== csrf_tag("/posts/#{@post.id}/comments") %>
+  <% if @comment.errors.any? %>
+    <ul class="errors">
+      <% @comment.errors.full_messages.each do |message| %>
+        <li><%= message %></li>
+      <% end %>
+    </ul>
+  <% end %>
+  <div>
+    <label for="author_name">Name</label>
+    <input type="text" name="author_name" id="author_name" value="<%= @comment.author_name %>">
+  </div>
+  <div>
+    <label for="body">Comment</label>
+    <textarea name="body" id="body"><%= @comment.body %></textarea>
+  </div>
+  <input type="submit" value="Post comment">
+</form>
+
+<a href="/posts">Back to posts</a>

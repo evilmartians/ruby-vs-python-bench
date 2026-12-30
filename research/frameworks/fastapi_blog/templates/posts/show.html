@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block content %}
+<article id="post_{{ post.id }}" class="post">
+  <h1>{{ post.title }}</h1>
+  <p class="meta">By {{ post.author.name }} on {{ post.published_at.strftime("%B %-d, %Y %H:%M") }}</p>
+  <ul class="tags">
+    {% for tag in post.tags|sort(attribute="name") %}
+      <li>{{ tag.name }}</li>
+    {% endfor %}
+  </ul>
+  {{ post.body|linebreaks }}
+</article>
+
+<section id="comments">
+  <h2>{{ post.comments_count }} comment{{ "" if post.comments_count == 1 else "s" }}</h2>
+  {% for comment in comments %}
+    {% include "comments/_comment.html" %}
+  {% endfor %}
+</section>
+
+<form action="{{ url_for('create_comment', post_id=post.id) }}" method="post">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+  <div>
+    <label for="author_name">Name</label>
+    <input type="text" name="author_name" id="author_name" maxlength="255" required>
+  </div>
+  <div>
+    <label for="body">Comment</label>
+    <textarea name="body" id="body" maxlength="2000" required></textarea>
+  </div>
+  <input type="submit" value="Post comment">
+</form>
+
+<a href="{{ url_for('list_posts') }}">Back to posts</a>
+{% endblock %}

@@ -1,0 +1,7 @@
+# Latest releases on PyPI, December 28, 2026.
+fastapi[standard]==0.170.1
+sqlmodel==0.0.55
+jinja2==3.1.6
+uvicorn[standard]==0.58.0
+python-multipart==0.0.37
+fastapi-csrf-protect==1.0.7
