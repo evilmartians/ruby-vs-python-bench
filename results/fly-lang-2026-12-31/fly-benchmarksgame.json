@@ -1,0 +1,1228 @@
+{
+ "meta": {
+  "reps": 3,
+  "small": false,
+  "started": "Thu Dec 31 06:35:48 2026",
+  "configs": [
+   "ruby-4.1.0-yjit",
+   "ruby-4.1.0-zjit",
+   "ruby-4.1.0-pgo-yjit",
+   "ruby-4.1.0-pgo-zjit",
+   "python-3.15.3",
+   "python-3.15.3-jit",
+   "python-3.15.3-tc"
+  ]
+ },
+ "runs": {
+  "fannkuch-redux": {
+   "ruby-4.1.0-yjit": [
+    {
+     "elapsed": 68.368,
+     "cpu": 502.701,
+     "md5": "0d70eeb93670d7b8580d83dbcad066f1"
+    },
+    {
+     "elapsed": 65.322,
+     "cpu": 486.248,
+     "md5": "0d70eeb93670d7b8580d83dbcad066f1"
+    },
+    {
+     "elapsed": 65.898,
+     "cpu": 491.297,
+     "md5": "0d70eeb93670d7b8580d83dbcad066f1"
+    }
+   ],
+   "ruby-4.1.0-zjit": [
+    {
+     "elapsed": 38.625,
+     "cpu": 259.581,
+     "md5": "0d70eeb93670d7b8580d83dbcad066f1"
+    },
+    {
+     "elapsed": 42.445,
+     "cpu": 273.718,
+     "md5": "0d70eeb93670d7b8580d83dbcad066f1"
+    },
+    {
+     "elapsed": 40.437,
+     "cpu": 271.544,
+     "md5": "0d70eeb93670d7b8580d83dbcad066f1"
+    }
+   ],
+   "ruby-4.1.0-pgo-yjit": [
+    {
+     "elapsed": 58.944,
+     "cpu": 437.584,
+     "md5": "0d70eeb93670d7b8580d83dbcad066f1"
+    },
+    {
+     "elapsed": 60.6,
+     "cpu": 450.471,
+     "md5": "0d70eeb93670d7b8580d83dbcad066f1"
+    },
+    {
+     "elapsed": 59.136,
+     "cpu": 438.183,
+     "md5": "0d70eeb93670d7b8580d83dbcad066f1"
+    }
+   ],
+   "ruby-4.1.0-pgo-zjit": [
+    {
+     "elapsed": 40.111,
+     "cpu": 275.036,
+     "md5": "0d70eeb93670d7b8580d83dbcad066f1"
+    },
+    {
+     "elapsed": 40.58,
+     "cpu": 278.754,
+     "md5": "0d70eeb93670d7b8580d83dbcad066f1"
+    },
+    {
+     "elapsed": 39.637,
+     "cpu": 269.186,
+     "md5": "0d70eeb93670d7b8580d83dbcad066f1"
+    }
+   ],
+   "python-3.15.3": [
+    {
+     "elapsed": 97.206,
+     "cpu": 753.636,
+     "md5": "0d70eeb93670d7b8580d83dbcad066f1"
+    },
+    {
+     "elapsed": 97.458,
+     "cpu": 756.884,
+     "md5": "0d70eeb93670d7b8580d83dbcad066f1"
+    },
+    {
+     "elapsed": 101.601,
+     "cpu": 786.87,
+     "md5": "0d70eeb93670d7b8580d83dbcad066f1"
+    }
+   ],
+   "python-3.15.3-jit": [
+    {
+     "elapsed": 88.124,
+     "cpu": 687.369,
+     "md5": "0d70eeb93670d7b8580d83dbcad066f1"
+    },
+    {
+     "elapsed": 92.018,
+     "cpu": 707.399,
+     "md5": "0d70eeb93670d7b8580d83dbcad066f1"
+    },
+    {
+     "elapsed": 89.03,
+     "cpu": 694.158,
+     "md5": "0d70eeb93670d7b8580d83dbcad066f1"
+    }
+   ],
+   "python-3.15.3-tc": [
+    {
+     "elapsed": 100.965,
+     "cpu": 768.823,
+     "md5": "0d70eeb93670d7b8580d83dbcad066f1"
+    },
+    {
+     "elapsed": 94.018,
+     "cpu": 726.147,
+     "md5": "0d70eeb93670d7b8580d83dbcad066f1"
+    },
+    {
+     "elapsed": 92.407,
+     "cpu": 721.569,
+     "md5": "0d70eeb93670d7b8580d83dbcad066f1"
+    }
+   ]
+  },
+  "n-body": {
+   "ruby-4.1.0-yjit": [
+    {
+     "elapsed": 105.875,
+     "cpu": 104.809,
+     "md5": "32c32132315472b32572eb1f52fc01a6"
+    },
+    {
+     "elapsed": 108.62,
+     "cpu": 107.511,
+     "md5": "32c32132315472b32572eb1f52fc01a6"
+    },
+    {
+     "elapsed": 103.99,
+     "cpu": 103.032,
+     "md5": "32c32132315472b32572eb1f52fc01a6"
+    }
+   ],
+   "ruby-4.1.0-zjit": [
+    {
+     "elapsed": 101.153,
+     "cpu": 100.348,
+     "md5": "32c32132315472b32572eb1f52fc01a6"
+    },
+    {
+     "elapsed": 99.433,
+     "cpu": 98.436,
+     "md5": "32c32132315472b32572eb1f52fc01a6"
+    },
+    {
+     "elapsed": 98.923,
+     "cpu": 98.165,
+     "md5": "32c32132315472b32572eb1f52fc01a6"
+    }
+   ],
+   "ruby-4.1.0-pgo-yjit": [
+    {
+     "elapsed": 86.572,
+     "cpu": 85.802,
+     "md5": "32c32132315472b32572eb1f52fc01a6"
+    },
+    {
+     "elapsed": 84.795,
+     "cpu": 84.205,
+     "md5": "32c32132315472b32572eb1f52fc01a6"
+    },
+    {
+     "elapsed": 85.833,
+     "cpu": 85.032,
+     "md5": "32c32132315472b32572eb1f52fc01a6"
+    }
+   ],
+   "ruby-4.1.0-pgo-zjit": [
+    {
+     "elapsed": 83.926,
+     "cpu": 83.15,
+     "md5": "32c32132315472b32572eb1f52fc01a6"
+    },
+    {
+     "elapsed": 81.465,
+     "cpu": 80.731,
+     "md5": "32c32132315472b32572eb1f52fc01a6"
+    },
+    {
+     "elapsed": 82.011,
+     "cpu": 81.277,
+     "md5": "32c32132315472b32572eb1f52fc01a6"
+    }
+   ],
+   "python-3.15.3": [
+    {
+     "elapsed": 268.597,
+     "cpu": 266.216,
+     "md5": "32c32132315472b32572eb1f52fc01a6"
+    },
+    {
+     "elapsed": 263.721,
+     "cpu": 261.255,
+     "md5": "32c32132315472b32572eb1f52fc01a6"
+    },
+    {
+     "elapsed": 265.075,
+     "cpu": 262.831,
+     "md5": "32c32132315472b32572eb1f52fc01a6"
+    }
+   ],
+   "python-3.15.3-jit": [
+    {
+     "elapsed": 170.683,
+     "cpu": 169.14,
+     "md5": "32c32132315472b32572eb1f52fc01a6"
+    },
+    {
+     "elapsed": 171.29,
+     "cpu": 169.858,
+     "md5": "32c32132315472b32572eb1f52fc01a6"
+    },
+    {
+     "elapsed": 168.815,
+     "cpu": 167.353,
+     "md5": "32c32132315472b32572eb1f52fc01a6"
+    }
+   ],
+   "python-3.15.3-tc": [
+    {
+     "elapsed": 244.633,
+     "cpu": 242.42,
+     "md5": "32c32132315472b32572eb1f52fc01a6"
+    },
+    {
+     "elapsed": 244.655,
+     "cpu": 242.499,
+     "md5": "32c32132315472b32572eb1f52fc01a6"
+    },
+    {
+     "elapsed": 244.124,
+     "cpu": 242.045,
+     "md5": "32c32132315472b32572eb1f52fc01a6"
+    }
+   ]
+  },
+  "spectral-norm": {
+   "ruby-4.1.0-yjit": [
+    {
+     "elapsed": 27.541,
+     "cpu": 146.847,
+     "md5": "1584fbeab0a952f314fbf0fd7621885f"
+    },
+    {
+     "elapsed": 24.965,
+     "cpu": 138.556,
+     "md5": "1584fbeab0a952f314fbf0fd7621885f"
+    },
+    {
+     "elapsed": 27.133,
+     "cpu": 144.448,
+     "md5": "1584fbeab0a952f314fbf0fd7621885f"
+    }
+   ],
+   "ruby-4.1.0-zjit": [
+    {
+     "elapsed": 26.422,
+     "cpu": 143.163,
+     "md5": "1584fbeab0a952f314fbf0fd7621885f"
+    },
+    {
+     "elapsed": 24.643,
+     "cpu": 135.895,
+     "md5": "1584fbeab0a952f314fbf0fd7621885f"
+    },
+    {
+     "elapsed": 27.668,
+     "cpu": 150.197,
+     "md5": "1584fbeab0a952f314fbf0fd7621885f"
+    }
+   ],
+   "ruby-4.1.0-pgo-yjit": [
+    {
+     "elapsed": 22.099,
+     "cpu": 122.145,
+     "md5": "1584fbeab0a952f314fbf0fd7621885f"
+    },
+    {
+     "elapsed": 21.622,
+     "cpu": 120.305,
+     "md5": "1584fbeab0a952f314fbf0fd7621885f"
+    },
+    {
+     "elapsed": 23.326,
+     "cpu": 127.643,
+     "md5": "1584fbeab0a952f314fbf0fd7621885f"
+    }
+   ],
+   "ruby-4.1.0-pgo-zjit": [
+    {
+     "elapsed": 22.375,
+     "cpu": 121.823,
+     "md5": "1584fbeab0a952f314fbf0fd7621885f"
+    },
+    {
+     "elapsed": 22.929,
+     "cpu": 124.027,
+     "md5": "1584fbeab0a952f314fbf0fd7621885f"
+    },
+    {
+     "elapsed": 22.825,
+     "cpu": 124.724,
+     "md5": "1584fbeab0a952f314fbf0fd7621885f"
+    }
+   ],
+   "python-3.15.3": [
+    {
+     "elapsed": 48.96,
+     "cpu": 189.81,
+     "md5": "1584fbeab0a952f314fbf0fd7621885f"
+    },
+    {
+     "elapsed": 51.722,
+     "cpu": 197.999,
+     "md5": "1584fbeab0a952f314fbf0fd7621885f"
+    },
+    {
+     "elapsed": 50.108,
+     "cpu": 193.197,
+     "md5": "1584fbeab0a952f314fbf0fd7621885f"
+    }
+   ],
+   "python-3.15.3-jit": [
+    {
+     "elapsed": 38.029,
+     "cpu": 147.403,
+     "md5": "1584fbeab0a952f314fbf0fd7621885f"
+    },
+    {
+     "elapsed": 38.824,
+     "cpu": 149.727,
+     "md5": "1584fbeab0a952f314fbf0fd7621885f"
+    },
+    {
+     "elapsed": 40.039,
+     "cpu": 152.611,
+     "md5": "1584fbeab0a952f314fbf0fd7621885f"
+    }
+   ],
+   "python-3.15.3-tc": [
+    {
+     "elapsed": 46.766,
+     "cpu": 179.934,
+     "md5": "1584fbeab0a952f314fbf0fd7621885f"
+    },
+    {
+     "elapsed": 49.522,
+     "cpu": 189.694,
+     "md5": "1584fbeab0a952f314fbf0fd7621885f"
+    },
+    {
+     "elapsed": 48.457,
+     "cpu": 186.516,
+     "md5": "1584fbeab0a952f314fbf0fd7621885f"
+    }
+   ]
+  },
+  "mandelbrot": {
+   "ruby-4.1.0-yjit": [
+    {
+     "elapsed": 47.801,
+     "cpu": 377.51,
+     "md5": "8c2ed8883de64eccd3154ac612021fe8"
+    },
+    {
+     "elapsed": 53.35,
+     "cpu": 421.136,
+     "md5": "8c2ed8883de64eccd3154ac612021fe8"
+    },
+    {
+     "elapsed": 46.3,
+     "cpu": 366.099,
+     "md5": "8c2ed8883de64eccd3154ac612021fe8"
+    }
+   ],
+   "ruby-4.1.0-zjit": [
+    {
+     "elapsed": 49.226,
+     "cpu": 388.01,
+     "md5": "8c2ed8883de64eccd3154ac612021fe8"
+    },
+    {
+     "elapsed": 49.241,
+     "cpu": 388.658,
+     "md5": "8c2ed8883de64eccd3154ac612021fe8"
+    },
+    {
+     "elapsed": 48.95,
+     "cpu": 387.071,
+     "md5": "8c2ed8883de64eccd3154ac612021fe8"
+    }
+   ],
+   "ruby-4.1.0-pgo-yjit": [
+    {
+     "elapsed": 37.682,
+     "cpu": 296.169,
+     "md5": "8c2ed8883de64eccd3154ac612021fe8"
+    },
+    {
+     "elapsed": 35.029,
+     "cpu": 277.519,
+     "md5": "8c2ed8883de64eccd3154ac612021fe8"
+    },
+    {
+     "elapsed": 36.333,
+     "cpu": 286.982,
+     "md5": "8c2ed8883de64eccd3154ac612021fe8"
+    }
+   ],
+   "ruby-4.1.0-pgo-zjit": [
+    {
+     "elapsed": 37.984,
+     "cpu": 299.111,
+     "md5": "8c2ed8883de64eccd3154ac612021fe8"
+    },
+    {
+     "elapsed": 38.986,
+     "cpu": 306.615,
+     "md5": "8c2ed8883de64eccd3154ac612021fe8"
+    },
+    {
+     "elapsed": 38.446,
+     "cpu": 302.722,
+     "md5": "8c2ed8883de64eccd3154ac612021fe8"
+    }
+   ],
+   "python-3.15.3": [
+    {
+     "elapsed": 59.495,
+     "cpu": 466.101,
+     "md5": "8c2ed8883de64eccd3154ac612021fe8"
+    },
+    {
+     "elapsed": 59.401,
+     "cpu": 466.156,
+     "md5": "8c2ed8883de64eccd3154ac612021fe8"
+    },
+    {
+     "elapsed": 59.376,
+     "cpu": 466.118,
+     "md5": "8c2ed8883de64eccd3154ac612021fe8"
+    }
+   ],
+   "python-3.15.3-jit": [
+    {
+     "elapsed": 49.203,
+     "cpu": 386.444,
+     "md5": "8c2ed8883de64eccd3154ac612021fe8"
+    },
+    {
+     "elapsed": 49.074,
+     "cpu": 385.884,
+     "md5": "8c2ed8883de64eccd3154ac612021fe8"
+    },
+    {
+     "elapsed": 50.063,
+     "cpu": 392.494,
+     "md5": "8c2ed8883de64eccd3154ac612021fe8"
+    }
+   ],
+   "python-3.15.3-tc": [
+    {
+     "elapsed": 53.059,
+     "cpu": 416.767,
+     "md5": "8c2ed8883de64eccd3154ac612021fe8"
+    },
+    {
+     "elapsed": 52.719,
+     "cpu": 414.755,
+     "md5": "8c2ed8883de64eccd3154ac612021fe8"
+    },
+    {
+     "elapsed": 51.882,
+     "cpu": 407.881,
+     "md5": "8c2ed8883de64eccd3154ac612021fe8"
+    }
+   ]
+  },
+  "fasta": {
+   "ruby-4.1.0-yjit": [
+    {
+     "elapsed": 20.257,
+     "cpu": 19.772,
+     "md5": "fd55b9e8011c781131046b6dd87511e1"
+    },
+    {
+     "elapsed": 19.675,
+     "cpu": 19.301,
+     "md5": "fd55b9e8011c781131046b6dd87511e1"
+    },
+    {
+     "elapsed": 20.006,
+     "cpu": 19.631,
+     "md5": "fd55b9e8011c781131046b6dd87511e1"
+    }
+   ],
+   "ruby-4.1.0-zjit": [
+    {
+     "elapsed": 21.727,
+     "cpu": 21.341,
+     "md5": "fd55b9e8011c781131046b6dd87511e1"
+    },
+    {
+     "elapsed": 20.595,
+     "cpu": 20.2,
+     "md5": "fd55b9e8011c781131046b6dd87511e1"
+    },
+    {
+     "elapsed": 21.03,
+     "cpu": 20.631,
+     "md5": "fd55b9e8011c781131046b6dd87511e1"
+    }
+   ],
+   "ruby-4.1.0-pgo-yjit": [
+    {
+     "elapsed": 23.25,
+     "cpu": 22.821,
+     "md5": "fd55b9e8011c781131046b6dd87511e1"
+    },
+    {
+     "elapsed": 23.767,
+     "cpu": 23.256,
+     "md5": "fd55b9e8011c781131046b6dd87511e1"
+    },
+    {
+     "elapsed": 22.623,
+     "cpu": 22.192,
+     "md5": "fd55b9e8011c781131046b6dd87511e1"
+    }
+   ],
+   "ruby-4.1.0-pgo-zjit": [
+    {
+     "elapsed": 24.687,
+     "cpu": 24.137,
+     "md5": "fd55b9e8011c781131046b6dd87511e1"
+    },
+    {
+     "elapsed": 24.621,
+     "cpu": 24.149,
+     "md5": "fd55b9e8011c781131046b6dd87511e1"
+    },
+    {
+     "elapsed": 24.422,
+     "cpu": 23.969,
+     "md5": "fd55b9e8011c781131046b6dd87511e1"
+    }
+   ],
+   "python-3.15.3": [
+    {
+     "elapsed": 24.036,
+     "cpu": 47.197,
+     "md5": "fd55b9e8011c781131046b6dd87511e1"
+    },
+    {
+     "elapsed": 24.42,
+     "cpu": 47.594,
+     "md5": "fd55b9e8011c781131046b6dd87511e1"
+    },
+    {
+     "elapsed": 24.832,
+     "cpu": 48.323,
+     "md5": "fd55b9e8011c781131046b6dd87511e1"
+    }
+   ],
+   "python-3.15.3-jit": [
+    {
+     "elapsed": 23.164,
+     "cpu": 45.589,
+     "md5": "fd55b9e8011c781131046b6dd87511e1"
+    },
+    {
+     "elapsed": 23.687,
+     "cpu": 46.695,
+     "md5": "fd55b9e8011c781131046b6dd87511e1"
+    },
+    {
+     "elapsed": 23.685,
+     "cpu": 46.859,
+     "md5": "fd55b9e8011c781131046b6dd87511e1"
+    }
+   ],
+   "python-3.15.3-tc": [
+    {
+     "elapsed": 24.446,
+     "cpu": 48.085,
+     "md5": "fd55b9e8011c781131046b6dd87511e1"
+    },
+    {
+     "elapsed": 24.509,
+     "cpu": 48.595,
+     "md5": "fd55b9e8011c781131046b6dd87511e1"
+    },
+    {
+     "elapsed": 25.349,
+     "cpu": 49.579,
+     "md5": "fd55b9e8011c781131046b6dd87511e1"
+    }
+   ]
+  },
+  "k-nucleotide": {
+   "ruby-4.1.0-yjit": [
+    {
+     "elapsed": 39.266,
+     "cpu": 223.485,
+     "md5": "f02cc90543a73d26a3bbf306227194b6"
+    },
+    {
+     "elapsed": 40.583,
+     "cpu": 223.927,
+     "md5": "f02cc90543a73d26a3bbf306227194b6"
+    },
+    {
+     "elapsed": 39.263,
+     "cpu": 228.666,
+     "md5": "f02cc90543a73d26a3bbf306227194b6"
+    }
+   ],
+   "ruby-4.1.0-zjit": [
+    {
+     "elapsed": 39.927,
+     "cpu": 220.79,
+     "md5": "f02cc90543a73d26a3bbf306227194b6"
+    },
+    {
+     "elapsed": 38.514,
+     "cpu": 219.625,
+     "md5": "f02cc90543a73d26a3bbf306227194b6"
+    },
+    {
+     "elapsed": 37.389,
+     "cpu": 215.572,
+     "md5": "f02cc90543a73d26a3bbf306227194b6"
+    }
+   ],
+   "ruby-4.1.0-pgo-yjit": [
+    {
+     "elapsed": 30.734,
+     "cpu": 165.037,
+     "md5": "f02cc90543a73d26a3bbf306227194b6"
+    },
+    {
+     "elapsed": 30.624,
+     "cpu": 163.874,
+     "md5": "f02cc90543a73d26a3bbf306227194b6"
+    },
+    {
+     "elapsed": 29.403,
+     "cpu": 161.876,
+     "md5": "f02cc90543a73d26a3bbf306227194b6"
+    }
+   ],
+   "ruby-4.1.0-pgo-zjit": [
+    {
+     "elapsed": 32.275,
+     "cpu": 168.195,
+     "md5": "f02cc90543a73d26a3bbf306227194b6"
+    },
+    {
+     "elapsed": 32.267,
+     "cpu": 169.209,
+     "md5": "f02cc90543a73d26a3bbf306227194b6"
+    },
+    {
+     "elapsed": 30.867,
+     "cpu": 163.162,
+     "md5": "f02cc90543a73d26a3bbf306227194b6"
+    }
+   ],
+   "python-3.15.3": [
+    {
+     "elapsed": 17.24,
+     "cpu": 126.879,
+     "md5": "f02cc90543a73d26a3bbf306227194b6"
+    },
+    {
+     "elapsed": 16.463,
+     "cpu": 118.596,
+     "md5": "f02cc90543a73d26a3bbf306227194b6"
+    },
+    {
+     "elapsed": 16.395,
+     "cpu": 117.869,
+     "md5": "f02cc90543a73d26a3bbf306227194b6"
+    }
+   ],
+   "python-3.15.3-jit": [
+    {
+     "elapsed": 19.44,
+     "cpu": 144.066,
+     "md5": "f02cc90543a73d26a3bbf306227194b6"
+    },
+    {
+     "elapsed": 19.085,
+     "cpu": 142.135,
+     "md5": "f02cc90543a73d26a3bbf306227194b6"
+    },
+    {
+     "elapsed": 19.478,
+     "cpu": 144.664,
+     "md5": "f02cc90543a73d26a3bbf306227194b6"
+    }
+   ],
+   "python-3.15.3-tc": [
+    {
+     "elapsed": 17.146,
+     "cpu": 124.796,
+     "md5": "f02cc90543a73d26a3bbf306227194b6"
+    },
+    {
+     "elapsed": 16.051,
+     "cpu": 117.522,
+     "md5": "f02cc90543a73d26a3bbf306227194b6"
+    },
+    {
+     "elapsed": 16.096,
+     "cpu": 117.373,
+     "md5": "f02cc90543a73d26a3bbf306227194b6"
+    }
+   ]
+  },
+  "reverse-complement": {
+   "ruby-4.1.0-yjit": [
+    {
+     "elapsed": 11.781,
+     "cpu": 18.209,
+     "md5": "1739edba67b4a99c7a0415e63516c7b4"
+    },
+    {
+     "elapsed": 9.504,
+     "cpu": 15.293,
+     "md5": "1739edba67b4a99c7a0415e63516c7b4"
+    },
+    {
+     "elapsed": 8.501,
+     "cpu": 14.025,
+     "md5": "1739edba67b4a99c7a0415e63516c7b4"
+    }
+   ],
+   "ruby-4.1.0-zjit": [
+    {
+     "elapsed": 8.807,
+     "cpu": 14.654,
+     "md5": "1739edba67b4a99c7a0415e63516c7b4"
+    },
+    {
+     "elapsed": 10.301,
+     "cpu": 15.869,
+     "md5": "1739edba67b4a99c7a0415e63516c7b4"
+    },
+    {
+     "elapsed": 9.599,
+     "cpu": 15.043,
+     "md5": "1739edba67b4a99c7a0415e63516c7b4"
+    }
+   ],
+   "ruby-4.1.0-pgo-yjit": [
+    {
+     "elapsed": 11.037,
+     "cpu": 18.001,
+     "md5": "1739edba67b4a99c7a0415e63516c7b4"
+    },
+    {
+     "elapsed": 9.704,
+     "cpu": 15.606,
+     "md5": "1739edba67b4a99c7a0415e63516c7b4"
+    },
+    {
+     "elapsed": 11.327,
+     "cpu": 17.729,
+     "md5": "1739edba67b4a99c7a0415e63516c7b4"
+    }
+   ],
+   "ruby-4.1.0-pgo-zjit": [
+    {
+     "elapsed": 9.347,
+     "cpu": 15.726,
+     "md5": "1739edba67b4a99c7a0415e63516c7b4"
+    },
+    {
+     "elapsed": 9.303,
+     "cpu": 15.899,
+     "md5": "1739edba67b4a99c7a0415e63516c7b4"
+    },
+    {
+     "elapsed": 9.583,
+     "cpu": 15.783,
+     "md5": "1739edba67b4a99c7a0415e63516c7b4"
+    }
+   ],
+   "python-3.15.3": [
+    {
+     "elapsed": 5.705,
+     "cpu": 7.458,
+     "md5": "1739edba67b4a99c7a0415e63516c7b4"
+    },
+    {
+     "elapsed": 5.531,
+     "cpu": 7.287,
+     "md5": "1739edba67b4a99c7a0415e63516c7b4"
+    },
+    {
+     "elapsed": 5.576,
+     "cpu": 7.574,
+     "md5": "1739edba67b4a99c7a0415e63516c7b4"
+    }
+   ],
+   "python-3.15.3-jit": [
+    {
+     "elapsed": 6.061,
+     "cpu": 7.671,
+     "md5": "1739edba67b4a99c7a0415e63516c7b4"
+    },
+    {
+     "elapsed": 5.476,
+     "cpu": 7.46,
+     "md5": "1739edba67b4a99c7a0415e63516c7b4"
+    },
+    {
+     "elapsed": 5.312,
+     "cpu": 7.104,
+     "md5": "1739edba67b4a99c7a0415e63516c7b4"
+    }
+   ],
+   "python-3.15.3-tc": [
+    {
+     "elapsed": 6.616,
+     "cpu": 8.628,
+     "md5": "1739edba67b4a99c7a0415e63516c7b4"
+    },
+    {
+     "elapsed": 5.507,
+     "cpu": 7.468,
+     "md5": "1739edba67b4a99c7a0415e63516c7b4"
+    },
+    {
+     "elapsed": 5.473,
+     "cpu": 7.201,
+     "md5": "1739edba67b4a99c7a0415e63516c7b4"
+    }
+   ]
+  },
+  "binary-trees": {
+   "ruby-4.1.0-yjit": [
+    {
+     "elapsed": 9.058,
+     "cpu": 35.259,
+     "md5": "baf0dcbc307297f68bd9459833db9f73"
+    },
+    {
+     "elapsed": 9.051,
+     "cpu": 35.319,
+     "md5": "baf0dcbc307297f68bd9459833db9f73"
+    },
+    {
+     "elapsed": 9.52,
+     "cpu": 35.749,
+     "md5": "baf0dcbc307297f68bd9459833db9f73"
+    }
+   ],
+   "ruby-4.1.0-zjit": [
+    {
+     "elapsed": 7.221,
+     "cpu": 25.534,
+     "md5": "baf0dcbc307297f68bd9459833db9f73"
+    },
+    {
+     "elapsed": 7.554,
+     "cpu": 26.722,
+     "md5": "baf0dcbc307297f68bd9459833db9f73"
+    },
+    {
+     "elapsed": 7.54,
+     "cpu": 26.953,
+     "md5": "baf0dcbc307297f68bd9459833db9f73"
+    }
+   ],
+   "ruby-4.1.0-pgo-yjit": [
+    {
+     "elapsed": 8.11,
+     "cpu": 30.384,
+     "md5": "baf0dcbc307297f68bd9459833db9f73"
+    },
+    {
+     "elapsed": 9.686,
+     "cpu": 37.925,
+     "md5": "baf0dcbc307297f68bd9459833db9f73"
+    },
+    {
+     "elapsed": 8.31,
+     "cpu": 31.621,
+     "md5": "baf0dcbc307297f68bd9459833db9f73"
+    }
+   ],
+   "ruby-4.1.0-pgo-zjit": [
+    {
+     "elapsed": 7.464,
+     "cpu": 26.371,
+     "md5": "baf0dcbc307297f68bd9459833db9f73"
+    },
+    {
+     "elapsed": 7.564,
+     "cpu": 27.31,
+     "md5": "baf0dcbc307297f68bd9459833db9f73"
+    },
+    {
+     "elapsed": 7.72,
+     "cpu": 27.133,
+     "md5": "baf0dcbc307297f68bd9459833db9f73"
+    }
+   ],
+   "python-3.15.3": [
+    {
+     "elapsed": 13.15,
+     "cpu": 77.525,
+     "md5": "baf0dcbc307297f68bd9459833db9f73"
+    },
+    {
+     "elapsed": 14.149,
+     "cpu": 81.167,
+     "md5": "baf0dcbc307297f68bd9459833db9f73"
+    },
+    {
+     "elapsed": 13.654,
+     "cpu": 79.45,
+     "md5": "baf0dcbc307297f68bd9459833db9f73"
+    }
+   ],
+   "python-3.15.3-jit": [
+    {
+     "elapsed": 12.555,
+     "cpu": 71.972,
+     "md5": "baf0dcbc307297f68bd9459833db9f73"
+    },
+    {
+     "elapsed": 13.173,
+     "cpu": 75.326,
+     "md5": "baf0dcbc307297f68bd9459833db9f73"
+    },
+    {
+     "elapsed": 12.409,
+     "cpu": 72.011,
+     "md5": "baf0dcbc307297f68bd9459833db9f73"
+    }
+   ],
+   "python-3.15.3-tc": [
+    {
+     "elapsed": 12.854,
+     "cpu": 75.061,
+     "md5": "baf0dcbc307297f68bd9459833db9f73"
+    },
+    {
+     "elapsed": 13.203,
+     "cpu": 76.677,
+     "md5": "baf0dcbc307297f68bd9459833db9f73"
+    },
+    {
+     "elapsed": 13.214,
+     "cpu": 77.451,
+     "md5": "baf0dcbc307297f68bd9459833db9f73"
+    }
+   ]
+  },
+  "pidigits": {
+   "ruby-4.1.0-yjit": [
+    {
+     "elapsed": 11.93,
+     "cpu": 11.822,
+     "md5": "5b185f9a67a426baf78aa3bbb5baf8df"
+    },
+    {
+     "elapsed": 11.279,
+     "cpu": 11.192,
+     "md5": "5b185f9a67a426baf78aa3bbb5baf8df"
+    },
+    {
+     "elapsed": 11.316,
+     "cpu": 11.218,
+     "md5": "5b185f9a67a426baf78aa3bbb5baf8df"
+    }
+   ],
+   "ruby-4.1.0-zjit": [
+    {
+     "elapsed": 11.476,
+     "cpu": 11.389,
+     "md5": "5b185f9a67a426baf78aa3bbb5baf8df"
+    },
+    {
+     "elapsed": 11.36,
+     "cpu": 11.277,
+     "md5": "5b185f9a67a426baf78aa3bbb5baf8df"
+    },
+    {
+     "elapsed": 11.712,
+     "cpu": 11.603,
+     "md5": "5b185f9a67a426baf78aa3bbb5baf8df"
+    }
+   ],
+   "ruby-4.1.0-pgo-yjit": [
+    {
+     "elapsed": 12.281,
+     "cpu": 12.154,
+     "md5": "5b185f9a67a426baf78aa3bbb5baf8df"
+    },
+    {
+     "elapsed": 12.08,
+     "cpu": 11.979,
+     "md5": "5b185f9a67a426baf78aa3bbb5baf8df"
+    },
+    {
+     "elapsed": 11.882,
+     "cpu": 11.791,
+     "md5": "5b185f9a67a426baf78aa3bbb5baf8df"
+    }
+   ],
+   "ruby-4.1.0-pgo-zjit": [
+    {
+     "elapsed": 12.114,
+     "cpu": 12.004,
+     "md5": "5b185f9a67a426baf78aa3bbb5baf8df"
+    },
+    {
+     "elapsed": 12.265,
+     "cpu": 12.159,
+     "md5": "5b185f9a67a426baf78aa3bbb5baf8df"
+    },
+    {
+     "elapsed": 12.074,
+     "cpu": 11.974,
+     "md5": "5b185f9a67a426baf78aa3bbb5baf8df"
+    }
+   ],
+   "python-3.15.3": [
+    {
+     "elapsed": 0.996,
+     "cpu": 0.988,
+     "md5": "5b185f9a67a426baf78aa3bbb5baf8df"
+    },
+    {
+     "elapsed": 1.008,
+     "cpu": 1.001,
+     "md5": "5b185f9a67a426baf78aa3bbb5baf8df"
+    },
+    {
+     "elapsed": 0.99,
+     "cpu": 0.984,
+     "md5": "5b185f9a67a426baf78aa3bbb5baf8df"
+    }
+   ],
+   "python-3.15.3-jit": [
+    {
+     "elapsed": 1.005,
+     "cpu": 0.998,
+     "md5": "5b185f9a67a426baf78aa3bbb5baf8df"
+    },
+    {
+     "elapsed": 0.999,
+     "cpu": 0.989,
+     "md5": "5b185f9a67a426baf78aa3bbb5baf8df"
+    },
+    {
+     "elapsed": 0.999,
+     "cpu": 0.992,
+     "md5": "5b185f9a67a426baf78aa3bbb5baf8df"
+    }
+   ],
+   "python-3.15.3-tc": [
+    {
+     "elapsed": 1.015,
+     "cpu": 1.007,
+     "md5": "5b185f9a67a426baf78aa3bbb5baf8df"
+    },
+    {
+     "elapsed": 0.974,
+     "cpu": 0.967,
+     "md5": "5b185f9a67a426baf78aa3bbb5baf8df"
+    },
+    {
+     "elapsed": 0.976,
+     "cpu": 0.968,
+     "md5": "5b185f9a67a426baf78aa3bbb5baf8df"
+    }
+   ]
+  },
+  "regex-redux": {
+   "ruby-4.1.0-yjit": [
+    {
+     "elapsed": 6.711,
+     "cpu": 4.725,
+     "md5": "8fc8018a2c9d742ec732437feef4ef39"
+    },
+    {
+     "elapsed": 6.84,
+     "cpu": 4.831,
+     "md5": "8fc8018a2c9d742ec732437feef4ef39"
+    },
+    {
+     "elapsed": 6.489,
+     "cpu": 4.61,
+     "md5": "8fc8018a2c9d742ec732437feef4ef39"
+    }
+   ],
+   "ruby-4.1.0-zjit": [
+    {
+     "elapsed": 6.78,
+     "cpu": 4.8,
+     "md5": "8fc8018a2c9d742ec732437feef4ef39"
+    },
+    {
+     "elapsed": 6.692,
+     "cpu": 4.721,
+     "md5": "8fc8018a2c9d742ec732437feef4ef39"
+    },
+    {
+     "elapsed": 6.495,
+     "cpu": 4.588,
+     "md5": "8fc8018a2c9d742ec732437feef4ef39"
+    }
+   ],
+   "ruby-4.1.0-pgo-yjit": [
+    {
+     "elapsed": 5.852,
+     "cpu": 4.002,
+     "md5": "8fc8018a2c9d742ec732437feef4ef39"
+    },
+    {
+     "elapsed": 5.796,
+     "cpu": 4.075,
+     "md5": "8fc8018a2c9d742ec732437feef4ef39"
+    },
+    {
+     "elapsed": 5.874,
+     "cpu": 4.079,
+     "md5": "8fc8018a2c9d742ec732437feef4ef39"
+    }
+   ],
+   "ruby-4.1.0-pgo-zjit": [
+    {
+     "elapsed": 5.93,
+     "cpu": 4.099,
+     "md5": "8fc8018a2c9d742ec732437feef4ef39"
+    },
+    {
+     "elapsed": 5.729,
+     "cpu": 4.045,
+     "md5": "8fc8018a2c9d742ec732437feef4ef39"
+    },
+    {
+     "elapsed": 5.974,
+     "cpu": 4.089,
+     "md5": "8fc8018a2c9d742ec732437feef4ef39"
+    }
+   ],
+   "python-3.15.3": [
+    {
+     "elapsed": 1.153,
+     "cpu": 3.143,
+     "md5": "8fc8018a2c9d742ec732437feef4ef39"
+    },
+    {
+     "elapsed": 1.128,
+     "cpu": 3.042,
+     "md5": "8fc8018a2c9d742ec732437feef4ef39"
+    },
+    {
+     "elapsed": 1.167,
+     "cpu": 3.093,
+     "md5": "8fc8018a2c9d742ec732437feef4ef39"
+    }
+   ],
+   "python-3.15.3-jit": [
+    {
+     "elapsed": 1.212,
+     "cpu": 3.2,
+     "md5": "8fc8018a2c9d742ec732437feef4ef39"
+    },
+    {
+     "elapsed": 1.127,
+     "cpu": 3.069,
+     "md5": "8fc8018a2c9d742ec732437feef4ef39"
+    },
+    {
+     "elapsed": 1.073,
+     "cpu": 2.953,
+     "md5": "8fc8018a2c9d742ec732437feef4ef39"
+    }
+   ],
+   "python-3.15.3-tc": [
+    {
+     "elapsed": 1.187,
+     "cpu": 3.152,
+     "md5": "8fc8018a2c9d742ec732437feef4ef39"
+    },
+    {
+     "elapsed": 1.186,
+     "cpu": 3.164,
+     "md5": "8fc8018a2c9d742ec732437feef4ef39"
+    },
+    {
+     "elapsed": 1.115,
+     "cpu": 3.0,
+     "md5": "8fc8018a2c9d742ec732437feef4ef39"
+    }
+   ]
+  }
+ }
+}

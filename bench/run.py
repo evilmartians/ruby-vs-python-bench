@@ -34,6 +34,8 @@ CONFIGS = {
     "ruby-4.0.5-yjit":    {"lang": "ruby", "cmd": ["/opt/homebrew/opt/ruby/bin/ruby", "--yjit"]},
     "python-3.14.5":      {"lang": "python", "cmd": ["/opt/homebrew/bin/python3"]},
 }
+if os.environ.get("BENCH_CONFIGS") == "fly":  # Ruby 4.1.0 against Python 3.15.3 on the Fly machine
+    from fly_configs import CONFIGS  # noqa: E402,F811
 
 # Inner sizes: a few hundred ms per iteration on the slowest config. AWFY's CD, Havlak,
 # Mandelbrot and NBody verify only at fixed sizes, so those use the nearest valid one.
@@ -51,7 +53,11 @@ SUITES = {"awfy": AWFY, "web": WEB}
 ITERATIONS = int(os.environ.get("ITERATIONS", 12))
 INVOCATIONS = int(os.environ.get("INVOCATIONS", 3))
 LINE = re.compile(r"runtime: (\d+)us")
-RSS = re.compile(r"(\d+)\s+maximum resident set size")
+# /usr/bin/time: -l on macOS reports bytes, GNU time -v on Linux reports kilobytes
+LINUX = sys.platform.startswith("linux")
+TIME = ["/usr/bin/time", "-v" if LINUX else "-l"]
+RSS = re.compile(r"Maximum resident set size \(kbytes\): (\d+)" if LINUX else r"(\d+)\s+maximum resident set size")
+RSS_UNIT = 1024 if LINUX else 1
 
 
 def command(suite, config, bench, inner):
@@ -62,7 +68,7 @@ def command(suite, config, bench, inner):
     else:
         d = os.path.join(ROOT, "web", c["lang"])
         script = os.path.join(d, "harness.rb" if c["lang"] == "ruby" else "harness.py")
-    return d, ["/usr/bin/time", "-l"] + c["cmd"] + [script, bench, str(ITERATIONS), str(inner)]
+    return d, TIME + c["cmd"] + [script, bench, str(ITERATIONS), str(inner)]
 
 
 def run_once(suite, config, bench, inner):
@@ -74,7 +80,7 @@ def run_once(suite, config, bench, inner):
     if p.returncode != 0 or len(times) != ITERATIONS:
         return {"error": (p.stdout + p.stderr)[-600:]}
     checksum = re.search(r"checksum=(\d+)", p.stdout)
-    return {"times_us": times, "rss_bytes": int(rss.group(1)) if rss else None,
+    return {"times_us": times, "rss_bytes": int(rss.group(1)) * RSS_UNIT if rss else None,
             "checksum": checksum.group(1) if checksum else None}
 
 
