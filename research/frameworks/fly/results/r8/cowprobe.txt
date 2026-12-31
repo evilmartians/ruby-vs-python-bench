@@ -1,0 +1,22 @@
+== rails-r40o3-8x1-pitchfork-jemalloc
+Requests/sec:   1147.40
+pid 6901:  file rss=8 pss=0 privdirty=0 shdirty=0  so rss=6 pss=0 privdirty=0 shdirty=1  anon rss=121 pss=41 privdirty=31 shdirty=90  anon-exec(JIT) rss=3 pss=0 privdirty=0 shdirty=3
+pid 6909:  file rss=8 pss=0 privdirty=0 shdirty=0  so rss=6 pss=0 privdirty=0 shdirty=1  anon rss=122 pss=41 privdirty=31 shdirty=91  anon-exec(JIT) rss=3 pss=0 privdirty=0 shdirty=3
+pid 6917:  file rss=8 pss=1 privdirty=0 shdirty=0  so rss=6 pss=0 privdirty=0 shdirty=1  anon rss=121 pss=41 privdirty=31 shdirty=90  anon-exec(JIT) rss=3 pss=0 privdirty=0 shdirty=3
+== rails-o3-8x1-pitchfork-jemalloc
+Requests/sec:   1235.75
+pid 7521:  file rss=8 pss=0 privdirty=0 shdirty=0  so rss=7 pss=0 privdirty=0 shdirty=1  anon rss=112 pss=55 privdirty=48 shdirty=63  anon-exec(JIT) rss=3 pss=0 privdirty=0 shdirty=3
+pid 7529:  file rss=8 pss=1 privdirty=0 shdirty=0  so rss=7 pss=0 privdirty=0 shdirty=1  anon rss=111 pss=55 privdirty=48 shdirty=63  anon-exec(JIT) rss=3 pss=0 privdirty=0 shdirty=3
+pid 7537:  file rss=8 pss=1 privdirty=0 shdirty=0  so rss=7 pss=0 privdirty=0 shdirty=1  anon rss=112 pss=55 privdirty=48 shdirty=63  anon-exec(JIT) rss=3 pss=0 privdirty=0 shdirty=3
+== rails-r40o3-8x3-jemalloc
+Requests/sec:   1045.05
+pid 7640:  file rss=10 pss=1 privdirty=0 shdirty=0  so rss=8 pss=0 privdirty=0 shdirty=1  anon rss=143 pss=96 privdirty=90 shdirty=53  anon-exec(JIT) rss=3 pss=3 privdirty=3 shdirty=0
+pid 7644:  file rss=9 pss=1 privdirty=0 shdirty=0  so rss=8 pss=0 privdirty=0 shdirty=1  anon rss=143 pss=96 privdirty=90 shdirty=53  anon-exec(JIT) rss=4 pss=4 privdirty=4 shdirty=0
+pid 7652:  file rss=10 pss=1 privdirty=0 shdirty=0  so rss=8 pss=0 privdirty=0 shdirty=1  anon rss=139 pss=92 privdirty=86 shdirty=53  anon-exec(JIT) rss=4 pss=4 privdirty=4 shdirty=0
+== rails-o3-8x3-jemalloc
+Requests/sec:   1130.58
+pid 7801:  file rss=9 pss=1 privdirty=0 shdirty=0  so rss=8 pss=0 privdirty=0 shdirty=1  anon rss=103 pss=72 privdirty=69 shdirty=34  anon-exec(JIT) rss=4 pss=4 privdirty=4 shdirty=0
+pid 7806:  file rss=9 pss=1 privdirty=0 shdirty=0  so rss=8 pss=0 privdirty=0 shdirty=1  anon rss=105 pss=74 privdirty=70 shdirty=34  anon-exec(JIT) rss=3 pss=3 privdirty=3 shdirty=0
+pid 7817:  file rss=9 pss=1 privdirty=0 shdirty=0  so rss=8 pss=0 privdirty=0 shdirty=1  anon rss=105 pss=76 privdirty=72 shdirty=33  anon-exec(JIT) rss=4 pss=4 privdirty=4 shdirty=0
+
+[exited with code 0]

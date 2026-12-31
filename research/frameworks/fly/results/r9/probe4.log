@@ -1,0 +1,76 @@
+== rails-r40o3-8x1-pitchfork-jemalloc
+rails-r40o3-8x1-pitchfork-jemalloc r1 c32 RESULT rps=1365.3
+rails-r40o3-8x1-pitchfork-jemalloc r1 c64 RESULT rps=1430.4
+  pitchfork monitor - config.ru                      pss  28 privdirty  23 MB
+  pitchfork (0.15) mold - ready                      pss  17 privdirty   0 MB
+  pitchfork (0.15) worker[0] - requests: 26, waiting pss  44 privdirty  28 MB
+  pitchfork (0.15) worker[1] - requests: 11, waiting pss  32 privdirty  17 MB
+  pitchfork (0.15) worker[2] - requests: 4, waiting  pss  25 privdirty   9 MB
+  pitchfork (0.15) worker[3] - requests: 0, waiting  pss  16 privdirty   0 MB
+  pitchfork (0.15) worker[4] - requests: 0, waiting  pss  16 privdirty   0 MB
+  pitchfork (0.15) worker[5] - requests: 0, waiting  pss  16 privdirty   1 MB
+  pitchfork (0.15) worker[6] - requests: 0, waiting  pss  16 privdirty   1 MB
+  pitchfork (0.15) worker[7] - requests: 0, waiting  pss  16 privdirty   0 MB
+pid 15782: ruby-heap private=4.6 shared=16.7 MB | other-anon private=23.6 shared=86.4 MB
+  private heap pages: 1174, objects 25543, young (not old) 5688 | STRING 19.2%, IMEMO/callcache 13.7%, IMEMO/ment 12.8%, ARRAY 12.8%, IMEMO/iseq 12.6%, SYMBOL 6.6%, OBJECT 4.9%, HASH 3.3%, IMEMO/cref 2.8%, DATA 2.6%
+  shared heap pages: 4281, objects 296684, young (not old) 3161 | STRING 30.0%, IMEMO/ment 16.4%, IMEMO/iseq 13.2%, IMEMO/callcache 9.0%, ARRAY 8.2%, DATA 4.7%, IMEMO/cref 3.4%, CLASS 2.9%, OBJECT 2.9%, IMEMO/env 1.7%
+pid 15790: ruby-heap private=7.3 shared=17.7 MB | other-anon private=9.8 shared=91.6 MB
+  private heap pages: 1856, objects 96230, young (not old) 80302 | STRING 26.2%, ARRAY 26.1%, OBJECT 13.9%, HASH 11.1%, IMEMO/callcache 3.4%, IMEMO/ifunc 3.2%, IMEMO/ment 2.9%, IMEMO/iseq 2.8%, DATA 2.7%, IMEMO/svar 1.3%
+  shared heap pages: 4527, objects 304544, young (not old) 7094 | STRING 29.8%, IMEMO/ment 16.2%, IMEMO/iseq 13.0%, IMEMO/callcache 9.0%, ARRAY 8.7%, DATA 4.6%, IMEMO/cref 3.3%, OBJECT 2.9%, CLASS 2.8%, IMEMO/env 1.7%
+== rails-o3-8x1-pitchfork-jemalloc
+rails-o3-8x1-pitchfork-jemalloc r1 c32 RESULT rps=1408.4
+rails-o3-8x1-pitchfork-jemalloc r1 c64 RESULT rps=1473.3
+  pitchfork monitor - config.ru                      pss  23 privdirty  18 MB
+  pitchfork (0.15) mold - ready                      pss  17 privdirty   0 MB
+  pitchfork (0.15) worker[0] - requests: 55, waiting pss  51 privdirty  39 MB
+  pitchfork (0.15) worker[1] - requests: 42, waiting pss  45 privdirty  32 MB
+  pitchfork (0.15) worker[2] - requests: 32, waiting pss  39 privdirty  27 MB
+  pitchfork (0.15) worker[3] - requests: 21, waiting pss  33 privdirty  20 MB
+  pitchfork (0.15) worker[4] - requests: 11, waiting pss  26 privdirty  12 MB
+  pitchfork (0.15) worker[5] - requests: 1, waiting  pss  18 privdirty   3 MB
+  pitchfork (0.15) worker[6] - requests: 0, waiting  pss  16 privdirty   0 MB
+  pitchfork (0.15) worker[7] - requests: 0, waiting  pss  16 privdirty   0 MB
+pid 17075: ruby-heap private=20.8 shared=16.3 MB | other-anon private=18.9 shared=64.8 MB
+  private heap pages: 5335, objects 328765, young (not old) 321347 | ARRAY 28.7%, STRING 26.1%, OBJECT 15.1%, HASH 12.4%, IMEMO/ifunc 4.0%, DATA 3.9%, IMEMO/callcache 2.4%, IMEMO/svar 1.5%, IMEMO/memo 0.9%, IMEMO/fields 0.9%
+  shared heap pages: 4173, objects 296509, young (not old) 2994 | STRING 29.9%, IMEMO/ment 17.0%, IMEMO/iseq 13.5%, IMEMO/callcache 8.4%, ARRAY 6.8%, DATA 4.5%, IMEMO/cref 3.5%, OBJECT 3.2%, CLASS 2.9%, IMEMO/env 1.7%
+pid 17083: ruby-heap private=17.4 shared=16.3 MB | other-anon private=15.5 shared=68.1 MB
+  private heap pages: 4448, objects 271762, young (not old) 264344 | ARRAY 29.3%, STRING 26.2%, OBJECT 16.2%, HASH 12.7%, IMEMO/ifunc 4.0%, DATA 3.4%, IMEMO/svar 1.5%, IMEMO/callcache 1.4%, IMEMO/memo 0.9%, IMEMO/throw_data 0.6%
+  shared heap pages: 4173, objects 296509, young (not old) 2994 | STRING 29.9%, IMEMO/ment 17.0%, IMEMO/iseq 13.5%, IMEMO/callcache 8.4%, ARRAY 6.8%, DATA 4.5%, IMEMO/cref 3.5%, OBJECT 3.2%, CLASS 2.9%, IMEMO/env 1.7%
+== rails-r40o3-8x1-pitchfork-jemalloc
+rails-r40o3-8x1-pitchfork-jemalloc r1 c32 RESULT rps=1425.9
+rails-r40o3-8x1-pitchfork-jemalloc r1 c64 RESULT rps=1256.9
+  pitchfork monitor - config.ru                      pss  28 privdirty  23 MB
+  pitchfork (0.14) mold - ready                      pss  32 privdirty  19 MB
+  pitchfork (0.14) worker[0] - requests: 367, waitin pss  38 privdirty  24 MB
+  pitchfork (0.14) worker[1] - requests: 283, waitin pss  38 privdirty  24 MB
+  pitchfork (0.14) worker[2] - requests: 334, waitin pss  37 privdirty  24 MB
+  pitchfork (0.14) worker[3] - requests: 256, waitin pss  38 privdirty  24 MB
+  pitchfork (0.14) worker[4] - requests: 300, waitin pss  38 privdirty  24 MB
+  pitchfork (0.14) worker[5] - requests: 268, waitin pss  38 privdirty  24 MB
+  pitchfork (0.14) worker[6] - requests: 267, waitin pss  42 privdirty  29 MB
+  pitchfork (0.14) worker[7] - requests: 244, waitin pss  38 privdirty  24 MB
+pid 18317: ruby-heap private=7.0 shared=16.5 MB | other-anon private=17.8 shared=81.4 MB
+  private heap pages: 1802, objects 85122, young (not old) 65312 | STRING 24.1%, ARRAY 24.0%, OBJECT 11.8%, HASH 10.0%, IMEMO/callcache 6.7%, DATA 3.6%, IMEMO/ment 3.5%, IMEMO/iseq 3.5%, IMEMO/ifunc 3.0%, SYMBOL 2.1%
+  shared heap pages: 4213, objects 296982, young (not old) 3158 | STRING 30.1%, IMEMO/ment 16.6%, IMEMO/iseq 13.3%, IMEMO/callcache 9.0%, ARRAY 8.1%, DATA 4.6%, IMEMO/cref 3.4%, CLASS 2.9%, OBJECT 2.8%, IMEMO/env 1.7%
+pid 18325: ruby-heap private=7.5 shared=16.5 MB | other-anon private=17.0 shared=81.3 MB
+  private heap pages: 1928, objects 88321, young (not old) 68644 | STRING 24.7%, ARRAY 23.6%, OBJECT 13.1%, HASH 10.5%, IMEMO/callcache 5.7%, DATA 3.4%, IMEMO/iseq 3.3%, IMEMO/ment 3.3%, IMEMO/ifunc 2.9%, SYMBOL 2.1%
+  shared heap pages: 4215, objects 297187, young (not old) 3158 | STRING 30.1%, IMEMO/ment 16.6%, IMEMO/iseq 13.3%, IMEMO/callcache 9.0%, ARRAY 8.1%, DATA 4.6%, IMEMO/cref 3.4%, CLASS 2.9%, OBJECT 2.8%, IMEMO/env 1.7%
+== rails-o3-8x1-pitchfork-jemalloc
+rails-o3-8x1-pitchfork-jemalloc r1 c32 RESULT rps=1420.0
+rails-o3-8x1-pitchfork-jemalloc r1 c64 RESULT rps=1427.8
+  pitchfork monitor - config.ru                      pss  23 privdirty  18 MB
+  pitchfork (0.15) mold - ready                      pss  31 privdirty  16 MB
+  pitchfork (0.15) worker[0] - requests: 102, waitin pss  64 privdirty  53 MB
+  pitchfork (0.15) worker[1] - requests: 96, waiting pss  62 privdirty  52 MB
+  pitchfork (0.15) worker[2] - requests: 80, waiting pss  62 privdirty  51 MB
+  pitchfork (0.15) worker[3] - requests: 72, waiting pss  63 privdirty  52 MB
+  pitchfork (0.15) worker[4] - requests: 62, waiting pss  55 privdirty  43 MB
+  pitchfork (0.15) worker[5] - requests: 44, waiting pss  47 privdirty  35 MB
+  pitchfork (0.15) worker[6] - requests: 40, waiting pss  44 privdirty  31 MB
+  pitchfork (0.15) worker[7] - requests: 25, waiting pss  36 privdirty  21 MB
+pid 19629: ruby-heap private=15.9 shared=15.6 MB | other-anon private=37.4 shared=59.2 MB
+  private heap pages: 4078, objects 244069, young (not old) 233363 | ARRAY 28.7%, STRING 27.1%, OBJECT 16.1%, HASH 12.6%, IMEMO/ifunc 3.8%, DATA 3.2%, IMEMO/svar 1.6%, IMEMO/callcache 1.4%, IMEMO/memo 0.9%, IMEMO/ment 0.8%
+  shared heap pages: 3988, objects 293566, young (not old) 2992 | STRING 30.0%, IMEMO/ment 16.9%, IMEMO/iseq 13.6%, IMEMO/callcache 8.3%, ARRAY 6.7%, DATA 4.5%, IMEMO/cref 3.4%, OBJECT 3.1%, CLASS 2.9%, IMEMO/env 1.7%
+pid 19637: ruby-heap private=12.3 shared=15.7 MB | other-anon private=39.7 shared=59.1 MB
+  private heap pages: 3141, objects 178364, young (not old) 167964 | ARRAY 28.4%, STRING 26.6%, OBJECT 16.1%, HASH 12.5%, IMEMO/ifunc 3.8%, DATA 3.3%, IMEMO/callcache 1.8%, IMEMO/svar 1.5%, IMEMO/ment 1.1%, IMEMO/memo 0.9%
+  shared heap pages: 4013, objects 294028, young (not old) 3148 | STRING 30.0%, IMEMO/ment 16.9%, IMEMO/iseq 13.6%, IMEMO/callcache 8.3%, ARRAY 6.7%, DATA 4.5%, IMEMO/cref 3.4%, OBJECT 3.1%, CLASS 2.9%, IMEMO/env 1.7%

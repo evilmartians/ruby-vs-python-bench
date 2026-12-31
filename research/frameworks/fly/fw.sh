@@ -7,8 +7,11 @@ PYVER=3.15.3
 mkdir -p $OUT
 log() { echo "$(date -u '+%F %T') $*" | tee -a $OUT/progress.txt; }
 
-ruby_env() { # build
-  export PATH=$D/r41/opt/$1/bin:$PATH GEM_HOME=$GEMS GEM_PATH=$GEMS RAILS_ENV=production BUNDLE_GEMFILE=$APPS/rails_blog/Gemfile
+ruby_env() { # build; a build of another Ruby version keeps its native gems in $F/gems-<build> (shared lib/*.so would clash)
+  local g=$GEMS; [ -d $F/gems-$1 ] && g=$F/gems-$1
+  export PATH=$D/r41/opt/$1/bin:$PATH GEM_HOME=$g GEM_PATH=$g RAILS_ENV=production BUNDLE_GEMFILE=$APPS/rails_blog/Gemfile
+  # One Bootsnap cache per build: a load-path cache written by one Ruby version breaks boot on another.
+  export BOOTSNAP_CACHE_DIR=$APPS/rails_blog/tmp/bootsnap-$1
 }
 
 roda_env() { # build
@@ -97,8 +100,8 @@ serve() {
   # suffixes: -preload (Puma), -slim (Rails BLOG_SLIM=1), -pyplain (Python without PGO/LTO),
   #           -warmup (Process.warmup before fork), -refork (Puma fork_worker 1000), -jemalloc (LD_PRELOAD),
   #           -pitchfork (Pitchfork instead of Puma; <w>x<t> threads ignored), -norefork (Pitchfork without reforking),
-  #           -iseqcache (iseqcache.rb instead of Bootsnap, for the lazy-ISeq build)
-  local preload="" venv=$VENV fvenv=$F/fvenv je="" server=puma; unset BLOG_SLIM PUMA_WARMUP PUMA_FORK_WORKER PITCHFORK_REFORK RUBYOPT ISEQ_CACHE DISABLE_BOOTSNAP; local iseqcache=""
+  #           -nojit (keep Rails from enabling YJIT), -nowarmup (Pitchfork molds skip Process.warmup), -iseqcache (iseqcache.rb instead of Bootsnap, for the lazy-ISeq build)
+  local preload="" venv=$VENV fvenv=$F/fvenv je="" server=puma; unset BLOG_SLIM PITCHFORK_NO_WARMUP PUMA_WARMUP PUMA_FORK_WORKER PITCHFORK_REFORK RUBYOPT ISEQ_CACHE DISABLE_BOOTSNAP; local iseqcache="" nojit=""
   while :; do
     case $c in
       *-preload) preload=--preload; c=${c%-preload} ;;
@@ -108,6 +111,8 @@ serve() {
       *-iseqcache) iseqcache=1; c=${c%-iseqcache} ;;
       *-pitchfork) server=pitchfork; c=${c%-pitchfork} ;;
       *-norefork) export PITCHFORK_REFORK=0; c=${c%-norefork} ;;
+      *-nojit)   nojit=1; c=${c%-nojit} ;;
+      *-nowarmup) export PITCHFORK_NO_WARMUP=1; c=${c%-nowarmup} ;;
       *-jemalloc) je=/usr/lib/x86_64-linux-gnu/libjemalloc.so.2; c=${c%-jemalloc} ;;
       *-pyplain) venv=$F/venv-plain; fvenv=$F/fvenv-plain; c=${c%-pyplain} ;;
       *) break ;;
@@ -118,6 +123,7 @@ serve() {
     rails-*)
       local build=${c#rails-}; local wt=${build##*-}; build=${build%-*}; local w=${wt%x*} t=${wt#*x}
       ruby_env $build
+      [ -n "$nojit" ] && export RUBYOPT="-r$F/nojit.rb"
       if [ -n "$iseqcache" ]; then export RUBYOPT="-r$F/iseqcache.rb" ISEQ_CACHE=$F/iseqcache-$build DISABLE_BOOTSNAP=1; fi
       mkdir -p $APPS/rails_blog/log $APPS/rails_blog/tmp && cd $APPS/rails_blog && WEB_CONCURRENCY=$w RAILS_MAX_THREADS=$t LD_PRELOAD=$je setsid -f taskset -c $cpus $( [ $server = pitchfork ] && echo "bundle exec pitchfork -E none -c config/pitchfork.rb config.ru" || echo "bundle exec puma -C config/puma.rb $preload -b tcp://[::]:3000" ) >> log/production.log 2>&1 < /dev/null
       local port=3000 ;;

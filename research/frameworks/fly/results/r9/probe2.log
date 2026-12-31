@@ -1,0 +1,260 @@
+== rails-r40o3-8x1-pitchfork-jemalloc
+jemalloc maps in mold: 5
+Requests/sec:   1201.16
+-- g3-w0-r300-2857
+pid g3-w0-r300-2857: ruby-heap private=21.2 shared=6.6 MB | other-anon private=25.6 shared=72.6 MB
+  private heap pages: 5438, objects 266331, young (not old) 38527 | STRING 20.2%, IMEMO/ment 15.6%, IMEMO/iseq 13.1%, BIGNUM 12.1%, IMEMO/callcache 10.4%, ARRAY 7.8%, DATA 3.8%, OBJECT 3.6%, IMEMO/cref 3.6%, CLASS 1.7%
+  shared heap pages: 1680, objects 93173, young (not old) 3076 | STRING 45.1%, IMEMO/ment 10.7%, IMEMO/iseq 7.8%, ARRAY 7.2%, DATA 5.1%, CLASS 4.4%, OBJECT 3.9%, SHAPE 3.3%, HASH 2.5%, IMEMO/env 2.4%
+-- g3-w1-r300-2865
+pid g3-w1-r300-2865: ruby-heap private=20.3 shared=6.6 MB | other-anon private=26.6 shared=72.2 MB
+  private heap pages: 5207, objects 275533, young (not old) 47979 | STRING 21.5%, IMEMO/ment 15.1%, IMEMO/iseq 12.7%, BIGNUM 11.7%, IMEMO/callcache 10.0%, ARRAY 8.4%, DATA 3.7%, OBJECT 3.6%, IMEMO/cref 3.5%, HASH 1.8%
+  shared heap pages: 1687, objects 93432, young (not old) 3076 | STRING 45.2%, IMEMO/ment 10.8%, IMEMO/iseq 7.8%, ARRAY 7.3%, DATA 5.1%, CLASS 4.3%, OBJECT 3.9%, SHAPE 3.3%, HASH 2.5%, IMEMO/env 2.4%
+-- g3-w1-r900-2865
+pid g3-w1-r900-2865: ruby-heap private=21.8 shared=6.2 MB | other-anon private=31.8 shared=66.3 MB
+  private heap pages: 5572, objects 240708, young (not old) 12514 | STRING 22.3%, IMEMO/ment 17.3%, IMEMO/iseq 14.5%, IMEMO/callcache 11.5%, ARRAY 8.6%, DATA 4.2%, OBJECT 4.0%, IMEMO/cref 4.0%, BIGNUM 2.9%, CLASS 1.9%
+  shared heap pages: 1594, objects 92845, young (not old) 3075 | STRING 45.0%, IMEMO/ment 10.8%, IMEMO/iseq 7.9%, ARRAY 7.3%, DATA 5.1%, CLASS 4.4%, OBJECT 3.9%, SHAPE 3.3%, HASH 2.5%, IMEMO/env 2.4%
+-- g4-w0-r300-2938
+pid g4-w0-r300-2938: ruby-heap private=21.4 shared=7.0 MB | other-anon private=25.2 shared=72.7 MB
+  private heap pages: 5484, objects 260019, young (not old) 34567 | STRING 19.6%, IMEMO/ment 16.0%, IMEMO/iseq 13.4%, BIGNUM 11.1%, IMEMO/callcache 10.6%, ARRAY 8.0%, OBJECT 3.8%, IMEMO/cref 3.7%, DATA 3.7%, CLASS 1.8%
+  shared heap pages: 1794, objects 98034, young (not old) 3076 | STRING 46.0%, IMEMO/ment 10.3%, IMEMO/iseq 7.5%, ARRAY 7.0%, DATA 5.5%, OBJECT 4.3%, CLASS 4.1%, SHAPE 3.1%, HASH 2.7%, IMEMO/env 2.3%
+-- g4-w0-r900-2938
+pid g4-w0-r900-2938: ruby-heap private=21.3 shared=7.0 MB | other-anon private=33.9 shared=66.9 MB
+  private heap pages: 5461, objects 300075, young (not old) 74121 | STRING 21.5%, IMEMO/ment 13.9%, IMEMO/iseq 11.6%, BIGNUM 11.0%, ARRAY 10.1%, IMEMO/callcache 9.2%, OBJECT 5.0%, DATA 3.4%, IMEMO/cref 3.2%, HASH 2.9%
+  shared heap pages: 1785, objects 97571, young (not old) 3075 | STRING 45.9%, IMEMO/ment 10.3%, IMEMO/iseq 7.5%, ARRAY 7.0%, DATA 5.5%, OBJECT 4.3%, CLASS 4.2%, SHAPE 3.1%, HASH 2.7%, IMEMO/env 2.3%
+-- g4-w1-r300-2946
+pid g4-w1-r300-2946: ruby-heap private=21.2 shared=7.0 MB | other-anon private=25.2 shared=72.9 MB
+  private heap pages: 5418, objects 244459, young (not old) 19007 | STRING 20.8%, IMEMO/ment 17.0%, IMEMO/iseq 14.3%, IMEMO/callcache 11.3%, ARRAY 8.5%, BIGNUM 5.5%, OBJECT 4.1%, IMEMO/cref 3.9%, DATA 3.9%, CLASS 1.9%
+  shared heap pages: 1796, objects 98035, young (not old) 3076 | STRING 46.0%, IMEMO/ment 10.3%, IMEMO/iseq 7.5%, ARRAY 7.0%, DATA 5.5%, OBJECT 4.3%, CLASS 4.1%, SHAPE 3.1%, HASH 2.7%, IMEMO/env 2.3%
+-- g4-w1-r900-2946
+pid g4-w1-r900-2946: ruby-heap private=21.4 shared=7.0 MB | other-anon private=31.5 shared=67.0 MB
+  private heap pages: 5477, objects 275356, young (not old) 49401 | STRING 21.0%, IMEMO/ment 15.1%, IMEMO/iseq 12.7%, BIGNUM 11.8%, IMEMO/callcache 10.0%, ARRAY 8.3%, OBJECT 4.0%, DATA 3.5%, IMEMO/cref 3.5%, HASH 2.0%
+  shared heap pages: 1785, objects 97571, young (not old) 3075 | STRING 45.9%, IMEMO/ment 10.3%, IMEMO/iseq 7.5%, ARRAY 7.0%, DATA 5.5%, OBJECT 4.3%, CLASS 4.2%, SHAPE 3.1%, HASH 2.7%, IMEMO/env 2.3%
+-- g5-w0-r300-3008
+pid g5-w0-r300-3008: ruby-heap private=22.8 shared=7.4 MB | other-anon private=22.9 shared=73.5 MB
+  private heap pages: 5831, objects 342240, young (not old) 118211 | STRING 22.1%, ARRAY 12.8%, IMEMO/ment 12.1%, IMEMO/iseq 10.2%, BIGNUM 9.5%, IMEMO/callcache 8.1%, OBJECT 6.6%, HASH 4.3%, DATA 3.2%, IMEMO/cref 2.8%
+  shared heap pages: 1895, objects 101970, young (not old) 3076 | STRING 46.1%, IMEMO/ment 9.9%, IMEMO/iseq 7.2%, ARRAY 6.9%, DATA 5.9%, OBJECT 5.0%, CLASS 4.0%, SHAPE 3.0%, HASH 3.0%, IMEMO/env 2.2%
+-- g5-w0-r900-3008
+pid g5-w0-r900-3008: ruby-heap private=27.3 shared=7.0 MB | other-anon private=28.4 shared=67.3 MB
+  private heap pages: 6980, objects 428261, young (not old) 203651 | STRING 23.3%, ARRAY 16.3%, IMEMO/ment 9.7%, OBJECT 8.5%, IMEMO/iseq 8.2%, BIGNUM 7.8%, IMEMO/callcache 6.4%, HASH 6.0%, DATA 3.0%, IMEMO/cref 2.3%
+  shared heap pages: 1802, objects 101429, young (not old) 3075 | STRING 46.0%, IMEMO/ment 9.9%, IMEMO/iseq 7.2%, ARRAY 6.9%, DATA 5.9%, OBJECT 4.9%, CLASS 4.0%, SHAPE 3.0%, HASH 3.0%, IMEMO/env 2.2%
+-- g5-w1-r300-3016
+pid g5-w1-r300-3016: ruby-heap private=23.0 shared=7.4 MB | other-anon private=22.4 shared=73.6 MB
+  private heap pages: 5890, objects 342339, young (not old) 118297 | STRING 22.2%, ARRAY 12.8%, IMEMO/ment 12.1%, IMEMO/iseq 10.2%, BIGNUM 9.5%, IMEMO/callcache 8.1%, OBJECT 6.6%, HASH 4.3%, DATA 3.2%, IMEMO/cref 2.8%
+  shared heap pages: 1900, objects 101972, young (not old) 3076 | STRING 46.1%, IMEMO/ment 9.9%, IMEMO/iseq 7.2%, ARRAY 6.9%, DATA 5.9%, OBJECT 5.0%, CLASS 4.0%, SHAPE 3.0%, HASH 3.0%, IMEMO/env 2.2%
+-- g5-w1-r900-3016
+pid g5-w1-r900-3016: ruby-heap private=25.9 shared=7.4 MB | other-anon private=29.5 shared=67.2 MB
+  private heap pages: 6640, objects 413209, young (not old) 188664 | STRING 23.2%, ARRAY 15.7%, IMEMO/ment 10.1%, IMEMO/iseq 8.5%, OBJECT 8.2%, BIGNUM 8.1%, IMEMO/callcache 6.7%, HASH 5.8%, DATA 3.1%, IMEMO/cref 2.3%
+  shared heap pages: 1886, objects 101508, young (not old) 3075 | STRING 45.9%, IMEMO/ment 9.9%, IMEMO/iseq 7.2%, ARRAY 6.9%, DATA 5.9%, OBJECT 5.0%, CLASS 4.0%, SHAPE 3.0%, HASH 3.0%, IMEMO/env 2.2%
+-- g6-w0-r300-3088
+pid g6-w0-r300-3088: ruby-heap private=22.2 shared=7.5 MB | other-anon private=24.4 shared=73.8 MB
+  private heap pages: 5673, objects 310346, young (not old) 84726 | STRING 21.5%, IMEMO/ment 13.4%, IMEMO/iseq 11.3%, ARRAY 11.1%, BIGNUM 10.6%, IMEMO/callcache 8.9%, OBJECT 5.5%, DATA 3.3%, HASH 3.3%, IMEMO/cref 3.1%
+  shared heap pages: 1925, objects 102901, young (not old) 3076 | STRING 45.8%, IMEMO/ment 9.8%, IMEMO/iseq 7.1%, ARRAY 6.9%, DATA 5.8%, OBJECT 5.3%, CLASS 4.0%, HASH 3.3%, SHAPE 3.0%, IMEMO/env 2.2%
+-- g6-w0-r900-3088
+pid g6-w0-r900-3088: ruby-heap private=22.4 shared=7.5 MB | other-anon private=33.9 shared=67.7 MB
+  private heap pages: 5746, objects 282181, young (not old) 56047 | STRING 20.7%, IMEMO/ment 14.7%, IMEMO/iseq 12.4%, BIGNUM 11.9%, IMEMO/callcache 9.8%, ARRAY 9.1%, OBJECT 4.3%, IMEMO/cref 3.4%, DATA 3.4%, HASH 2.2%
+  shared heap pages: 1916, objects 102426, young (not old) 3075 | STRING 45.7%, IMEMO/ment 9.8%, IMEMO/iseq 7.1%, ARRAY 6.9%, DATA 5.8%, OBJECT 5.3%, CLASS 4.0%, HASH 3.4%, SHAPE 3.0%, IMEMO/env 2.2%
+-- g6-w1-r300-3096
+pid g6-w1-r300-3096: ruby-heap private=22.5 shared=7.5 MB | other-anon private=24.1 shared=73.6 MB
+  private heap pages: 5762, objects 321843, young (not old) 96272 | STRING 21.7%, IMEMO/ment 12.9%, ARRAY 11.6%, IMEMO/iseq 10.9%, BIGNUM 10.2%, IMEMO/callcache 8.6%, OBJECT 6.0%, HASH 3.7%, DATA 3.3%, IMEMO/cref 3.0%
+  shared heap pages: 1932, objects 102942, young (not old) 3076 | STRING 45.8%, IMEMO/ment 9.8%, IMEMO/iseq 7.1%, ARRAY 6.9%, DATA 5.8%, OBJECT 5.3%, CLASS 4.0%, HASH 3.3%, SHAPE 3.0%, IMEMO/env 2.2%
+-- g6-w1-r900-3096
+pid g6-w1-r900-3096: ruby-heap private=22.1 shared=7.5 MB | other-anon private=31.3 shared=67.6 MB
+  private heap pages: 5661, objects 281543, young (not old) 55418 | STRING 20.8%, IMEMO/ment 14.8%, IMEMO/iseq 12.4%, BIGNUM 11.7%, IMEMO/callcache 9.8%, ARRAY 9.1%, OBJECT 4.3%, IMEMO/cref 3.4%, DATA 3.4%, HASH 2.2%
+  shared heap pages: 1921, objects 102427, young (not old) 3075 | STRING 45.7%, IMEMO/ment 9.8%, IMEMO/iseq 7.1%, ARRAY 6.9%, DATA 5.8%, OBJECT 5.3%, CLASS 4.0%, HASH 3.4%, SHAPE 3.0%, IMEMO/env 2.2%
+-- g7-w0-r300-3158
+pid g7-w0-r300-3158: ruby-heap private=21.9 shared=7.7 MB | other-anon private=24.5 shared=74.2 MB
+  private heap pages: 5612, objects 274634, young (not old) 47661 | STRING 20.6%, IMEMO/ment 15.1%, IMEMO/iseq 12.7%, BIGNUM 12.0%, IMEMO/callcache 10.0%, ARRAY 8.5%, OBJECT 4.1%, IMEMO/cref 3.5%, DATA 3.4%, HASH 2.0%
+  shared heap pages: 1970, objects 104080, young (not old) 3076 | STRING 45.5%, IMEMO/ment 9.7%, IMEMO/iseq 7.0%, ARRAY 6.9%, DATA 5.8%, OBJECT 5.6%, CLASS 3.9%, HASH 3.7%, SHAPE 3.0%, IMEMO/env 2.2%
+-- g7-w0-r900-3158
+pid g7-w0-r900-3158: ruby-heap private=22.5 shared=7.6 MB | other-anon private=31.2 shared=68.0 MB
+  private heap pages: 5768, objects 297984, young (not old) 70465 | STRING 21.2%, IMEMO/ment 14.0%, IMEMO/iseq 11.7%, BIGNUM 11.1%, ARRAY 10.1%, IMEMO/callcache 9.3%, OBJECT 5.1%, DATA 3.3%, IMEMO/cref 3.2%, HASH 2.8%
+  shared heap pages: 1958, objects 103603, young (not old) 3075 | STRING 45.4%, IMEMO/ment 9.7%, IMEMO/iseq 7.1%, ARRAY 6.9%, DATA 5.8%, OBJECT 5.6%, CLASS 3.9%, HASH 3.7%, SHAPE 3.0%, IMEMO/env 2.2%
+-- g7-w1-r300-3166
+pid g7-w1-r300-3166: ruby-heap private=22.1 shared=7.7 MB | other-anon private=24.5 shared=74.0 MB
+  private heap pages: 5664, objects 274620, young (not old) 47622 | STRING 20.6%, IMEMO/ment 15.1%, IMEMO/iseq 12.7%, BIGNUM 12.0%, IMEMO/callcache 10.0%, ARRAY 8.5%, OBJECT 4.1%, IMEMO/cref 3.5%, DATA 3.4%, HASH 2.0%
+  shared heap pages: 1966, objects 104065, young (not old) 3076 | STRING 45.5%, IMEMO/ment 9.7%, IMEMO/iseq 7.0%, ARRAY 6.9%, DATA 5.8%, OBJECT 5.6%, CLASS 3.9%, HASH 3.7%, SHAPE 3.0%, IMEMO/env 2.2%
+-- g7-w1-r900-3166
+pid g7-w1-r900-3166: ruby-heap private=23.0 shared=7.6 MB | other-anon private=33.4 shared=67.8 MB
+  private heap pages: 5900, objects 258486, young (not old) 30976 | STRING 19.7%, IMEMO/ment 16.1%, IMEMO/iseq 13.5%, IMEMO/callcache 10.7%, BIGNUM 9.8%, ARRAY 8.3%, OBJECT 4.3%, IMEMO/cref 3.7%, DATA 3.6%, HASH 2.0%
+  shared heap pages: 1954, objects 103602, young (not old) 3075 | STRING 45.4%, IMEMO/ment 9.7%, IMEMO/iseq 7.1%, ARRAY 6.9%, DATA 5.8%, OBJECT 5.6%, CLASS 3.9%, HASH 3.7%, SHAPE 3.0%, IMEMO/env 2.2%
+-- g8-w0-r300-3237
+pid g8-w0-r300-3237: ruby-heap private=23.9 shared=8.1 MB | other-anon private=21.9 shared=74.8 MB
+  private heap pages: 6113, objects 340576, young (not old) 113791 | STRING 22.1%, ARRAY 12.6%, IMEMO/ment 12.2%, IMEMO/iseq 10.3%, BIGNUM 9.7%, IMEMO/callcache 8.1%, OBJECT 6.7%, HASH 4.2%, DATA 3.2%, IMEMO/cref 2.8%
+  shared heap pages: 2061, objects 106763, young (not old) 3076 | STRING 45.3%, IMEMO/ment 9.4%, IMEMO/iseq 6.9%, ARRAY 6.8%, OBJECT 6.0%, DATA 5.8%, HASH 4.1%, CLASS 3.9%, SHAPE 2.9%, IMEMO/env 2.1%
+-- g8-w0-r900-3237
+pid g8-w0-r900-3237: ruby-heap private=25.9 shared=5.9 MB | other-anon private=34.4 shared=67.4 MB
+  private heap pages: 6627, objects 413755, young (not old) 189349 | STRING 23.8%, ARRAY 15.5%, IMEMO/ment 10.1%, IMEMO/iseq 8.5%, BIGNUM 8.3%, OBJECT 7.6%, IMEMO/callcache 6.7%, HASH 5.4%, DATA 3.2%, IMEMO/cref 2.4%
+  shared heap pages: 1499, objects 89159, young (not old) 3075 | STRING 45.9%, IMEMO/ment 10.8%, IMEMO/iseq 7.9%, ARRAY 7.3%, DATA 5.3%, CLASS 4.5%, SHAPE 3.4%, OBJECT 3.2%, IMEMO/env 2.5%, SYMBOL 2.4%
+-- g8-w1-r300-3245
+pid g8-w1-r300-3245: ruby-heap private=23.7 shared=8.1 MB | other-anon private=21.8 shared=75.0 MB
+  private heap pages: 6076, objects 340738, young (not old) 114017 | STRING 22.1%, ARRAY 12.6%, IMEMO/ment 12.2%, IMEMO/iseq 10.2%, BIGNUM 9.7%, IMEMO/callcache 8.1%, OBJECT 6.7%, HASH 4.2%, DATA 3.2%, IMEMO/cref 2.8%
+  shared heap pages: 2066, objects 106828, young (not old) 3076 | STRING 45.3%, IMEMO/ment 9.4%, IMEMO/iseq 6.9%, ARRAY 6.8%, OBJECT 6.0%, DATA 5.8%, HASH 4.1%, CLASS 3.9%, SHAPE 2.9%, IMEMO/env 2.1%
+-- g8-w1-r900-3245
+pid g8-w1-r900-3245: ruby-heap private=26.3 shared=8.0 MB | other-anon private=28.2 shared=68.5 MB
+  private heap pages: 6725, objects 416749, young (not old) 189472 | STRING 23.2%, ARRAY 15.8%, IMEMO/ment 10.0%, OBJECT 8.5%, IMEMO/iseq 8.4%, BIGNUM 8.1%, IMEMO/callcache 6.6%, HASH 5.8%, DATA 3.1%, IMEMO/cref 2.3%
+  shared heap pages: 2041, objects 106311, young (not old) 3075 | STRING 45.1%, IMEMO/ment 9.4%, IMEMO/iseq 6.9%, ARRAY 6.8%, OBJECT 6.1%, DATA 5.8%, HASH 4.1%, CLASS 3.9%, SHAPE 2.9%, IMEMO/env 2.1%
+-- g9-w0-r300-3307
+pid g9-w0-r300-3307: ruby-heap private=26.6 shared=8.2 MB | other-anon private=19.1 shared=75.1 MB
+  private heap pages: 6802, objects 416875, young (not old) 188586 | STRING 23.2%, ARRAY 15.7%, IMEMO/ment 10.0%, OBJECT 8.6%, IMEMO/iseq 8.4%, BIGNUM 8.0%, IMEMO/callcache 6.6%, HASH 5.8%, DATA 3.1%, IMEMO/cref 2.3%
+  shared heap pages: 2092, objects 107808, young (not old) 3076 | STRING 45.1%, IMEMO/ment 9.3%, ARRAY 6.9%, IMEMO/iseq 6.8%, OBJECT 6.3%, DATA 5.8%, HASH 4.4%, CLASS 3.9%, SHAPE 2.8%, IMEMO/env 2.1%
+-- g9-w0-r900-3307
+pid g9-w0-r900-3307: ruby-heap private=28.6 shared=5.9 MB | other-anon private=33.4 shared=67.6 MB
+  private heap pages: 7315, objects 448155, young (not old) 223737 | STRING 24.1%, ARRAY 16.5%, IMEMO/ment 9.4%, OBJECT 8.4%, IMEMO/iseq 7.9%, BIGNUM 7.8%, IMEMO/callcache 6.2%, HASH 6.1%, DATA 3.1%, IMEMO/cref 2.2%
+  shared heap pages: 1499, objects 89159, young (not old) 3075 | STRING 45.9%, IMEMO/ment 10.8%, IMEMO/iseq 7.9%, ARRAY 7.3%, DATA 5.3%, CLASS 4.5%, SHAPE 3.4%, OBJECT 3.2%, IMEMO/env 2.5%, SYMBOL 2.4%
+-- g9-w1-r300-3315
+pid g9-w1-r300-3315: ruby-heap private=26.7 shared=8.2 MB | other-anon private=19.3 shared=75.0 MB
+  private heap pages: 6833, objects 416233, young (not old) 187999 | STRING 23.2%, ARRAY 15.7%, IMEMO/ment 10.0%, OBJECT 8.6%, IMEMO/iseq 8.4%, BIGNUM 8.0%, IMEMO/callcache 6.6%, HASH 5.8%, DATA 3.1%, IMEMO/cref 2.3%
+  shared heap pages: 2093, objects 107873, young (not old) 3076 | STRING 45.1%, IMEMO/ment 9.3%, ARRAY 6.9%, IMEMO/iseq 6.8%, OBJECT 6.3%, DATA 5.8%, HASH 4.4%, CLASS 3.9%, SHAPE 2.8%, IMEMO/env 2.1%
+-- g10-w0-r300-3377
+pid g10-w0-r300-3377: ruby-heap private=25.8 shared=8.3 MB | other-anon private=20.1 shared=75.1 MB
+  private heap pages: 6603, objects 388164, young (not old) 158500 | STRING 22.8%, ARRAY 14.6%, IMEMO/ment 10.7%, IMEMO/iseq 9.0%, BIGNUM 8.6%, OBJECT 8.1%, IMEMO/callcache 7.1%, HASH 5.3%, DATA 3.2%, IMEMO/cref 2.5%
+  shared heap pages: 2131, objects 108933, young (not old) 3076 | STRING 44.8%, IMEMO/ment 9.3%, ARRAY 6.9%, IMEMO/iseq 6.8%, OBJECT 6.5%, DATA 5.7%, HASH 4.7%, CLASS 3.9%, SHAPE 2.8%, IMEMO/env 2.1%
+-- g10-w1-r300-3385
+pid g10-w1-r300-3385: ruby-heap private=25.5 shared=8.3 MB | other-anon private=20.0 shared=75.5 MB
+  private heap pages: 6539, objects 359144, young (not old) 129541 | STRING 22.3%, ARRAY 13.4%, IMEMO/ment 11.6%, IMEMO/iseq 9.7%, BIGNUM 9.3%, IMEMO/callcache 7.7%, OBJECT 7.4%, HASH 4.6%, DATA 3.2%, IMEMO/cref 2.7%
+  shared heap pages: 2131, objects 108985, young (not old) 3076 | STRING 44.8%, IMEMO/ment 9.3%, ARRAY 6.9%, IMEMO/iseq 6.8%, OBJECT 6.5%, DATA 5.7%, HASH 4.7%, CLASS 3.9%, SHAPE 2.8%, IMEMO/env 2.1%
+== rails-o3-8x1-pitchfork-jemalloc
+jemalloc maps in mold: 5
+Requests/sec:   1277.19
+-- g3-w0-r300-3908
+pid g3-w0-r300-3908: ruby-heap private=17.1 shared=7.7 MB | other-anon private=11.4 shared=48.7 MB
+  private heap pages: 4387, objects 284132, young (not old) 98495 | STRING 25.5%, ARRAY 12.0%, IMEMO/ment 10.8%, IMEMO/iseq 10.3%, IMEMO/callcache 7.7%, OBJECT 7.2%, BIGNUM 6.6%, HASH 4.8%, DATA 4.3%, IMEMO/cref 2.8%
+  shared heap pages: 1982, objects 124718, young (not old) 5978 | STRING 35.3%, IMEMO/ment 16.4%, IMEMO/iseq 8.9%, ARRAY 7.8%, CLASS 5.3%, OBJECT 3.6%, DATA 3.4%, BIGNUM 2.5%, IMEMO/callcache 2.4%, SHAPE 2.3%
+-- g3-w1-r300-3916
+pid g3-w1-r300-3916: ruby-heap private=17.2 shared=7.7 MB | other-anon private=11.4 shared=48.7 MB
+  private heap pages: 4403, objects 284094, young (not old) 98456 | STRING 25.5%, ARRAY 12.0%, IMEMO/ment 10.8%, IMEMO/iseq 10.3%, IMEMO/callcache 7.7%, OBJECT 7.1%, BIGNUM 6.6%, HASH 4.8%, DATA 4.3%, IMEMO/cref 2.8%
+  shared heap pages: 1982, objects 124718, young (not old) 5978 | STRING 35.3%, IMEMO/ment 16.4%, IMEMO/iseq 8.9%, ARRAY 7.8%, CLASS 5.3%, OBJECT 3.6%, DATA 3.4%, BIGNUM 2.5%, IMEMO/callcache 2.4%, SHAPE 2.3%
+-- g3-w1-r900-3916
+pid g3-w1-r900-3916: ruby-heap private=17.6 shared=7.1 MB | other-anon private=25.8 shared=44.0 MB
+  private heap pages: 4495, objects 281443, young (not old) 96120 | STRING 25.3%, IMEMO/ment 11.1%, ARRAY 11.1%, IMEMO/iseq 10.6%, BIGNUM 8.6%, IMEMO/callcache 7.8%, OBJECT 6.1%, DATA 4.3%, HASH 4.2%, IMEMO/cref 2.8%
+  shared heap pages: 1810, objects 113670, young (not old) 2906 | STRING 36.4%, IMEMO/ment 17.4%, IMEMO/iseq 9.4%, ARRAY 8.4%, CLASS 5.8%, OBJECT 3.1%, DATA 3.1%, SHAPE 2.6%, IMEMO/callcache 2.3%, IMEMO/cref 2.2%
+-- g4-w0-r300-3982
+pid g4-w0-r300-3982: ruby-heap private=17.6 shared=7.8 MB | other-anon private=11.1 shared=48.9 MB
+  private heap pages: 4513, objects 288286, young (not old) 100963 | STRING 25.2%, ARRAY 11.8%, IMEMO/ment 10.6%, IMEMO/iseq 10.2%, BIGNUM 7.6%, IMEMO/callcache 7.6%, OBJECT 7.2%, HASH 4.8%, DATA 4.3%, IMEMO/cref 2.7%
+  shared heap pages: 1984, objects 122408, young (not old) 2906 | STRING 36.2%, IMEMO/ment 16.8%, IMEMO/iseq 9.1%, ARRAY 8.1%, CLASS 5.4%, OBJECT 3.9%, DATA 3.5%, IMEMO/callcache 2.4%, SHAPE 2.4%, IMEMO/cref 2.2%
+-- g4-w0-r900-3982
+pid g4-w0-r900-3982: ruby-heap private=17.3 shared=7.1 MB | other-anon private=25.8 shared=44.2 MB
+  private heap pages: 4418, objects 271857, young (not old) 86533 | STRING 25.3%, IMEMO/ment 11.5%, IMEMO/iseq 10.9%, ARRAY 10.2%, BIGNUM 8.9%, IMEMO/callcache 8.1%, OBJECT 5.8%, DATA 4.3%, HASH 3.9%, IMEMO/cref 2.9%
+  shared heap pages: 1807, objects 113670, young (not old) 2906 | STRING 36.4%, IMEMO/ment 17.4%, IMEMO/iseq 9.4%, ARRAY 8.4%, CLASS 5.8%, OBJECT 3.1%, DATA 3.1%, SHAPE 2.6%, IMEMO/callcache 2.3%, IMEMO/cref 2.2%
+-- g4-w1-r300-3990
+pid g4-w1-r300-3990: ruby-heap private=17.5 shared=7.7 MB | other-anon private=11.4 shared=48.9 MB
+  private heap pages: 4468, objects 281149, young (not old) 93825 | STRING 25.2%, ARRAY 11.3%, IMEMO/ment 10.9%, IMEMO/iseq 10.4%, BIGNUM 7.8%, IMEMO/callcache 7.8%, OBJECT 7.0%, HASH 4.6%, DATA 4.3%, IMEMO/cref 2.8%
+  shared heap pages: 1981, objects 122408, young (not old) 2906 | STRING 36.2%, IMEMO/ment 16.8%, IMEMO/iseq 9.1%, ARRAY 8.1%, CLASS 5.4%, OBJECT 3.9%, DATA 3.5%, IMEMO/callcache 2.4%, SHAPE 2.4%, IMEMO/cref 2.2%
+-- g4-w1-r900-3990
+pid g4-w1-r900-3990: ruby-heap private=18.3 shared=7.1 MB | other-anon private=25.0 shared=44.2 MB
+  private heap pages: 4688, objects 322885, young (not old) 137562 | STRING 25.7%, ARRAY 13.3%, IMEMO/ment 9.7%, IMEMO/iseq 9.2%, OBJECT 7.6%, BIGNUM 7.5%, IMEMO/callcache 6.8%, HASH 5.4%, DATA 4.1%, IMEMO/cref 2.5%
+  shared heap pages: 1809, objects 113670, young (not old) 2906 | STRING 36.4%, IMEMO/ment 17.4%, IMEMO/iseq 9.4%, ARRAY 8.4%, CLASS 5.8%, OBJECT 3.1%, DATA 3.1%, SHAPE 2.6%, IMEMO/callcache 2.3%, IMEMO/cref 2.2%
+-- g5-w0-r300-4053
+pid g5-w0-r300-4053: ruby-heap private=16.9 shared=7.8 MB | other-anon private=12.6 shared=49.1 MB
+  private heap pages: 4326, objects 222580, young (not old) 33412 | STRING 24.7%, IMEMO/ment 13.7%, IMEMO/iseq 13.2%, BIGNUM 10.0%, IMEMO/callcache 9.8%, ARRAY 5.9%, DATA 4.8%, OBJECT 4.5%, IMEMO/cref 3.5%, HASH 2.4%
+  shared heap pages: 1995, objects 123026, young (not old) 2906 | STRING 36.1%, IMEMO/ment 16.7%, IMEMO/iseq 9.0%, ARRAY 8.0%, CLASS 5.4%, OBJECT 4.2%, DATA 3.5%, IMEMO/callcache 2.4%, SHAPE 2.4%, IMEMO/cref 2.1%
+-- g5-w0-r900-4053
+pid g5-w0-r900-4053: ruby-heap private=15.7 shared=7.1 MB | other-anon private=25.3 shared=44.1 MB
+  private heap pages: 4016, objects 188589, young (not old) 3266 | STRING 26.3%, IMEMO/ment 16.6%, IMEMO/iseq 15.8%, IMEMO/callcache 11.7%, ARRAY 6.0%, DATA 5.4%, IMEMO/cref 4.2%, OBJECT 3.2%, IMEMO/env 1.9%, HASH 1.7%
+  shared heap pages: 1809, objects 113670, young (not old) 2906 | STRING 36.4%, IMEMO/ment 17.4%, IMEMO/iseq 9.4%, ARRAY 8.4%, CLASS 5.8%, OBJECT 3.1%, DATA 3.1%, SHAPE 2.6%, IMEMO/callcache 2.3%, IMEMO/cref 2.2%
+-- g5-w1-r300-4061
+pid g5-w1-r300-4061: ruby-heap private=16.7 shared=7.8 MB | other-anon private=12.7 shared=49.1 MB
+  private heap pages: 4283, objects 225016, young (not old) 35845 | STRING 24.7%, IMEMO/ment 13.6%, IMEMO/iseq 13.0%, BIGNUM 9.8%, IMEMO/callcache 9.7%, ARRAY 6.4%, DATA 4.8%, OBJECT 4.5%, IMEMO/cref 3.5%, HASH 2.5%
+  shared heap pages: 1992, objects 123026, young (not old) 2906 | STRING 36.1%, IMEMO/ment 16.7%, IMEMO/iseq 9.0%, ARRAY 8.0%, CLASS 5.4%, OBJECT 4.2%, DATA 3.5%, IMEMO/callcache 2.4%, SHAPE 2.4%, IMEMO/cref 2.1%
+-- g6-w0-r300-4126
+pid g6-w0-r300-4126: ruby-heap private=17.1 shared=8.0 MB | other-anon private=12.6 shared=49.6 MB
+  private heap pages: 4390, objects 250422, young (not old) 62430 | STRING 24.4%, IMEMO/ment 12.2%, IMEMO/iseq 11.7%, BIGNUM 9.0%, ARRAY 8.8%, IMEMO/callcache 8.7%, OBJECT 6.2%, DATA 4.5%, HASH 3.7%, IMEMO/cref 3.1%
+  shared heap pages: 2059, objects 126651, young (not old) 2906 | STRING 36.8%, IMEMO/ment 16.2%, IMEMO/iseq 8.8%, ARRAY 7.9%, CLASS 5.3%, OBJECT 4.4%, DATA 3.7%, IMEMO/callcache 2.3%, SHAPE 2.3%, IMEMO/cref 2.1%
+-- g6-w0-r900-4126
+pid g6-w0-r900-4126: ruby-heap private=17.6 shared=7.1 MB | other-anon private=22.7 shared=44.5 MB
+  private heap pages: 4495, objects 309191, young (not old) 123868 | STRING 25.6%, ARRAY 12.7%, IMEMO/ment 10.1%, IMEMO/iseq 9.6%, BIGNUM 7.6%, OBJECT 7.2%, IMEMO/callcache 7.1%, HASH 5.0%, DATA 4.1%, IMEMO/cref 2.6%
+  shared heap pages: 1810, objects 113670, young (not old) 2906 | STRING 36.4%, IMEMO/ment 17.4%, IMEMO/iseq 9.4%, ARRAY 8.4%, CLASS 5.8%, OBJECT 3.1%, DATA 3.1%, SHAPE 2.6%, IMEMO/callcache 2.3%, IMEMO/cref 2.2%
+-- g6-w1-r300-4134
+pid g6-w1-r300-4134: ruby-heap private=18.5 shared=8.0 MB | other-anon private=12.1 shared=49.4 MB
+  private heap pages: 4731, objects 330476, young (not old) 142483 | STRING 25.1%, ARRAY 14.0%, IMEMO/ment 9.3%, IMEMO/iseq 8.9%, OBJECT 8.8%, BIGNUM 6.9%, IMEMO/callcache 6.6%, HASH 6.0%, DATA 4.0%, IMEMO/cref 2.4%
+  shared heap pages: 2054, objects 126651, young (not old) 2906 | STRING 36.8%, IMEMO/ment 16.2%, IMEMO/iseq 8.8%, ARRAY 7.9%, CLASS 5.3%, OBJECT 4.4%, DATA 3.7%, IMEMO/callcache 2.3%, SHAPE 2.3%, IMEMO/cref 2.1%
+-- g6-w1-r900-4134
+pid g6-w1-r900-4134: ruby-heap private=17.3 shared=7.1 MB | other-anon private=23.8 shared=44.4 MB
+  private heap pages: 4432, objects 274607, young (not old) 89284 | STRING 25.3%, IMEMO/ment 11.4%, IMEMO/iseq 10.8%, ARRAY 10.7%, BIGNUM 8.7%, IMEMO/callcache 8.0%, OBJECT 5.8%, DATA 4.3%, HASH 3.9%, IMEMO/cref 2.9%
+  shared heap pages: 1809, objects 113670, young (not old) 2906 | STRING 36.4%, IMEMO/ment 17.4%, IMEMO/iseq 9.4%, ARRAY 8.4%, CLASS 5.8%, OBJECT 3.1%, DATA 3.1%, SHAPE 2.6%, IMEMO/callcache 2.3%, IMEMO/cref 2.2%
+-- g7-w0-r300-4196
+pid g7-w0-r300-4196: ruby-heap private=17.2 shared=7.2 MB | other-anon private=21.8 shared=45.0 MB
+  private heap pages: 4411, objects 301270, young (not old) 116766 | STRING 25.6%, ARRAY 12.4%, IMEMO/ment 10.3%, IMEMO/iseq 9.8%, BIGNUM 7.8%, IMEMO/callcache 7.3%, OBJECT 6.9%, HASH 4.8%, DATA 4.1%, IMEMO/cref 2.7%
+  shared heap pages: 1846, objects 114462, young (not old) 2906 | STRING 36.3%, IMEMO/ment 17.4%, IMEMO/iseq 9.5%, ARRAY 8.3%, CLASS 5.8%, DATA 3.1%, OBJECT 3.1%, SHAPE 2.5%, IMEMO/callcache 2.3%, IMEMO/cref 2.2%
+-- g7-w0-r900-4196
+pid g7-w0-r900-4196: ruby-heap private=19.5 shared=7.1 MB | other-anon private=23.0 shared=44.6 MB
+  private heap pages: 4989, objects 347670, young (not old) 162370 | STRING 25.7%, ARRAY 14.7%, IMEMO/ment 9.0%, IMEMO/iseq 8.5%, OBJECT 8.2%, BIGNUM 7.0%, IMEMO/callcache 6.4%, HASH 5.9%, DATA 4.0%, IMEMO/cref 2.3%
+  shared heap pages: 1812, objects 113695, young (not old) 2906 | STRING 36.4%, IMEMO/ment 17.4%, IMEMO/iseq 9.4%, ARRAY 8.4%, CLASS 5.8%, OBJECT 3.1%, DATA 3.1%, SHAPE 2.5%, IMEMO/callcache 2.3%, IMEMO/cref 2.2%
+-- g7-w1-r300-4204
+pid g7-w1-r300-4204: ruby-heap private=17.1 shared=7.1 MB | other-anon private=21.7 shared=44.9 MB
+  private heap pages: 4371, objects 286554, young (not old) 102050 | STRING 25.5%, ARRAY 11.5%, IMEMO/ment 10.9%, IMEMO/iseq 10.3%, BIGNUM 8.1%, IMEMO/callcache 7.7%, OBJECT 6.4%, HASH 4.4%, DATA 4.2%, IMEMO/cref 2.8%
+  shared heap pages: 1822, objects 114462, young (not old) 2906 | STRING 36.3%, IMEMO/ment 17.4%, IMEMO/iseq 9.5%, ARRAY 8.3%, CLASS 5.8%, DATA 3.1%, OBJECT 3.1%, SHAPE 2.5%, IMEMO/callcache 2.3%, IMEMO/cref 2.2%
+-- g7-w1-r900-4204
+pid g7-w1-r900-4204: ruby-heap private=20.4 shared=7.1 MB | other-anon private=21.0 shared=44.4 MB
+  private heap pages: 5231, objects 367539, young (not old) 182239 | STRING 25.9%, ARRAY 15.5%, OBJECT 8.7%, IMEMO/ment 8.5%, IMEMO/iseq 8.1%, BIGNUM 6.5%, HASH 6.3%, IMEMO/callcache 6.0%, DATA 3.9%, IMEMO/cref 2.2%
+  shared heap pages: 1810, objects 113695, young (not old) 2906 | STRING 36.4%, IMEMO/ment 17.4%, IMEMO/iseq 9.4%, ARRAY 8.4%, CLASS 5.8%, OBJECT 3.1%, DATA 3.1%, SHAPE 2.5%, IMEMO/callcache 2.3%, IMEMO/cref 2.2%
+-- g8-w0-r300-4266
+pid g8-w0-r300-4266: ruby-heap private=16.5 shared=7.1 MB | other-anon private=19.1 shared=49.0 MB
+  private heap pages: 4217, objects 224660, young (not old) 37696 | STRING 24.8%, IMEMO/ment 13.9%, IMEMO/iseq 13.2%, BIGNUM 10.5%, IMEMO/callcache 9.8%, ARRAY 6.2%, DATA 4.7%, OBJECT 3.6%, IMEMO/cref 3.5%, HASH 2.0%
+  shared heap pages: 1816, objects 114500, young (not old) 2906 | STRING 36.4%, IMEMO/ment 17.4%, IMEMO/iseq 9.5%, ARRAY 8.3%, CLASS 5.8%, DATA 3.1%, OBJECT 3.1%, SHAPE 2.5%, IMEMO/callcache 2.3%, IMEMO/cref 2.2%
+-- g8-w1-r300-4274
+pid g8-w1-r300-4274: ruby-heap private=16.7 shared=7.1 MB | other-anon private=18.7 shared=48.8 MB
+  private heap pages: 4270, objects 238949, young (not old) 51985 | STRING 25.0%, IMEMO/ment 13.0%, IMEMO/iseq 12.4%, BIGNUM 9.8%, IMEMO/callcache 9.2%, ARRAY 7.7%, DATA 4.6%, OBJECT 4.5%, IMEMO/cref 3.3%, HASH 2.7%
+  shared heap pages: 1827, objects 114500, young (not old) 2906 | STRING 36.4%, IMEMO/ment 17.4%, IMEMO/iseq 9.5%, ARRAY 8.3%, CLASS 5.8%, DATA 3.1%, OBJECT 3.1%, SHAPE 2.5%, IMEMO/callcache 2.3%, IMEMO/cref 2.2%
+-- g9-w0-r300-4337
+pid g9-w0-r300-4337: ruby-heap private=22.2 shared=7.2 MB | other-anon private=14.8 shared=49.0 MB
+  private heap pages: 5688, objects 397261, young (not old) 209095 | STRING 26.0%, ARRAY 16.4%, OBJECT 9.7%, IMEMO/ment 7.9%, IMEMO/iseq 7.4%, HASH 6.9%, BIGNUM 6.1%, IMEMO/callcache 5.6%, DATA 3.8%, IMEMO/cref 2.0%
+  shared heap pages: 1833, objects 115742, young (not old) 2906 | STRING 36.2%, IMEMO/ment 17.2%, IMEMO/iseq 9.4%, ARRAY 8.3%, CLASS 5.7%, OBJECT 3.4%, DATA 3.1%, SHAPE 2.5%, IMEMO/callcache 2.3%, IMEMO/cref 2.2%
+-- g9-w1-r300-4345
+pid g9-w1-r300-4345: ruby-heap private=17.2 shared=7.2 MB | other-anon private=19.2 shared=49.1 MB
+  private heap pages: 4406, objects 230324, young (not old) 42259 | STRING 24.9%, IMEMO/ment 13.5%, IMEMO/iseq 12.8%, BIGNUM 10.3%, IMEMO/callcache 9.6%, ARRAY 6.5%, DATA 4.6%, OBJECT 4.3%, IMEMO/cref 3.4%, HASH 2.4%
+  shared heap pages: 1835, objects 115844, young (not old) 2906 | STRING 36.3%, IMEMO/ment 17.2%, IMEMO/iseq 9.4%, ARRAY 8.3%, CLASS 5.7%, OBJECT 3.4%, DATA 3.1%, SHAPE 2.5%, IMEMO/callcache 2.3%, IMEMO/cref 2.2%
+-- g10-w0-r300-4407
+pid g10-w0-r300-4407: ruby-heap private=20.5 shared=7.3 MB | other-anon private=16.8 shared=49.6 MB
+  private heap pages: 5245, objects 365960, young (not old) 176280 | STRING 25.7%, ARRAY 15.3%, OBJECT 9.0%, IMEMO/ment 8.5%, IMEMO/iseq 8.1%, BIGNUM 6.6%, HASH 6.4%, IMEMO/callcache 6.0%, DATA 3.9%, IMEMO/cref 2.2%
+  shared heap pages: 1860, objects 116700, young (not old) 2906 | STRING 36.2%, IMEMO/ment 17.1%, IMEMO/iseq 9.3%, ARRAY 8.3%, CLASS 5.7%, OBJECT 3.6%, DATA 3.1%, SHAPE 2.5%, IMEMO/callcache 2.3%, IMEMO/cref 2.2%
+-- g10-w1-r300-4415
+pid g10-w1-r300-4415: ruby-heap private=20.1 shared=7.3 MB | other-anon private=17.7 shared=49.5 MB
+  private heap pages: 5144, objects 350880, young (not old) 161199 | STRING 25.7%, ARRAY 14.6%, IMEMO/ment 8.9%, OBJECT 8.7%, IMEMO/iseq 8.4%, BIGNUM 7.0%, IMEMO/callcache 6.3%, HASH 6.1%, DATA 4.0%, IMEMO/cref 2.3%
+  shared heap pages: 1865, objects 116700, young (not old) 2906 | STRING 36.2%, IMEMO/ment 17.1%, IMEMO/iseq 9.3%, ARRAY 8.3%, CLASS 5.7%, OBJECT 3.6%, DATA 3.1%, SHAPE 2.5%, IMEMO/callcache 2.3%, IMEMO/cref 2.2%
+-- g11-w0-r300-4480
+pid g11-w0-r300-4480: ruby-heap private=19.2 shared=7.5 MB | other-anon private=18.5 shared=49.8 MB
+  private heap pages: 4909, objects 246427, young (not old) 55449 | STRING 25.2%, IMEMO/ment 12.6%, IMEMO/iseq 11.9%, BIGNUM 9.2%, IMEMO/callcache 9.0%, ARRAY 8.0%, OBJECT 5.4%, DATA 4.6%, HASH 3.3%, IMEMO/cref 3.2%
+  shared heap pages: 1908, objects 119651, young (not old) 4698 | STRING 35.6%, IMEMO/ment 16.6%, IMEMO/iseq 9.2%, ARRAY 8.1%, CLASS 5.6%, OBJECT 3.8%, DATA 3.0%, SHAPE 2.4%, IMEMO/callcache 2.2%, IMEMO/cref 2.1%
+-- g11-w1-r300-4488
+pid g11-w1-r300-4488: ruby-heap private=19.1 shared=7.4 MB | other-anon private=19.0 shared=49.6 MB
+  private heap pages: 4879, objects 234833, young (not old) 43854 | STRING 25.0%, IMEMO/ment 13.3%, IMEMO/iseq 12.5%, BIGNUM 10.4%, IMEMO/callcache 9.4%, ARRAY 6.6%, DATA 4.7%, OBJECT 4.7%, IMEMO/cref 3.4%, HASH 2.6%
+  shared heap pages: 1890, objects 117859, young (not old) 2906 | STRING 36.1%, IMEMO/ment 16.9%, IMEMO/iseq 9.3%, ARRAY 8.2%, CLASS 5.6%, OBJECT 3.9%, DATA 3.1%, SHAPE 2.5%, IMEMO/callcache 2.2%, IMEMO/cref 2.2%
+== rails-r40o3-8x1-pitchfork-jemalloc-norefork
+jemalloc maps in mold: 5
+Requests/sec:   1260.18
+-- g0-w0-r300-4713
+pid g0-w0-r300-4713: ruby-heap private=31.4 shared=4.5 MB | other-anon private=49.5 shared=39.2 MB
+  private heap pages: 8028, objects 471056, young (not old) 224291 | STRING 26.6%, ARRAY 18.2%, IMEMO/ment 9.8%, OBJECT 9.3%, IMEMO/iseq 7.9%, HASH 6.9%, IMEMO/callcache 6.1%, DATA 3.4%, IMEMO/cref 2.2%, IMEMO/ifunc 1.8%
+  shared heap pages: 1154, objects 66460, young (not old) 616 | STRING 50.3%, IMEMO/ment 8.2%, ARRAY 7.9%, IMEMO/iseq 7.3%, DATA 5.8%, CLASS 4.5%, OBJECT 3.7%, SYMBOL 3.4%, IMEMO/env 3.4%, HASH 1.7%
+-- g0-w0-r3000-4713
+pid g0-w0-r3000-4713: ruby-heap private=25.1 shared=4.5 MB | other-anon private=58.7 shared=39.1 MB
+  private heap pages: 6415, objects 382567, young (not old) 135544 | STRING 26.2%, ARRAY 15.5%, IMEMO/ment 12.1%, IMEMO/iseq 9.8%, OBJECT 7.6%, IMEMO/callcache 7.5%, HASH 5.4%, DATA 3.6%, IMEMO/cref 2.7%, CLASS 1.5%
+  shared heap pages: 1151, objects 66255, young (not old) 616 | STRING 50.3%, IMEMO/ment 8.2%, ARRAY 7.9%, IMEMO/iseq 7.3%, DATA 5.8%, CLASS 4.5%, OBJECT 3.7%, SYMBOL 3.4%, IMEMO/env 3.4%, HASH 1.7%
+-- g0-w1-r300-4721
+pid g0-w1-r300-4721: ruby-heap private=20.8 shared=4.6 MB | other-anon private=58.9 shared=40.3 MB
+  private heap pages: 5317, objects 252094, young (not old) 10157 | STRING 24.4%, IMEMO/ment 18.2%, IMEMO/iseq 14.8%, IMEMO/callcache 11.0%, ARRAY 8.6%, DATA 4.1%, IMEMO/cref 4.1%, OBJECT 3.2%, CLASS 2.2%, IMEMO/constcache 1.6%
+  shared heap pages: 1177, objects 67329, young (not old) 616 | STRING 50.3%, IMEMO/ment 8.2%, ARRAY 7.8%, IMEMO/iseq 7.2%, DATA 5.8%, CLASS 4.7%, OBJECT 3.7%, SYMBOL 3.3%, IMEMO/env 3.3%, HASH 1.8%
+-- g0-w1-r3000-4721
+pid g0-w1-r3000-4721: ruby-heap private=21.0 shared=4.6 MB | other-anon private=59.5 shared=40.2 MB
+  private heap pages: 5368, objects 264386, young (not old) 22179 | STRING 25.4%, IMEMO/ment 17.3%, IMEMO/iseq 14.1%, IMEMO/callcache 10.5%, ARRAY 9.2%, DATA 4.0%, IMEMO/cref 3.9%, OBJECT 3.6%, CLASS 2.1%, HASH 1.9%
+  shared heap pages: 1174, objects 67124, young (not old) 616 | STRING 50.2%, IMEMO/ment 8.2%, ARRAY 7.8%, IMEMO/iseq 7.2%, DATA 5.8%, CLASS 4.7%, OBJECT 3.7%, SYMBOL 3.4%, IMEMO/env 3.3%, HASH 1.8%
+== rails-o3-8x1-pitchfork-jemalloc-norefork
+jemalloc maps in mold: 5
+Requests/sec:   1298.92
+-- g0-w0-r300-4915
+pid g0-w0-r300-4915: ruby-heap private=17.2 shared=5.4 MB | other-anon private=35.6 shared=25.8 MB
+  private heap pages: 4407, objects 226697, young (not old) 9299 | STRING 26.5%, IMEMO/ment 17.3%, IMEMO/iseq 15.7%, IMEMO/callcache 10.1%, ARRAY 6.0%, DATA 4.9%, IMEMO/cref 3.9%, OBJECT 3.3%, CLASS 1.8%, IMEMO/env 1.7%
+  shared heap pages: 1386, objects 82216, young (not old) 349 | STRING 42.5%, IMEMO/ment 14.4%, ARRAY 9.6%, IMEMO/iseq 5.9%, CLASS 5.4%, DATA 4.0%, OBJECT 3.6%, IMEMO/callcache 2.2%, IMEMO/cref 2.0%, IMEMO/env 1.8%
+-- g0-w0-r3000-4915
+pid g0-w0-r3000-4915: ruby-heap private=18.3 shared=5.4 MB | other-anon private=35.4 shared=25.3 MB
+  private heap pages: 4694, objects 276835, young (not old) 59127 | STRING 26.9%, IMEMO/ment 14.2%, IMEMO/iseq 12.9%, ARRAY 10.2%, IMEMO/callcache 8.3%, OBJECT 5.8%, DATA 4.5%, HASH 3.7%, IMEMO/cref 3.2%, CLASS 1.4%
+  shared heap pages: 1371, objects 81948, young (not old) 349 | STRING 42.5%, IMEMO/ment 14.3%, ARRAY 9.6%, IMEMO/iseq 5.9%, CLASS 5.4%, DATA 3.9%, OBJECT 3.6%, IMEMO/callcache 2.2%, IMEMO/cref 2.0%, IMEMO/env 1.8%
+-- g0-w1-r300-4923
+pid g0-w1-r300-4923: ruby-heap private=16.9 shared=5.5 MB | other-anon private=36.8 shared=26.4 MB
+  private heap pages: 4337, objects 221730, young (not old) 8251 | STRING 26.4%, IMEMO/ment 17.3%, IMEMO/iseq 15.9%, IMEMO/callcache 9.9%, ARRAY 6.1%, DATA 4.9%, IMEMO/cref 4.0%, OBJECT 3.4%, CLASS 1.7%, IMEMO/env 1.7%
+  shared heap pages: 1408, objects 84283, young (not old) 349 | STRING 42.1%, IMEMO/ment 14.7%, ARRAY 9.4%, IMEMO/iseq 6.2%, CLASS 5.6%, DATA 3.9%, OBJECT 3.5%, IMEMO/callcache 2.2%, IMEMO/cref 2.0%, IMEMO/env 1.8%
+-- g0-w1-r3000-4923
+pid g0-w1-r3000-4923: ruby-heap private=20.9 shared=5.5 MB | other-anon private=36.5 shared=25.8 MB
+  private heap pages: 5338, objects 360194, young (not old) 146405 | STRING 27.1%, ARRAY 15.2%, IMEMO/ment 10.7%, IMEMO/iseq 9.8%, OBJECT 8.6%, IMEMO/callcache 6.1%, HASH 6.1%, DATA 4.1%, IMEMO/cref 2.5%, IMEMO/ifunc 1.5%
+  shared heap pages: 1399, objects 84015, young (not old) 349 | STRING 42.2%, IMEMO/ment 14.6%, ARRAY 9.4%, IMEMO/iseq 6.2%, CLASS 5.6%, DATA 3.9%, OBJECT 3.5%, IMEMO/callcache 2.2%, IMEMO/cref 2.0%, IMEMO/env 1.8%

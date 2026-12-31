@@ -1,0 +1,52 @@
+rails-r40o3-8x1-pitchfork-jemalloc-nowarmup r1 c32 RESULT rps=1420.7
+rails-r40o3-8x1-pitchfork-jemalloc-nowarmup r1 c64 RESULT rps=1433.5
+  pitchfork monitor - config.ru                              rss  37 pss  24 privdirty  19 MB
+  pitchfork (0.16) mold - ready                              rss 153 pss  40 privdirty  16 MB
+  pitchfork (0.16) worker[0] - requests: 90, waiting         rss 160 pss  62 privdirty  50 MB
+  pitchfork (0.16) worker[1] - requests: 69, waiting         rss 160 pss  62 privdirty  49 MB
+  pitchfork (0.16) worker[2] - requests: 67, waiting         rss 160 pss  61 privdirty  49 MB
+  pitchfork (0.16) worker[3] - requests: 40, waiting         rss 160 pss  60 privdirty  47 MB
+  pitchfork (0.16) worker[4] - requests: 37, waiting         rss 160 pss  60 privdirty  47 MB
+  pitchfork (0.16) worker[5] - requests: 21, waiting         rss 160 pss  55 privdirty  40 MB
+  pitchfork (0.16) worker[6] - requests: 12, waiting         rss 160 pss  49 privdirty  32 MB
+  pitchfork (0.16) worker[7] - requests: 3, waiting          rss 160 pss  42 privdirty  17 MB
+38/24 153/41 161/63 161/62 160/62 160/61 160/60 160/55 160/50 161/42 | rss 1475 MB pss 520 MB in 10 processes
+rails-o3-8x1-pitchfork-jemalloc-nowarmup r1 c32 RESULT rps=1411.2
+rails-o3-8x1-pitchfork-jemalloc-nowarmup r1 c64 RESULT rps=1511.2
+  pitchfork monitor - config.ru                              rss  31 pss  21 privdirty  16 MB
+  pitchfork (0.16) mold - ready                              rss 126 pss  54 privdirty  44 MB
+  pitchfork (0.16) worker[0] - requests: 206, waiting        rss 132 pss  57 privdirty  48 MB
+  pitchfork (0.16) worker[1] - requests: 196, waiting        rss 134 pss  58 privdirty  48 MB
+  pitchfork (0.16) worker[2] - requests: 184, waiting        rss 134 pss  58 privdirty  48 MB
+  pitchfork (0.16) worker[3] - requests: 166, waiting        rss 134 pss  58 privdirty  48 MB
+  pitchfork (0.16) worker[4] - requests: 137, waiting        rss 132 pss  56 privdirty  46 MB
+  pitchfork (0.16) worker[5] - requests: 142, waiting        rss 132 pss  56 privdirty  47 MB
+  pitchfork (0.16) worker[6] - requests: 126, waiting        rss 134 pss  58 privdirty  47 MB
+  pitchfork (0.16) worker[7] - requests: 110, waiting        rss 134 pss  58 privdirty  48 MB
+32/22 126/55 133/58 135/58 134/58 135/58 132/57 132/57 135/58 134/58 | rss 1228 MB pss 538 MB in 10 processes
+rails-o3-8x1-pitchfork-jemalloc-nowarmup r2 c32 RESULT rps=1500.4
+rails-o3-8x1-pitchfork-jemalloc-nowarmup r2 c64 RESULT rps=1483.5
+  pitchfork (0.16) mold - ready                              rss 126 pss  58 privdirty  49 MB
+  pitchfork (0.16) worker[0] - requests: 744, waiting        rss 134 pss  60 privdirty  51 MB
+  pitchfork (0.16) worker[1] - requests: 695, waiting        rss 134 pss  60 privdirty  51 MB
+  pitchfork (0.16) worker[2] - requests: 702, waiting        rss 134 pss  60 privdirty  51 MB
+  pitchfork (0.16) worker[3] - requests: 637, waiting        rss 134 pss  61 privdirty  51 MB
+  pitchfork (0.16) worker[4] - requests: 612, waiting        rss 134 pss  61 privdirty  52 MB
+  pitchfork (0.16) worker[5] - requests: 562, waiting        rss 133 pss  60 privdirty  50 MB
+  pitchfork (0.16) worker[6] - requests: 623, waiting        rss 135 pss  61 privdirty  52 MB
+  pitchfork (0.16) worker[7] - requests: 592, waiting        rss 133 pss  60 privdirty  50 MB
+  pitchfork monitor - config.ru                              rss  31 pss  21 privdirty  16 MB
+127/58 135/61 135/61 135/61 134/61 134/62 133/60 135/62 134/60 32/22 | rss 1233 MB pss 568 MB in 10 processes
+rails-r40o3-8x1-pitchfork-jemalloc-nowarmup r2 c32 RESULT rps=1375.2
+rails-r40o3-8x1-pitchfork-jemalloc-nowarmup r2 c64 RESULT rps=1357.0
+  pitchfork monitor - config.ru                              rss  37 pss  24 privdirty  18 MB
+  pitchfork (0.15) mold - ready                              rss 154 pss  62 privdirty  50 MB
+  pitchfork (0.15) worker[0] - requests: 382, waiting        rss 161 pss  64 privdirty  52 MB
+  pitchfork (0.15) worker[1] - requests: 383, waiting        rss 161 pss  65 privdirty  52 MB
+  pitchfork (0.15) worker[2] - requests: 350, waiting        rss 159 pss  64 privdirty  52 MB
+  pitchfork (0.15) worker[3] - requests: 357, waiting        rss 161 pss  65 privdirty  52 MB
+  pitchfork (0.15) worker[4] - requests: 342, waiting        rss 161 pss  64 privdirty  52 MB
+  pitchfork (0.15) worker[5] - requests: 321, waiting        rss 160 pss  65 privdirty  53 MB
+  pitchfork (0.15) worker[6] - requests: 325, waiting        rss 161 pss  65 privdirty  52 MB
+  pitchfork (0.15) worker[7] - requests: 312, waiting        rss 161 pss  64 privdirty  51 MB
+37/24 154/62 161/65 162/65 160/65 161/65 161/65 160/65 162/66 161/65 | rss 1480 MB pss 607 MB in 10 processes
